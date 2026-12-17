@@ -1,8 +1,6 @@
-import config from "@/data/config.json";
-import type { RootConfig } from "@/types/data";
+import { groupedSkills } from "virtual:config/groupedSkills";
+import { certifications } from "virtual:config/certifications";
 import { Award, Cpu, ShieldCheck } from "lucide-react";
-
-const { groupedSkills, certifications } = config as unknown as RootConfig;
 
 export default function SkillsAndCredentialsSection() {
   return (

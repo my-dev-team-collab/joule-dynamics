@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import config from "@/data/config.json";
+import { profile } from "virtual:config/seo";
 import publicRoutes from "@/data/publicRoutes.json";
 
 const SITE_URL = "https://www.jouledynamics.me";
@@ -74,8 +74,8 @@ function buildStructuredData(pathname: string, metadata: PageMetadata) {
   const person = {
     "@type": "Person",
     "@id": PERSON_ID,
-    name: config.profile.name,
-    jobTitle: config.profile.role,
+    name: profile.name,
+    jobTitle: profile.role,
     url: `${SITE_URL}/portfolio`,
     email: "john@jouledynamics.me",
     sameAs: [

@@ -1,0 +1,377 @@
+import { useState, type ReactNode } from "react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { MemoryRouter, Route, Routes, useNavigate } from "react-router-dom";
+import { describe, expect, it, vi } from "vitest";
+import { home as homeJson } from "../../src/data/config.json";
+import { HomeAbout } from "../../src/components/home/HomeAbout";
+import { HomeCaseDialog } from "../../src/components/home/HomeCaseDialog";
+import { HomeCaseStudies } from "../../src/components/home/HomeCaseStudies";
+import { HomeContact } from "../../src/components/home/HomeContact";
+import { HomeFaq } from "../../src/components/home/HomeFaq";
+import { HomeMobileActionBar } from "../../src/components/home/HomeMobileActionBar";
+import { HomeTestimonials } from "../../src/components/home/HomeTestimonials";
+import { HomePage } from "../../src/pages/HomePage";
+import { createHomeSelectors } from "../../src/data/home-selectors";
+import { homeSchema } from "../../src/data/home.schema";
+import { ThemeProvider } from "../../src/components/theme-provider";
+import { auditFormSchema } from "../../src/lib/validations/audit";
+
+const data = homeSchema.parse(homeJson);
+
+function homeFixture(useCaseId: string) {
+  const fixture = structuredClone(data);
+  fixture.useCases = fixture.useCases.filter((item) => item.id === useCaseId);
+  return fixture;
+}
+
+function renderWithRouter(element: ReactNode) {
+  return render(<MemoryRouter>{element}</MemoryRouter>);
+}
+
+function BrowserBackButton() {
+  const navigate = useNavigate();
+  return <button aria-label="browser-back" onClick={() => navigate(-1)}>Back</button>;
+}
+
+describe("homepage components", () => {
+  it("filters case studies by their data-derived status and omits empty title-block cells", () => {
+    const selectors = createHomeSelectors(data);
+    const allCases = selectors.getUseCases();
+    const deliveredCase = allCases.find((item) => item.status === "built");
+    const onRequestCase = allCases.find((item) => item.status === "on-request");
+    if (!deliveredCase || !onRequestCase) throw new Error("Expected both delivered and on-request cases.");
+    const [firstSolution, secondSolution] = selectors.getSolutions();
+    if (!firstSolution || !secondSolution) throw new Error("Expected at least two solutions.");
+    const fixtureCases = [
+      { ...deliveredCase, solutionIds: [firstSolution.id] },
+      { ...onRequestCase, solutionIds: [secondSolution.id] },
+    ];
+    const onOpen = vi.fn();
+    function CaseStudiesHarness() {
+      const [filters, setFilters] = useState({ solutionId: "", status: "" });
+      return (
+        <HomeCaseStudies
+          data={data}
+          cases={fixtureCases}
+          solutions={selectors.getSolutions()}
+          number={1}
+          filters={filters}
+          onFiltersChange={setFilters}
+          getYear={selectors.getYear}
+          onOpen={onOpen}
+        />
+      );
+    }
+
+    const { container } = render(<CaseStudiesHarness />);
+    fireEvent.click(screen.getByRole("button", { name: "On request" }));
+    expect(container.querySelectorAll(".home-case-card")).toHaveLength(1);
+    expect(container.querySelectorAll(".home-title-block dt")).toHaveLength(2);
+    expect(container.textContent).not.toContain("source notes");
+    expect(container.textContent).not.toContain("N/A");
+
+    fireEvent.click(screen.getByRole("button", { name: "Delivered" }));
+    expect(container.querySelectorAll(".home-case-card")).toHaveLength(1);
+
+    const solutionFilters = within(
+      screen.getByRole("group", { name: data.ui.filterBySolution }),
+    );
+    fireEvent.click(solutionFilters.getByRole("button", { name: firstSolution.title }));
+    expect(container.querySelectorAll(".home-case-card")).toHaveLength(1);
+    fireEvent.click(solutionFilters.getByRole("button", { name: secondSolution.title }));
+    expect(container.querySelectorAll(".home-case-card")).toHaveLength(0);
+    fireEvent.click(screen.getByRole("button", { name: "On request" }));
+    expect(container.querySelectorAll(".home-case-card")).toHaveLength(1);
+  });
+
+  it("renders consented testimonials and leaves the section absent when none are eligible", () => {
+    const testimonials = [
+      { id: "private", consent: false, quote: "Private", role: "Client" },
+      { id: "approved", consent: true, quote: "Approved words.", role: "Project lead", source: "Email" },
+    ];
+    const fixture = homeSchema.parse({ ...data, testimonials });
+    const selectors = createHomeSelectors(fixture);
+    const { container, rerender } = render(
+      <HomeTestimonials data={fixture} testimonials={selectors.getTestimonials()} number={1} />,
+    );
+    expect(container.querySelectorAll("figure")).toHaveLength(1);
+    expect(container.textContent).toContain("Approved words.");
+    expect(container.textContent).not.toContain("Private");
+
+    const threeTestimonials = Array.from({ length: 3 }, (_, index) => ({
+      id: `three-${index}`,
+      consent: true,
+      quote: `Approved recommendation ${index}.`,
+      role: "Project lead",
+    }));
+    const threeData = homeSchema.parse({ ...data, testimonials: threeTestimonials });
+    rerender(
+      <HomeTestimonials
+        data={threeData}
+        testimonials={createHomeSelectors(threeData).getTestimonials()}
+        number={1}
+      />,
+    );
+    expect(container.querySelectorAll("figure")).toHaveLength(3);
+
+    const manyTestimonials = Array.from({ length: 7 }, (_, index) => ({
+      id: `many-${index}`,
+      consent: true,
+      quote: `Approved recommendation ${index}.`,
+      role: "Project lead",
+    }));
+    const manyData = homeSchema.parse({ ...data, testimonials: manyTestimonials });
+    rerender(
+      <HomeTestimonials
+        data={manyData}
+        testimonials={createHomeSelectors(manyData).getTestimonials()}
+        number={1}
+      />,
+    );
+    expect(container.querySelectorAll("figure")).toHaveLength(6);
+    fireEvent.click(screen.getByRole("button", { name: data.ui.showMore }));
+    expect(container.querySelectorAll("figure")).toHaveLength(7);
+
+    rerender(
+      <HomeTestimonials data={fixture} testimonials={[]} number={1} />,
+    );
+    expect(container.querySelectorAll("figure")).toHaveLength(0);
+  });
+
+  it("shows a linked, consented testimonial in the case-study detail", () => {
+    const testimonial = {
+      id: "approved",
+      consent: true,
+      quote: "The handover was clear.",
+      role: "Project lead",
+    };
+    const fixture = homeSchema.parse({ ...data, testimonials: [testimonial] });
+    const useCase = { ...fixture.useCases[0], testimonialIds: [testimonial.id] };
+    const onDiscuss = vi.fn();
+
+    render(
+      <HomeCaseDialog
+        data={fixture}
+        useCase={useCase}
+        testimonial={(id) => fixture.testimonials.find((item) => item.id === id)}
+        onOpenChange={vi.fn()}
+        onDiscuss={onDiscuss}
+      />,
+    );
+
+    expect(screen.getByText(/The handover was clear/)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: data.ui.discussCase }));
+    expect(onDiscuss).toHaveBeenCalledWith(useCase);
+  });
+
+  it("falls back to the monogram when the profile image fails", () => {
+    const { container } = renderWithRouter(<HomeAbout data={data} number={1} />);
+    const image = container.querySelector("img");
+    if (!image) throw new Error("Expected the profile image before the fallback is triggered.");
+    expect(image.getAttribute("src")).toBe("/images/john.webp");
+    fireEvent.error(image);
+    expect(screen.getByRole("img", { name: data.ui.profileImageLabel }).textContent)
+      .toBe(data.ui.profileImageFallback);
+  });
+
+  it("hides the mobile contact bar while the contact section is visible", () => {
+    const { rerender } = render(<HomeMobileActionBar data={data} contactVisible={false} />);
+    expect(data.ui.mobileWhatsAppLabel).toBe("WhatsApp me");
+    expect(screen.getByRole("link", { name: data.ui.mobileWhatsAppLabel })).toBeTruthy();
+
+    rerender(<HomeMobileActionBar data={data} contactVisible />);
+    expect(screen.queryByRole("complementary", { name: "Contact shortcuts" })).toBeNull();
+  });
+
+  it("renders one main heading, links to the portfolio, and opens FAQ answers", () => {
+    vi.spyOn(window, "scrollTo").mockImplementation(() => undefined);
+    const fixture = homeFixture("rental-rate-monitoring");
+    render(
+      <ThemeProvider defaultTheme="dark">
+        <MemoryRouter initialEntries={["/"]}>
+          <HomePage sourceData={fixture} />
+        </MemoryRouter>
+      </ThemeProvider>,
+    );
+
+    expect(document.querySelectorAll("h1")).toHaveLength(1);
+    expect(screen.getAllByText(data.footer.brand).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/John Albarka Ibrahim/).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("link", { name: /Engineering portfolio/i }).length).toBeGreaterThan(0);
+    expect(screen.getByRole("link", { name: "Live systems" }).getAttribute("href")).toBe("/live-systems");
+    expect(screen.getByRole("link", { name: "Real-estate monitor" }).getAttribute("href")).toBe("/real-estate");
+    expect(document.querySelector("#testimonials")).toBeNull();
+    expect(document.getElementById(`faq-answer-${data.faq[0].id}`)?.hasAttribute("hidden")).toBe(true);
+  });
+
+  it("opens a case detail from its deep link and closes it with Escape", async () => {
+    vi.spyOn(window, "scrollTo").mockImplementation(() => undefined);
+    const fixture = homeFixture("rental-rate-monitoring");
+    render(
+      <ThemeProvider defaultTheme="dark">
+        <MemoryRouter initialEntries={["/#case-rental-rate-monitoring"]}>
+          <HomePage sourceData={fixture} />
+        </MemoryRouter>
+      </ThemeProvider>,
+    );
+
+    expect(await screen.findByRole("dialog")).toBeTruthy();
+    fireEvent.keyDown(document, { key: "Escape" });
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
+
+  it("closes a case detail and restores focus when browser history goes back", async () => {
+    vi.spyOn(window, "scrollTo").mockImplementation(() => undefined);
+    const fixture = homeFixture("rental-rate-monitoring");
+    const { container } = render(
+      <ThemeProvider defaultTheme="dark">
+        <MemoryRouter initialEntries={["/"]}>
+          <HomePage sourceData={fixture} />
+          <BrowserBackButton />
+        </MemoryRouter>
+      </ThemeProvider>,
+    );
+    const trigger = container.querySelector(".home-case-card button");
+    if (!trigger) throw new Error("Expected a case-study trigger.");
+    trigger.focus();
+    fireEvent.click(trigger);
+    expect(await screen.findByRole("dialog")).toBeTruthy();
+
+    const backButton = container.querySelector<HTMLButtonElement>('[aria-label="browser-back"]');
+    if (!backButton) throw new Error("Expected the browser-back test control.");
+    fireEvent.click(backButton);
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    await waitFor(() => expect(document.activeElement).toBe(trigger));
+  });
+
+  it("scrolls to a homepage anchor when navigating from another route", async () => {
+    const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => undefined);
+    function PortfolioPageHarness() {
+      const navigate = useNavigate();
+      return (
+        <button onClick={() => navigate("/#contact")}>
+          Navigate to homepage contact
+        </button>
+      );
+    }
+
+    render(
+      <ThemeProvider defaultTheme="dark">
+        <MemoryRouter initialEntries={["/portfolio"]}>
+          <Routes>
+            <Route path="/portfolio" element={<PortfolioPageHarness />} />
+            <Route path="/" element={<HomePage sourceData={homeFixture("rental-rate-monitoring")} />} />
+          </Routes>
+        </MemoryRouter>
+      </ThemeProvider>,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Navigate to homepage contact" }));
+    await waitFor(() => expect(scrollTo).toHaveBeenCalled());
+  });
+
+  it("returns focus to the case card after closing with Escape", async () => {
+    vi.spyOn(window, "scrollTo").mockImplementation(() => undefined);
+    const fixture = homeFixture("rental-rate-monitoring");
+    const { container } = render(
+      <ThemeProvider defaultTheme="dark">
+        <MemoryRouter initialEntries={["/"]}>
+          <HomePage sourceData={fixture} />
+        </MemoryRouter>
+      </ThemeProvider>,
+    );
+    const trigger = container.querySelector(".home-case-card button");
+    if (!trigger) throw new Error("Expected a case-study trigger.");
+    trigger.focus();
+    fireEvent.click(trigger);
+    expect(await screen.findByRole("dialog")).toBeTruthy();
+    fireEvent.keyDown(document, { key: "Escape" });
+
+    await waitFor(() => expect(document.activeElement).toBe(trigger));
+  });
+
+  it("submits a prefilled case-study enquiry with the homepage payload", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, status: 200 });
+    vi.stubGlobal("fetch", fetchMock);
+    const prefill = {
+      problem: "price-tracking",
+      useCaseId: "rental-rate-monitoring",
+      caseTitle: "Rental rate monitoring",
+      message: "Rental rate monitoring",
+    };
+    render(
+      <HomeContact
+        data={data}
+        solutions={createHomeSelectors(data).getSolutions()}
+        number={1}
+        prefill={prefill}
+        onContactVisible={vi.fn()}
+      />,
+    );
+
+    fireEvent.change(screen.getByLabelText(data.ui.contactName), { target: { value: "Alex Doe" } });
+    fireEvent.change(screen.getByLabelText(data.ui.contactEmail), { target: { value: "alex@example.com" } });
+    fireEvent.click(screen.getByRole("button", { name: data.contact.form.submitLabel }));
+
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledOnce());
+    const [, options] = fetchMock.mock.calls[0];
+    expect(JSON.parse(options.body)).toMatchObject({
+      problem: prefill.problem,
+      useCaseId: prefill.useCaseId,
+      source: "home",
+      contactPreference: "email",
+    });
+    expect(await screen.findByText(data.contact.form.successMessage)).toBeTruthy();
+  });
+
+  it("builds a WhatsApp draft from the selected contact preference", async () => {
+    render(
+      <HomeContact
+        data={data}
+        solutions={createHomeSelectors(data).getSolutions()}
+        number={1}
+        prefill={{ problem: "price-tracking", caseTitle: "Rental rate monitoring" }}
+        onContactVisible={vi.fn()}
+      />,
+    );
+    fireEvent.change(screen.getByLabelText(data.ui.contactName), { target: { value: "Alex Doe" } });
+    fireEvent.change(screen.getByLabelText(data.ui.contactWhatsApp), {
+      target: { value: "+234 810 134 4101" },
+    });
+    fireEvent.change(screen.getByLabelText(data.ui.contactPreference), {
+      target: { value: "whatsapp" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: data.contact.form.submitLabel }));
+
+    const draftLink = await screen.findByRole("link", { name: data.ui.whatsAppOpen });
+    expect(new URL(draftLink.getAttribute("href")!).searchParams.get("text"))
+      .toContain("Case study: Rental rate monitoring");
+  });
+
+  it("keeps the existing portfolio contact request shape", () => {
+    expect(auditFormSchema.parse({
+      name: "Alex Doe",
+      email: "alex@example.com",
+      problem: "Something else",
+      notes: "",
+    })).toEqual({
+      name: "Alex Doe",
+      email: "alex@example.com",
+      problem: "Something else",
+      notes: "",
+    });
+  });
+
+  it("opens and closes the selected FAQ answer", () => {
+    const faqData = { ...data, faq: data.faq.slice(0, 2) };
+    render(<HomeFaq data={faqData} number={1} />);
+    const question = document.getElementById(`faq-question-${faqData.faq[0].id}`);
+    if (!question) throw new Error("Expected the first FAQ question to be rendered.");
+    fireEvent.click(question);
+    expect(screen.getByText(data.faq[0].a)).toBeTruthy();
+    expect(question.getAttribute("aria-expanded")).toBe("true");
+    fireEvent.click(question);
+    expect(document.getElementById(`faq-answer-${faqData.faq[0].id}`)?.hasAttribute("hidden")).toBe(true);
+    expect(question.getAttribute("aria-expanded")).toBe("false");
+  });
+});

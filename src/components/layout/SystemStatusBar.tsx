@@ -5,8 +5,7 @@
  * from a potential credibility gap into a transparency signal.
  */
 import { useState, useEffect } from "react";
-import config from "@/data/config.json";
-import type { RootConfig } from "@/types/data";
+import { devHub } from "virtual:config/devHub";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { LogoIcon, LogoLockup } from "@/components/ui/Logo";
 import { Menu, X } from "lucide-react";
@@ -18,7 +17,6 @@ interface TelemetryData {
   status: string;
 }
 
-const { devHub } = config as unknown as RootConfig;
 
 export function SystemStatusBar() {
   const [tooltipVisible, setTooltipVisible] = useState(false);

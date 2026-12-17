@@ -4,14 +4,12 @@
  * Filters by isPublished, sorts by order — zero copy lives here.
  * Adding/removing/reordering solutions only requires editing config.json.
  */
-import config from "@/data/config.json";
-import type { RootConfig } from "@/types/data";
+import { solutions } from "virtual:config/solutions";
 import SolutionCard from "./SolutionCard";
-
-const { solutions } = config as unknown as RootConfig;
+import type { Solution } from "@/types/data";
 
 export default function SolutionsGrid() {
-  const visible = [...solutions]
+  const visible = ([...solutions] as unknown as Solution[])
     .filter((s) => s.isPublished)
     .sort((a, b) => a.order - b.order);
 

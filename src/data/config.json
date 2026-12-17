@@ -24,19 +24,58 @@
     "cvPdfUrl": "/cv/John_Albarka_Ibrahim_CV.pdf",
     "cvDocxUrl": "/cv/John_Albarka_Ibrahim_CV.docx",
     "location": "Nigeria",
-    "availability": ""
+    "availability": "",
+    "title": "Applied AI Engineer",
+    "titlePlain": "I build working AI and automation systems for businesses.",
+    "photo": "/images/john.webp",
+    "yearsExperience": "4+ years since 2022"
   },
   "experience": [
     {
       "id": "zibeh-lead",
-      "role": "AI / ML Lead",
+      "role": "AI/ML and Data Lead Engineer",
       "organization": "Zibeh Institute of Technology",
       "location": "Jos, Nigeria",
-      "timeline": "Jul 2024 : Present",
+      "timeline": "Jan 2024 : Present",
       "achievements": [
-        "Direct the institute's AI/ML and Data Science initiatives, supervising applied machine learning, LLM systems, and analytics dashboard development.",
-        "Mentor students through end-to-end data science projects from problem formulation to model evaluation, achieving an 80% project completion rate.",
-        "Coordinate technical delivery across multiple engineering cohorts, translating research into production-grade AI solutions."
+        "Lead AI/ML and data engineering work while teaching and mentoring learners.",
+        "Mentor software and AI/ML learners through end-to-end data science projects from problem formulation to model evaluation.",
+        "Coordinate technical delivery across engineering cohorts."
+      ],
+      "type": "employment",
+      "start": "2024-01",
+      "end": null,
+      "group": "current",
+      "track": "Hardware and robotics from Jan 2024; software, AI/ML and data from Jul 2024",
+      "relatedProjectIds": [
+        "zibeh-website-assistant"
+      ],
+      "myScope": "Part-time lead for AI/ML and data engineering work, teaching, and mentoring across two tracks.",
+      "stack": [
+        "Python",
+        "SQL",
+        "Power BI",
+        "Applied AI/ML",
+        "Embedded systems"
+      ],
+      "metrics": [],
+      "achievementDetails": [
+        {
+          "text": "Lead AI/ML and data engineering work while teaching and mentoring learners."
+        },
+        {
+          "text": "Mentor 50+ software and AI/ML learners through end-to-end data science projects."
+        },
+        {
+          "text": "Trained 40+ professional-program students in hardware and robotics."
+        },
+        {
+          "text": "The 80% practical project completion figure is hidden by owner decision.",
+          "hidden": true
+        },
+        {
+          "text": "Coordinate technical delivery across engineering cohorts."
+        }
       ]
     },
     {
@@ -46,9 +85,32 @@
       "location": "Lagos, Nigeria",
       "timeline": "May 2025",
       "achievements": [
-        "Delivered an intensive Microsoft Azure AI and Microsoft Copilot bootcamp to 50+ participants, covering Azure AI services, LLMs, and generative AI development.",
-        "Guided participants in integrating OpenAI GPT models with Azure cloud services to construct real-time automation and conversational Q&A prototypes.",
-        "Achieved 100% course completion with participants shipping functional LLM prototypes."
+        "Delivered a Microsoft Azure AI and Copilot bootcamp to 50+ participants.",
+        "Guided participants in integrating OpenAI GPT models with Azure cloud services.",
+        "Supported participants as they built conversational and automation prototypes."
+      ],
+      "type": "training",
+      "mode": "remote",
+      "start": "2025-05",
+      "end": "2025-05",
+      "group": "training",
+      "myScope": "Delivered a one-week bootcamp covering Azure AI, Copilot, LLM integration, and working prototypes.",
+      "stack": [
+        "Azure AI",
+        "Microsoft Copilot",
+        "OpenAI GPT"
+      ],
+      "metrics": [],
+      "achievementDetails": [
+        {
+          "text": "Delivered a Microsoft Azure AI and Copilot bootcamp to learners."
+        },
+        {
+          "text": "Guided participants in integrating OpenAI GPT models with Azure cloud services."
+        },
+        {
+          "text": "Supported participants as they built conversational and automation prototypes."
+        }
       ]
     },
     {
@@ -59,7 +121,35 @@
       "timeline": "Feb 2024 : May 2024",
       "achievements": [
         "Designed and instructed a 12-week applied AI/ML curriculum covering Python, machine learning, computer vision, and LLM fundamentals.",
-        "Trained 20+ participants through hands-on implementation of classification, image recognition, and conversational bots with a 90% project completion rate."
+        "Trained 20+ participants through hands-on implementation of classification, image recognition, and conversational bots; the AI Engineer CV records a 90% project completion rate."
+      ],
+      "type": "training",
+      "mode": "hybrid",
+      "start": "2024-02",
+      "end": "2024-05",
+      "group": "training",
+      "myScope": "Designed and taught the 12-week programme; on-site in Bauchi on Fridays and virtual on other teaching days.",
+      "stack": [
+        "Python",
+        "Machine learning",
+        "Computer vision",
+        "LLM fundamentals"
+      ],
+      "metrics": [
+        {
+          "label": "hands-on project completion",
+          "value": "90%",
+          "basis": "documented",
+          "source": "AI Engineer CV"
+        }
+      ],
+      "achievementDetails": [
+        {
+          "text": "Designed and instructed a 12-week applied AI/ML curriculum covering Python, machine learning, computer vision, and LLM fundamentals."
+        },
+        {
+          "text": "Trained participants through hands-on classification, image-recognition, and conversational-bot projects."
+        }
       ]
     },
     {
@@ -67,17 +157,438 @@
       "role": "Microsoft Learn Student Ambassador",
       "organization": "Microsoft",
       "location": "Nigeria",
+      "timeline": "Jul 2023 : Jan 2025",
+      "achievements": [
+        "Organized 8+ technology and data events reaching 200+ students.",
+        "Led workshops and community sessions on Responsible AI, LLMs, Microsoft Azure, and emerging AI technologies."
+      ],
+      "type": "volunteer",
+      "start": "2023-07",
+      "end": "2025-01",
+      "group": "community",
+      "myScope": "Organized technical workshops and community sessions through the Microsoft Learn Student Ambassador programme.",
+      "stack": [
+        "Responsible AI",
+        "LLMs",
+        "Microsoft Azure"
+      ],
+      "achievementDetails": [
+        {
+          "text": "Organized 8+ technology and data events reaching 200+ students."
+        },
+        {
+          "text": "Led workshops and community sessions on Responsible AI, LLMs, Microsoft Azure, and emerging AI technologies."
+        }
+      ]
+    },
+    {
+      "id": "rfp-platform",
+      "role": "RFP Platform Builder (Contract)",
+      "organization": "US-based water-sector construction and infrastructure contractor",
+      "organizationDisplay": "a US-based water-sector construction and infrastructure contractor",
+      "location": "Remote",
+      "timeline": "Nov 2024 : Mar 2025",
+      "achievements": [
+        "Built an RFP document-analysis platform that creates page-referenced product matches, an Excel BlueSheet, and an optional Word report.",
+        "Modernised the original prototype with durable asynchronous jobs, retrieval, validation, and human review."
+      ],
+      "type": "contract",
+      "mode": "remote",
+      "start": "2024-11",
+      "end": "2025-03",
+      "group": "client",
+      "myScope": "Sole builder of the original Flask prototype and the modernised platform.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "Google Cloud Run",
+        "Pub/Sub",
+        "Cloud SQL",
+        "pgvector",
+        "Gemini"
+      ],
+      "relatedProjectIds": [
+        "rfp-intelligence-bluesheet"
+      ],
+      "metrics": [
+        {
+          "label": "job completion in acceptance testing",
+          "value": "98.2%",
+          "basis": "documented",
+          "source": "Project README"
+        }
+      ],
+      "achievementDetails": [
+        {
+          "text": "Built an RFP document-analysis platform that creates page-referenced product matches, an Excel BlueSheet, and an optional Word report."
+        },
+        {
+          "text": "Modernised the original prototype with durable asynchronous jobs, retrieval, validation, and human review."
+        },
+        {
+          "text": "The project README records the acceptance-testing results."
+        }
+      ]
+    },
+    {
+      "id": "azure-iot-contract",
+      "role": "Contract AI, Backend and Cloud Solutions Engineer",
+      "organization": "Agricultural technology company",
+      "organizationDisplay": "an agricultural technology company in Jos",
+      "location": "Jos, Nigeria",
+      "timeline": "Jul 2024 : Oct 2024",
+      "achievements": [
+        "Built the cloud and backend path for greenhouse IoT telemetry.",
+        "Implemented ingestion, validation, deduplication, PostgreSQL storage, a FastAPI API, monitoring, and scheduled Excel reports."
+      ],
+      "type": "contract",
+      "start": "2024-07",
+      "end": "2024-10",
+      "group": "client",
+      "myScope": "Cloud and backend only. The client’s hardware team built the nodes and a separate developer built the dashboard.",
+      "stack": [
+        "Azure IoT Hub",
+        "Azure Functions",
+        "PostgreSQL",
+        "FastAPI",
+        "Pydantic",
+        "OpenPyXL"
+      ],
+      "relatedProjectIds": [
+        "azure-iot-soil-monitoring"
+      ],
+      "metrics": [
+        {
+          "label": "nodes",
+          "value": "40",
+          "basis": "documented",
+          "source": "Project file"
+        },
+        {
+          "label": "greenhouse farms",
+          "value": "5",
+          "basis": "documented",
+          "source": "Project file"
+        }
+      ],
+      "achievementDetails": [
+        {
+          "text": "Built the cloud and backend path for greenhouse IoT telemetry."
+        },
+        {
+          "text": "Implemented ingestion, validation, deduplication, PostgreSQL storage, a FastAPI API, monitoring, and scheduled Excel reports."
+        }
+      ]
+    },
+    {
+      "id": "fiverr-freelance",
+      "role": "Freelance AI and Data Systems Builder",
+      "organization": "Fiverr",
+      "location": "Remote",
       "timeline": "2022 : 2025",
       "achievements": [
-        "Organized community workshops and technical sessions on Responsible AI, Large Language Models, and Microsoft Azure cloud engineering."
+        "Built custom data-extraction and ETL pipelines for Fiverr buyers across real-estate and transportation platforms.",
+        "Delivered CSV and Excel exports, including recurring daily deliveries."
+      ],
+      "type": "freelance",
+      "mode": "remote",
+      "start": "2022-01",
+      "end": "2025-12",
+      "group": "client",
+      "myScope": "Built client-specific pipelines in Python, with browser automation and API integrations.",
+      "stack": [
+        "Python",
+        "Flask",
+        "Playwright",
+        "Google Maps",
+        "Azure Maps"
+      ],
+      "relatedProjectIds": [
+        "freelance-data-pipelines"
+      ],
+      "metrics": [
+        {
+          "label": "distinct Fiverr buyers",
+          "value": "20+",
+          "basis": "documented",
+          "source": "Software CV"
+        }
+      ],
+      "achievementDetails": [
+        {
+          "text": "Built custom data-extraction and ETL pipelines for Fiverr buyers across real-estate and transportation platforms."
+        },
+        {
+          "text": "Delivered CSV and Excel exports, including recurring daily deliveries."
+        }
+      ]
+    },
+    {
+      "id": "fallback-ai",
+      "role": "AI/ML Engineer",
+      "organization": "Fallback AI",
+      "location": "Remote",
+      "timeline": "Jul 2026 : Oct 2026",
+      "achievements": [
+        "Fine-tuned and quantized AfriqueGemma-4B, then Qwen2.5-1.5B-Instruct, for an offline agricultural assistant.",
+        "Switched to Qwen after comparing latency and memory use; resolved a CUDA out-of-memory merge by merging on CPU."
+      ],
+      "type": "volunteer",
+      "mode": "remote",
+      "start": "2026-07",
+      "end": "2026-10",
+      "group": "client",
+      "myScope": "Member of a three-person team. Owned fine-tuning, quantization, and a notebook evaluation; the team leader ran the submitted profiler.",
+      "stack": [
+        "PyTorch",
+        "Transformers",
+        "PEFT",
+        "TRL",
+        "LoRA",
+        "GGUF",
+        "llama.cpp",
+        "Ollama"
+      ],
+      "relatedProjectIds": [
+        "homa-afrique-gemma"
+      ],
+      "metrics": [
+        {
+          "label": "tokens per second",
+          "value": "22.4",
+          "basis": "documented",
+          "source": "Team report, Qwen2.5-1.5B Q4_K_M"
+        },
+        {
+          "label": "time to first token",
+          "value": "1.42 s",
+          "basis": "documented",
+          "source": "Team report, Qwen2.5-1.5B Q4_K_M"
+        },
+        {
+          "label": "peak RAM",
+          "value": "1.84 GB",
+          "basis": "documented",
+          "source": "Team report, Qwen2.5-1.5B Q4_K_M"
+        },
+        {
+          "label": "file size",
+          "value": "986 MB",
+          "basis": "documented",
+          "source": "Team report, Qwen2.5-1.5B Q4_K_M"
+        },
+        {
+          "label": "SFT evaluation accuracy",
+          "value": "72.4%",
+          "basis": "documented",
+          "source": "Team report; token-level"
+        },
+        {
+          "label": "prompts in my notebook evaluation",
+          "value": "150",
+          "basis": "documented",
+          "source": "John's notebook; visual review, no aggregate score"
+        }
+      ],
+      "achievementDetails": [
+        {
+          "text": "Fine-tuned and quantized AfriqueGemma-4B, then Qwen2.5-1.5B-Instruct, for an offline agricultural assistant."
+        },
+        {
+          "text": "The team report records Qwen2.5-1.5B Q4_K_M speed, time-to-first-token, RAM, file-size, and token-level evaluation results."
+        }
+      ]
+    },
+    {
+      "id": "telus-image-evaluation",
+      "role": "AI Image-Evaluation Task",
+      "organization": "TELUS Digital",
+      "location": "Remote",
+      "timeline": "Nov 2026",
+      "achievements": [
+        "Evaluated generative AI image-editing outputs against guidelines for quality, lighting, depth of field, and leftover artifacts."
+      ],
+      "type": "contract",
+      "mode": "remote",
+      "start": "2026-11",
+      "end": "2026-11",
+      "group": "early",
+      "myScope": "Completed one image-evaluation task; this is separate from the 2022 Appen and TELUS annotation work.",
+      "achievementDetails": [
+        {
+          "text": "Evaluated generative AI image-editing outputs against guidelines for quality, lighting, depth of field, and leftover artifacts."
+        }
+      ]
+    },
+    {
+      "id": "appen-telus-annotation",
+      "role": "Annotation and Review Tasks",
+      "organization": "Appen and TELUS International",
+      "location": "Remote",
+      "timeline": "Jun 2022 : Aug 2022",
+      "achievements": [
+        "Completed remote annotation, labeling, and review tasks against client guidelines; flagged unclear instructions and edge cases."
+      ],
+      "type": "contract",
+      "mode": "remote",
+      "start": "2022-06",
+      "end": "2022-08",
+      "group": "early",
+      "myScope": "Worked across separate remote tasks; the number of tasks is not recorded.",
+      "achievementDetails": [
+        {
+          "text": "Completed remote annotation, labeling, and review tasks against client guidelines; flagged unclear instructions and edge cases."
+        }
+      ]
+    },
+    {
+      "id": "nhub-internship",
+      "role": "Embedded Systems and IoT Engineering Intern (SIWES II)",
+      "organization": "nHub Foundation",
+      "location": "Jos, Nigeria",
+      "timeline": "Feb 2023 : Nov 2023",
+      "achievements": [
+        "Worked in a team on a dual-axis solar tracker and helped build an NFC ear-tag system for animal health and immunisation records."
+      ],
+      "type": "internship",
+      "start": "2023-02",
+      "end": "2023-11",
+      "group": "early",
+      "myScope": "Worked with a team of four on the solar tracker and contributed to the cattle-ranch ear-tag system.",
+      "stack": [
+        "IoT",
+        "NFC",
+        "Solar tracking"
+      ],
+      "achievementDetails": [
+        {
+          "text": "Worked in a team on a dual-axis solar tracker and helped build an NFC ear-tag system for animal health and immunisation records."
+        }
+      ]
+    },
+    {
+      "id": "fix-it-internship",
+      "role": "Mechanical Engineering Intern (SIWES I)",
+      "organization": "Fix It Automobile Works",
+      "location": "Jos, Nigeria",
+      "timeline": "Nov 2021 : Jan 2022",
+      "achievements": [
+        "Worked on vehicle repairs, gearboxes, engine systems, and workshop equipment; learned to use an OBD scanner and followed lifting and hydraulic safety procedures."
+      ],
+      "type": "internship",
+      "start": "2021-11",
+      "end": "2022-01",
+      "group": "early",
+      "myScope": "Worked under the chief technician on mechanical repairs and workshop maintenance.",
+      "stack": [
+        "Mechanical maintenance",
+        "OBD diagnostics",
+        "Hydraulic equipment"
+      ],
+      "metrics": [
+        {
+          "label": "car repairs",
+          "value": "20+",
+          "basis": "documented",
+          "source": "CV"
+        },
+        {
+          "label": "repairs carried from start to finish",
+          "value": "about 90%",
+          "basis": "documented",
+          "source": "CV"
+        }
+      ],
+      "achievementDetails": [
+        {
+          "text": "Worked on car repairs, mostly Mercedes-Benz, and carried many through from start to finish."
+        },
+        {
+          "text": "Maintained workshop lifting equipment, worked on gearboxes and engine systems, and followed safety procedures."
+        }
+      ]
+    },
+    {
+      "id": "ojomash-trainee",
+      "role": "Automobile Trainee",
+      "organization": "Ojomash Automobile Clinic",
+      "location": "Kano, Nigeria",
+      "timeline": "Jul 2020 : Oct 2020",
+      "achievements": [
+        "Worked on vehicle repairs, gearboxes, alternators, and wiper motors under the chief technician."
+      ],
+      "type": "training",
+      "start": "2020-07",
+      "end": "2020-10",
+      "group": "early",
+      "myScope": "Handled routine repairs and maintained workshop lifting equipment under supervision.",
+      "stack": [
+        "Mechanical maintenance",
+        "Gearboxes",
+        "Alternators"
+      ],
+      "metrics": [
+        {
+          "label": "repairs",
+          "value": "25+",
+          "basis": "documented",
+          "source": "CV"
+        },
+        {
+          "label": "minor repairs handled independently in final two months",
+          "value": "7+",
+          "basis": "documented",
+          "source": "CV"
+        }
+      ],
+      "achievementDetails": [
+        {
+          "text": "Worked on repairs from diagnosis to fix and handled minor repairs independently near the end of the placement."
+        },
+        {
+          "text": "Maintained workshop lifting equipment and worked on gearboxes, alternators, and wiper motors."
+        }
       ]
     }
   ],
   "education": {
     "degree": "B.Eng. Mechanical Engineering",
-    "honors": "First Class Honors",
+    "honors": "First Class Honours",
     "institution": "University of Jos, Nigeria",
-    "timeline": "2018 : 2023"
+    "timeline": "2018 : 2024",
+    "startYear": 2018,
+    "endYear": 2024,
+    "graduated": "September 2024",
+    "distinctions": [
+      "Departmental Best Graduating Student",
+      "Option: Processing and Energy"
+    ],
+    "finalProject": {
+      "title": "Semi-Autonomous Wheelchair",
+      "summary": "Team-lead project at the University of Jos using a 24 V platform with dual 450 W DC geared motors and a 24 V 40 Ah Li-ion pack. SolidWorks FEA and ground tests informed the design; the sources do not describe the sensors or control system.",
+      "metrics": [
+        {
+          "text": "Factor of safety 3.2 in SolidWorks FEA at a 100 kg load",
+          "basis": "documented",
+          "source": "CV"
+        },
+        {
+          "text": "Maximum displacement of 2 mm in SolidWorks FEA at a 100 kg load",
+          "basis": "documented",
+          "source": "CV"
+        },
+        {
+          "text": "Tested at 85 kg on five surfaces at 6.9 to 8.1 km/h",
+          "basis": "documented",
+          "source": "CV"
+        },
+        {
+          "text": "Ramp stability was tested at 5, 7, and 13 degrees; test outcomes are not stated",
+          "basis": "documented",
+          "source": "CV"
+        }
+      ]
+    }
   },
   "certifications": [
     {
@@ -86,7 +597,9 @@
       "issuer": "Microsoft",
       "year": "2024",
       "code": "AI-102",
-      "credentialUrl": "https://learn.microsoft.com/api/credentials/share/en-gb/JohnIbrahim-5208/F16A875BAAD30AB6?sharingId=45BC9760803DA596"
+      "credentialUrl": "https://learn.microsoft.com/api/credentials/share/en-gb/JohnIbrahim-5208/F16A875BAAD30AB6?sharingId=45BC9760803DA596",
+      "issued": "2024",
+      "expires": "2026-12-28"
     },
     {
       "id": "ai-900",
@@ -94,7 +607,8 @@
       "issuer": "Microsoft",
       "year": "2024",
       "code": "AI-900",
-      "credentialUrl": "https://learn.microsoft.com/api/credentials/share/en-gb/JohnIbrahim-5208/6B0E9423F3A3C06B?sharingId=45BC9760803DA596"
+      "credentialUrl": "https://learn.microsoft.com/api/credentials/share/en-gb/JohnIbrahim-5208/6B0E9423F3A3C06B?sharingId=45BC9760803DA596",
+      "issued": "2024"
     },
     {
       "id": "dp-900",
@@ -102,7 +616,8 @@
       "issuer": "Microsoft",
       "year": "2023",
       "code": "DP-900",
-      "credentialUrl": "https://learn.microsoft.com/api/credentials/share/en-gb/JohnIbrahim-5208/88F212D81E7E1078?sharingId=45BC9760803DA596"
+      "credentialUrl": "https://learn.microsoft.com/api/credentials/share/en-gb/JohnIbrahim-5208/88F212D81E7E1078?sharingId=45BC9760803DA596",
+      "issued": "2023"
     },
     {
       "id": "az-900",
@@ -110,7 +625,8 @@
       "issuer": "Microsoft",
       "year": "2023",
       "code": "AZ-900",
-      "credentialUrl": "https://learn.microsoft.com/api/credentials/share/en-gb/JohnIbrahim-5208/6C8CACE8E8187B06?sharingId=45BC9760803DA596"
+      "credentialUrl": "https://learn.microsoft.com/api/credentials/share/en-gb/JohnIbrahim-5208/6C8CACE8E8187B06?sharingId=45BC9760803DA596",
+      "issued": "2023"
     },
     {
       "id": "michigan-python",
@@ -215,17 +731,26 @@
           "value": "Up to 14%",
           "context": "in 12 months",
           "metricType": "revenue",
-          "isBenchmark": true
+          "isBenchmark": true,
+          "needsConfirmation": true
         },
         {
           "label": "Annual Upside",
           "value": "$250K+",
           "context": "for a mid-size retailer",
           "metricType": "revenue",
-          "isBenchmark": true
+          "isBenchmark": true,
+          "needsConfirmation": true
         }
       ],
-      "techStackTags": ["Python", "Playwright", "BrightData", "Celery", "Redis", "PostgreSQL"],
+      "techStackTags": [
+        "Python",
+        "Playwright",
+        "BrightData",
+        "Celery",
+        "Redis",
+        "PostgreSQL"
+      ],
       "ctaLabel": "See it tracking real prices →",
       "ctaLink": "/live-systems#pricing"
     },
@@ -249,10 +774,16 @@
           "value": "12–18%",
           "context": "via dynamic repricing",
           "metricType": "revenue",
-          "isBenchmark": true
+          "isBenchmark": true,
+          "needsConfirmation": true
         }
       ],
-      "techStackTags": ["Python", "Playwright", "BrightData", "PostgreSQL"],
+      "techStackTags": [
+        "Python",
+        "Playwright",
+        "BrightData",
+        "PostgreSQL"
+      ],
       "ctaLabel": "See live rate movements →",
       "ctaLink": "/real-estate"
     },
@@ -276,10 +807,18 @@
           "value": "3.4×",
           "context": "higher",
           "metricType": "conversion",
-          "isBenchmark": true
+          "isBenchmark": true,
+          "needsConfirmation": true
         }
       ],
-      "techStackTags": ["Python", "FastAPI", "LangChain", "Apollo API", "PostgreSQL", "Docker"],
+      "techStackTags": [
+        "Python",
+        "FastAPI",
+        "LangChain",
+        "Apollo API",
+        "PostgreSQL",
+        "Docker"
+      ],
       "ctaLabel": "See real leads coming in →",
       "ctaLink": "/live-systems#leads"
     },
@@ -303,17 +842,26 @@
           "value": "4×",
           "context": "by 2030",
           "metricType": "market",
-          "isBenchmark": true
+          "isBenchmark": true,
+          "needsConfirmation": true
         },
         {
           "label": "Repetitive Support Time Freed",
           "value": "Hours/week",
           "context": "estimated",
           "metricType": "time",
-          "isBenchmark": true
+          "isBenchmark": true,
+          "needsConfirmation": true
         }
       ],
-      "techStackTags": ["FastAPI", "LangChain", "Pinecone", "OpenAI", "WAHA API", "React"],
+      "techStackTags": [
+        "FastAPI",
+        "LangChain",
+        "Pinecone",
+        "OpenAI",
+        "WAHA API",
+        "React"
+      ],
       "ctaLabel": "Try the live assistant →",
       "ctaLink": "/live-systems#assistant"
     }
@@ -358,8 +906,18 @@
     "headline": "Let's connect.",
     "subheadline": "Open for full-time engineering roles, AI system architecture, and specialized advisory.",
     "fields": [
-      { "name": "name", "label": "Name", "type": "text", "required": true },
-      { "name": "email", "label": "Work email", "type": "email", "required": true },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "email",
+        "label": "Work email",
+        "type": "email",
+        "required": true
+      },
       {
         "name": "problem",
         "label": "Inquiry Type",
@@ -372,43 +930,76 @@
           "General Inquiry"
         ]
       },
-      { "name": "notes", "label": "Message or Role Details", "type": "textarea", "required": false }
+      {
+        "name": "notes",
+        "label": "Message or Role Details",
+        "type": "textarea",
+        "required": false
+      }
     ],
     "submitLabel": "Send Message",
     "trustLine": "Direct response within 24 hours. You can also reach out directly via WhatsApp or LinkedIn.",
     "privacyLine": "Your information is confidential and never shared."
   },
   "sections": [
-    { "id": "solutions", "label": "SOLUTIONS" },
-    { "id": "how-it-works", "label": "HOW THIS WORKS" },
-    { "id": "contact", "label": "GET YOUR FREE AUDIT" }
+    {
+      "id": "solutions",
+      "label": "SOLUTIONS"
+    },
+    {
+      "id": "how-it-works",
+      "label": "HOW THIS WORKS"
+    },
+    {
+      "id": "contact",
+      "label": "GET YOUR FREE AUDIT"
+    }
   ],
   "services": [
     {
       "id": "rag",
       "title": "Agentic RAG",
-      "description": "Reasoning-heavy architectures for zero-hallucination compliance engines.",
-      "stack": ["Python", "FastAPI", "VectorDB", "LangChain"],
-      "roiVector": "Reduces manual lookup latency by 94%"
+      "description": "Grounded question-answering over enterprise documents.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "VectorDB",
+        "LangChain"
+      ],
+      "roiVector": "Reduces manual lookup latency by 94%",
+      "roiVectorNeedsConfirmation": true
     },
     {
       "id": "scraping",
       "title": "Resilient Scraping Pipelines",
-      "description": "Enterprise data pipelines handling high-density target extraction with automatic proxy-rotation, TLS fingerprint emulation, and explicit bypass of Datadome, Cloudflare, and PerimeterX enterprise-grade bot defenses.",
-      "stack": ["TypeScript", "Playwright", "BrightData", "Celery"],
-      "roiVector": "Extracts 10k–50k records/hr · 99.8% bypass rate on enterprise scraper defenses"
+      "description": "Scheduled pipelines that collect and structure web data for analysis.",
+      "stack": [
+        "TypeScript",
+        "Playwright",
+        "BrightData",
+        "Celery"
+      ],
+      "roiVector": "Extracts 10k–50k records/hr · 99.8% bypass rate on enterprise scraper defenses",
+      "roiVectorNeedsConfirmation": true
     },
     {
       "id": "infra",
       "title": "AI Infrastructure",
       "description": "Autonomous agent workflows injected directly into existing enterprise stacks.",
-      "stack": ["Docker", "Kubernetes", "Redis", "Azure AI"],
-      "roiVector": "Scales to 10k concurrent reasoning operations"
+      "stack": [
+        "Docker",
+        "Kubernetes",
+        "Redis",
+        "Azure AI"
+      ],
+      "roiVector": "Scales to 10k concurrent reasoning operations",
+      "roiVectorNeedsConfirmation": true
     }
   ],
   "deployments": [
     {
       "id": "realm-logistics",
+      "needsConfirmation": true,
       "role": "Systems Architect",
       "organization": "REAL-M Project",
       "timeline": "April 2026 - Present",
@@ -433,6 +1024,7 @@
   "labs": [
     {
       "id": "agentic-rag",
+      "needsConfirmation": true,
       "title": "Smart Support Assistant",
       "category": "Agentic RAG",
       "description": "A customer support RAG engine that grounds answers strictly in provided documentation.",
@@ -443,11 +1035,18 @@
       ],
       "liveUrl": "https://sentimentscope.demo",
       "buttonLabel": "EXECUTE LIVE ENVIRONMENT",
-      "architecture": ["FastAPI", "React", "Pinecone", "OpenAI", "WAHA API"],
+      "architecture": [
+        "FastAPI",
+        "React",
+        "Pinecone",
+        "OpenAI",
+        "WAHA API"
+      ],
       "terminalPayload": "{\n  \"status\": 200,\n  \"engine\": \"agentic-rag-v2\",\n  \"query\": \"What is the return policy?\",\n  \"retrieved_chunks\": 3,\n  \"answer\": \"Items can be returned within 30 days of delivery in their original packaging.\",\n  \"confidence\": 0.94,\n  \"latency_ms\": 312,\n  \"sources\": [\"returns_policy.pdf\", \"faq_v3.md\"]\n}"
     },
     {
       "id": "scraper",
+      "needsConfirmation": true,
       "title": "Enterprise Market Scraper",
       "category": "Enterprise Scraping",
       "description": "High-density target extraction pipeline with automatic proxy-rotation and TLS fingerprint emulation.",
@@ -458,7 +1057,12 @@
       ],
       "liveUrl": "https://github.com/JohnJodinho/joule-dynamics",
       "buttonLabel": "VERIFY REPOSITORY & BENCHMARKS",
-      "architecture": ["Python", "Playwright", "BrightData", "Celery"],
+      "architecture": [
+        "Python",
+        "Playwright",
+        "BrightData",
+        "Celery"
+      ],
       "terminalPayload": "{\n  \"target\": \"competitor-pricing\",\n  \"records_extracted\": 47800,\n  \"extraction_rate\": \"12,400 records/hr\",\n  \"proxy_rotations\": 1140,\n  \"tls_fingerprint\": \"CHROME_120_EMULATED\",\n  \"bypass_status\": \"SUCCESS\",\n  \"defenses_bypassed\": [\"Datadome\", \"Cloudflare\", \"PerimeterX\"]\n}"
     }
   ],
@@ -512,135 +1116,321 @@
   "projects": [
     {
       "id": "sentimentscope",
-      "rank": 1,
+      "rank": 2,
       "isFeatured": true,
       "title": "SentimentScope: WhatsApp Sentiment Intelligence & Agentic RAG",
       "displayTitle": "SentimentScope",
-      "subtitle": "Turning chaotic multi-language chat exports into structured sentiment intelligence and hallucination-free answers.",
+      "subtitle": "Analytics, sentiment analysis, and chat over exported WhatsApp conversations.",
       "businessUseCase": "Analyzes multi-language WhatsApp chat exports to track customer sentiment across regional languages and answer business questions with verifiable citations.",
       "myRole": "Designed the backend architecture, query router, grounded retrieval pipeline, and streaming API.",
-      "scale": "Multilingual WhatsApp exports · CPU inference · Production backend",
       "category": "Agentic RAG",
-      "status": "Production",
-      "highlightMetric": "Sub-10ms CPU Inference",
+      "status": "Open Source",
+      "highlightMetric": "Tiered retrieval and chat",
       "githubUrl": "https://github.com/JohnJodinho/whatsapp-sentiment-backend",
       "liveUrl": "https://whatsapp-sentiment-frontend.vercel.app",
-      "techStack": ["FastAPI", "Python", "ChromaDB", "PostgreSQL", "Celery", "Redis", "ONNX Runtime", "Groq", "Docker", "React"],
-      "challenge": "WhatsApp is how millions of businesses in emerging markets communicate with customers, but messy multi-language chat histories make it impossible to track customer sentiment or answer business questions without hours of manual scrolling.",
-      "solutionLabel": "HOW THIS WORKS",
-      "solution": "Built a production backend that routes queries through a four-tier architecture: deterministic lookups for simple questions, LLM-generated SQL for analytics, ChromaDB vector retrieval for conversational context, and grounded synthesis with strict source citations. Integrated a custom INT8 ONNX sentiment model running locally on CPU with Celery and Redis asynchronous workers.",
-      "beforeAfter": {
-        "before": "teams guessed customer sentiment or spent days combing through thousands of messages across English, Hausa, Yoruba, and Nigerian Pidgin.",
-        "after": "structured sentiment breakdown and citation-backed answers generated in seconds, with zero SQL injection risk and AST-validated queries."
-      },
-      "resultsLabel": "KEY OUTCOMES & METRICS",
-      "results": [
-        "4-tier query routing reduces unnecessary LLM API calls and prevents hallucination",
-        "Local 384-dimensional embeddings and ChromaDB vector search for context retrieval",
-        "Sub-10ms sentiment inference measured on INT8 ONNX single-sample CPU execution without GPU dependency",
-        "Hardened with AST-level SQL validation, tenant isolation, and token-by-token SSE streaming"
+      "techStack": [
+        "FastAPI",
+        "Python",
+        "ChromaDB",
+        "PostgreSQL",
+        "Celery",
+        "Redis",
+        "ONNX Runtime",
+        "Groq",
+        "Docker",
+        "React"
       ],
-      "architectureDiagram": "[WhatsApp .txt/.zip Export]\n          |\n          v\n[Pre-Processor & Entity Masking]\n          |\n          v\n[Query Classifier & Router] <---> [AST SQL Validator]\n     /              \\                    |\n    v                v                   v\n[ChromaDB 384D]  [Postgres Analytics]  [INT8 ONNX Model]\n(Dense Vector)    (Relational Facts)    (Sub-10ms CPU)\n     \\              /                    |\n      v            v                     v\n    [Grounded Synthesis] <---------------+ \n          |\n          v\n[SSE Token Stream with Exact Message Citations]"
+      "challenge": "Exported WhatsApp conversations combine messages, languages, and dates in a format that is difficult to analyse or search manually.",
+      "solutionLabel": "HOW THIS WORKS",
+      "solution": "Parses .txt and ZIP exports into relational records. Celery workers run sentiment classification, embedding generation, and vector indexing. Chat routes analytical questions to SQL, conversational questions to ChromaDB, and grounds generated answers in the matching conversation. Server-sent events report background-job progress.",
+      "beforeAfter": {
+        "before": "Conversation exports required manual review to find trends and answer questions.",
+        "after": "The application presents sentiment dashboards, progress updates, and citation-backed chat over the uploaded conversations."
+      },
+      "resultsLabel": "IMPLEMENTATION DETAILS",
+      "results": [
+        "384-dimensional embeddings are used for conversational retrieval"
+      ],
+      "architectureDiagram": "[WhatsApp .txt or ZIP Export]\n          |\n          v\n[Parser and Relational Records]\n          |\n          +--> [Sentiment Classification]\n          +--> [Embedding and ChromaDB Index]\n          |\n          v\n[Question Router]\n     /              \\\n[SQL Analytics]   [Semantic Retrieval]\n     \\              /\n      [Grounded Answer with Source Context]",
+      "plainSummary": "SentimentScope analyses exported WhatsApp conversations and lets users ask questions about the selected chats. It combines sentiment dashboards, SQL analytics, and conversation retrieval.",
+      "origin": "own-product",
+      "myScope": "Designed the backend architecture, query router, grounded retrieval pipeline, and streaming API.",
+      "resultsDetailed": [
+        {
+          "text": "384-dimensional embeddings are used for conversational retrieval",
+          "basis": "documented",
+          "source": "Project documentation"
+        }
+      ],
+      "limits": [
+        "The sources record no retrieval-quality or answer-quality evaluation.",
+        "Hosting details and real-user counts are not stated."
+      ],
+      "published": true,
+      "visibility": {
+        "portfolio": true,
+        "home": true
+      }
     },
     {
       "id": "joule-dynamics",
-      "rank": 2,
+      "rank": 3,
       "isFeatured": true,
       "title": "Joule Dynamics: Agentic Real Estate Market Intelligence",
       "displayTitle": "Joule Dynamics Real Estate Intelligence",
       "subtitle": "Translating natural real estate questions into automated database queries, pricing alerts, and market benchmarks.",
       "businessUseCase": "Automates competitor rate tracking and price spike detection across short-term rental listings so property managers do not lose bookings to quiet rate drops.",
       "myRole": "Architected the agentic backend, tool-gating layer, Supabase analytics flow, and realtime dashboard.",
-      "scale": "65+ listings · 4 markets · 4 daily ingestion sweeps",
       "category": "Agentic RAG",
       "status": "Live Pilot",
-      "highlightMetric": "18-Tool Dynamic Gating",
+      "highlightMetric": "65+ listings across 4 markets",
       "githubUrl": "https://github.com/JohnJodinho/joule-dynamics-server",
       "liveUrl": "https://www.jouledynamics.me/real-estate",
-      "techStack": ["FastAPI", "PostgreSQL", "pgvector", "Supabase", "Groq", "Langfuse", "OpenTelemetry", "SSE Streaming", "Docker"],
+      "techStack": [
+        "FastAPI",
+        "PostgreSQL",
+        "pgvector",
+        "Supabase",
+        "Groq",
+        "Langfuse",
+        "OpenTelemetry",
+        "SSE Streaming",
+        "Docker"
+      ],
       "challenge": "Short-term rental managers lose bookings when competitors drop rates quietly. Checking listings by hand across multiple cities is exhausting and outdated by the time pricing decisions are made.",
       "solutionLabel": "HOW THIS WORKS",
-      "solution": "An agentic backend with an 18-tool orchestration framework that translates plain English queries into parameterized PostgreSQL and pgvector operations. Uses local embeddings to dynamically select only the relevant tools per query, shrinking prompt token overhead by more than 75% while keeping multi-step reasoning intact.",
+      "solution": "Three scraping engines feed Supabase PostgreSQL. A Data API runs analytics, while the FastAPI Intelligence API routes natural-language questions through a registry of tools and streams answers to a React dashboard. An alert subsystem reports listing changes and price anomalies.",
       "beforeAfter": {
-        "before": "property managers spent hours cross-referencing Airbnb prices across spreadsheets and reacted days late to market price drops.",
-        "after": "multi-market rate tracking updated 4 times daily, with automated 25% spike anomaly detection and conversational intelligence."
+        "before": "Property and price information from different markets needed to be checked across separate sources.",
+        "after": "The pilot combines listing ingestion, market analytics, alerts, and a conversational interface."
       },
-      "resultsLabel": "KEY OUTCOMES & METRICS",
+      "resultsLabel": "DOCUMENTED SCOPE AND DESIGN",
       "results": [
-        "18 specialized tools covering geospatial search, volatility baselines, and CMA generation",
-        "Dynamic tool discovery cuts prompt tokens by over 75% compared to injecting all 18 tool schemas per query",
-        "Full telemetry observability with Langfuse and OpenTelemetry tracking token spend and latency",
-        "Live pilot monitoring 65+ listings across New York, Miami, Lagos, and Abuja with 25% price spike alerts against rolling 7-day baselines"
+        "65+ active listings across 4 markets",
+        "18 registered tools for agent workflows",
+        "A 25% divergence threshold against a seven-day trailing baseline"
       ],
-      "architectureDiagram": "[User Natural Language Query]\n               |\n               v\n[Semantic Tool Router & Gating]\n (Filters 18 tools down to <=4 via local embeddings)\n               |\n   +-----------+-----------+\n   |                       |                       |\n   v                       v                       v\n[PostGIS Geospatial] [Market Volatility Engine] [pgvector Embeddings]\n   |                       |                       |\n   +-----------+-----------+\n               |\n               v\n[Langfuse Tracing & OpenTelemetry Span Logger]\n               |\n               v\n[Real-Time Pricing Alert / SSE Answer Delivery]"
+      "architectureDiagram": "[Listing Sources]\n       |\n       v\n[Scraping and Validation]\n       |\n       v\n[Supabase PostgreSQL]\n       |\n       +--> [Data API and Analytics]\n       +--> [Intelligence API]\n                 |\n                 v\n         [Tool Selection and Execution]\n                 |\n                 v\n       [Dashboard and Price Alerts]",
+      "plainSummary": "Joule Dynamics combines listing collection, market analytics, price alerts, and a conversational dashboard for short-term rental data.",
+      "origin": "own-product",
+      "myScope": "Architected the agentic backend, tool-gating layer, Supabase analytics flow, and real-time dashboard.",
+      "highlightMetricEvidence": {
+        "text": "65+ listings across 4 markets",
+        "basis": "documented",
+        "source": "README snapshot; confirmed by owner"
+      },
+      "resultsDetailed": [
+        {
+          "text": "65+ active listings across 4 markets",
+          "basis": "documented",
+          "source": "README snapshot; confirmed by owner"
+        },
+        {
+          "text": "18 registered tools for agent workflows",
+          "basis": "documented",
+          "source": "Project README"
+        },
+        {
+          "text": "A 25% divergence threshold against a seven-day trailing baseline",
+          "basis": "design",
+          "source": "Project README"
+        }
+      ],
+      "limits": [
+        "The listing count is a README snapshot, not a guarantee of current inventory.",
+        "The sources do not document real users or a validated answer-quality evaluation."
+      ],
+      "published": true,
+      "visibility": {
+        "portfolio": true,
+        "home": true
+      }
     },
     {
       "id": "homa-afrique-gemma",
-      "rank": 3,
+      "rank": 5,
       "isFeatured": true,
-      "title": "Homa (Afrique-Gemma-4B): Multilingual Agricultural LLM",
-      "displayTitle": "Homa: Multilingual Agricultural LLM",
-      "subtitle": "Supervised fine-tuning of a 4B parameter model for Nigerian farmers across four indigenous languages.",
-      "businessUseCase": "Delivers localized agricultural guidance to smallholder farmers in four indigenous languages (English, Hausa, Igbo, Yoruba) with an offline edge model.",
-      "myRole": "Led the LoRA fine-tuning, evaluation, weight merging, and GGUF quantization pipeline.",
-      "scale": "5,500+ instruction pairs · 4 languages · 4B parameter model",
+      "title": "Homa: Offline Agricultural Assistant",
+      "displayTitle": "Homa",
+      "subtitle": "An offline agricultural assistant developed by the Fallback AI team for CPU-only laptops.",
+      "businessUseCase": "Explores offline agricultural guidance for Nigerian farmers, with a final English-language Qwen model.",
+      "myRole": "Owned fine-tuning, quantization, and a 150-prompt notebook evaluation.",
+      "scale": "Offline agricultural assistant; final Qwen model is English-only.",
       "category": "Model Training & Fine-Tuning",
       "status": "Fine-Tuned Model",
-      "highlightMetric": "4B Gemma SFT / Q4 GGUF",
-      "githubUrl": "https://huggingface.co/fallback-ai/Homa-Afrique-Gemma-4B",
+      "highlightMetric": "72.4% token-level SFT evaluation accuracy",
+      "highlightMetricEvidence": {
+        "text": "72.4% token-level SFT evaluation accuracy",
+        "basis": "documented",
+        "source": "Team report"
+      },
+      "githubUrl": "https://github.com/fallback-ai/homa",
       "liveUrl": "https://huggingface.co/fallback-ai/Homa-Afrique-Gemma-4B",
-      "techStack": ["PyTorch", "Hugging Face TRL", "LoRA", "Gemma-3 4B", "GGUF", "llama.cpp", "Python"],
-      "challenge": "Smallholder farmers across Nigeria need timely guidance on crops, soil management, and livestock, but general-purpose LLMs lack localized agricultural knowledge and fail when spoken to in indigenous languages.",
+      "liveUrlNeedsConfirmation": true,
+      "techStack": [
+        "PyTorch",
+        "Hugging Face PEFT",
+        "TRL",
+        "LoRA",
+        "AfriqueGemma-4B",
+        "Qwen2.5-1.5B-Instruct",
+        "GGUF",
+        "llama.cpp",
+        "Ollama"
+      ],
+      "challenge": "The team explored an agricultural assistant that could run offline on a low-end laptop. The initial multilingual model did not meet the target for responsiveness and memory use.",
       "solutionLabel": "HOW THIS WORKS",
-      "solution": "Led the fine-tuning pipeline for Homa as part of the Fallback AI team, adapting McGill-NLP/AfriqueGemma-4B using LoRA across attention and MLP layers. Trained on 5,500+ curated instruction-response pairs in English, Hausa, Igbo, and Yoruba, then merged weights and quantized to GGUF Q4_K_M for offline edge inference.",
+      "solution": "The team first fine-tuned AfriqueGemma-4B on a multilingual dataset, then switched to Qwen2.5-1.5B-Instruct and a cleaned English dataset. John owned fine-tuning, quantization, and a notebook evaluation; the team leader ran the profiler submitted for the challenge.",
       "beforeAfter": {
-        "before": "extension workers had to travel physically to remote farms, while existing AI tools failed on regional terminology and crop diseases.",
-        "after": "a lightweight, quantized 4B model capable of running locally on modest hardware with explicit agricultural safety boundaries."
+        "before": "The multilingual AfriqueGemma model had slow startup and higher memory use on the target laptop.",
+        "after": "The team selected an English-only Qwen model for the final CPU-focused artifact, trading away multilingual output."
       },
       "resultsLabel": "KEY OUTCOMES & METRICS",
       "results": [
-        "5,500+ language-balanced instruction pairs covering crop management and livestock health",
-        "Evaluated on held-out test sets with 71.5% token prediction accuracy",
-        "Merged and quantized to GGUF Q4_K_M for offline execution via llama.cpp and Ollama",
-        "Built-in out-of-domain guardrails to refuse unsafe medical or non-farming queries"
+        "5,517 multilingual examples were used for AfriqueGemma-4B",
+        "2,577 cleaned English pairs were used for Qwen2.5-1.5B-Instruct",
+        "Qwen2.5-1.5B Q4_K_M: 22.4 tokens/s, 1.42 s time to first token, 1.84 GB peak RAM, 986 MB file size",
+        "Qwen SFT evaluation accuracy: 72.4% at token level",
+        "AfriqueGemma-4B Q4_K_M: 10.54 tokens/s, 29.25 s time to first token, 2.60 GB peak RAM, 71.5% token-level accuracy",
+        "John reviewed 150 prompts in a notebook; no aggregate evaluation score was recorded"
       ],
-      "architectureDiagram": "[Curated Agronomy Dataset (5,500+ Pairs)]\n  (English, Hausa, Igbo, Yoruba)\n               |\n               v\n[Afrique-Gemma-4B Base Weights]\n               |\n               v\n[LoRA Rank=16 Target Modules]\n (q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj)\n               |\n               v\n[Evaluation: 71.5% Token Accuracy on Held-Out Prompts]\n               |\n               v\n[Weight Merging & GGUF Q4_K_M Quantization]\n               |\n               v\n[Offline Edge Inference via llama.cpp & Ollama]"
+      "architectureDiagram": "[Multilingual Training Set]\n        |\n        v\n[AfriqueGemma-4B + LoRA]\n        |\n        v\n[Model and CPU Benchmarking]\n        |\n        v\n[Qwen2.5-1.5B-Instruct + LoRA]\n        |\n        v\n[CPU Merge and GGUF Quantization]\n        |\n        v\n[llama.cpp / Ollama Offline Inference]",
+      "plainSummary": "Homa is an offline agricultural assistant built by the Fallback AI team. The final challenge model was Qwen2.5-1.5B-Instruct, trained for English-only inference.",
+      "origin": "team",
+      "clientLabel": "Fallback AI team project for Africa Deep Tech Challenge 2026",
+      "period": "Jul 2026 to Oct 2026",
+      "myScope": "Owned fine-tuning, quantization, and a notebook evaluation. The team leader ran the submitted profiler.",
+      "resultsDetailed": [
+        {
+          "text": "5,517 multilingual examples were used for AfriqueGemma-4B",
+          "basis": "documented",
+          "source": "Team report"
+        },
+        {
+          "text": "2,577 cleaned English pairs were used for Qwen2.5-1.5B-Instruct",
+          "basis": "documented",
+          "source": "Team report"
+        },
+        {
+          "text": "Qwen2.5-1.5B Q4_K_M: 22.4 tokens/s, 1.42 s time to first token, 1.84 GB peak RAM, 986 MB file size",
+          "basis": "documented",
+          "source": "Team report; team leader's submitted profiler run"
+        },
+        {
+          "text": "Qwen SFT evaluation accuracy: 72.4% at token level",
+          "basis": "documented",
+          "source": "Team report"
+        },
+        {
+          "text": "AfriqueGemma-4B Q4_K_M: 10.54 tokens/s, 29.25 s time to first token, 2.60 GB peak RAM, 71.5% token-level accuracy",
+          "basis": "documented",
+          "source": "Team report; team leader's submitted profiler run"
+        },
+        {
+          "text": "John reviewed 150 prompts in a notebook; no aggregate evaluation score was recorded",
+          "basis": "documented",
+          "source": "John's notebook evaluation"
+        }
+      ],
+      "limits": [
+        "The final Qwen model is English-only; the multilingual training set applied to the earlier AfriqueGemma model.",
+        "John's notebook evaluation was a visual review and has no aggregate score.",
+        "The published profiler results belong to the team leader's submitted run."
+      ],
+      "published": true,
+      "visibility": {
+        "portfolio": true,
+        "home": true
+      }
     },
     {
       "id": "afroxlmr-mini",
-      "rank": 4,
+      "rank": 6,
       "isFeatured": true,
       "title": "AfroXLMR-mini: Nigerian Multilingual Sentiment Model",
       "displayTitle": "AfroXLMR-mini",
-      "subtitle": "End-to-end transformer fine-tuning and INT8 quantization for sub-10ms CPU inference.",
+      "subtitle": "Transformer fine-tuning and INT8 quantization for Nigerian multilingual and Pidgin sentiment classification.",
       "businessUseCase": "Classifies sentiment in mixed Nigerian Pidgin and regional dialects on cost-effective CPU servers without requiring high-cost cloud GPUs.",
       "myRole": "Built the transfer-learning, evaluation, and INT8 ONNX optimization workflow for CPU serving.",
-      "scale": "140,256 training samples · 5 regional languages · 8.2ms CPU inference",
+      "scale": "Published sentiment model with CPU inference.",
       "category": "Model Training & Fine-Tuning",
       "status": "Fine-Tuned Model",
-      "highlightMetric": "94.29% Macro F1 / 8.2ms INT8",
+      "highlightMetric": "94.29% accuracy · 94.13% Macro F1",
+      "highlightMetricEvidence": {
+        "text": "94.29% accuracy · 94.13% Macro F1",
+        "basis": "documented",
+        "source": "README; 105 held-out WhatsApp samples"
+      },
       "githubUrl": "https://github.com/JohnJodinho/afroxlmr-mini-nigerian-sentiment",
       "liveUrl": "https://huggingface.co/JohnAlbarkaIbrahim/afroxlmr-mini-nigerian-sentiment",
-      "techStack": ["PyTorch", "Hugging Face Transformers", "Afro-XLMR", "ONNX Runtime", "Python", "INT8 Quantization"],
-      "challenge": "Off-the-shelf sentiment models crumble when processing West African text because people blend English with Nigerian Pidgin, Hausa, Yoruba, and Igbo in everyday conversations.",
+      "techStack": [
+        "PyTorch",
+        "Hugging Face Transformers",
+        "Afro-XLMR",
+        "ONNX Runtime",
+        "Python",
+        "INT8 Quantization"
+      ],
+      "challenge": "Sentiment models can struggle with Nigerian Pidgin, regional languages, informal conversation, and code-mixed text.",
       "solutionLabel": "HOW THIS WORKS",
-      "solution": "Designed a two-stage transfer learning pipeline starting from Davlan/afro-xlmr-mini. Pre-trained across 140,256 multilingual samples, followed by domain adaptation on 1,058 anonymized WhatsApp chat messages. Optimized the PyTorch model into INT8 ONNX for cost-effective CPU serving.",
+      "solution": "Fine-tuned Davlan/afro-xlmr-mini in two stages using public multilingual data and private, consented, anonymised WhatsApp conversations. Exported the model to ONNX with dynamic INT8 quantization for CPU inference.",
       "beforeAfter": {
-        "before": "sentiment classification accuracy on Nigerian Pidgin sat below 60% with heavy cloud GPU hosting bills.",
-        "after": "94.29% accuracy and 94.13% Macro F1 on WhatsApp chats, running in 8.2ms on basic CPU instances."
+        "before": "General multilingual sentiment models may not reflect local language use and code-mixing.",
+        "after": "The published model has separate public-benchmark and WhatsApp evaluation results, with limitations documented for both."
       },
       "resultsLabel": "KEY OUTCOMES & METRICS",
       "results": [
-        "140,256 training samples spanning 5 regional languages",
-        "94.29% accuracy and 96.25% Macro F1 on Nigerian Pidgin test splits",
-        "Storage reduced from 469.9 MB to 112.9 MB (76% reduction) via dynamic INT8 quantization",
-        "Single-sample CPU inference latency dropped from 42ms to 8.2ms"
+        "94.29% accuracy and 94.13% Macro F1 on 105 held-out WhatsApp samples",
+        "62.59% accuracy and 62.68% Macro F1 on 31,143 held-out public multilingual samples",
+        "46.74% accuracy for Nigerian Pidgin on the public benchmark",
+        "Model size: 469.93 MB (PyTorch FP32) to 112.92 MB (ONNX INT8), a 75.97% reduction",
+        "CPU inference: about 42 ms to about 8.2 ms"
       ],
-      "architectureDiagram": "[140,256 Multilingual Samples] -> [Stage 1: Base Pre-Training]\n                                                |\n                                                v\n[1,058 Real WhatsApp Chats]    -> [Stage 2: Domain Adaptation]\n(English, Pidgin, Hausa)                        |\n                                                v\n                                     [PyTorch Float32 Classifier]\n                                     (94.29% Accuracy / 470 MB)\n                                                |\n                                                v\n                                     [Dynamic INT8 Quantization]\n                                     (112.9 MB / 8.2ms CPU Latency)"
+      "architectureDiagram": "[Public Multilingual Data]\n          |\n          v\n[Language-Balanced Fine-Tuning]\n          |\n          v\n[Private, Consented WhatsApp Data]\n          |\n          v\n[Domain Adaptation and Evaluation]\n          |\n          v\n[PyTorch Model]\n          |\n          v\n[Dynamic INT8 ONNX Export for CPU]",
+      "plainSummary": "AfroXLMR-mini classifies negative, neutral, and positive sentiment in Nigerian languages and Pidgin. Its WhatsApp and public-benchmark results are reported separately.",
+      "origin": "own-product",
+      "myScope": "Built the transfer-learning, evaluation, and ONNX INT8 optimization workflow.",
+      "resultsDetailed": [
+        {
+          "text": "94.29% accuracy and 94.13% Macro F1 on 105 held-out WhatsApp samples",
+          "basis": "documented",
+          "source": "README; private held-out test set"
+        },
+        {
+          "text": "62.59% accuracy and 62.68% Macro F1 on 31,143 held-out public multilingual samples",
+          "basis": "documented",
+          "source": "README"
+        },
+        {
+          "text": "46.74% accuracy for Nigerian Pidgin on the public benchmark",
+          "basis": "documented",
+          "source": "README"
+        },
+        {
+          "text": "Model size: 469.93 MB (PyTorch FP32) to 112.92 MB (ONNX INT8), a 75.97% reduction",
+          "basis": "documented",
+          "source": "README benchmark"
+        },
+        {
+          "text": "CPU inference: about 42 ms to about 8.2 ms",
+          "basis": "documented",
+          "source": "README benchmark; hardware not stated"
+        }
+      ],
+      "limits": [
+        "The WhatsApp test set contains 105 samples and is private.",
+        "Nigerian Pidgin accuracy on the public benchmark is low.",
+        "The 100% code-mixed subgroup result is based on six samples and is not included as evidence of generalisation."
+      ],
+      "published": true,
+      "visibility": {
+        "portfolio": true,
+        "home": true
+      }
     },
     {
       "id": "gemini-rag",
-      "rank": 5,
+      "rank": 7,
       "bladeCode": "RAG-01",
       "shortName": "GEMINI RAG",
       "workshopMotif": "gemini-lens",
@@ -663,32 +1453,67 @@
         }
       ],
       "title": "Google Gemini RAG: Multi-Modal Document Intelligence",
-      "subtitle": "Accurate Q&A over complex PDF manuals, technical drawings, and data tables with source citations.",
-      "businessUseCase": "Enables teams to search complex PDF engineering manuals and diagrams with question answering backed by exact page citations.",
+      "subtitle": "Question answering over technical PDFs with cited source pages.",
+      "businessUseCase": "Helps teams search technical PDF manuals and diagrams with answers linked to source pages.",
       "category": "Agentic RAG",
       "status": "Open Source",
       "highlightMetric": "Multi-Modal FAISS Retrieval",
       "githubUrl": "https://github.com/JohnJodinho/google-gemini-rag-app",
-      "techStack": ["Google Gemini API", "FAISS", "PyMuPDF", "Python", "Embeddings", "Streamlit"],
-      "challenge": "Real-world engineering documents and technical reports pack crucial data into charts, schematics, and multi-column tables that basic text extractors mangle into gibberish.",
+      "techStack": [
+        "Google Gemini API",
+        "FAISS",
+        "PyMuPDF",
+        "Python",
+        "Embeddings",
+        "Streamlit"
+      ],
+      "challenge": "Technical manuals and reports can place useful information in tables, diagrams, and multi-column layouts that are difficult to search as plain text.",
       "solutionLabel": "HOW THIS WORKS",
-      "solution": "Developed a specialized RAG pipeline that pairs Google Gemini with FAISS vector indexing. Extracts and chunks content from text, tables, and images within PDFs, applying fuzzy document matching, duplicate detection, and explicit source attribution with confidence scoring.",
+      "solution": "Built a retrieval-augmented generation pipeline that pairs Google Gemini with FAISS indexing. It extracts and chunks PDF content, retrieves relevant passages, and presents answers with source attribution.",
       "beforeAfter": {
-        "before": "analysts had to manually scan 100-page operational manuals and risk missing vital figures tucked inside diagrams.",
-        "after": "instant document retrieval with exact page citations and confidence scores, cutting verification time down to seconds."
+        "before": "Analysts had to search technical manuals and reports manually.",
+        "after": "The project provides document retrieval and source-attributed answers; no measured time or answer-quality result is recorded."
       },
       "resultsLabel": "KEY OUTCOMES & METRICS",
       "results": [
-        "Multi-modal chunking capable of extracting tables, visual diagrams, and dense text",
-        "FAISS vector indexing with persistent storage for rapid local retrieval",
-        "Strict citation and attribution rules to suppress hallucination",
-        "Fuzzy matching engine to handle misspelled queries and document titles"
+        "PDF content is extracted and indexed for retrieval",
+        "FAISS provides vector retrieval for document passages",
+        "Responses include source attribution; no answer-quality or timing metric is recorded"
       ],
-      "architectureDiagram": "[PDF Technical Manuals & Schematics]\n                 |\n                 v\n      [PyMuPDF Parser & OCR Engine]\n      (Extracts Text, Tables & Images)\n                 |\n                 v\n      [Multi-Modal Chunking & Hashing]\n                 |\n                 v\n      [FAISS Local Vector Store & Index]\n                 |\n                 v\n      [Google Gemini Synthesizer & Verifier]\n                 |\n      [Cited Answer with Confidence Score & Page Ref]"
+      "architectureDiagram": "[Technical PDF]\n       |\n       v\n[PyMuPDF Extraction]\n       |\n       v\n[Chunking and Embeddings]\n       |\n       v\n[FAISS Retrieval]\n       |\n       v\n[Google Gemini Answer]\n       |\n       v\n[Source-Attributed Response]",
+      "plainSummary": "A document question-answering project using Google Gemini and FAISS to retrieve PDF content and provide source-attributed answers.",
+      "origin": "own-product",
+      "myScope": "Built the retrieval-augmented generation application.",
+      "resultsDetailed": [
+        {
+          "text": "PDF content is extracted and indexed for retrieval",
+          "basis": "documented",
+          "source": "Project documentation"
+        },
+        {
+          "text": "FAISS provides vector retrieval for document passages",
+          "basis": "documented",
+          "source": "Project documentation"
+        },
+        {
+          "text": "Responses include source attribution; no answer-quality or timing metric is recorded",
+          "basis": "documented",
+          "source": "Project documentation"
+        }
+      ],
+      "limits": [
+        "The sources do not record answer-quality or timing evaluations.",
+        "No real-user count is documented."
+      ],
+      "published": true,
+      "visibility": {
+        "portfolio": true,
+        "home": true
+      }
     },
     {
       "id": "nexus-audit-crawler",
-      "rank": 6,
+      "rank": 8,
       "bladeCode": "NEXUS-02",
       "shortName": "NEXUS MCP",
       "workshopMotif": "nexus-hub",
@@ -707,7 +1532,7 @@
         {
           "title": "WORKER FLEET",
           "subtitle": "Async HTTP fast fetch & Playwright headless",
-          "badge": "106 TESTS PASS"
+          "badge": "147 TESTS"
         },
         {
           "title": "AUDIT LAKE",
@@ -715,41 +1540,89 @@
           "badge": "SYNCED"
         }
       ],
-      "title": "Nexus: Distributed Technical Audit Crawler & MCP Query Engine",
-      "subtitle": "High-throughput distributed crawling paired with Model Context Protocol tools for AI agents.",
-      "businessUseCase": "Conducts high-throughput technical website audits and provides Model Context Protocol (MCP) tools for autonomous AI agents to query findings.",
+      "title": "Nexus Audit: Distributed Website Crawler and MCP Query Engine",
+      "subtitle": "A Redis Streams crawler, deterministic audit rules, and MCP tools for querying findings.",
+      "businessUseCase": "Runs technical website audits and exposes findings to AI agents through Model Context Protocol tools.",
       "category": "Data & Web Intelligence",
       "status": "Open Source",
-      "highlightMetric": "106 Automated Tests / MCP",
+      "highlightMetric": "147 automated tests",
+      "highlightMetricEvidence": {
+        "text": "147 automated tests",
+        "basis": "documented",
+        "source": "Crawler repository documentation"
+      },
       "githubUrl": "https://github.com/JohnJodinho/nexus-audit-crawler",
       "liveUrl": "https://console.jouledynamics.me",
-      "techStack": ["Python", "AsyncIO", "Redis Streams", "PostgreSQL", "Playwright", "MCP", "Docker", "Pytest"],
-      "challenge": "Deep technical website audits require crawling thousands of dynamic pages without getting blocked, while giving AI agents a clean way to inspect audit findings programmatically.",
+      "techStack": [
+        "Python",
+        "AsyncIO",
+        "Redis Streams",
+        "PostgreSQL",
+        "Playwright",
+        "MCP",
+        "Docker",
+        "Pytest"
+      ],
+      "challenge": "Website audit work needs resilient crawling, recoverable task processing, and structured findings that operators and AI agents can inspect.",
       "solutionLabel": "HOW THIS WORKS",
-      "solution": "Architected a distributed web audit system using Redis Streams and consumer groups. It features a dual-engine crawler that starts with lightweight HTTP fetching and escalates to headless Playwright browsers only for JavaScript-heavy pages. Exposes an MCP adapter with 6 tools so AI agents can trigger audits and query findings.",
+      "solution": "Built a crawler around Redis Streams, independent workers, recovery for abandoned tasks, and a dead-letter queue. Deterministic audit rules inspect technical quality, while an MCP adapter exposes tools for triggering audits and querying findings.",
       "beforeAfter": {
-        "before": "audits were slow, crashed on dynamic sites, and produced static spreadsheets that AI assistants could not interact with.",
-        "after": "fault-tolerant distributed crawling with dead-letter recovery and native MCP tools for autonomous AI agents."
+        "before": "Audit work needed recoverable crawl processing and structured results that could be queried programmatically.",
+        "after": "Redis Streams coordinates workers, PostgreSQL stores findings, and MCP tools expose the audit results."
       },
       "resultsLabel": "KEY OUTCOMES & METRICS",
       "results": [
-        "6-tool Model Context Protocol (MCP) adapter enabling AI agents to conduct site audits",
-        "Dual-engine architecture with automatic escalation to headless browser execution",
-        "Redis Streams coordination with token-bucket rate limiting and stale-task reclamation",
-        "106 automated tests ensuring zero crawl state corruption or worker dropouts"
+        "16 deterministic audit rules across technical quality, security headers, accessibility, and performance",
+        "Six MCP tools and five finding zones",
+        "Redis Streams workers use pending-entry recovery and a dead-letter queue",
+        "147 automated tests are recorded in the crawler repository documentation"
       ],
-      "architectureDiagram": "[Autonomous AI Agent / MCP Host]\n                 |\n                 v\n    [Nexus 6-Tool MCP Adapter Server]\n                 |\n                 v\n    [Redis Streams Event Queue]\n    (Consumer Groups, Leases, Dead-Letter Recovery)\n                 |\n      +----------+----------+\n      |                     |\n      v (Static URLs)       v (Dynamic JS)\n[Async HTTP Worker]   [Playwright Headless Pool]\n      |                     |\n      +----------+----------+\n                 |\n                 v\n    [PostgreSQL Structured Audit Lake]\n    (106 Automated Tests Passing)"
+      "architectureDiagram": "[Audit Request / MCP Host]\n          |\n          v\n[FastAPI and MCP Adapter]\n          |\n          v\n[Redis Streams Worker Queue]\n          |\n          +--> [Async HTTP Worker]\n          +--> [Playwright Worker]\n          |\n          v\n[Deterministic Audit Rules]\n          |\n          v\n[PostgreSQL Findings and Operator Console]",
+      "plainSummary": "Nexus Audit crawls websites, applies deterministic technical checks, and makes structured findings available through an API, MCP tools, and an operator console.",
+      "origin": "own-product",
+      "myScope": "Built the crawler and operator console repositories.",
+      "resultsDetailed": [
+        {
+          "text": "16 deterministic audit rules across technical quality, security headers, accessibility, and performance",
+          "basis": "documented",
+          "source": "Crawler repository documentation"
+        },
+        {
+          "text": "Six MCP tools and five finding zones",
+          "basis": "documented",
+          "source": "Crawler repository documentation"
+        },
+        {
+          "text": "Redis Streams workers use pending-entry recovery and a dead-letter queue",
+          "basis": "documented",
+          "source": "Crawler repository documentation"
+        },
+        {
+          "text": "147 automated tests are recorded in the crawler repository documentation",
+          "basis": "documented",
+          "source": "Crawler repository documentation"
+        }
+      ],
+      "limits": [
+        "The sources do not record throughput, crawl scale, or latency.",
+        "No real users are documented."
+      ],
+      "published": true,
+      "visibility": {
+        "portfolio": true,
+        "home": true
+      }
     },
     {
       "id": "price-monitor-lead-gen",
-      "rank": 7,
+      "rank": 9,
       "bladeCode": "APM-03",
       "shortName": "PRICE WATCH",
       "workshopMotif": "price-funnel",
       "chassisTiers": [
         {
           "title": "REGEX PARSER",
-          "subtitle": "Deterministic parser capturing >90% of requests",
+          "subtitle": "Deterministic selectors and regular-expression parsing",
           "badge": "ZERO COST"
         },
         {
@@ -768,29 +1641,64 @@
       "subtitle": "Cost-efficient tiered extraction combining deterministic scraping with LLM fallback across three specialized engines.",
       "businessUseCase": "Maintains automated price monitoring, booking rate checks, and B2B prospecting pipelines that self-repair on layout changes while minimizing token expenses.",
       "category": "Data & Web Intelligence",
-      "status": "Production",
-      "highlightMetric": ">90% Token Reduction / Tiered",
+      "status": "Open Source",
+      "highlightMetric": "Tiered extraction workflows",
       "githubUrl": "https://github.com/JohnJodinho/price_monitor_lead_gen",
-      "techStack": ["Python", "SQLAlchemy Async", "PostgreSQL", "curl_cffi", "Scrapling", "Groq", "GitHub Actions"],
-      "challenge": "Web scraping pipelines break whenever websites update their layout. Sending every scraped page to an LLM for parsing fixes the breakage, but it explodes API bills.",
+      "techStack": [
+        "Python",
+        "SQLAlchemy Async",
+        "PostgreSQL",
+        "curl_cffi",
+        "Scrapling",
+        "Groq",
+        "GitHub Actions"
+      ],
+      "challenge": "Extraction pipelines need to handle changing page layouts without sending every page to an LLM.",
       "solutionLabel": "HOW THIS WORKS",
-      "solution": "Built a unified background scraping engine with three autonomous workers: e-commerce price monitoring, real estate rate tracking, and B2B lead generation. Relies on StealthyFetcher with curl_cffi and Scrapling for anti-bot bypass, using fast Tier-1 regex and DOM extraction first, with automated Groq and LLaMA-3 fallback only when layouts mutate.",
+      "solution": "Built three data-collection workflows for e-commerce prices, real-estate rates, and B2B leads. Deterministic selectors and regular expressions handle known layouts, with an LLM fallback when page structure changes.",
       "beforeAfter": {
-        "before": "scrapers broke weekly requiring manual code fixes, or cost hundreds of dollars in unnecessary LLM token fees.",
-        "after": "fully autonomous daily runs via GitHub Actions that repair themselves when websites change, keeping token costs near zero."
+        "before": "Page changes can invalidate selectors, while using a language model for every record adds unnecessary calls.",
+        "after": "The workflows attempt deterministic extraction first and use a model fallback when needed."
       },
       "resultsLabel": "KEY OUTCOMES & METRICS",
       "results": [
-        "Tiered extraction saves over 90% in token spend by reserving LLMs for structural fallbacks",
-        "Three distinct engines: retail price tracking, booking rate monitoring, and B2B prospecting",
-        "Stealthy HTTP fetching using curl_cffi and Scrapling to evade bot detection",
-        "Serverless cron execution powered by scheduled GitHub Actions workflows writing to PostgreSQL"
+        "Three workflows cover e-commerce price monitoring, real-estate rate tracking, and B2B lead generation",
+        "Deterministic parsing is attempted before an LLM fallback",
+        "Scheduled GitHub Actions workflows write structured records to PostgreSQL"
       ],
-      "architectureDiagram": "[Scheduled GitHub Actions Runner]\n                 |\n                 v\n[StealthyFetcher (curl_cffi + Scrapling Session)]\n                 |\n                 v\n[Tier-1: Deterministic Selector & Regex Engine]\n         /                            \\\n   (Match Success: >90%)        (DOM Mutated / Zero Match)\n       /                                \\\n      v                                  v\n[Structured Dict]            [Tier-2: Groq LLaMA-3 Parsing]\n      |                                  |\n      +----------------+-----------------+\n                       |\n                       v\n         [Async SQLAlchemy PostgreSQL Mart]"
+      "architectureDiagram": "[Scheduled GitHub Actions Runner]\n       |\n       v\n[HTTP Fetch and Page Parsing]\n       |\n       v\n[Deterministic Selectors and Regex]\n       |\n       +--> [Structured Records]\n       |\n       +--> [LLM Fallback for Changed Layouts]\n                 |\n                 v\n       [PostgreSQL]",
+      "plainSummary": "A group of scheduled extraction workflows collects e-commerce prices, real-estate rates, and B2B leads, using deterministic parsing before an LLM fallback.",
+      "origin": "own-product",
+      "myScope": "Built the Python extraction workflows, scheduled runs, and PostgreSQL persistence.",
+      "resultsDetailed": [
+        {
+          "text": "Three workflows cover e-commerce price monitoring, real-estate rate tracking, and B2B lead generation",
+          "basis": "documented",
+          "source": "Repository documentation"
+        },
+        {
+          "text": "Deterministic parsing is attempted before an LLM fallback",
+          "basis": "documented",
+          "source": "Repository documentation"
+        },
+        {
+          "text": "Scheduled GitHub Actions workflows write structured records to PostgreSQL",
+          "basis": "documented",
+          "source": "Repository documentation"
+        }
+      ],
+      "limits": [
+        "No independently measured extraction accuracy, cost reduction, or real-user count is recorded."
+      ],
+      "published": true,
+      "visibility": {
+        "portfolio": true,
+        "home": true
+      }
     },
     {
       "id": "smart-image-gallery",
-      "rank": 8,
+      "rank": 10,
       "bladeCode": "VEC-04",
       "shortName": "VECTOR CLIP",
       "workshopMotif": "vector-space",
@@ -813,32 +1721,78 @@
         }
       ],
       "title": "VectorGallery: Multimodal CLIP Embeddings & Vector Search",
-      "subtitle": "Semantic image discovery and similarity retrieval integrated into live e-commerce.",
-      "businessUseCase": "Integrates multimodal visual and descriptive search into online store catalogs so shoppers can find products using descriptive phrases and photos.",
+      "subtitle": "A local image-search engine for text queries and reference images.",
+      "businessUseCase": "Searches a local image collection by description or by a reference image.",
       "category": "Agentic RAG",
-      "status": "Production",
+      "status": "In Development",
       "highlightMetric": "512D CLIP / HNSW Vectors",
+      "highlightMetricEvidence": {
+        "text": "512D CLIP / HNSW Vectors",
+        "basis": "documented",
+        "source": "Project documentation"
+      },
       "githubUrl": "https://github.com/JohnJodinho/smart_image_gallery",
-      "techStack": ["FastAPI", "CLIP", "HNSW Vector Index", "Python", "Docker"],
-      "challenge": "Traditional keyword search on e-commerce sites fails when shoppers describe visual styles (such as vintage denim jacket with brass buttons) instead of typing exact catalog titles.",
+      "techStack": [
+        "FastAPI",
+        "CLIP",
+        "HNSW Vector Index",
+        "Python",
+        "Docker"
+      ],
+      "challenge": "Semantic image search can return visually similar items rather than the exact product or model a person needs.",
       "solutionLabel": "HOW THIS WORKS",
-      "solution": "Built at Zibeh Institute of Technology and integrated into a live retail store in partnership with their engineering team. Converts product imagery and text queries into 512-dimensional multimodal CLIP vectors, indexed with HNSW for sub-second visual similarity search.",
+      "solution": "Built a local search engine that embeds images and text with CLIP and indexes vectors using zvec with HNSW. The engine can search by text or by a reference image and rebuilds its index from JSONL source data when needed.",
       "beforeAfter": {
-        "before": "shoppers got zero results if their search terms did not match exact product names or tags.",
-        "after": "natural language visual search and image-to-image similarity that lifted search retrieval speed by 85%."
+        "before": "Image collections needed search beyond exact filenames or keywords.",
+        "after": "Text and image queries can retrieve visually related images, though exact-product retrieval and small-label recognition remain open issues."
       },
       "resultsLabel": "KEY OUTCOMES & METRICS",
       "results": [
-        "512-dimensional multimodal CLIP embeddings for text-to-image and image-to-image retrieval",
-        "HNSW vector indexing delivering sub-second similarity matching across catalog items",
-        "Dual persistence model with JSONL ground truth to prevent index desynchronization",
-        "Directly integrated into a live production store catalog"
+        "CLIP creates 512-dimensional image and text embeddings",
+        "zvec with HNSW indexes the vectors for text-to-image and image-to-image search",
+        "JSONL is the source of truth; the vector index can be rebuilt",
+        "Runs locally and remains in development"
       ],
-      "architectureDiagram": "[Store Catalog Inventory]         [User Query (Text or Photo)]\n           |                                    |\n           v                                    v\n[OpenAI CLIP Vision Encoder]       [CLIP Dual Text/Vision Encoder]\n           |                                    |\n           v (512D Vectors)                     v (512D Vector Query)\n[HNSW Graph-Based Index] <----------------------+\n           |\n           v (Sub-second K-NN Graph Traversal)\n[JSONL Persistence Ground Truth]\n           |\n           v\n[FastAPI Response -> Live Production Catalog]"
+      "architectureDiagram": "[Local Image Collection]\n       |\n       v\n[CLIP Image Embeddings]\n       |\n       v\n[zvec HNSW Index]\n       ^\n       |\n[Text or Reference Image Query]\n       |\n       v\n[FastAPI Search Result]",
+      "plainSummary": "VectorGallery is a local image-search project that supports text queries and reference images. Similar products can be returned instead of exact SKUs, and small text labels may be missed.",
+      "origin": "own-product",
+      "myScope": "Built the repository's local image-search engine.",
+      "resultsDetailed": [
+        {
+          "text": "CLIP creates 512-dimensional image and text embeddings",
+          "basis": "documented",
+          "source": "Project documentation"
+        },
+        {
+          "text": "zvec with HNSW indexes the vectors for text-to-image and image-to-image search",
+          "basis": "documented",
+          "source": "Project documentation"
+        },
+        {
+          "text": "JSONL is the source of truth; the vector index can be rebuilt",
+          "basis": "documented",
+          "source": "Project documentation"
+        },
+        {
+          "text": "Runs locally and remains in development",
+          "basis": "documented",
+          "source": "Project documentation"
+        }
+      ],
+      "limits": [
+        "Similar products can be returned instead of exact SKUs.",
+        "Small text and labels may be missed; busy backgrounds also affect results.",
+        "No accuracy metric or live deployment is documented."
+      ],
+      "published": true,
+      "visibility": {
+        "portfolio": true,
+        "home": true
+      }
     },
     {
       "id": "nigeria-humanitarian-platform",
-      "rank": 9,
+      "rank": 11,
       "bladeCode": "NHIP-05",
       "shortName": "N-HIP GIS",
       "workshopMotif": "terrain-hex",
@@ -870,73 +1824,2020 @@
       "businessUseCase": "Aggregates daily United Nations humanitarian indicators into standardized spatial data and interactive reports for crisis response coordination across all 37 States and 774 LGAs.",
       "category": "Data & Web Intelligence",
       "status": "Open Source",
-      "highlightMetric": "PostGIS 37 States / 774 LGAs",
+      "highlightMetric": "PostGIS across 37 states and 774 LGAs",
+      "highlightMetricEvidence": {
+        "text": "PostGIS across 37 states and 774 LGAs",
+        "basis": "documented",
+        "source": "Platform documentation"
+      },
       "githubUrl": "https://github.com/JohnJodinho/nigeria-humanitarian-intelligence-platform",
-      "liveUrl": "https://app.powerbi.com/view?r=eyJrIjoiMjYwNWNkMGQtMmQ3NS00OTI2LThkODktNDYyZDhhNGYxMmEwIiwidCI6ImRhOWM1Yzg5LWI2MmEtNDdhNC05MmEyLTY4Y2FjNjFmYTg1YyIsImMiOjh9&pageName=ad3927a0e6f554a8cdb5",
-      "techStack": ["Python 3.12", "PostgreSQL 17", "PostGIS 3.4", "Pydantic", "GitHub Actions", "Power BI Service"],
-      "challenge": "Humanitarian response teams in Nigeria frequently work with fragmented reports from NGOs and government agencies, making it hard to see where aid is urgently needed during crises.",
+      "liveUrl": "",
+      "techStack": [
+        "Python 3.12",
+        "PostgreSQL 17",
+        "PostGIS 3.4",
+        "Pydantic",
+        "GitHub Actions",
+        "Power BI Service"
+      ],
+      "challenge": "Humanitarian response teams need to combine data from different sources and identify areas with gaps in operational presence.",
       "solutionLabel": "HOW THIS WORKS",
-      "solution": "Automated end-to-end data pipeline extracting humanitarian indicators from the United Nations OCHA Humanitarian Data Exchange (HDX HAPI v2). Enforces Pydantic validation, aligns PostGIS boundaries across all 37 States and 774 Local Government Areas, stores relational facts in Supabase PostgreSQL, and serves interactive SQL data marts to a live Power BI Service report.",
+      "solution": "A daily pipeline extracts indicators from UN OCHA HDX HAPI, validates records, aligns administrative identifiers with PostGIS boundaries, and loads PostgreSQL analytical views for a Power BI report.",
       "beforeAfter": {
-        "before": "relief coordinators manually stitched inconsistent spreadsheets together, slowing down critical field decisions.",
-        "after": "automated daily pipeline delivering clean, geographically grounded operational intelligence to field leaders via live cloud dashboards."
+        "before": "Humanitarian indicators and administrative boundaries needed consistent processing before analysis.",
+        "after": "A scheduled data pipeline loads validated records and spatially aligned data into report-ready tables."
       },
       "resultsLabel": "KEY OUTCOMES & METRICS",
       "results": [
-        "Live interactive Power BI Service report with demographic and cluster vulnerability heatmaps",
-        "Automated daily ETL pipeline extracting from UN OCHA HDX HAPI v2 via GitHub Actions",
-        "Spatial data normalization using PostGIS across all 37 States and 774 Nigerian LGAs",
-        "Pydantic data contract validation preventing malformed or duplicated crisis records"
+        "Daily data ingestion from UN OCHA HDX HAPI v2 is scheduled through GitHub Actions",
+        "PostGIS aligns data across 37 states and 774 LGAs",
+        "The platform documentation describes 19 humanitarian clusters and six analytical report pages",
+        "Indicator figures reflect the ingested data snapshot; the source date is not stated"
       ],
-      "architectureDiagram": "[UN OCHA HDX HAPI v2 REST API]\n               |\n               v (GitHub Actions Daily Runner)\n[Pydantic v2 Schema Validation & Cleaners]\n               |\n               v\n[PostGIS Spatial Harmonization (37 States / 774 LGAs)]\n               |\n               v\n[Supabase PostgreSQL 17 Relational Fact Marts]\n               |\n               v\n[Live Power BI Service Interactive Cloud Reports]"
+      "architectureDiagram": "[UN OCHA HDX HAPI v2]\n       |\n       v\n[GitHub Actions Daily Ingestion]\n       |\n       v\n[Pydantic Validation and Normalisation]\n       |\n       v\n[PostGIS Boundaries and PostgreSQL Marts]\n       |\n       v\n[Power BI Report]",
+      "plainSummary": "N-HIP is a data pipeline and BI project that processes UN OCHA humanitarian indicators for Nigeria and presents spatially aligned analysis in Power BI.",
+      "origin": "own-product",
+      "myScope": "Built the data pipeline, spatial data model, and report integration.",
+      "resultsDetailed": [
+        {
+          "text": "Daily data ingestion from UN OCHA HDX HAPI v2 is scheduled through GitHub Actions",
+          "basis": "documented",
+          "source": "Repository documentation"
+        },
+        {
+          "text": "PostGIS aligns data across 37 states and 774 LGAs",
+          "basis": "documented",
+          "source": "Platform documentation"
+        },
+        {
+          "text": "The platform documentation describes 19 humanitarian clusters and six analytical report pages",
+          "basis": "documented",
+          "source": "Platform documentation"
+        },
+        {
+          "text": "Indicator figures reflect the ingested data snapshot; the source date is not stated",
+          "basis": "documented",
+          "source": "HDX data; ingestion date not recorded"
+        }
+      ],
+      "limits": [
+        "Humanitarian indicator values are snapshots and their data date is not stated.",
+        "No data-quality failure rates or real-user counts are recorded."
+      ],
+      "published": true,
+      "visibility": {
+        "portfolio": true,
+        "home": true
+      }
     },
     {
       "id": "assistive-wheelchair",
-      "rank": 10,
+      "rank": 12,
       "bladeCode": "WHEEL-06",
       "shortName": "SMART WHEEL",
       "workshopMotif": "wheel-path",
       "chassisTiers": [
         {
-          "title": "SAFETY BRAKE",
-          "subtitle": "Sub-50ms deterministic reaction & emergency stop",
+          "title": "SOLIDWORKS FEA",
+          "subtitle": "Factor of safety 3.2 at a 100 kg load",
           "badge": "CRITICAL",
           "accent": true
         },
         {
-          "title": "SENSOR FUSION",
-          "subtitle": "Ultrasonic distance arrays & infrared inputs",
-          "badge": "INTERRUPT"
+          "title": "24 V PLATFORM",
+          "subtitle": "Dual 450 W geared motors and Li-ion pack",
+          "badge": "POWERTRAIN"
         },
         {
-          "title": "PWM MOTOR DRV",
-          "subtitle": "High-torque PWM on 100kg steel chassis",
-          "badge": "12V DIRECT"
+          "title": "GROUND TESTS",
+          "subtitle": "Five surfaces and ramp stability checks",
+          "badge": "TESTED"
         }
       ],
-      "title": "Smart Assistive Wheelchair: Microcontroller Sensor Fusion & Edge Obstacle Avoidance",
-      "subtitle": "Multi-sensor collision avoidance, embedded firmware, and physical chassis engineering for mobility assistance.",
-      "businessUseCase": "Provides an affordable, durable assistive wheelchair with real-time sensor fusion for automatic obstacle detection and emergency braking.",
+      "title": "Semi-Autonomous Wheelchair: Mechanical Design and Testing",
+      "subtitle": "A 24 V wheelchair platform analysed with SolidWorks FEA and tested across surfaces and ramps.",
+      "businessUseCase": "A university team project covering wheelchair platform design, structural analysis, and ground testing.",
       "category": "Embedded & Robotics",
       "status": "Applied Research",
-      "highlightMetric": "100kg Chassis / <50ms Sensing",
+      "highlightMetric": "Factor of safety 3.2 at a 100 kg FEA load",
+      "highlightMetricEvidence": {
+        "text": "Factor of safety 3.2 at a 100 kg FEA load",
+        "basis": "documented",
+        "source": "Final-year project CV"
+      },
+      "githubUrlNeedsConfirmation": true,
       "githubUrl": "https://github.com/JohnJodinho/smart-assistive-wheelchair",
-      "techStack": ["C++", "Arduino / ATmega", "Ultrasonic Arrays", "Infrared Sensors", "H-Bridge Motor Control", "Mechanical CAD", "Welded Steel Fabrication"],
-      "challenge": "Mobility-impaired individuals face high risks of collisions and steep costs for imported assistive equipment, lacking localized solutions tailored to rugged terrain and everyday obstacles.",
+      "techStack": [
+        "SolidWorks",
+        "DC Geared Motors",
+        "Li-ion Battery Pack",
+        "Mechanical Design"
+      ],
+      "challenge": "The final-year project required a wheelchair platform design that could be assessed through structural analysis and practical surface and ramp tests.",
       "solutionLabel": "HOW THIS WORKS",
-      "solution": "Engineered a powered smart wheelchair integrating ultrasonic distance arrays, infrared proximity sensors, and an embedded microcontroller. Authored deterministic C++ firmware for real-time obstacle avoidance with sub-50ms reaction times, paired with a custom welded steel chassis and dual high-torque DC motor drive.",
+      "solution": "The seven-person team designed a 24 V platform with dual 450 W DC geared motors and a 24 V 40 Ah Li-ion pack. SolidWorks FEA assessed the structure, and the platform was tested at a documented load across multiple surfaces and ramp angles.",
       "beforeAfter": {
-        "before": "fragile imported wheelchairs cost thousands of dollars with zero collision awareness, causing frequent accidents in tight corridors.",
-        "after": "a durable, locally fabricated chassis with autonomous obstacle sensing and automatic emergency braking."
+        "before": "The project required structural analysis and testing of a powered wheelchair platform.",
+        "after": "The team documented FEA results, surface tests, and ramp-stability tests; the sources do not describe sensors or control functions."
       },
       "resultsLabel": "KEY OUTCOMES & METRICS",
       "results": [
-        "Multi-sensor array delivering sub-50ms obstacle detection and automatic deceleration",
-        "Custom welded steel chassis designed and load-tested for up to 100kg passenger weight",
-        "Dual high-torque 12V DC motor drive powered by an H-bridge PWM motor controller",
-        "Complete mechanical engineering documentation including stress analysis and wiring schematics"
+        "SolidWorks FEA at 100 kg: factor of safety 3.2 and 2 mm maximum displacement",
+        "Tested at 85 kg across five surfaces at 6.9 to 8.1 km/h",
+        "Ramp-stability tests at 5, 7, and 13 degrees; test outcomes are not stated",
+        "Second place in the 2024 NSE Kenol Creativity Challenge; team led by John"
       ],
-      "architectureDiagram": "[Ultrasonic Sensor Array] + [Infrared Proximity Sensors]\n                   \\         /\n                    v       v\n       [Embedded Microcontroller Unit]\n       (Sub-50ms Deterministic C++ Firmware)\n                    |\n                    v\n       [Dynamic Collision Avoidance & Safety State]\n       (Perimeter Scan -> Emergency Braking)\n                    |\n                    v\n       [High-Torque PWM Motor Drivers]\n                    |\n       [100kg Rated Structural Steel Chassis]"
+      "architectureDiagram": "[24 V 40 Ah Li-ion Pack]\n       |\n       v\n[Dual 450 W DC Geared Motors]\n       |\n       v\n[24 V Wheelchair Platform]\n       |\n       +--> [SolidWorks FEA at 100 kg]\n       +--> [Surface Tests at 85 kg]\n       +--> [Ramp Stability Tests]",
+      "plainSummary": "John led a seven-person final-year team that designed and tested a 24 V wheelchair platform. The available project facts cover its powertrain, FEA, surface tests, and ramp tests, not the control system.",
+      "origin": "academic",
+      "period": "2024",
+      "myScope": "Team Lead of 7 for the final-year project.",
+      "resultsDetailed": [
+        {
+          "text": "SolidWorks FEA at 100 kg: factor of safety 3.2 and 2 mm maximum displacement",
+          "basis": "documented",
+          "source": "Final-year project CV"
+        },
+        {
+          "text": "Tested at 85 kg across five surfaces at 6.9 to 8.1 km/h",
+          "basis": "documented",
+          "source": "Final-year project CV"
+        },
+        {
+          "text": "Ramp-stability tests at 5, 7, and 13 degrees; test outcomes are not stated",
+          "basis": "documented",
+          "source": "Final-year project CV"
+        },
+        {
+          "text": "Second place in the 2024 NSE Kenol Creativity Challenge; team led by John",
+          "basis": "documented",
+          "source": "Final-year project CV"
+        }
+      ],
+      "limits": [
+        "The project sources do not describe the sensors or control functions.",
+        "No real-user deployment is documented.",
+        "The GitHub URL currently returns 404 and is suppressed pending owner confirmation."
+      ],
+      "published": true,
+      "visibility": {
+        "portfolio": true,
+        "home": false
+      }
+    },
+    {
+      "id": "rfp-intelligence-bluesheet",
+      "rank": 1,
+      "isFeatured": true,
+      "title": "RFP Intelligence and BlueSheet Generation Platform",
+      "displayTitle": "RFP Intelligence",
+      "subtitle": "Document analysis and grounded product matching for water-sector tenders.",
+      "businessUseCase": "Helps a bid team turn long water-industry RFPs into page-referenced product matches and reviewable bid documents.",
+      "myRole": "Sole builder of the original prototype and the modernised platform.",
+      "category": "Agentic RAG",
+      "status": "Delivered",
+      "highlightMetric": "98.2% job completion in acceptance testing",
+      "highlightMetricEvidence": {
+        "text": "98.2% job completion in acceptance testing",
+        "basis": "documented",
+        "source": "Project README"
+      },
+      "githubUrl": "",
+      "techStack": [
+        "Python",
+        "FastAPI",
+        "Google Cloud Run",
+        "Pub/Sub",
+        "Cloud SQL",
+        "pgvector",
+        "Gemini 2.5 Flash"
+      ],
+      "challenge": "Bid teams needed product matches grounded in RFP pages, missing details flagged, and outputs they could review before preparing a bid.",
+      "solutionLabel": "HOW THIS WORKS",
+      "solution": "The platform stores an uploaded PDF and queues a durable processing job. A worker extracts and chunks text, retrieves catalogue candidates, asks Gemini for validated structured matches, and waits for human approval before generating an Excel BlueSheet and optional Word report.",
+      "beforeAfter": {
+        "before": "The first prototype used process-local queues, which could lose job state across Cloud Run instances and time out on long tenders.",
+        "after": "The modernised system uses durable asynchronous jobs, retry-safe stages, page evidence, and human review."
+      },
+      "resultsLabel": "DOCUMENTED EVALUATION",
+      "results": [
+        "98.2% job completion in acceptance testing",
+        "94.1% extraction field precision and 91.8% recall in README acceptance results",
+        "RAGAS faithfulness 0.94 and context recall 0.92 on an evaluation set of 120 cases from 18 RFPs; the README does not identify the scoring split",
+        "Typical processing times reported: 3.8 minutes for a 100-page RFP and 11.6 minutes for a 500-page RFP",
+        "In a 30-job load test, 29 jobs completed and one malformed PDF failed; no duplicate artefacts were recorded"
+      ],
+      "architectureDiagram": "[PDF Upload]\n       |\n       v\n[FastAPI on Cloud Run]\n       |\n       v\n[Pub/Sub Durable Job]\n       |\n       v\n[Text Extraction and Hybrid Retrieval]\n       |\n       v\n[Gemini Structured Match + Validation]\n       |\n       v\n[Human Review]\n       |\n       +--> [Excel BlueSheet]\n       +--> [Optional Word Report]",
+      "plainSummary": "The platform turns water-sector tender PDFs into cited product matches and reviewable bid documents. A human approves matches before the final BlueSheet is generated.",
+      "origin": "client",
+      "clientLabel": "a US-based water-sector construction and infrastructure contractor",
+      "period": "Nov 2024 to Mar 2025",
+      "myScope": "Built the prototype and modernised platform, including document processing, retrieval, validation, and handover documentation.",
+      "resultsDetailed": [
+        {
+          "text": "98.2% job completion in acceptance testing",
+          "basis": "documented",
+          "source": "Project README"
+        },
+        {
+          "text": "94.1% extraction field precision and 91.8% recall in README acceptance results",
+          "basis": "documented",
+          "source": "Project README; test-set details not recalled"
+        },
+        {
+          "text": "RAGAS faithfulness 0.94 and context recall 0.92 on an evaluation set of 120 cases from 18 RFPs; the README does not identify the scoring split",
+          "basis": "documented",
+          "source": "Project README"
+        },
+        {
+          "text": "Typical processing times reported: 3.8 minutes for a 100-page RFP and 11.6 minutes for a 500-page RFP",
+          "basis": "documented",
+          "source": "Project README"
+        },
+        {
+          "text": "In a 30-job load test, 29 jobs completed and one malformed PDF failed; no duplicate artefacts were recorded",
+          "basis": "documented",
+          "source": "Project README"
+        }
+      ],
+      "limits": [
+        "The platform supports bid preparation; it does not decide compliance, set prices, or submit bids.",
+        "Results depend on catalogue quality and document readability.",
+        "The sources do not state how many people used the platform."
+      ],
+      "published": true,
+      "visibility": {
+        "portfolio": true,
+        "home": true
+      }
+    },
+    {
+      "id": "zibeh-website-assistant",
+      "rank": 4,
+      "isFeatured": true,
+      "title": "Zibeh Institute Website AI Assistant",
+      "displayTitle": "Zibeh Website Assistant",
+      "subtitle": "A website chat assistant with hybrid retrieval, reranking, and streamed responses.",
+      "businessUseCase": "Helps website visitors find answers grounded in institutional content.",
+      "myRole": "Led AI/ML and data work at Zibeh; the assistant's project-level task split is not documented.",
+      "category": "Agentic RAG",
+      "status": "Active Releases",
+      "highlightMetric": "92% held-out intent accuracy",
+      "highlightMetricEvidence": {
+        "text": "92% held-out intent accuracy",
+        "basis": "documented",
+        "source": "Software/AI/Data Generalist CV; held-out set size not stated"
+      },
+      "githubUrl": "",
+      "techStack": [
+        "Python 3.12",
+        "FastAPI",
+        "Supabase PostgreSQL",
+        "pgvector",
+        "BM25",
+        "React",
+        "TypeScript",
+        "Cohere Reranking",
+        "SSE"
+      ],
+      "challenge": "Website visitors need a way to ask questions about institutional information without relying on broad, ungrounded answers.",
+      "solutionLabel": "HOW THIS WORKS",
+      "solution": "The assistant combines BM25 and dense-vector retrieval with Reciprocal Rank Fusion, reranks the results with Cohere, and streams responses through a React and TypeScript widget backed by FastAPI.",
+      "beforeAfter": {
+        "before": "Visitors had to find relevant institutional information by navigating website pages.",
+        "after": "A chat widget retrieves relevant content and streams a response; held-out intent results are documented separately from system test counts."
+      },
+      "resultsLabel": "DOCUMENTED IMPLEMENTATION AND TESTING",
+      "results": [
+        "274 chunks in active releases",
+        "263 backend tests and 69 widget tests",
+        "215 retrieval cases and 130 FAQ-tuner cases",
+        "92% held-out intent accuracy; the held-out set size is not stated"
+      ],
+      "architectureDiagram": "[Institutional Website Content]\n       |\n       v\n[Chunking and PostgreSQL / pgvector]\n       |\n       +--> [BM25 Retrieval]\n       +--> [Dense BGE Retrieval]\n                 |\n                 v\n       [Reciprocal Rank Fusion]\n                 |\n                 v\n       [Cohere Reranking]\n                 |\n                 v\n       [FastAPI SSE -> React / TypeScript Widget]",
+      "plainSummary": "The Zibeh website assistant answers visitor questions using hybrid retrieval and a React chat widget. The available CV records implementation and test figures but does not state the assistant's user count.",
+      "origin": "employer",
+      "clientLabel": "Zibeh Institute of Technology",
+      "period": "Within the Zibeh role; software, AI/ML and data track from Jul 2024",
+      "myScope": "Lead for AI/ML and data engineering at Zibeh. The sources do not split assistant tasks between team members.",
+      "resultsDetailed": [
+        {
+          "text": "274 chunks in active releases",
+          "basis": "documented",
+          "source": "Software/AI/Data Generalist CV"
+        },
+        {
+          "text": "263 backend tests and 69 widget tests",
+          "basis": "documented",
+          "source": "Software/AI/Data Generalist CV"
+        },
+        {
+          "text": "215 retrieval cases and 130 FAQ-tuner cases",
+          "basis": "documented",
+          "source": "Software/AI/Data Generalist CV"
+        },
+        {
+          "text": "92% held-out intent accuracy; the held-out set size is not stated",
+          "basis": "documented",
+          "source": "Software/AI/Data Generalist CV"
+        }
+      ],
+      "limits": [
+        "The held-out intent set size is not stated.",
+        "The sources do not state where the assistant is deployed, how many visitors use it, or the project-level split of work."
+      ],
+      "published": true,
+      "visibility": {
+        "portfolio": true,
+        "home": true
+      }
+    },
+    {
+      "id": "azure-iot-soil-monitoring",
+      "rank": 13,
+      "title": "Azure IoT Soil Monitoring and Telemetry Backend",
+      "displayTitle": "Azure IoT Soil Monitoring",
+      "subtitle": "Cloud and backend services for greenhouse telemetry, APIs, and Excel reporting.",
+      "businessUseCase": "Connects field sensor nodes to a validated telemetry store and reporting workflow for an agricultural technology company.",
+      "myRole": "Cloud and backend engineer; the client hardware team built the nodes and a separate developer built the dashboard.",
+      "category": "Data & Web Intelligence",
+      "status": "Delivered",
+      "highlightMetric": "Telemetry backend for 40 nodes across 5 greenhouse farms",
+      "highlightMetricEvidence": {
+        "text": "Telemetry backend for 40 nodes across 5 greenhouse farms",
+        "basis": "documented",
+        "source": "Project file"
+      },
+      "githubUrl": "",
+      "techStack": [
+        "Azure IoT Hub",
+        "Azure Functions",
+        "Event Hubs",
+        "PostgreSQL",
+        "FastAPI",
+        "Pydantic",
+        "OpenPyXL",
+        "Azure Monitor"
+      ],
+      "challenge": "The client needed a reliable cloud path from greenhouse sensor nodes to an existing dashboard, with secure ingestion, data validation, device monitoring, and standard reports.",
+      "solutionLabel": "HOW THIS WORKS",
+      "solution": "Nodes send telemetry over MQTT to Azure IoT Hub. Azure Functions validate, deduplicate, and store readings in PostgreSQL while archiving raw payloads. FastAPI serves the dashboard, and a timer-triggered function prepares Excel reports from an approved template.",
+      "beforeAfter": {
+        "before": "Telemetry needed secure ingestion, duplicate handling, and reporting while devices operated over intermittent mobile connections.",
+        "after": "The delivered backend used per-device identities, sequence-based deduplication, separate measurement and processing timestamps, and coverage information in reports."
+      },
+      "resultsLabel": "DOCUMENTED SCOPE AND SIMULATED ACCEPTANCE",
+      "results": [
+        "40 field nodes across 5 greenhouse farms; 8 nodes per farm",
+        "The project file documents 10 architecture decision records and a seven-worksheet Excel template",
+        "Simulated acceptance results: 142 ms average API response, 318 ms API p95, 2.1 s telemetry-processing p95, 99.7% successful processing, and no duplicate records",
+        "The 3,840-message daily capacity at a 15-minute interval is an illustrative design scenario, not a measured frequency"
+      ],
+      "architectureDiagram": "[ESP32 Sensor Nodes]\n       |\n       v\n[Azure IoT Hub / MQTT]\n       |\n       v\n[Event Hubs-Compatible Stream]\n       |\n       v\n[Azure Functions: Validate and Deduplicate]\n       |\n       +--> [PostgreSQL]\n       +--> [Blob Storage]\n                 |\n                 +--> [FastAPI Dashboard API]\n                 +--> [Scheduled Excel Reports]",
+      "plainSummary": "The project delivered cloud and backend services for greenhouse soil telemetry. John worked on ingestion, processing, storage, the API, monitoring, reporting, and handover documentation, not the hardware or dashboard frontend.",
+      "origin": "client",
+      "clientLabel": "an agricultural technology company in Jos",
+      "period": "Jul 2024 to Oct 2024",
+      "myScope": "Cloud and backend only; the client owns the project and its hardware team and a separate developer handled the other components.",
+      "resultsDetailed": [
+        {
+          "text": "40 field nodes across 5 greenhouse farms; 8 nodes per farm",
+          "basis": "documented",
+          "source": "Project file"
+        },
+        {
+          "text": "The project file documents 10 architecture decision records and a seven-worksheet Excel template",
+          "basis": "documented",
+          "source": "Project file"
+        },
+        {
+          "text": "Simulated acceptance results: 142 ms average API response, 318 ms API p95, 2.1 s telemetry-processing p95, 99.7% successful processing, and no duplicate records",
+          "basis": "simulated",
+          "source": "Project file; simulated acceptance results"
+        },
+        {
+          "text": "The 3,840-message daily capacity at a 15-minute interval is an illustrative design scenario, not a measured frequency",
+          "basis": "design",
+          "source": "Project file; illustrative scenario"
+        }
+      ],
+      "limits": [
+        "Acceptance performance figures are simulated, not field measurements.",
+        "The actual telemetry interval and report cadence are not stated.",
+        "John did not work on device firmware, hardware, or the dashboard frontend."
+      ],
+      "published": true,
+      "visibility": {
+        "portfolio": true,
+        "home": true
+      }
+    },
+    {
+      "id": "freelance-data-pipelines",
+      "rank": 14,
+      "title": "Freelance Data-Extraction and ETL Pipelines",
+      "displayTitle": "Freelance Data Pipelines",
+      "subtitle": "Custom data extraction and scheduled exports for real-estate and transportation workflows.",
+      "businessUseCase": "Automates data collection and produces CSV or Excel outputs for distinct Fiverr buyers.",
+      "myRole": "Built the pipelines and delivered client-specific exports.",
+      "category": "Data & Web Intelligence",
+      "status": "Client Work",
+      "highlightMetric": "20+ distinct Fiverr buyers",
+      "highlightMetricEvidence": {
+        "text": "20+ distinct Fiverr buyers",
+        "basis": "documented",
+        "source": "Software CV; buyers, not orders"
+      },
+      "githubUrl": "",
+      "techStack": [
+        "Python",
+        "Flask",
+        "Playwright",
+        "API Integration",
+        "Google Maps",
+        "Azure Maps",
+        "CSV",
+        "Excel"
+      ],
+      "challenge": "Some teams needed information collected from real-estate and transportation platforms and prepared in a format they could use.",
+      "solutionLabel": "HOW THIS WORKS",
+      "solution": "Built custom Python data-extraction and ETL pipelines using browser automation and API integrations, with reverse geocoding where required. Deliveries included CSV and Excel exports, including recurring daily files.",
+      "beforeAfter": {
+        "before": "Buyers needed platform information assembled for their own workflows.",
+        "after": "Client-specific extraction pipelines delivered structured CSV and Excel outputs."
+      },
+      "resultsLabel": "DOCUMENTED FREELANCE SCOPE",
+      "results": [
+        "Worked with 20+ distinct Fiverr buyers; a buyer may have placed multiple orders",
+        "Delivered CSV and Excel exports, including recurring daily deliveries"
+      ],
+      "architectureDiagram": "[Real-Estate or Transportation Platform]\n       |\n       v\n[Python Extraction Pipeline]\n       |\n       +--> [Playwright Browser Automation]\n       +--> [API Integration]\n       +--> [Google / Azure Maps Reverse Geocoding]\n                 |\n                 v\n       [CSV / Excel Delivery]",
+      "plainSummary": "From 2022 to 2025, John built custom data-extraction and ETL pipelines for Fiverr buyers across real-estate and transportation workflows. Client identities and individual project volumes are not recorded.",
+      "origin": "client",
+      "clientLabel": "20+ distinct Fiverr buyers",
+      "period": "2022 to 2025",
+      "myScope": "Built client-specific pipelines in Python and delivered structured exports; client names and individual scopes remain private.",
+      "resultsDetailed": [
+        {
+          "text": "Worked with 20+ distinct Fiverr buyers; a buyer may have placed multiple orders",
+          "basis": "documented",
+          "source": "Software CV; buyer count confirmed by owner"
+        },
+        {
+          "text": "Delivered CSV and Excel exports, including recurring daily deliveries",
+          "basis": "documented",
+          "source": "Software CV"
+        }
+      ],
+      "limits": [
+        "Per-client volumes, scope, and outcomes are not recorded.",
+        "Informal NDA engagements are excluded."
+      ],
+      "published": true,
+      "visibility": {
+        "portfolio": true,
+        "home": true
+      }
     }
-  ]
+  ],
+  "awards": [
+    {
+      "id": "adtc-semifinalist",
+      "title": "Africa Deep Tech Challenge",
+      "placement": "Top 20 semifinalist",
+      "year": "2026",
+      "context": "Homa team project. About 200 teams submitted; semifinalists were announced without a rank.",
+      "metrics": [
+        {
+          "text": "About 200 teams submitted",
+          "basis": "documented",
+          "source": "Organisers' announcement"
+        }
+      ]
+    },
+    {
+      "id": "nse-kenol-creativity",
+      "title": "NSE Kenol Creativity Challenge",
+      "placement": "2nd place",
+      "year": "2024",
+      "context": "Semi-Autonomous Wheelchair; team led by John."
+    },
+    {
+      "id": "nigeria-energy-forum",
+      "title": "Nigeria Energy Forum, Lagos",
+      "placement": "Finalist",
+      "year": "2023",
+      "context": "Automated Biogas and CHP System; team leader of six and one of two presenters.",
+      "metrics": [
+        {
+          "text": "3.4 benefit-cost ratio in a five-year analysis",
+          "basis": "documented",
+          "source": "CV"
+        }
+      ]
+    },
+    {
+      "id": "departmental-best-graduate",
+      "title": "Departmental Best Graduating Student",
+      "year": "2024"
+    }
+  ],
+  "community": [],
+  "languages": [
+    {
+      "name": "English",
+      "level": "Fluent"
+    },
+    {
+      "name": "Nigerian Pidgin",
+      "level": "Fluent"
+    },
+    {
+      "name": "Yoruba",
+      "level": "Conversational"
+    },
+    {
+      "name": "Hausa",
+      "level": "Beginner"
+    }
+  ],
+  "memberships": [
+    {
+      "id": "nimech-e",
+      "organization": "Nigerian Institution of Mechanical Engineers (NiMechE)",
+      "grade": "Graduate Member",
+      "since": "2026-02"
+    }
+  ],
+  "experienceGroups": [
+    {
+      "id": "current",
+      "label": "Current",
+      "order": 1,
+      "collapsedByDefault": false
+    },
+    {
+      "id": "client",
+      "label": "Client and freelance work",
+      "order": 2,
+      "collapsedByDefault": false
+    },
+    {
+      "id": "training",
+      "label": "Training and teaching",
+      "order": 3,
+      "collapsedByDefault": false
+    },
+    {
+      "id": "community",
+      "label": "Community",
+      "order": 4,
+      "collapsedByDefault": false
+    },
+    {
+      "id": "early",
+      "label": "Early engineering background",
+      "order": 5,
+      "collapsedByDefault": true
+    }
+  ],
+  "portfolioNav": [
+    {
+      "id": "projects",
+      "label": "Projects",
+      "target": "#projects",
+      "order": 1
+    },
+    {
+      "id": "experience",
+      "label": "Experience",
+      "target": "#experience",
+      "order": 2
+    },
+    {
+      "id": "skills",
+      "label": "Skills",
+      "target": "#skills",
+      "order": 3
+    },
+    {
+      "id": "education",
+      "label": "Education",
+      "target": "#education",
+      "order": 4
+    },
+    {
+      "id": "contact",
+      "label": "Contact",
+      "target": "#contact",
+      "order": 5
+    }
+  ],
+  "skillsEvidence": [
+    {
+      "id": "skill-python",
+      "skill": "Python (AsyncIO)",
+      "since": "2022",
+      "usedIn": [
+        "rfp-platform",
+        "azure-iot-contract",
+        "nexus-audit-crawler"
+      ],
+      "proof": "Built Python APIs, asynchronous workers, and cloud functions for the RFP, telemetry, and crawler projects."
+    },
+    {
+      "id": "skill-fastapi",
+      "skill": "FastAPI",
+      "usedIn": [
+        "rfp-platform",
+        "azure-iot-contract",
+        "zibeh-website-assistant"
+      ],
+      "proof": "Used FastAPI for the RFP platform, IoT backend, and Zibeh website assistant."
+    },
+    {
+      "id": "skill-postgres",
+      "skill": "PostgreSQL",
+      "usedIn": [
+        "rfp-platform",
+        "azure-iot-contract",
+        "joule-dynamics"
+      ],
+      "proof": "Designed PostgreSQL-backed retrieval and analytics for the RFP, IoT, and Joule Dynamics systems."
+    },
+    {
+      "id": "skill-pgvector",
+      "skill": "pgvector",
+      "usedIn": [
+        "rfp-platform",
+        "zibeh-website-assistant",
+        "joule-dynamics"
+      ],
+      "proof": "Used pgvector with PostgreSQL for retrieval in the RFP, Zibeh, and Joule Dynamics systems."
+    },
+    {
+      "id": "skill-chromadb",
+      "skill": "ChromaDB",
+      "usedIn": [
+        "sentimentscope",
+        "homa-afrique-gemma"
+      ],
+      "proof": "Used ChromaDB for retrieval in SentimentScope and the optional Homa RAG path."
+    },
+    {
+      "id": "skill-pytorch",
+      "skill": "PyTorch",
+      "usedIn": [
+        "homa-afrique-gemma",
+        "afroxlmr-mini"
+      ],
+      "proof": "Used PyTorch for Homa fine-tuning and the AfroXLMR model workflow."
+    },
+    {
+      "id": "skill-transformers",
+      "skill": "Hugging Face Transformers",
+      "usedIn": [
+        "homa-afrique-gemma",
+        "afroxlmr-mini"
+      ],
+      "proof": "Used Transformers in the Homa fine-tuning and AfroXLMR workflows."
+    },
+    {
+      "id": "skill-onnx",
+      "skill": "ONNX Runtime",
+      "usedIn": [
+        "afroxlmr-mini",
+        "sentimentscope"
+      ],
+      "proof": "Exported AfroXLMR to ONNX INT8 for CPU inference and used the model in SentimentScope."
+    },
+    {
+      "id": "skill-playwright",
+      "skill": "Playwright",
+      "usedIn": [
+        "nexus-audit-crawler",
+        "freelance-data-pipelines"
+      ],
+      "proof": "Used Playwright for JavaScript-heavy crawling and client data-extraction pipelines."
+    }
+  ],
+  "site": {
+    "brand": "Joule Dynamics",
+    "email": "john@jouledynamics.me",
+    "whatsapp": "https://wa.me/2348101344101",
+    "linkedin": "https://www.linkedin.com/in/john-albarka-ibrahim/",
+    "github": "https://github.com/JohnJodinho",
+    "cvPdf": "/cv/John_Albarka_Ibrahim_CV.pdf",
+    "cvDocx": "/cv/John_Albarka_Ibrahim_CV.docx"
+  },
+  "_meta": {
+    "schemaVersion": 3,
+    "updated": "2026-12-15"
+  },
+  "_deprecated": {
+    "note": "Legacy keys still read by older pages. Do not delete until grep proves no consumer.",
+    "keys": []
+  },
+  "home": {
+    "version": 1,
+    "ui": {
+      "menu": "Menu",
+      "close": "Close",
+      "showMore": "Show more",
+      "showLess": "Show less",
+      "closeMenu": "Close menu",
+      "filterAll": "All",
+      "filterBySolution": "Filter by work",
+      "filterByStatus": "Filter by status",
+      "statusLabels": {
+        "built": "Delivered",
+        "pilot": "Live pilot",
+        "on-request": "On request"
+      },
+      "basisLabels": {
+        "measured": "Measured in testing",
+        "documented": "From project docs",
+        "design": "Design value",
+        "simulated": "Simulated"
+      },
+      "evidenceItems": "source notes",
+      "statusHeading": "Status",
+      "builtForHeading": "Built for",
+      "evidenceHeading": "Evidence",
+      "yearHeading": "Year",
+      "challengeHeading": "The challenge",
+      "howHeading": "How this works",
+      "beforeHeading": "Before",
+      "afterHeading": "After",
+      "youGetHeading": "What you get",
+      "evidenceDetailsHeading": "Evidence",
+      "techDisclosure": "For your tech team",
+      "sourceLabel": "Source",
+      "discussCase": "Discuss this for my business",
+      "caseStudiesLabel": "Case studies",
+      "faqExpand": "Open answer",
+      "faqCollapse": "Close answer",
+      "contactName": "Your name",
+      "contactEmail": "Email",
+      "contactWhatsApp": "WhatsApp number",
+      "mobileWhatsAppLabel": "WhatsApp me",
+      "contactPreference": "Best way to reach you",
+      "contactProblem": "What do you want to fix?",
+      "contactMessage": "Message (optional)",
+      "contactSubmit": "Send request",
+      "contactSending": "Sending...",
+      "contactEmailChoice": "Email",
+      "contactWhatsAppChoice": "WhatsApp",
+      "contactSomethingElse": "Something else",
+      "contactHoneypot": "Company website",
+      "contactValidation": "Add a valid email address or WhatsApp number, then choose the same contact preference.",
+      "whatsAppDraft": "Your message is ready in WhatsApp. Send it there to reach me.",
+      "contactError": "I could not send that request. Try again or contact me directly.",
+      "contactSuccess": "Your request was sent. I will reply directly within 24 hours.",
+      "contactAuditFallback": "If the form does not work, email me or send a WhatsApp message.",
+      "contactDetailsPlaceholder": "you@example.com or +234 800 000 0000",
+      "contactMessagePlaceholder": "A sentence about the process or document you want to improve.",
+      "contactProblemPlaceholder": "Choose a problem",
+      "whatsAppOpen": "Open WhatsApp to send the message",
+      "evidenceUnavailable": "No project evidence is listed for this capability.",
+      "emptyCases": "No case studies match these filters.",
+      "caseFiltersLabel": "Narrow the case studies",
+      "testimonialMaxLabel": "testimonials",
+      "testimonialPrevious": "Previous recommendation",
+      "testimonialNext": "Next recommendation",
+      "testimonialPosition": "Recommendation",
+      "youProvideHeading": "You provide",
+      "youGetProcessHeading": "You get",
+      "engagementHeading": "Ways to work together",
+      "languagesHeading": "Languages",
+      "credentialHeading": "Selected credentials",
+      "profileImageFallback": "JI",
+      "profileImageLabel": "Portrait",
+      "noTestimonialLabel": "No recommendations are published yet.",
+      "sourceNotesLabel": "source notes"
+    },
+    "sections": {
+      "solutions": {
+        "id": "solutions",
+        "label": "Problems",
+        "heading": "Start with the work slowing your team down.",
+        "intro": "Choose a problem. I will show the kind of software I build for it and the work behind it."
+      },
+      "caseStudies": {
+        "id": "case-studies",
+        "label": "Work orders",
+        "heading": "Work with a clear record.",
+        "intro": "Each card names who the work served, what was delivered, and where the evidence comes from."
+      },
+      "testimonials": {
+        "id": "testimonials",
+        "label": "Recommendations",
+        "heading": "What collaborators say",
+        "intro": "Recommendations appear here only with the writer's permission."
+      },
+      "howItWorks": {
+        "id": "how-it-works",
+        "label": "Working together",
+        "heading": "A small first step, with a clear scope.",
+        "intro": "Start with the workflow. Decide what to build after we understand it."
+      },
+      "about": {
+        "id": "about",
+        "label": "Engineer",
+        "heading": "Mechanical engineering discipline, applied to software.",
+        "intro": "I am John Albarka Ibrahim, an AI engineer based in Nigeria. I build software systems that make information easier to collect, find and use."
+      },
+      "faq": {
+        "id": "faq",
+        "label": "Questions",
+        "heading": "Questions before we start",
+        "intro": "Straight answers about the first conversation, project scope and the systems shown here."
+      },
+      "contact": {
+        "id": "contact",
+        "label": "Contact",
+        "heading": "Tell me where the work gets stuck.",
+        "intro": "Share a little context. We can use a short call to decide whether a software project is a good fit."
+      }
+    },
+    "nav": {
+      "items": [
+        {
+          "label": "Problems",
+          "target": "#solutions"
+        },
+        {
+          "label": "Work orders",
+          "target": "#case-studies"
+        },
+        {
+          "label": "How it works",
+          "target": "#how-it-works"
+        },
+        {
+          "label": "About",
+          "target": "#about"
+        },
+        {
+          "label": "Questions",
+          "target": "#faq"
+        },
+        {
+          "label": "Contact",
+          "target": "#contact"
+        }
+      ],
+      "portfolioLink": {
+        "label": "Engineering portfolio",
+        "href": "/portfolio"
+      },
+      "cta": {
+        "label": "Free audit",
+        "target": "#contact"
+      }
+    },
+    "hero": {
+      "eyebrow": "// Applied AI Engineer · Nigeria",
+      "headline": "Software that does the repetitive work in your business.",
+      "plainGloss": "I build working AI and automation systems for real business processes, not demos.",
+      "subheadline": "I am John Albarka Ibrahim. I build systems that monitor competitor prices, answer questions from company documents, read tenders and collect data your team currently copies by hand.",
+      "primaryCta": {
+        "label": "Get a free 10-minute audit",
+        "target": "#contact"
+      },
+      "secondaryCta": {
+        "label": "See case studies",
+        "target": "#case-studies"
+      },
+      "trustItems": [
+        {
+          "label": "First Class mechanical engineering degree"
+        },
+        {
+          "label": "Azure AI Engineer Associate",
+          "expires": "2026-12-28"
+        },
+        {
+          "label": "Freelance software and data work since 2022"
+        }
+      ],
+      "problemChipLabel": "Find your problem"
+    },
+    "solutions": [
+      {
+        "id": "price-tracking",
+        "order": 1,
+        "published": true,
+        "visitorSays": "Competitors change prices before I notice.",
+        "title": "Price and rate tracking",
+        "plainSummary": "Collect public prices on a schedule, keep their history, and flag changes against a baseline you choose.",
+        "examples": [
+          "See price and availability changes in one place.",
+          "Review a listing against its own recent history.",
+          "Start with a small set of competitors."
+        ],
+        "cta": {
+          "label": "See related work"
+        }
+      },
+      {
+        "id": "answers-from-docs",
+        "order": 2,
+        "published": true,
+        "visitorSays": "My team answers the same questions all day.",
+        "title": "Answers from your documents",
+        "plainSummary": "Help staff or customers find answers in your approved documents, with links back to the source material.",
+        "examples": [
+          "Find an answer without searching a folder of files.",
+          "Show which source supports the response.",
+          "Keep a person in control when an answer needs review."
+        ],
+        "cta": {
+          "label": "See related work"
+        }
+      },
+      {
+        "id": "document-intelligence",
+        "order": 3,
+        "published": true,
+        "visitorSays": "We lose days reading long documents and tenders.",
+        "title": "Document reading and extraction",
+        "plainSummary": "Turn long PDFs into structured findings your team can review, with the original page kept beside each match.",
+        "examples": [
+          "Find product matches and missing information.",
+          "Prepare a spreadsheet for human review.",
+          "Generate an optional report from approved results."
+        ],
+        "cta": {
+          "label": "See the tender case study"
+        }
+      },
+      {
+        "id": "data-collection",
+        "order": 4,
+        "published": true,
+        "visitorSays": "My data is scattered across sites, sensors and spreadsheets.",
+        "title": "Data collection and reporting",
+        "plainSummary": "Bring recurring information into a consistent dataset, so people can check it and act on it.",
+        "examples": [
+          "Collect readings from connected devices.",
+          "Combine structured public data from multiple sources.",
+          "Prepare repeatable reports for an existing workflow."
+        ],
+        "cta": {
+          "label": "See related work"
+        }
+      },
+      {
+        "id": "lead-generation",
+        "order": 5,
+        "published": true,
+        "visitorSays": "My sales team spends hours finding contacts.",
+        "title": "Research for lead lists",
+        "plainSummary": "Set up a focused process for finding, checking and exporting business contacts for a defined market.",
+        "examples": [
+          "Agree the fields and sources before collecting.",
+          "Keep records traceable to their source.",
+          "Export a list for your team's review."
+        ],
+        "cta": {
+          "label": "See related work"
+        }
+      },
+      {
+        "id": "local-language-ai",
+        "order": 6,
+        "published": true,
+        "visitorSays": "I need AI that works in Nigerian languages, or offline.",
+        "title": "Local-language and offline AI",
+        "plainSummary": "Adapt language models for a specific task, including systems that can run without a network connection.",
+        "examples": [
+          "Evaluate on language samples that match the intended use.",
+          "Reduce a model for CPU or edge inference.",
+          "Make limitations visible before deployment."
+        ],
+        "cta": {
+          "label": "See related work"
+        }
+      }
+    ],
+    "useCases": [
+      {
+        "id": "rfp-bid-intelligence",
+        "published": true,
+        "order": 1,
+        "featured": true,
+        "year": "2024 to 2025",
+        "status": "built",
+        "origin": "client",
+        "niche": "Bid teams at water-sector construction and infrastructure contractors",
+        "industry": "Construction",
+        "solutionIds": [
+          "document-intelligence"
+        ],
+        "title": "Find product matches inside long tenders",
+        "plainSummary": "A document workflow that turns tender PDFs into page-referenced product matches and a reviewable BlueSheet.",
+        "challenge": "Bid teams needed to find relevant products in long water-sector tenders without losing the page evidence or silently filling gaps.",
+        "howThisWorks": "The service extracts text, finds catalogue candidates, checks structured model output, and keeps a person in the approval loop before generating files.",
+        "before": "Reviewers search PDFs and copy product details into separate spreadsheets.",
+        "after": "Reviewers get page-linked matches, missing details marked for review, and a generated spreadsheet.",
+        "youGet": [
+          "A PDF intake and processing service.",
+          "An Excel BlueSheet and optional Word report.",
+          "Handover and developer documentation."
+        ],
+        "evidence": [
+          {
+            "text": "Accepts PDFs up to 1,000 pages and 100 MB",
+            "basis": "documented",
+            "source": "Project README"
+          },
+          {
+            "text": "98.2% job completion in acceptance testing",
+            "basis": "documented",
+            "source": "Project README"
+          },
+          {
+            "text": "94.1% field precision and 91.8% recall",
+            "basis": "documented",
+            "source": "Project README"
+          },
+          {
+            "text": "Typical 100-page document processed in 3.8 minutes",
+            "basis": "documented",
+            "source": "Project README"
+          }
+        ],
+        "proofProjectIds": [
+          "rfp-intelligence-bluesheet"
+        ],
+        "testimonialIds": [],
+        "demo": {
+          "kind": "none",
+          "url": "",
+          "label": ""
+        },
+        "techForYourTeam": {
+          "stack": [
+            "Python",
+            "FastAPI",
+            "Cloud Run",
+            "Pub/Sub",
+            "Cloud SQL PostgreSQL with pgvector",
+            "Gemini 2.5 Flash"
+          ],
+          "note": "The model returns validated data; Python creates the files, and a person approves product matches."
+        },
+        "cta": {
+          "label": "Discuss this for my business"
+        }
+      },
+      {
+        "id": "rental-rate-monitoring",
+        "published": true,
+        "order": 2,
+        "featured": true,
+        "status": "pilot",
+        "origin": "own-product",
+        "niche": "Short-term rental managers tracking listings across several markets",
+        "industry": "Real estate",
+        "solutionIds": [
+          "price-tracking"
+        ],
+        "title": "See rental-rate changes against recent history",
+        "plainSummary": "A real-estate monitoring pilot collects listing prices and availability, then compares them with recent records.",
+        "challenge": "Managers need a repeatable view of changes across listings instead of checking each source by hand.",
+        "howThisWorks": "Collectors store listing observations. A dashboard compares rates with a seven-day baseline and flags configured divergences.",
+        "before": "Rates and availability are checked across separate listing pages.",
+        "after": "A dashboard brings the collected observations, history and alerts together for review.",
+        "youGet": [
+          "Scheduled listing collection.",
+          "Price and availability history.",
+          "A dashboard with market and property views."
+        ],
+        "evidence": [
+          {
+            "text": "65+ property listings across four markets in the documented snapshot",
+            "basis": "documented",
+            "source": "Project README; owner-confirmed pilot"
+          },
+          {
+            "text": "25% divergence alert against a seven-day trailing baseline",
+            "basis": "design",
+            "source": "Project README"
+          },
+          {
+            "text": "Real-estate collection scheduled every six hours",
+            "basis": "documented",
+            "source": "Project README"
+          }
+        ],
+        "proofProjectIds": [
+          "joule-dynamics"
+        ],
+        "testimonialIds": [],
+        "demo": {
+          "kind": "screenshot",
+          "url": "/images/case-studies/real-estate-dashboard.webp",
+          "label": "Real-estate dashboard capture",
+          "alt": "Joule Dynamics real-estate dashboard showing listing price history and market averages"
+        },
+        "techForYourTeam": {
+          "stack": [
+            "Python",
+            "FastAPI",
+            "PostgreSQL",
+            "React"
+          ],
+          "note": "The pilot uses separate collection, analytics and question-answering services."
+        },
+        "cta": {
+          "label": "Discuss this for my business"
+        }
+      },
+      {
+        "id": "website-answer-assistant",
+        "published": true,
+        "order": 3,
+        "year": "2024 to present",
+        "status": "built",
+        "origin": "employer",
+        "niche": "Schools and institutions answering questions from their own web content",
+        "industry": "Education",
+        "solutionIds": [
+          "answers-from-docs"
+        ],
+        "title": "Answer common questions from institutional content",
+        "plainSummary": "A website assistant retrieves from indexed institutional content and streams answers through a site widget.",
+        "challenge": "Visitors need to find current information without repeatedly asking staff the same questions.",
+        "howThisWorks": "The service combines keyword and vector search, reranks the results, and streams a response through a React widget.",
+        "before": "Visitors search pages or contact the institution for information already published.",
+        "after": "A chat interface can answer from retrieved institutional material and show the relevant sources.",
+        "youGet": [
+          "A FastAPI retrieval service.",
+          "A website chat widget.",
+          "Tested retrieval and intent evaluation."
+        ],
+        "evidence": [
+          {
+            "text": "92% held-out intent accuracy; test-set size not stated",
+            "basis": "documented",
+            "source": "Software/AI/Data Generalist CV"
+          },
+          {
+            "text": "215 retrieval cases and 130 FAQ-tuner cases",
+            "basis": "documented",
+            "source": "Software/AI/Data Generalist CV"
+          },
+          {
+            "text": "263 backend tests and 69 widget tests",
+            "basis": "documented",
+            "source": "Software/AI/Data Generalist CV"
+          }
+        ],
+        "proofProjectIds": [
+          "zibeh-website-assistant"
+        ],
+        "testimonialIds": [],
+        "demo": {
+          "kind": "none",
+          "url": "",
+          "label": ""
+        },
+        "techForYourTeam": {
+          "stack": [
+            "Python",
+            "FastAPI",
+            "Supabase PostgreSQL with pgvector",
+            "React",
+            "TypeScript"
+          ],
+          "note": "Retrieval combines BM25, vector search, reciprocal rank fusion and Cohere reranking."
+        },
+        "cta": {
+          "label": "Discuss this for my business"
+        }
+      },
+      {
+        "id": "chat-sentiment-analytics",
+        "published": true,
+        "order": 4,
+        "status": "built",
+        "origin": "own-product",
+        "niche": "Businesses that use WhatsApp conversations to serve customers",
+        "industry": "Customer communication",
+        "solutionIds": [
+          "answers-from-docs",
+          "local-language-ai"
+        ],
+        "title": "Review conversation themes and ask questions of chat exports",
+        "plainSummary": "A platform combines sentiment analysis with agentic RAG to answer questions using citations from exported WhatsApp chats.",
+        "challenge": "Teams need to review conversation patterns without losing the context behind a summary.",
+        "howThisWorks": "The app parses an exported chat, runs sentiment analysis, and routes questions through database analysis or document retrieval.",
+        "before": "Staff scan long chat exports manually and repeat the same counts or searches.",
+        "after": "A dashboard presents summaries, while answers link back to relevant messages.",
+        "youGet": [
+          "A chat-export analysis interface.",
+          "Sentiment summaries and search.",
+          "Citation-backed question answering."
+        ],
+        "evidence": [],
+        "proofProjectIds": [
+          "sentimentscope"
+        ],
+        "testimonialIds": [],
+        "demo": {
+          "kind": "none",
+          "url": "",
+          "label": ""
+        },
+        "techForYourTeam": {
+          "stack": [
+            "FastAPI",
+            "Celery",
+            "Redis",
+            "PostgreSQL",
+            "ChromaDB",
+            "ONNX Runtime"
+          ],
+          "note": "A regex and SQL fast path lets simple questions avoid model generation."
+        },
+        "cta": {
+          "label": "Discuss this for my business"
+        }
+      },
+      {
+        "id": "sensor-data-backend",
+        "published": true,
+        "order": 5,
+        "year": "2024",
+        "status": "built",
+        "origin": "client",
+        "niche": "Agricultural operators connecting greenhouse sensors to an existing dashboard",
+        "industry": "Agriculture",
+        "solutionIds": [
+          "data-collection"
+        ],
+        "title": "Collect greenhouse sensor readings reliably",
+        "plainSummary": "A cloud and backend service receives sensor readings, checks them, stores them and prepares standard reports.",
+        "challenge": "A greenhouse monitoring setup needed a dependable data path from field devices into a dashboard built by another team.",
+        "howThisWorks": "Device messages enter through IoT Hub, serverless functions validate and deduplicate them, and an API serves stored data.",
+        "before": "Intermittent connections can delay readings, and repeated delivery can duplicate records.",
+        "after": "The backend tracks device identity and message sequence, stores timestamps separately, and makes data coverage visible.",
+        "youGet": [
+          "Secure device ingestion and processing.",
+          "A PostgreSQL-backed API.",
+          "Scheduled Excel reports and operational documentation."
+        ],
+        "evidence": [
+          {
+            "text": "40 sensor nodes across five greenhouse farms",
+            "basis": "documented",
+            "source": "Project file"
+          },
+          {
+            "text": "Three crops covered: tomato, bell pepper and cucumber",
+            "basis": "documented",
+            "source": "Project file"
+          },
+          {
+            "text": "Acceptance figures are simulated, not field measurements",
+            "basis": "simulated",
+            "source": "Project file"
+          }
+        ],
+        "proofProjectIds": [
+          "azure-iot-soil-monitoring"
+        ],
+        "testimonialIds": [],
+        "demo": {
+          "kind": "none",
+          "url": "",
+          "label": ""
+        },
+        "techForYourTeam": {
+          "stack": [
+            "Azure IoT Hub",
+            "Azure Functions",
+            "PostgreSQL",
+            "FastAPI",
+            "Python"
+          ],
+          "note": "Hardware and the dashboard were built by separate teams; John's work covered cloud and backend."
+        },
+        "cta": {
+          "label": "Discuss this for my business"
+        }
+      },
+      {
+        "id": "recurring-data-extraction",
+        "published": true,
+        "order": 6,
+        "year": "2022 to 2025",
+        "status": "built",
+        "origin": "client",
+        "niche": "Real-estate and transport teams copying public platform data into spreadsheets",
+        "industry": "Data operations",
+        "solutionIds": [
+          "data-collection",
+          "price-tracking",
+          "lead-generation"
+        ],
+        "title": "Replace repeated copy-and-paste with data pipelines",
+        "plainSummary": "Custom Python jobs collected platform data and exported records to CSV or Excel for client workflows.",
+        "challenge": "Clients needed recurring information from real-estate and transportation platforms in a usable spreadsheet.",
+        "howThisWorks": "A project-specific pipeline gathers permitted public data, normalises fields and writes a CSV or Excel delivery.",
+        "before": "A person revisits pages and copies fields into a spreadsheet for each delivery.",
+        "after": "A repeatable job prepares a structured export that a person can check and use.",
+        "youGet": [
+          "A pipeline matched to agreed fields.",
+          "CSV or Excel exports.",
+          "A repeatable schedule when the workflow calls for it."
+        ],
+        "evidence": [
+          {
+            "text": "Work delivered for 20+ distinct Fiverr buyers",
+            "basis": "documented",
+            "source": "Owner-confirmed experience record"
+          },
+          {
+            "text": "Work period: 2022 to 2025",
+            "basis": "documented",
+            "source": "Experience record"
+          }
+        ],
+        "proofProjectIds": [
+          "freelance-data-pipelines"
+        ],
+        "testimonialIds": [],
+        "demo": {
+          "kind": "none",
+          "url": "",
+          "label": ""
+        },
+        "techForYourTeam": {
+          "stack": [
+            "Python",
+            "Flask",
+            "Playwright",
+            "Google Maps",
+            "Azure Maps"
+          ],
+          "note": "Client and platform names stay private where the work was covered by confidentiality terms."
+        },
+        "cta": {
+          "label": "Discuss this for my business"
+        }
+      },
+      {
+        "id": "offline-farming-assistant",
+        "published": true,
+        "order": 7,
+        "year": "2026",
+        "status": "built",
+        "origin": "team",
+        "niche": "Agricultural teams that need an assistant on a modest laptop without network access",
+        "industry": "Agriculture",
+        "solutionIds": [
+          "local-language-ai"
+        ],
+        "title": "Run a small language model offline",
+        "plainSummary": "A team fine-tuned and quantized an agricultural assistant for CPU inference on a low-memory laptop.",
+        "challenge": "The competition required an offline assistant that could run within a modest laptop's memory and processor limits.",
+        "howThisWorks": "The team evaluated model options, fine-tuned the final English model, converted it to GGUF, and tested local inference.",
+        "before": "A hosted model requires a network connection and sends prompts to a remote service.",
+        "after": "The final model can run locally; its final submission is English-only.",
+        "youGet": [
+          "A quantized local model artifact.",
+          "A reproducible fine-tuning and conversion workflow.",
+          "A prompt review with limitations recorded."
+        ],
+        "evidence": [
+          {
+            "text": "22.4 tokens per second and 1.42-second time to first token on the reported 8 GB, 4-vCPU setup",
+            "basis": "documented",
+            "source": "Team profiler report; run submitted by team lead"
+          },
+          {
+            "text": "The team was a top-20 semifinalist in the 2026 Africa Deep Tech Challenge",
+            "basis": "documented",
+            "source": "Organiser announcement; no rank within the group"
+          }
+        ],
+        "proofProjectIds": [
+          "homa-afrique-gemma"
+        ],
+        "testimonialIds": [],
+        "demo": {
+          "kind": "none",
+          "url": "",
+          "label": ""
+        },
+        "techForYourTeam": {
+          "stack": [
+            "PyTorch",
+            "PEFT",
+            "TRL",
+            "GGUF",
+            "llama.cpp",
+            "Ollama"
+          ],
+          "note": "John owned fine-tuning, quantization and his own 150-prompt review; the submitted profiler run was performed by the team lead."
+        },
+        "cta": {
+          "label": "Discuss this for my business"
+        }
+      },
+      {
+        "id": "nigerian-language-sentiment",
+        "published": true,
+        "order": 8,
+        "status": "built",
+        "origin": "own-product",
+        "niche": "Teams reviewing informal feedback in Nigerian English and Pidgin",
+        "industry": "Natural language processing",
+        "solutionIds": [
+          "local-language-ai"
+        ],
+        "title": "Classify sentiment in Nigerian language samples",
+        "plainSummary": "A multilingual ML model was adapted to Nigerian-language samples and exported for CPU inference.",
+        "challenge": "General sentiment models can miss local expressions, Pidgin and code-mixed messages.",
+        "howThisWorks": "The model was fine-tuned on public and private samples, then exported to ONNX with dynamic integer quantization.",
+        "before": "A general model can assign the wrong sentiment to local expressions and informal messages.",
+        "after": "A task-specific model can be evaluated on samples closer to the intended conversations.",
+        "youGet": [
+          "A published model and inference code.",
+          "An ONNX CPU artifact.",
+          "Documented evaluation limits and sample bases."
+        ],
+        "evidence": [
+          {
+            "text": "94.29% accuracy and 94.13% Macro F1 on 105 held-out WhatsApp samples",
+            "basis": "documented",
+            "source": "Project README; private test set"
+          },
+          {
+            "text": "About 8.2 ms CPU inference in the README benchmark; hardware not stated",
+            "basis": "documented",
+            "source": "Project README"
+          }
+        ],
+        "proofProjectIds": [
+          "afroxlmr-mini"
+        ],
+        "testimonialIds": [],
+        "demo": {
+          "kind": "none",
+          "url": "",
+          "label": ""
+        },
+        "techForYourTeam": {
+          "stack": [
+            "PyTorch",
+            "Hugging Face Transformers",
+            "ONNX Runtime"
+          ],
+          "note": "The 105-sample private test result is small and should not be read as a general guarantee."
+        },
+        "cta": {
+          "label": "Discuss this for my business"
+        }
+      },
+      {
+        "id": "humanitarian-data-pipeline",
+        "published": true,
+        "order": 9,
+        "status": "built",
+        "origin": "own-product",
+        "niche": "Humanitarian organisations comparing response information across Nigeria",
+        "industry": "Humanitarian data",
+        "solutionIds": [
+          "data-collection"
+        ],
+        "title": "Bring humanitarian datasets into a mapped report",
+        "plainSummary": "A data pipeline loads humanitarian indicators into spatial data tables and presents response gaps in a report.",
+        "challenge": "Public humanitarian information is spread across datasets and administrative areas.",
+        "howThisWorks": "The pipeline validates source records, loads them into PostGIS, and connects them to a Power BI report.",
+        "before": "Analysts inspect separate downloads and manually reconcile geography and indicators.",
+        "after": "A repeatable pipeline prepares a spatial dataset and a report for review.",
+        "youGet": [
+          "A documented data pipeline.",
+          "PostGIS tables for spatial analysis.",
+          "A Power BI report on response gaps."
+        ],
+        "evidence": [
+          {
+            "text": "Pipeline covers 37 states and 774 local government areas",
+            "basis": "documented",
+            "source": "Project repository and report"
+          }
+        ],
+        "proofProjectIds": [
+          "nigeria-humanitarian-platform"
+        ],
+        "testimonialIds": [],
+        "demo": {
+          "kind": "none",
+          "url": "",
+          "label": ""
+        },
+        "techForYourTeam": {
+          "stack": [
+            "Python",
+            "Pydantic",
+            "PostgreSQL",
+            "PostGIS",
+            "Power BI"
+          ],
+          "note": "The embedded Power BI report link is not published; the project repository is available."
+        },
+        "cta": {
+          "label": "Discuss this for my business"
+        }
+      },
+      {
+        "id": "site-audit-crawler",
+        "published": true,
+        "order": 10,
+        "status": "built",
+        "origin": "own-product",
+        "niche": "Web teams that need repeatable checks across a large set of pages",
+        "industry": "Web operations",
+        "solutionIds": [
+          "data-collection"
+        ],
+        "title": "Run repeatable website checks",
+        "plainSummary": "A distributed crawler checks pages with deterministic rules and saves findings for an operator console.",
+        "challenge": "Teams need consistent checks across pages without relying on a person to open each URL.",
+        "howThisWorks": "Workers share crawl jobs through a queue, recover abandoned work, apply domain limits and store structured findings.",
+        "before": "Page checks are manual, hard to repeat and difficult to compare over time.",
+        "after": "A queue-backed crawler applies the same checks and gives an operator a view of results.",
+        "youGet": [
+          "A crawler API and worker system.",
+          "A console for reviewing findings.",
+          "Deterministic rules with documented test coverage."
+        ],
+        "evidence": [
+          {
+            "text": "147 automated pytest tests in the crawler repository",
+            "basis": "documented",
+            "source": "Crawler repository documentation"
+          },
+          {
+            "text": "16 deterministic audit rules and six MCP tools",
+            "basis": "documented",
+            "source": "Project documentation"
+          }
+        ],
+        "proofProjectIds": [
+          "nexus-audit-crawler"
+        ],
+        "testimonialIds": [],
+        "demo": {
+          "kind": "none",
+          "url": "",
+          "label": ""
+        },
+        "techForYourTeam": {
+          "stack": [
+            "FastAPI",
+            "Redis Streams",
+            "PostgreSQL",
+            "React"
+          ],
+          "note": "The rules are deterministic; an LLM is not used to decide whether a testable property passed."
+        },
+        "cta": {
+          "label": "Discuss this for my business"
+        }
+      },
+      {
+        "id": "tender-alert-summary",
+        "published": true,
+        "order": 11,
+        "status": "on-request",
+        "origin": "none",
+        "niche": "Contractors who need to review relevant tender notices",
+        "industry": "Construction",
+        "solutionIds": [
+          "document-intelligence"
+        ],
+        "title": "Summarise tender notices for review",
+        "plainSummary": "I can build a workflow that collects agreed tender notices and prepares concise summaries for a person to review.",
+        "challenge": "Teams may need a clearer way to review tender notices from sources they already use.",
+        "howThisWorks": "I would agree the source list and selection rules first, then build a review queue with links to the original notice.",
+        "before": "Staff check sources separately and decide which notices deserve a closer read.",
+        "after": "A focused workflow can gather agreed notices and prepare them for human review.",
+        "youGet": [
+          "An agreed source list.",
+          "A reviewable summary workflow.",
+          "A handoff plan for changes and maintenance."
+        ],
+        "demo": {
+          "kind": "none",
+          "url": "",
+          "label": ""
+        },
+        "techForYourTeam": {
+          "stack": [],
+          "note": "The source list and output format would be agreed before implementation."
+        },
+        "cta": {
+          "label": "Discuss this for my business"
+        }
+      },
+      {
+        "id": "whatsapp-catalogue-assistant",
+        "published": true,
+        "order": 12,
+        "status": "on-request",
+        "origin": "none",
+        "niche": "Small retailers answering product and price questions on WhatsApp",
+        "industry": "Retail",
+        "solutionIds": [
+          "answers-from-docs"
+        ],
+        "title": "Answer product questions from a retailer's catalogue",
+        "plainSummary": "I can build an assistant that finds product details in a catalogue and helps staff answer customer questions.",
+        "challenge": "Retail staff may repeat the same product and availability answers across conversations.",
+        "howThisWorks": "I would connect an agreed catalogue, define which fields can be answered, and route uncertain cases to staff.",
+        "before": "Staff search catalogue files and type product details into individual chats.",
+        "after": "A catalogue assistant can find relevant details and keep a person involved when information is missing.",
+        "youGet": [
+          "A catalogue import process.",
+          "A question-and-answer interface.",
+          "A review path for missing information."
+        ],
+        "demo": {
+          "kind": "none",
+          "url": "",
+          "label": ""
+        },
+        "techForYourTeam": {
+          "stack": [],
+          "note": "Product, price and availability rules would be defined from the retailer's actual catalogue."
+        },
+        "cta": {
+          "label": "Discuss this for my business"
+        }
+      },
+      {
+        "id": "retail-price-watch",
+        "published": true,
+        "order": 13,
+        "status": "on-request",
+        "origin": "none",
+        "niche": "Online shops tracking a defined set of competing products",
+        "industry": "Retail",
+        "solutionIds": [
+          "price-tracking"
+        ],
+        "title": "Keep a record of competitor prices",
+        "plainSummary": "I can build a small price-monitoring workflow for a defined set of products and public sources.",
+        "challenge": "A shop needs to know when selected products or availability change on agreed public pages.",
+        "howThisWorks": "I would define the products, sources, schedule and review rules, then build a collection and reporting workflow.",
+        "before": "Staff revisit product pages and copy prices into a spreadsheet.",
+        "after": "A scheduled process can record observations and flag changes for review.",
+        "youGet": [
+          "A scoped product and source list.",
+          "A repeatable collection job.",
+          "A change report for staff review."
+        ],
+        "demo": {
+          "kind": "none",
+          "url": "",
+          "label": ""
+        },
+        "techForYourTeam": {
+          "stack": [],
+          "note": "The sources, access rules and expected data quality would be agreed before work starts."
+        },
+        "cta": {
+          "label": "Discuss this for my business"
+        }
+      },
+      {
+        "id": "invoice-receipt-extraction",
+        "published": true,
+        "order": 14,
+        "status": "on-request",
+        "origin": "none",
+        "niche": "Small accounting teams entering invoices into spreadsheets",
+        "industry": "Accounting",
+        "solutionIds": [
+          "document-intelligence"
+        ],
+        "title": "Prepare invoice fields for review",
+        "plainSummary": "I can build a document workflow that extracts agreed invoice fields into a reviewable table.",
+        "challenge": "Repeated typing from invoices into a spreadsheet takes attention away from checking the records.",
+        "howThisWorks": "I would define the fields and acceptance rules, then build extraction with an approval step for uncertain values.",
+        "before": "Staff read each document and enter each field by hand.",
+        "after": "The workflow can prepare candidate fields while keeping review and correction with the team.",
+        "youGet": [
+          "A field and template specification.",
+          "A document intake and extraction workflow.",
+          "A reviewable export."
+        ],
+        "demo": {
+          "kind": "none",
+          "url": "",
+          "label": ""
+        },
+        "techForYourTeam": {
+          "stack": [],
+          "note": "The design depends on the invoice formats and the team's accounting process."
+        },
+        "cta": {
+          "label": "Discuss this for my business"
+        }
+      },
+      {
+        "id": "b2b-lead-list",
+        "published": true,
+        "order": 15,
+        "status": "on-request",
+        "origin": "none",
+        "niche": "Sales teams researching business contacts in one defined industry",
+        "industry": "Business research",
+        "solutionIds": [
+          "lead-generation"
+        ],
+        "title": "Prepare a traceable business contact list",
+        "plainSummary": "I can build a research process that gathers agreed public business details into a list your team can check.",
+        "challenge": "Sales teams need a consistent way to identify relevant organisations and organise their public contact details.",
+        "howThisWorks": "I would agree the industry, fields and allowed sources, then prepare records with source references for review.",
+        "before": "Researchers move between pages and keep notes in separate files.",
+        "after": "A structured process can prepare a traceable list for the sales team to review.",
+        "youGet": [
+          "A clear research scope.",
+          "A structured export with source references.",
+          "A handover for updates and corrections."
+        ],
+        "demo": {
+          "kind": "none",
+          "url": "",
+          "label": ""
+        },
+        "techForYourTeam": {
+          "stack": [],
+          "note": "The source and contact fields would be reviewed before any collection begins."
+        },
+        "cta": {
+          "label": "Discuss this for my business"
+        }
+      },
+      {
+        "id": "admissions-assistant",
+        "published": true,
+        "order": 16,
+        "status": "on-request",
+        "origin": "none",
+        "niche": "Schools answering admissions and fee questions from their published materials",
+        "industry": "Education",
+        "solutionIds": [
+          "answers-from-docs"
+        ],
+        "title": "Help applicants find admissions information",
+        "plainSummary": "I can build a question-and-answer workflow over approved admissions, programme and fee documents.",
+        "challenge": "Applicants may ask staff questions already answered in admissions documents and school pages.",
+        "howThisWorks": "I would agree the approved sources, define how the assistant handles missing or outdated information, and connect it to a review path.",
+        "before": "Applicants search pages or contact staff to find the right document.",
+        "after": "An assistant can point to relevant approved material and route unresolved questions to staff.",
+        "youGet": [
+          "An approved source set.",
+          "A retrieval and answer interface.",
+          "A handoff path for questions the documents do not answer."
+        ],
+        "demo": {
+          "kind": "none",
+          "url": "",
+          "label": ""
+        },
+        "techForYourTeam": {
+          "stack": [],
+          "note": "Content ownership and update frequency would be part of the scope."
+        },
+        "cta": {
+          "label": "Discuss this for my business"
+        }
+      }
+    ],
+    "testimonials": [],
+    "testimonialsMaxToShow": 6,
+    "howItWorks": {
+      "steps": [
+        {
+          "n": "01",
+          "title": "Free 10-minute audit",
+          "body": "We look at one workflow, the information it uses and where time is being spent.",
+          "youProvide": "A short description and one example, if available.",
+          "youGet": "A clear view of whether software could help and what needs checking."
+        },
+        {
+          "n": "02",
+          "title": "Fixed-scope pilot",
+          "body": "If there is a fit, I write down the smallest useful first version and its boundaries.",
+          "youProvide": "An agreed scope, sample data and a person who can review the output.",
+          "youGet": "A working pilot, documented assumptions and a handover."
+        },
+        {
+          "n": "03",
+          "title": "Scale and support",
+          "body": "After the pilot is reviewed, decide whether to extend it or keep it small.",
+          "youProvide": "Feedback on the pilot and a decision about the next step.",
+          "youGet": "An agreed change plan and support arrangement if needed."
+        }
+      ],
+      "engagement": [
+        {
+          "id": "audit",
+          "title": "Audit",
+          "body": "A short conversation about one workflow and its constraints."
+        },
+        {
+          "id": "pilot",
+          "title": "Pilot",
+          "body": "A fixed scope and deliverable, agreed before implementation."
+        },
+        {
+          "id": "support",
+          "title": "Ongoing support",
+          "body": "A separate arrangement for maintenance or further work."
+        }
+      ]
+    },
+    "about": {
+      "headline": "Mechanical engineering discipline, applied to software.",
+      "story": [
+        "I am John Albarka Ibrahim, an AI Engineer based in Nigeria. My mechanical engineering background taught me to define constraints, check assumptions and test a system against how it will be used.",
+        "At Joule Dynamics I build software that collects data, answers questions from documents, and reduces repeated manual work. I also lead AI/ML and data engineering work at Zibeh Institute of Technology."
+      ],
+      "photo": {
+        "src": "/images/john.webp",
+        "alt": "Portrait of John Albarka Ibrahim"
+      },
+      "credentials": [
+        {
+          "label": "First Class Honours, B.Eng. Mechanical Engineering"
+        },
+        {
+          "label": "Departmental Best Graduating Student"
+        },
+        {
+          "label": "Azure AI Engineer Associate",
+          "expires": "2026-12-28"
+        },
+        {
+          "label": "Zibeh software, AI and data lead since Jul 2024"
+        },
+        {
+          "label": "Africa Deep Tech Challenge 2026 top-20 semifinalist",
+          "basis": "documented",
+          "source": "Organiser announcement"
+        },
+        {
+          "label": "4+ years of software and data work since 2022",
+          "basis": "documented",
+          "source": "Owner-confirmed experience record"
+        }
+      ],
+      "languages": [
+        {
+          "name": "English",
+          "level": "Fluent"
+        },
+        {
+          "name": "Yoruba",
+          "level": "Conversational"
+        },
+        {
+          "name": "Nigerian Pidgin",
+          "level": "Fluent"
+        },
+        {
+          "name": "Hausa",
+          "level": "Beginner"
+        }
+      ],
+      "portfolioLink": {
+        "label": "Hiring? See my engineering portfolio",
+        "href": "/portfolio"
+      }
+    },
+    "faq": [
+      {
+        "id": "audit",
+        "published": true,
+        "order": 1,
+        "q": "What happens in the free audit?",
+        "a": "We discuss one workflow, the information it uses and the current bottleneck. It is a short conversation, not a software build or a promise of savings."
+      },
+      {
+        "id": "fit",
+        "published": true,
+        "order": 2,
+        "q": "Do I need to know which technology to use?",
+        "a": "No. Start with the process and an example of the work. I will ask about the rules, data and people involved before suggesting a technical approach."
+      },
+      {
+        "id": "scope",
+        "published": true,
+        "order": 3,
+        "q": "How do you decide what a pilot includes?",
+        "a": "We agree on one specific problem, the inputs, the expected output and what is out of scope. I write down the deliverables before implementation begins."
+      },
+      {
+        "id": "pricing",
+        "published": true,
+        "order": 4,
+        "q": "How much does a project cost?",
+        "a": "There is no fixed price on this page. After understanding the scope, I can describe the work and agree a quote before any build starts."
+      },
+      {
+        "id": "data",
+        "published": true,
+        "order": 5,
+        "q": "Can you work with private business documents?",
+        "a": "We should discuss the data, access and handling requirements before sharing files. Do not send sensitive documents through this form."
+      },
+      {
+        "id": "integration",
+        "published": true,
+        "order": 6,
+        "q": "Can a new system connect to tools we already use?",
+        "a": "That depends on the existing tools and their access options. We can check the integration path during the audit before including it in a scope."
+      },
+      {
+        "id": "support",
+        "published": true,
+        "order": 7,
+        "q": "What happens after a pilot?",
+        "a": "We review what worked and decide whether to stop, adjust the pilot or agree a separate support and extension plan."
+      }
+    ],
+    "contact": {
+      "headline": "Tell me where the work gets stuck.",
+      "sub": "Share a little context. Choose email or WhatsApp, and I will respond directly within 24 hours.",
+      "channels": [
+        {
+          "id": "email",
+          "label": "Email John",
+          "href": "mailto:john.albarka.ibrahim@gmail.com"
+        },
+        {
+          "id": "whatsapp",
+          "label": "WhatsApp",
+          "href": "https://wa.me/2348101344101"
+        }
+      ],
+      "form": {
+        "fields": [
+          "name",
+          "email",
+          "whatsapp",
+          "contactPreference",
+          "problem",
+          "message"
+        ],
+        "submitLabel": "Send request",
+        "successMessage": "Your request was sent. I will reply directly within 24 hours.",
+        "errorMessage": "I could not send that request. Try again or contact me directly.",
+        "trustLine": "Direct response within 24 hours.",
+        "privacyLine": "Do not include private documents or sensitive customer information."
+      }
+    },
+    "footer": {
+      "brand": "Joule Dynamics",
+      "note": "John Albarka Ibrahim · Software built with engineering discipline.",
+      "links": [
+        {
+          "id": "portfolio",
+          "label": "Engineering portfolio",
+          "href": "/portfolio"
+        },
+        {
+          "id": "live-systems",
+          "label": "Live systems",
+          "href": "/live-systems"
+        },
+        {
+          "id": "real-estate",
+          "label": "Real-estate monitor",
+          "href": "/real-estate"
+        },
+        {
+          "id": "github",
+          "label": "GitHub",
+          "href": "https://github.com/JohnJodinho"
+        },
+        {
+          "id": "linkedin",
+          "label": "LinkedIn",
+          "href": "https://www.linkedin.com/in/john-albarka-ibrahim/"
+        }
+      ],
+      "email": "john.albarka.ibrahim@gmail.com",
+      "copyright": "© 2026 Joule Dynamics"
+    }
+  }
 }

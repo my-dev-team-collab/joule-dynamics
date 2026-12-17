@@ -7,13 +7,13 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Terminal } from "lucide-react";
-import config from "@/data/config.json";
-import type { RootConfig } from "@/types/data";
+import { labs } from "virtual:config/labs";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
-const { labs } = config as RootConfig;
-
 export default function InteractiveLabs() {
+  const visibleLabs = labs.filter((lab) => lab.needsConfirmation !== true);
+  if (visibleLabs.length === 0) return null;
+
   return (
     <section className="py-16 border-b border-border">
       {/* ── Section identifier ── */}
@@ -27,7 +27,7 @@ export default function InteractiveLabs() {
       </div>
 
       {/* ── Tabs shell ── */}
-      <Tabs className="w-full mt-6" defaultValue={labs[0].id}>
+      <Tabs className="w-full mt-6" defaultValue={visibleLabs[0].id}>
 
         {/* Tab list — horizontally scrollable on mobile, underline variant */}
         <div className="overflow-x-auto">
@@ -35,7 +35,7 @@ export default function InteractiveLabs() {
             variant="line"
             className="w-max min-w-full justify-start rounded-none border-b border-border bg-transparent pb-0 gap-0"
           >
-            {labs.map((lab) => (
+            {visibleLabs.map((lab) => (
               <TabsTrigger
                 key={lab.id}
                 value={lab.id}
@@ -50,7 +50,7 @@ export default function InteractiveLabs() {
         </div>
 
         {/* ── Tab content panels ── */}
-        {labs.map((lab) => (
+        {visibleLabs.map((lab) => (
           <TabsContent key={lab.id} value={lab.id} className="mt-6">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
 

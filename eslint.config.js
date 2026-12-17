@@ -15,6 +15,21 @@ export default defineConfig([
       reactHooks.configs.flat.recommended,
       reactRefresh.configs.vite,
     ],
+    rules: {
+      'no-restricted-imports': ['error', {
+        patterns: [
+          {
+            group: ['**/config.json'],
+            importNames: ['default'],
+            message: 'Import named top-level config keys instead of default-importing config.json.',
+          },
+          {
+            group: ['**/home.json'],
+            message: 'home.json has been removed; import config.home instead.',
+          },
+        ],
+      }],
+    },
     languageOptions: {
       ecmaVersion: 2020,
       globals: globals.browser,

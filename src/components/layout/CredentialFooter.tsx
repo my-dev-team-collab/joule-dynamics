@@ -3,14 +3,13 @@
  * Lean footer: brand lock, direct-access nav links, and SYS bar.
  * Credentials/About content lives in AboutSection (homepage only).
  */
-import config from "@/data/config.json";
-import type { LinkNode, RootConfig } from "@/types/data";
+import { links } from "virtual:config/links";
+import type { LinkNode } from "@/types/data";
 import { Link } from "react-router-dom";
 import { Mail } from "lucide-react";
 import { LogoLockup } from "../ui/Logo";
 
 
-const { links } = config as unknown as RootConfig;
 const LINKS = links as LinkNode[];
 
 /** Internal hrefs (starting with /) use a plain <a>, external get target="_blank" */

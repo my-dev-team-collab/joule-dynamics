@@ -3,11 +3,8 @@
  * Repurposed (revamp): now renders the "How This Works" 3-step process strip.
  * Content is driven entirely by config.json's howItWorks array.
  */
-import config from "@/data/config.json";
-import type { RootConfig } from "@/types/data";
+import { howItWorks } from "virtual:config/howItWorks";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-
-const { howItWorks } = config as unknown as RootConfig;
 
 export default function OperationalHistory() {
   return (

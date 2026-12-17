@@ -1,0 +1,22 @@
+export const configSlices = {
+  home: ["home"],
+  seo: ["profile", "site", "links"],
+  projectDates: ["projects.id", "projects.period"],
+  portfolio: [
+    "projects",
+    "experience",
+    "education",
+    "certifications",
+    "groupedSkills",
+    "socialProof",
+    "profile",
+    "site",
+    "languages",
+    "memberships",
+    "awards",
+    "community",
+    "experienceGroups",
+    "portfolioNav",
+    "skillsEvidence",
+  ],
+} as const;

@@ -35,12 +35,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import config from "@/data/config.json";
-import type { RootConfig } from "@/types/data";
+import { contact } from "virtual:config/contact";
 import { CheckCircle } from "lucide-react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
-const { contact } = config as unknown as RootConfig;
 
 // Textarea field rendered without a dedicated shadcn primitive —
 // uses a native textarea styled to match the shadcn input look.

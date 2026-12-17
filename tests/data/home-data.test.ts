@@ -1,0 +1,124 @@
+import { describe, expect, it } from "vitest";
+import { home as homeJson, projects as portfolioProjects } from "../../src/data/config.json";
+import { createHomeSelectors } from "../../src/data/home-selectors";
+import { homeSchema } from "../../src/data/home.schema";
+
+const home = homeSchema.parse(homeJson);
+
+function collectStrings(value: unknown): string[] {
+  if (typeof value === "string") return [value];
+  if (Array.isArray(value)) return value.flatMap(collectStrings);
+  if (value && typeof value === "object") return Object.values(value).flatMap(collectStrings);
+  return [];
+}
+
+describe("homepage data contract", () => {
+  it("validates the homepage schema and required seed counts", () => {
+    expect(home.solutions.length).toBeGreaterThanOrEqual(6);
+    expect(home.useCases.length).toBeGreaterThanOrEqual(16);
+    expect(home.useCases.filter((item) => item.status !== "on-request").length).toBeGreaterThanOrEqual(10);
+    expect(home.useCases.filter((item) => item.status === "on-request").length).toBeGreaterThanOrEqual(6);
+    expect(home.testimonials).toHaveLength(0);
+  });
+
+  it("keeps all case-study references resolvable and on-request claims evidence-free", () => {
+    const solutionIds = new Set(home.solutions.map((item) => item.id));
+    const projectIds = new Set(portfolioProjects.map((item) => item.id));
+    const testimonialIds = new Set(home.testimonials.map((item) => item.id));
+
+    for (const useCase of home.useCases) {
+      expect(useCase.solutionIds.every((id) => solutionIds.has(id))).toBe(true);
+      expect((useCase.proofProjectIds ?? []).every((id) => projectIds.has(id))).toBe(true);
+      expect((useCase.testimonialIds ?? []).every((id) => testimonialIds.has(id))).toBe(true);
+      if (useCase.status === "on-request") {
+        expect(useCase.evidence ?? []).toHaveLength(0);
+        expect(useCase.proofProjectIds ?? []).toHaveLength(0);
+        expect(useCase.testimonialIds ?? []).toHaveLength(0);
+        const buyerFacingCopy = [
+          useCase.niche,
+          useCase.industry,
+          useCase.title,
+          useCase.plainSummary,
+          useCase.challenge,
+          useCase.howThisWorks,
+          useCase.before,
+          useCase.after,
+          ...useCase.youGet,
+        ].join("\n");
+        expect(buyerFacingCopy).not.toMatch(/\d|\b(?:I|we)\s+(?:have\s+)?built\b|haven't built|delivered|we tracked/i);
+      } else {
+        expect(useCase.proofProjectIds?.length).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("keeps restricted and generic marketing language out of homepage content", () => {
+    const text = collectStrings(home).join("\n");
+    expect(text).toContain("John Albarka Ibrahim");
+    expect(text).toMatch(/agentic RAG/i);
+    expect(text).toMatch(/multilingual ML/i);
+    expect(text).not.toMatch(
+      /wheelchair|biogas|Arduino|Raspberry|NFC|students|teach|Datadome|PerimeterX|bypass rate|99\.8|\$250K|3\.4×/i,
+    );
+    expect(text).not.toMatch(
+      /\b(unlock|supercharge|leverage|seamless|cutting-edge|revolutionize|game-changing|empower|elevate|holistic|robust|next-generation)\b|in today's fast-paced world|take your business to the next level|AI-powered solutions/i,
+    );
+  });
+
+  it("filters and sorts homepage content from data flags and order", () => {
+    const fixture = structuredClone(home);
+    fixture.solutions[0].order = 99;
+    fixture.solutions[1].published = false;
+    fixture.solutions[2].hidden = true;
+    fixture.solutions[3].needsConfirmation = true;
+    fixture.solutions[4].visibility = { home: false };
+
+    const selectors = createHomeSelectors(fixture);
+    const visibleIds = selectors.getSolutions().map((item) => item.id);
+
+    expect(visibleIds).not.toContain(fixture.solutions[1].id);
+    expect(visibleIds).not.toContain(fixture.solutions[2].id);
+    expect(visibleIds).not.toContain(fixture.solutions[3].id);
+    expect(visibleIds).not.toContain(fixture.solutions[4].id);
+    expect(visibleIds.at(-1)).toBe(fixture.solutions[0].id);
+  });
+
+  it("removes unavailable sections and navigation entries", () => {
+    const fixture = structuredClone(home);
+    fixture.useCases = [];
+    fixture.testimonials = [];
+    fixture.faq = [];
+
+    const selectors = createHomeSelectors(fixture);
+
+    expect(selectors.getSectionAvailability()["case-studies"]).toBe(false);
+    expect(selectors.getSectionAvailability().testimonials).toBe(false);
+    expect(selectors.getSectionAvailability().faq).toBe(false);
+    expect(selectors.getNav().map((item) => item.target)).not.toContain("#case-studies");
+    expect(selectors.getNav().map((item) => item.target)).not.toContain("#testimonials");
+    expect(selectors.getNav().map((item) => item.target)).not.toContain("#faq");
+  });
+
+  it("derives years from the last year in the linked project's period", () => {
+    const fixture = structuredClone(home);
+    const caseIndex = fixture.useCases.findIndex((item) =>
+      item.proofProjectIds?.includes("rfp-intelligence-bluesheet"),
+    );
+    if (caseIndex < 0) throw new Error("Expected an RFP case study linked to its source project.");
+    fixture.useCases[caseIndex].year = undefined;
+
+    const selectors = createHomeSelectors(fixture, [
+      { id: "rfp-intelligence-bluesheet", period: "2024 - 2025" },
+    ]);
+    expect(selectors.getYear(fixture.useCases[caseIndex])).toBe("2025");
+  });
+
+  it("requires descriptive alt text for real case-study screenshots", () => {
+    const screenshotIndex = home.useCases.findIndex((item) => item.demo.kind === "screenshot");
+    if (screenshotIndex < 0) throw new Error("Expected the real-estate case-study screenshot.");
+    const fixture = structuredClone(home);
+    fixture.useCases[screenshotIndex].demo.alt = "";
+
+    expect(() => homeSchema.parse(fixture)).toThrow(/alternative text/);
+  });
+});
