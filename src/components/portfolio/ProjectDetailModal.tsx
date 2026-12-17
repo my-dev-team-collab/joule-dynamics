@@ -12,6 +12,8 @@ import {
   DrawerTitle,
 } from "@/components/ui/drawer";
 import { ExternalLink, Github, CheckCircle2 } from "lucide-react";
+import { MetricBasisChip } from "./MetricBasisChip";
+import { isVisibleMetric } from "@/data/metrics";
 
 function useMediaQuery(query: string) {
   const [value, setValue] = useState(false);
@@ -48,13 +50,13 @@ function ArchitectureFlow({ diagram }: { diagram: string }) {
   if (nodes.length === 0) {
     return (
       <div className="p-3.5 rounded-sm bg-card border border-border">
-        <pre className="font-mono text-xs text-foreground whitespace-pre-wrap">{diagram}</pre>
+        <pre className="max-w-full overflow-x-auto whitespace-pre-wrap break-words font-mono text-xs text-foreground [overflow-wrap:anywhere]">{diagram}</pre>
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col gap-2 p-3.5 rounded-sm border border-border bg-card/60">
+    <div className="min-w-0 max-w-full overflow-x-auto rounded-sm border border-border bg-card/60 p-3.5">
       <div className="flex flex-wrap items-center gap-2">
         {nodes.map((node, i) => (
           <Fragment key={i}>
@@ -100,24 +102,23 @@ export function ProjectDetailModal({ project, open, onOpenChange }: ProjectDetai
   };
 
   const Content = () => (
-    <div className="flex flex-col gap-6 text-sm py-2">
-      {/* Top Meta Strip: Status, Plain Metric, Category & Actions */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
+    <div className="flex min-w-0 flex-col gap-6 py-2 text-sm">
+      <div className="flex min-w-0 flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
         <div className="flex flex-wrap items-center gap-3">
           {getStatusBadge(project.status)}
-          <span className="text-muted-foreground font-mono text-xs">·</span>
-          <span className="font-mono text-xs font-semibold text-foreground">
-            {project.highlightMetric}
-          </span>
-          <span className="text-muted-foreground font-mono text-xs">·</span>
+          {isVisibleMetric(project.highlightMetricEvidence) && (
+            <span className="font-mono text-xs font-semibold text-foreground">
+              {project.highlightMetricEvidence.text}
+              <MetricBasisChip basis={project.highlightMetricEvidence.basis} />
+            </span>
+          )}
           <span className="text-xs font-mono text-muted-foreground">
             {project.category}
           </span>
         </div>
 
-        {/* Action Buttons */}
         <div className="flex items-center gap-2">
-          {project.githubUrl && (
+          {project.githubUrl && !project.githubUrlNeedsConfirmation && (
             <a
               href={project.githubUrl}
               target="_blank"
@@ -129,7 +130,7 @@ export function ProjectDetailModal({ project, open, onOpenChange }: ProjectDetai
               <span>GitHub</span>
             </a>
           )}
-          {project.liveUrl && !project.liveUrl.startsWith("/") && (
+          {project.liveUrl && !project.liveUrlNeedsConfirmation && !project.liveUrl.startsWith("/") && (
             <a
               href={project.liveUrl}
               target="_blank"
@@ -146,48 +147,60 @@ export function ProjectDetailModal({ project, open, onOpenChange }: ProjectDetai
 
       {/* Outcome-led summary */}
       {project.businessUseCase && (
-        <div className="rounded-sm border border-border/80 bg-background/60 p-3.5 space-y-1">
+        <div className="min-w-0 space-y-1 rounded-sm border border-border/80 bg-background/60 p-3.5">
           <h4 className="font-mono text-xs font-semibold tracking-wider text-muted-foreground uppercase">
             Business Use Case
           </h4>
-          <p className="text-foreground text-sm sm:text-base leading-relaxed">
+          <p className="break-words text-sm leading-relaxed text-foreground sm:text-base [overflow-wrap:anywhere]">
             {project.businessUseCase}
           </p>
         </div>
       )}
 
-      {(project.myRole || project.scale) && (
-        <div className="grid grid-cols-1 gap-3 border-y border-border py-3 sm:grid-cols-2">
-          {project.myRole && (
+      {(project.myRole || project.myScope || isVisibleMetric(project.scaleEvidence)) && (
+        <div className="grid min-w-0 grid-cols-1 gap-3 border-y border-border py-3 sm:grid-cols-2">
+          {(project.myScope || project.myRole) && (
             <div>
               <h4 className="font-mono text-xs font-semibold tracking-wider text-muted-foreground uppercase">
                 My role
               </h4>
-              <p className="mt-1 text-sm leading-relaxed text-foreground">{project.myRole}</p>
+              <p className="mt-1 break-words text-sm leading-relaxed text-foreground [overflow-wrap:anywhere]">
+                {project.myScope || project.myRole}
+              </p>
             </div>
           )}
-          {project.scale && (
+          {isVisibleMetric(project.scaleEvidence) && (
             <div>
               <h4 className="font-mono text-xs font-semibold tracking-wider text-muted-foreground uppercase">
                 Scale
               </h4>
-              <p className="mt-1 text-sm leading-relaxed text-foreground">{project.scale}</p>
+              <p className="mt-1 text-sm leading-relaxed text-foreground">{project.scaleEvidence.text}</p>
+              <MetricBasisChip basis={project.scaleEvidence.basis} />
             </div>
           )}
         </div>
       )}
 
-      {/* Context paragraph */}
-      <p className="text-foreground text-sm leading-relaxed">
-        {project.subtitle}
-      </p>
+      {(project.plainSummary || project.subtitle) && (
+        <p className="break-words text-sm leading-relaxed text-foreground [overflow-wrap:anywhere]">
+          {project.plainSummary || project.subtitle}
+        </p>
+      )}
+
+      {(project.origin || project.clientLabel || project.period) && (
+        <div className="flex flex-wrap gap-x-4 gap-y-2 border-b border-border pb-3 text-xs text-muted-foreground">
+          {project.origin && <span>Project type: {project.origin.replace("-", " ")}</span>}
+          {project.clientLabel && <span>Context: {project.clientLabel}</span>}
+          {project.period && <span>Period: {project.period}</span>}
+        </div>
+      )}
 
       {/* The Challenge */}
       <div className="flex flex-col gap-2">
         <h4 className="font-mono text-xs font-semibold tracking-wider text-muted-foreground uppercase">
           The Challenge
         </h4>
-        <p className="text-foreground leading-relaxed">
+        <p className="break-words text-foreground leading-relaxed [overflow-wrap:anywhere]">
           {project.challenge}
         </p>
       </div>
@@ -197,18 +210,17 @@ export function ProjectDetailModal({ project, open, onOpenChange }: ProjectDetai
         <h4 className="font-mono text-xs font-semibold tracking-wider text-muted-foreground uppercase">
           {project.solutionLabel || "How This Works"}
         </h4>
-        <p className="text-foreground leading-relaxed">
+        <p className="break-words text-foreground leading-relaxed [overflow-wrap:anywhere]">
           {project.solution}
         </p>
       </div>
 
-      {/* Before and After - 2 columns divided by a hairline */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-3 border-y border-border">
+      <div className="grid min-w-0 grid-cols-1 gap-4 border-y border-border py-3 sm:grid-cols-2">
         <div className="flex flex-col gap-1">
           <span className="font-mono text-xs font-semibold text-muted-foreground uppercase tracking-wider">
             Before
           </span>
-          <p className="text-muted-foreground text-xs leading-relaxed">
+          <p className="break-words text-xs leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">
             {project.beforeAfter.before}
           </p>
         </div>
@@ -216,13 +228,12 @@ export function ProjectDetailModal({ project, open, onOpenChange }: ProjectDetai
           <span className="font-mono text-xs font-semibold text-foreground uppercase tracking-wider">
             After
           </span>
-          <p className="text-foreground text-xs leading-relaxed font-medium">
+          <p className="break-words text-xs font-medium leading-relaxed text-foreground [overflow-wrap:anywhere]">
             {project.beforeAfter.after}
           </p>
         </div>
       </div>
 
-      {/* System Architecture and Flow */}
       {project.architectureDiagram && (
         <div className="flex flex-col gap-2">
           <h4 className="font-mono text-xs font-semibold tracking-wider text-muted-foreground uppercase">
@@ -232,20 +243,38 @@ export function ProjectDetailModal({ project, open, onOpenChange }: ProjectDetai
         </div>
       )}
 
-      {/* Key Outcomes and Metrics */}
-      <div className="flex flex-col gap-2">
-        <h4 className="font-mono text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-          {project.resultsLabel || "Key Outcomes & Metrics"}
-        </h4>
-        <ul className="flex flex-col gap-2 text-foreground leading-relaxed">
-          {project.results.map((result, i) => (
-            <li key={i} className="flex items-start gap-2 text-xs sm:text-sm">
-              <CheckCircle2 className="size-4 text-primary shrink-0 mt-0.5" />
-              <span>{result}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+      {project.resultsDetailed && project.resultsDetailed.length > 0 && (
+        <div className="flex min-w-0 flex-col gap-2">
+          <h4 className="font-mono text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+            {project.resultsLabel || "Key Outcomes"}
+          </h4>
+          <ul className="flex min-w-0 flex-col gap-2 text-foreground leading-relaxed">
+            {project.resultsDetailed
+              .filter(isVisibleMetric)
+              .map((result, i) => (
+                <li key={`${result.text}-${i}`} className="flex min-w-0 items-start gap-2 text-xs sm:text-sm">
+                  <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" />
+                  <span className="min-w-0 break-words [overflow-wrap:anywhere]">
+                    {result.text}
+                    <MetricBasisChip basis={result.basis} />
+                    {result.source && <span className="ml-1 text-xs text-muted-foreground">{result.source}</span>}
+                  </span>
+                </li>
+              ))}
+          </ul>
+        </div>
+      )}
+
+      {project.limits && project.limits.length > 0 && (
+        <div className="flex flex-col gap-2 border-t border-border pt-4">
+          <h4 className="font-mono text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+            Limitations
+          </h4>
+          <ul className="list-disc space-y-1 pl-5 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+            {project.limits.map((limit, index) => <li key={`${limit}-${index}`}>{limit}</li>)}
+          </ul>
+        </div>
+      )}
 
       {/* Tech Stack */}
       <div className="flex flex-col gap-2 border-t border-border pt-4">

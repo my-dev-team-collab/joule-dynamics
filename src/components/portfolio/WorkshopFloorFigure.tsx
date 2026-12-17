@@ -1,7 +1,10 @@
 import { useState, useEffect, useRef, useMemo } from "react";
-import type { PortfolioProject, ChassisTier } from "@/types/data";
+import type { ChassisTier, PortfolioProject } from "@/types/data";
 import { matchesPortfolioProject } from "@/lib/portfolio";
 import { ArrowRight, Github, ExternalLink } from "lucide-react";
+import { getWorkshopVisual } from "@/data/portfolio-visuals";
+import { isVisibleMetric } from "@/data/metrics";
+import { MetricBasisChip } from "./MetricBasisChip";
 
 interface WorkshopFloorFigureProps {
   projects: PortfolioProject[];
@@ -51,28 +54,9 @@ export function WorkshopFloorFigure({
   // Derive dynamic chassis tiers for the active project
   const activeTiers = useMemo<ChassisTier[]>(() => {
     if (!activeProject) return [];
-    if (activeProject.chassisTiers && activeProject.chassisTiers.length > 0) {
-      return activeProject.chassisTiers;
-    }
-    return [
-      {
-        title: "SERVICE INGESTION",
-        subtitle: `${activeProject.category} Ingestion Layer`,
-        badge: "ACTIVE",
-        accent: true,
-      },
-      {
-        title: "TRANSFORMATION ENGINE",
-        subtitle: `${activeProject.techStack.slice(0, 2).join(" / ")} Logic`,
-        badge: "READY",
-      },
-      {
-        title: "DATA PERSISTENCE",
-        subtitle: activeProject.highlightMetric,
-        badge: "SYNCED",
-      },
-    ];
-  }, [activeProject]);
+    const projectIndex = filteredCartridges.findIndex((project) => project.id === activeProject.id);
+    return getWorkshopVisual(activeProject, projectIndex).tiers;
+  }, [activeProject, filteredCartridges]);
 
   // Isometric Projection Kernel from system_stack.html
   const C = Math.cos(Math.PI / 6); // 0.866025
@@ -342,7 +326,7 @@ export function WorkshopFloorFigure({
     // 5. Cartridges (arrayed along y axis)
     filteredCartridges.forEach((project, i) => {
       const yVal = cy(i);
-      const labelText = project.shortName || project.bladeCode || `0${i + 1}`;
+      const labelText = getWorkshopVisual(project, i).bladeLabel;
       const count = counts[project.id] || 0;
       const isSelected = i === activeCartIdx;
 
@@ -703,7 +687,7 @@ export function WorkshopFloorFigure({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border pb-4">
         <div>
           <p className="text-[13px] font-mono font-normal tracking-normal text-muted-foreground uppercase">
-            // ARCHITECTURAL BLUEPRINTS · PRODUCTION SYSTEMS
+            // PROJECT ARCHITECTURES
           </p>
           <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
             System Architecture Overview
@@ -712,7 +696,7 @@ export function WorkshopFloorFigure({
         <div className="flex items-center gap-3 text-xs font-mono text-muted-foreground">
           <span className="inline-block size-2 rounded-full bg-accent" />
           <span>
-            {filteredCartridges.length} SERVICES · {activeTiers.length} TIERS
+            {filteredCartridges.length} {filteredCartridges.length === 1 ? "PROJECT" : "PROJECTS"} · {activeTiers.length} TIERS
           </span>
         </div>
       </div>
@@ -787,8 +771,6 @@ export function WorkshopFloorFigure({
           <div className="flex flex-wrap items-center gap-2 pt-1" role="tablist">
             {filteredCartridges.map((c, idx) => {
               const isSelected = c.id === activeProject?.id;
-              const code = c.bladeCode || `0${idx + 1}`;
-              const label = c.title.split(":")[0];
 
               return (
                 <button
@@ -809,9 +791,7 @@ export function WorkshopFloorFigure({
                       isSelected ? "bg-accent animate-pulse" : "bg-muted-foreground/40"
                     }`}
                   />
-                  <span>
-                    {c.shortName ? `${code} · ${c.shortName}` : `${code}: ${label}`}
-                  </span>
+                  <span>{getWorkshopVisual(c, idx).bladeLabel}</span>
                 </button>
               );
             })}
@@ -843,14 +823,17 @@ export function WorkshopFloorFigure({
               </div>
 
               {/* Highlight Metric Callout */}
-              <div className="rounded-sm border border-border/80 bg-background/50 p-3 space-y-1">
+              {isVisibleMetric(activeProject.highlightMetricEvidence) && (
+                <div className="rounded-sm border border-border/80 bg-background/50 p-3 space-y-1">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground block">
-                  PRODUCTION METRIC
+                  RESULT
                 </span>
                 <span className="text-sm font-semibold text-foreground font-mono">
-                  {activeProject.highlightMetric}
+                  {activeProject.highlightMetricEvidence.text}
                 </span>
-              </div>
+                <MetricBasisChip basis={activeProject.highlightMetricEvidence.basis} />
+                </div>
+              )}
 
               {/* Stack Tiers Breakdown */}
               <div className="space-y-2">
@@ -914,7 +897,7 @@ export function WorkshopFloorFigure({
                 </button>
 
                 <div className="flex items-center gap-2">
-                  {activeProject.githubUrl && (
+                  {activeProject.githubUrl && !activeProject.githubUrlNeedsConfirmation && (
                     <a
                       href={activeProject.githubUrl}
                       target="_blank"
@@ -925,7 +908,7 @@ export function WorkshopFloorFigure({
                       <Github className="size-4" />
                     </a>
                   )}
-                  {activeProject.liveUrl && !activeProject.liveUrl.startsWith("/") && (
+                  {activeProject.liveUrl && !activeProject.liveUrlNeedsConfirmation && !activeProject.liveUrl.startsWith("/") && (
                     <a
                       href={activeProject.liveUrl}
                       target="_blank"

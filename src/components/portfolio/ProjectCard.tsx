@@ -1,13 +1,16 @@
 import { ArrowRight, ExternalLink, Github } from "lucide-react";
 import type { PortfolioProject } from "@/types/data";
+import { isVisibleMetric } from "@/data/metrics";
+import { MetricBasisChip } from "./MetricBasisChip";
 
 interface ProjectCardProps {
   project: PortfolioProject;
   isCategoryHighlighted: boolean;
+  isProjectHighlighted?: boolean;
   onSelect: (project: PortfolioProject) => void;
 }
 
-const statusColor: Record<PortfolioProject["status"], string> = {
+const statusColor: Record<string, string> = {
   Production: "bg-primary",
   "Live System": "bg-primary",
   "Live Pilot": "bg-accent",
@@ -19,18 +22,24 @@ const statusColor: Record<PortfolioProject["status"], string> = {
 export function ProjectCard({
   project,
   isCategoryHighlighted,
+  isProjectHighlighted = false,
   onSelect,
 }: ProjectCardProps) {
+  const projectStatusColor = statusColor[project.status] || "bg-muted-foreground";
+  const highlightMetric = project.highlightMetricEvidence;
+
   return (
     <article
-      className={`group flex min-h-[340px] flex-col justify-between rounded-sm bg-card p-6 transition-colors duration-150 ${
-        isCategoryHighlighted ? "border-2 border-primary" : "border border-border"
+      id={`project-${project.id}`}
+      data-project-id={project.id}
+      className={`group flex min-h-[340px] min-w-0 flex-col justify-between rounded-sm bg-card p-5 transition-colors duration-150 sm:p-6 ${
+        isCategoryHighlighted || isProjectHighlighted ? "border-2 border-primary" : "border border-border"
       } hover:border-primary`}
     >
       <div className="space-y-4">
         <div className="flex items-center justify-between gap-3">
           <span className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground">
-            <span className={`size-1.5 shrink-0 rounded-full ${statusColor[project.status]}`} />
+            <span className={`size-1.5 shrink-0 rounded-full ${projectStatusColor}`} />
             {project.status}
           </span>
           <span className="text-right text-[10px] font-mono uppercase tracking-wide text-muted-foreground">
@@ -39,26 +48,29 @@ export function ProjectCard({
         </div>
 
         <div>
-          <h3 className="text-xl font-bold leading-snug tracking-tight text-foreground transition-colors group-hover:text-primary">
+          <h3 className="break-words text-xl font-bold leading-snug tracking-tight text-foreground transition-colors group-hover:text-primary [overflow-wrap:anywhere]">
             {project.displayTitle || project.title}
           </h3>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-2 break-words text-base leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">
             {project.businessUseCase || project.subtitle}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-2 border-y border-border/70 py-3 text-xs">
-          <div>
-            <span className="font-mono uppercase tracking-wide text-muted-foreground">Result</span>
-            <p className="mt-1 font-semibold text-foreground">{project.highlightMetric}</p>
-          </div>
-          {project.myRole && (
+        {isVisibleMetric(highlightMetric) && (
+          <div className="grid grid-cols-1 gap-2 border-y border-border/70 py-3 text-sm">
             <div>
-              <span className="font-mono uppercase tracking-wide text-muted-foreground">My role</span>
-              <p className="mt-1 leading-relaxed text-foreground/90">{project.myRole}</p>
+              <span className="font-mono uppercase tracking-wide text-muted-foreground">Result</span>
+              <p className="mt-1 font-semibold text-foreground">{highlightMetric.text}</p>
+              <MetricBasisChip basis={highlightMetric.basis} />
             </div>
-          )}
-        </div>
+          </div>
+        )}
+        {project.myRole && (
+          <div className="text-sm">
+            <span className="font-mono uppercase tracking-wide text-muted-foreground">My role</span>
+            <p className="mt-1 break-words leading-relaxed text-foreground/90 [overflow-wrap:anywhere]">{project.myRole}</p>
+          </div>
+        )}
       </div>
 
       <div className="mt-5 space-y-3">
@@ -85,7 +97,7 @@ export function ProjectCard({
             <ArrowRight className="size-3" />
           </button>
           <div className="flex items-center gap-2">
-            {project.githubUrl && (
+            {project.githubUrl && !project.githubUrlNeedsConfirmation && (
               <a
                 href={project.githubUrl}
                 target="_blank"
@@ -96,7 +108,7 @@ export function ProjectCard({
                 <Github className="size-4" />
               </a>
             )}
-            {project.liveUrl && !project.liveUrl.startsWith("/") && (
+            {project.liveUrl && !project.liveUrlNeedsConfirmation && !project.liveUrl.startsWith("/") && (
               <a
                 href={project.liveUrl}
                 target="_blank"

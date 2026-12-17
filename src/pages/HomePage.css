@@ -1,0 +1,329 @@
+.home-page {
+  --home-measure: 68ch;
+  --home-rule: color-mix(in srgb, var(--border) 82%, transparent);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.home-page * {
+  box-sizing: border-box;
+}
+
+.home-page a,
+.home-page button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.home-skip-link {
+  position: fixed;
+  z-index: 100;
+  left: 1rem;
+  top: -5rem;
+  padding: 0.75rem 1rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.home-skip-link:focus {
+  top: 1rem;
+}
+
+.home-wordmark {
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.home-header {
+  min-height: 56px;
+}
+
+.home-header [aria-current="location"] {
+  color: var(--primary);
+}
+
+.home-mobile-menu {
+  box-shadow: none !important;
+}
+
+.home-section {
+  width: min(100% - 2rem, 1200px);
+  margin-inline: auto;
+  padding-block: clamp(3rem, 7vw, 6rem);
+  border-bottom: 1px solid var(--home-rule);
+  scroll-margin-top: 4.5rem;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(2rem, 6vw, 6rem);
+  width: min(100% - 2rem, 1200px);
+  margin-inline: auto;
+}
+
+.home-hero {
+  padding-block: clamp(3rem, 7vw, 6.5rem);
+  border-bottom: 1px solid var(--home-rule);
+}
+
+.home-hero-copy {
+  grid-column: 1 / span 7;
+  align-self: center;
+}
+
+.home-eyebrow,
+.home-mono-label {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.home-eyebrow {
+  margin-bottom: 1.25rem;
+  color: var(--primary);
+}
+
+.home-hero h1 {
+  max-width: 13ch;
+  margin: 0;
+  font-size: clamp(2.8rem, 6.1vw, 5.3rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.home-plain-gloss {
+  max-width: 58ch;
+  margin: 1.5rem 0 0;
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.home-lede {
+  max-width: var(--home-measure);
+  margin: 1rem 0 0;
+  color: var(--muted-foreground);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.home-button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--primary);
+  border-radius: 2px;
+  padding: 0.75rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.home-button-primary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.home-button-primary:hover {
+  background: color-mix(in srgb, var(--primary) 88%, var(--foreground));
+}
+
+.home-button-quiet {
+  color: var(--foreground);
+}
+
+.home-button-quiet:hover {
+  background: var(--secondary);
+}
+
+.home-trust-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  list-style: none;
+}
+
+.home-trust-line li::before {
+  content: "— ";
+  color: var(--primary);
+}
+
+.home-problem-picker {
+  grid-column: 9 / -1;
+  align-self: end;
+}
+
+.home-problem-picker > p {
+  margin-bottom: 0.75rem;
+}
+
+.home-problem-picker ul,
+.home-example-list,
+.home-evidence-preview,
+.home-title-block,
+.home-about ul,
+.home-deliverables,
+.home-dialog-evidence {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-problem-picker li {
+  border-top: 1px solid var(--home-rule);
+}
+
+.home-problem-chip {
+  display: grid;
+  min-height: 48px;
+  grid-template-columns: 2rem 1fr auto;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--foreground);
+  font-size: 0.9rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.home-problem-chip:hover {
+  color: var(--primary);
+}
+
+.home-chip-arrow {
+  color: var(--muted-foreground);
+}
+
+.home-section-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 0.7fr);
+  align-items: end;
+  column-gap: 2rem;
+  row-gap: 0.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.home-section-heading .home-mono-label {
+  grid-column: 1 / -1;
+}
+
+.home-section-heading h2 {
+  max-width: 18ch;
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.3rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.home-section-heading > p:last-child {
+  max-width: 45ch;
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.home-solution-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--home-rule);
+}
+
+.home-solution {
+  grid-column: span 4;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  border-right: 1px solid var(--home-rule);
+  border-bottom: 1px solid var(--home-rule);
+  padding: 1.5rem;
+}
+
+.home-solution:nth-child(3n + 1) {
+  border-left: 1px solid var(--home-rule);
+}
+
+.home-solution-featured {
+  grid-column: span 6;
+  min-height: 18rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.home-solution-featured:nth-child(3n + 1) {
+  border-left: 1px solid var(--home-rule);
+}
+
+.home-solution blockquote {
+  max-width: 28ch;
+  margin: 1.25rem 0 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.home-solution-summary {
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.home-example-list {
+  display: grid;
+  gap: 0.55rem;
+  margin-block: 0.5rem 1.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.home-example-list li::before,
+.home-deliverables li::before {
+  content: "— ";
+  color: var(--primary);
+}
+
+.home-text-link {
+  min-height: 44px;
+  margin-top: auto;
+  border: 0;
+  padding: 0.65rem 0;
+  background: transparent;
+  color: var(--primary);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+}
+
+.home-text-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+

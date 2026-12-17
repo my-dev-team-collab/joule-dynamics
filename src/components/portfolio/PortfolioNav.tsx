@@ -1,28 +1,27 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { Download, Menu, X, FileText } from "lucide-react";
-import config from "@/data/config.json";
-
-const NAV_ITEMS = [
-  { id: "projects", label: "Projects" },
-  { id: "experience", label: "Experience" },
-  { id: "skills", label: "Skills" },
-  { id: "education", label: "Education" },
-  { id: "contact", label: "Contact" },
-];
+import { scrollToHash } from "@/lib/portfolio-scroll";
+import { portfolioSelectors } from "@/data/selectors";
 
 export function PortfolioNav() {
-  const [activeSection, setActiveSection] = useState<string>("projects");
+  const navItems = useMemo(() => portfolioSelectors.getPortfolioNav(), []);
+  const profile = portfolioSelectors.getProfile();
+  const site = portfolioSelectors.getSite();
+  const [activeSection, setActiveSection] = useState(
+    () => navItems[0]?.target.replace(/^#/, "") ?? "",
+  );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       const scrollPos = window.scrollY + 120;
-      for (let i = NAV_ITEMS.length - 1; i >= 0; i--) {
-        const item = NAV_ITEMS[i];
-        const el = document.getElementById(item.id);
+      for (let i = navItems.length - 1; i >= 0; i--) {
+        const item = navItems[i];
+        const id = item.target.replace(/^#/, "");
+        const el = document.getElementById(id);
         if (el && el.offsetTop <= scrollPos) {
-          setActiveSection(item.id);
+          setActiveSection(id);
           break;
         }
       }
@@ -31,20 +30,12 @@ export function PortfolioNav() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [navItems]);
 
-  const scrollToSection = (id: string) => {
+  const scrollToSection = (target: string) => {
     setMobileMenuOpen(false);
-    const element = document.getElementById(id);
-    if (element) {
-      const navOffset = 72;
-      const elementPosition = element.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({
-        top: elementPosition - navOffset,
-        behavior: "smooth",
-      });
-      window.history.replaceState(null, "", `#${id}`);
-    }
+    window.history.replaceState(null, "", target);
+    scrollToHash(target);
   };
 
   const scrollToTop = () => {
@@ -53,11 +44,11 @@ export function PortfolioNav() {
     window.history.replaceState(null, "", window.location.pathname);
   };
 
-  const cvPdfUrl = config.profile.cvPdfUrl || "/cv/John_Albarka_Ibrahim_CV.pdf";
+  const cvPdfUrl = site?.cvPdf || "/cv/John_Albarka_Ibrahim_CV.pdf";
 
   return (
     <header className="sticky top-0 z-50 w-full bg-background/95 backdrop-blur border-b border-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-4">
         {/* Brand Mark: scrolls to top */}
         <button
           type="button"
@@ -70,23 +61,23 @@ export function PortfolioNav() {
           </div>
           <div className="flex flex-col text-left">
             <span className="font-bold text-sm tracking-tight text-foreground leading-none">
-              John Albarka Ibrahim
+              {profile?.name || "John Albarka Ibrahim"}
             </span>
             <span className="text-[11px] font-mono text-muted-foreground mt-0.5">
-              AI Engineer
+              {profile?.title || "Applied AI Engineer"}
             </span>
           </div>
         </button>
 
         {/* Desktop Navigation Links */}
         <nav className="hidden md:flex items-center gap-1 font-mono text-xs" aria-label="Portfolio sections">
-          {NAV_ITEMS.map((item) => {
-            const isActive = activeSection === item.id;
+          {navItems.map((item) => {
+            const isActive = activeSection === item.target.replace(/^#/, "");
             return (
               <button
                 key={item.id}
                 type="button"
-                onClick={() => scrollToSection(item.id)}
+                onClick={() => scrollToSection(item.target)}
                 className={`px-3 py-2 rounded-sm transition-colors cursor-pointer min-h-[44px] flex items-center ${
                   isActive
                     ? "text-primary font-semibold border-b-2 border-primary"
@@ -130,13 +121,13 @@ export function PortfolioNav() {
       {mobileMenuOpen && (
         <div className="md:hidden border-b border-border bg-card px-4 py-3 space-y-1">
           <nav className="flex flex-col space-y-1" aria-label="Mobile portfolio sections">
-            {NAV_ITEMS.map((item) => {
-              const isActive = activeSection === item.id;
+            {navItems.map((item) => {
+              const isActive = activeSection === item.target.replace(/^#/, "");
               return (
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => scrollToSection(item.id)}
+                  onClick={() => scrollToSection(item.target)}
                   className={`w-full text-left px-3 py-3 rounded-sm text-sm font-mono min-h-[44px] flex items-center justify-between cursor-pointer ${
                     isActive
                       ? "bg-primary/10 text-primary font-bold"
@@ -149,6 +140,13 @@ export function PortfolioNav() {
               );
             })}
           </nav>
+
+          <a
+            href="/"
+            className="min-h-11 flex items-center px-3 text-sm font-medium text-primary underline-offset-4 hover:underline"
+          >
+            For businesses
+          </a>
 
           <div className="pt-2 border-t border-border/60">
             <a

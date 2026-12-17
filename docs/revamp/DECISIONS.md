@@ -16,3 +16,10 @@
 - Do not edit SEO, sitemap/robots, deployment rewrites, `/real-estate`, `/live-systems`, or `/wheelchair-demo`.
 - Keep the four isometric categories fixed. Unknown project categories remain eligible in the project list but do not add a tower.
 - Do not create a portrait asset. Use the configured photo path only with a monogram fallback when the file is absent.
+
+## Stage 2 decisions
+
+1. **Unavailable homepage artifacts:** The repository contains a real-estate dashboard capture but no Nexus console or SentimentScope UI capture. Use the real dashboard image where relevant and typographic artifact panels elsewhere; do not fabricate screenshots or use stock/AI imagery.
+2. **No portrait asset:** `public/images/john.webp` is absent. Keep the approved image path and use the required monogram fallback; do not create or substitute a portrait.
+3. **Homepage contact API contract:** The brief requires the homepage to submit solution IDs plus `source: "home"`, `useCaseId`, and contact preference to `/api/audit/analyze`. The repository contains no backend schema, and the existing portfolio validator still uses a legacy problem enum. Implement the brief's distinct homepage payload without changing the portfolio form; owner confirmation of backend compatibility remains required.
+4. **Future case studies:** The current 16-case seed is validated as a minimum, not a fixed maximum, so adding eligible homepage use cases in JSON does not require changing the validator or components.

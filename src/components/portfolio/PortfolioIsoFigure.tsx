@@ -1,8 +1,10 @@
 import { useState, useEffect, useRef, useMemo } from "react";
-import config from "@/data/config.json";
 import type { PortfolioProject } from "@/types/data";
+import { portfolioSelectors } from "@/data/selectors";
+import { getTowerFloorLayout } from "@/data/portfolio-visuals";
 
 interface PortfolioIsoFigureProps {
+  projects?: PortfolioProject[];
   selectedCategory?: string;
   onSelectCategory?: (category: string) => void;
   hoveredCategory?: string | null;
@@ -25,6 +27,7 @@ interface TowerMeta {
 }
 
 export function PortfolioIsoFigure({
+  projects: projectsProp,
   selectedCategory = "All",
   onSelectCategory,
   hoveredCategory,
@@ -43,8 +46,8 @@ export function PortfolioIsoFigure({
 
   // Group projects from real config.json data
   const projects = useMemo(() => {
-    return (config.projects as PortfolioProject[]) || [];
-  }, []);
+    return projectsProp ?? portfolioSelectors.getProjects();
+  }, [projectsProp]);
 
   const towers: TowerMeta[] = [
     {
@@ -209,11 +212,22 @@ export function PortfolioIsoFigure({
     }
   };
 
+  const handleFloorKeyDown = (
+    event: React.KeyboardEvent<SVGGElement>,
+    project: PortfolioProject,
+    category: string,
+  ) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      event.stopPropagation();
+      handleTowerClick(category);
+      onSelectProject?.(project);
+    }
+  };
+
   // Dimensions: taller towers so each floor is a clearly defined, hoverable band
   const W = 68;
   const D = 68;
-  const FLOOR_H = 26;
-  const FLOOR_GAP = 5;
   const BASE_Z = 8;
 
   // Selected state info
@@ -367,9 +381,8 @@ export function PortfolioIsoFigure({
             {towers.map((tower, towerIdx) => {
               const towerProjects =
                 categoryProjectsMap.get(tower.category) || [];
-              const floorCount = Math.max(1, towerProjects.length);
-              const towerHeight =
-                floorCount * FLOOR_H + (floorCount - 1) * FLOOR_GAP;
+              const { floorCount, floorHeight, floorGap, towerHeight } =
+                getTowerFloorLayout(towerProjects.length);
               const apexZ = BASE_Z + towerHeight;
 
               const isSelected = selectedCategory === tower.category;
@@ -393,7 +406,7 @@ export function PortfolioIsoFigure({
                   }}
                   role="button"
                   tabIndex={0}
-                  aria-label={`${tower.category}, ${floorCount} projects. Filter by domain.`}
+                  aria-label={`${tower.category}, ${floorCount} ${floorCount === 1 ? "project" : "projects"}. Filter by domain.`}
                   aria-pressed={isSelected}
                   onKeyDown={(e) =>
                     handleTowerKeyDown(e, towerIdx, tower.category)
@@ -407,11 +420,9 @@ export function PortfolioIsoFigure({
                     setHoveredTowerId(null);
                     onHoverCategory?.(null);
                   }}
-                  className="cursor-pointer focus:outline-none"
+                  className="cursor-pointer focus:outline-none transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none"
                   style={{
                     opacity: isDimmed ? 0.6 : 1,
-                    transition:
-                      "opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1)",
                     transform: isHovered
                       ? "translateY(-6px)"
                       : "translateY(0px)",
@@ -436,15 +447,15 @@ export function PortfolioIsoFigure({
                   {Array.from({ length: floorCount }).map((_, floorIdx) => {
                     const project = towerProjects[floorIdx];
                     const floorZ =
-                      BASE_Z + floorIdx * (FLOOR_H + FLOOR_GAP);
+                      BASE_Z + floorIdx * (floorHeight + floorGap);
                     const floorKey = `${tower.id}-${floorIdx}`;
                     const isFloorHovered = hoveredFloorKey === floorKey;
 
                     // Vertices for Top face
-                    const pt0 = P(tower.x, tower.y, floorZ + FLOOR_H);
-                    const pt1 = P(tower.x + W, tower.y, floorZ + FLOOR_H);
-                    const pt2 = P(tower.x + W, tower.y + D, floorZ + FLOOR_H);
-                    const pt3 = P(tower.x, tower.y + D, floorZ + FLOOR_H);
+                    const pt0 = P(tower.x, tower.y, floorZ + floorHeight);
+                    const pt1 = P(tower.x + W, tower.y, floorZ + floorHeight);
+                    const pt2 = P(tower.x + W, tower.y + D, floorZ + floorHeight);
+                    const pt3 = P(tower.x, tower.y + D, floorZ + floorHeight);
 
                     // Vertices for Left face
                     const pb3 = P(tower.x, tower.y + D, floorZ);
@@ -470,9 +481,18 @@ export function PortfolioIsoFigure({
                     return (
                       <g
                         key={floorKey}
+                        role={project ? "button" : undefined}
+                        tabIndex={project ? 0 : undefined}
+                        aria-label={project
+                          ? `View ${project.displayTitle || project.title} details and filter ${tower.category}`
+                          : undefined}
+                        onKeyDown={(event) => {
+                          if (project) handleFloorKeyDown(event, project, tower.category);
+                        }}
                         onClick={(e) => {
                           if (project) {
                             e.stopPropagation();
+                            handleTowerClick(tower.category);
                             onSelectProject?.(project);
                           }
                         }}
@@ -529,7 +549,7 @@ export function PortfolioIsoFigure({
                           const dotP = P(
                             tower.x + 14,
                             tower.y + D,
-                            floorZ + FLOOR_H / 2
+                            floorZ + floorHeight / 2
                           );
                           const isDotAlert = isFloorHovered;
                           return (
@@ -553,12 +573,12 @@ export function PortfolioIsoFigure({
                           const s0 = P(
                             tower.x + 24,
                             tower.y + D,
-                            floorZ + FLOOR_H / 2
+                            floorZ + floorHeight / 2
                           );
                           const s1 = P(
                             tower.x + W - 10,
                             tower.y + D,
-                            floorZ + FLOOR_H / 2
+                            floorZ + floorHeight / 2
                           );
                           return (
                             <line
@@ -961,7 +981,7 @@ export function PortfolioIsoFigure({
 
           <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground shrink-0">
             <span className="size-1.5 rounded-full bg-primary" />
-            <span>{projects.length} BUILDS</span>
+            <span>            {projects.length} {projects.length === 1 ? "PROJECT" : "PROJECTS"}</span>
           </div>
         </div>
       </div>

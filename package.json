@@ -11,7 +11,7 @@
     "validate:data": "node scripts/validate-data.mjs && vitest run tests/data/home-data.test.ts",
     "test:data": "vitest run",
     "prebuild": "npm run validate:data && npm run check:hardcoding && npm run generate:sitemap",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist/server && node scripts/prerender.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },
