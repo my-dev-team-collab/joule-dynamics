@@ -33,3 +33,11 @@ misc
 images
 .agents
 wheelchair_project
+!docs/
+docs/*
+!docs/DATA_GUIDE.md
+!docs/revamp/
+docs/revamp/*
+!docs/revamp/DECISIONS.md
+!docs/revamp/STAGE2_REPORT.md
+!docs/revamp/ADDENDUM_REPORT.md
