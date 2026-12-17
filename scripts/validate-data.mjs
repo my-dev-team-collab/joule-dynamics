@@ -4,6 +4,7 @@ import { resolve } from "node:path";
 const root = resolve(import.meta.dirname, "..");
 const config = JSON.parse(await readFile(resolve(root, "src/data/config.json"), "utf8"));
 const home = config.home;
+const strictMode = process.argv.join(" ").includes("strict");
 const baselinePaths = (await readFile(
   resolve(root, "docs/revamp/baseline/config.keys.txt"),
   "utf8",
@@ -12,6 +13,15 @@ const validBases = new Set(["measured", "documented", "design", "simulated"]);
 const bannedWords = /\b(unlock|supercharge|leverage|seamless|cutting-edge|revolutionize|game-changing|empower|elevate|holistic|robust|next-generation)\b|in today's fast-paced world|take your business to the next level|AI-powered solutions/i;
 const failures = [];
 const warnings = [];
+
+const placeholderTestimonials = [
+  ...(home.testimonials ?? []),
+  ...(config.socialProof?.testimonials ?? []),
+].filter((item) => item._placeholder === true);
+if (placeholderTestimonials.length > 0
+  && (strictMode || process.env.VERCEL_ENV === "production")) {
+  failures.push("Remove placeholder testimonials from config.json");
+}
 
 function pathExists(value, segments, index = 0) {
   if (index === segments.length) return true;

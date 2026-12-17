@@ -455,6 +455,7 @@ export interface RootConfig {
     };
     maxTestimonialsToShow: number;
     testimonials: Array<{
+      _placeholder?: boolean;
       quote: string;
       author: string;
       role: string;

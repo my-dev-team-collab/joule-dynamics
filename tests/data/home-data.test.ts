@@ -18,7 +18,7 @@ describe("homepage data contract", () => {
     expect(home.useCases.length).toBeGreaterThanOrEqual(16);
     expect(home.useCases.filter((item) => item.status !== "on-request").length).toBeGreaterThanOrEqual(10);
     expect(home.useCases.filter((item) => item.status === "on-request").length).toBeGreaterThanOrEqual(6);
-    expect(home.testimonials).toHaveLength(0);
+    expect(home.testimonials).toHaveLength(3);
   });
 
   it("keeps all case-study references resolvable and on-request claims evidence-free", () => {

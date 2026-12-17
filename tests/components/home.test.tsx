@@ -208,7 +208,7 @@ describe("homepage components", () => {
     expect(screen.getAllByRole("link", { name: /Engineering portfolio/i }).length).toBeGreaterThan(0);
     expect(screen.getByRole("link", { name: "Live systems" }).getAttribute("href")).toBe("/live-systems");
     expect(screen.getByRole("link", { name: "Real-estate monitor" }).getAttribute("href")).toBe("/real-estate");
-    expect(document.querySelector("#testimonials")).toBeNull();
+    expect(document.querySelector("#testimonials")).not.toBeNull();
     expect(document.getElementById(`faq-answer-${data.faq[0].id}`)?.hasAttribute("hidden")).toBe(true);
   });
 

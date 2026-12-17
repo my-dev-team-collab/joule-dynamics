@@ -890,7 +890,39 @@
       "role": "Founder"
     },
     "maxTestimonialsToShow": 3,
-    "testimonials": []
+    "testimonials": [
+      {
+        "id": "sample-client-one",
+        "_placeholder": true,
+        "consent": true,
+        "quote": "Sample Client: The first layout sample shows a short, approved-style review.",
+        "author": "Sample Client",
+        "role": "Operations Lead",
+        "company": "Sample Company",
+        "source": "Layout sample"
+      },
+      {
+        "id": "sample-client-two",
+        "_placeholder": true,
+        "consent": true,
+        "quote": "Sample Partner: This longer layout sample demonstrates how a two-sentence recommendation can read when a project handover is clear and the next steps are easy to follow.",
+        "author": "Sample Partner",
+        "role": "Project Lead",
+        "company": "Sample Organisation",
+        "source": "Layout sample",
+        "sourceUrl": "https://example.com/sample-recommendation",
+        "relatedUseCaseIds": ["rfp-bid-intelligence"]
+      },
+      {
+        "id": "sample-client-three",
+        "_placeholder": true,
+        "consent": true,
+        "quote": "Sample Founder: A medium-length layout sample for a concise recommendation.",
+        "author": "Sample Founder",
+        "role": "Founder",
+        "company": "Sample Startup"
+      }
+    ]
   },
   "about": {
     "headline": "Engineering Rigor, Applied to AI.",
@@ -3633,7 +3665,39 @@
         }
       }
     ],
-    "testimonials": [],
+    "testimonials": [
+      {
+        "id": "sample-client-one",
+        "_placeholder": true,
+        "consent": true,
+        "quote": "Sample Client: The first layout sample shows a short, approved-style review.",
+        "role": "Operations Lead",
+        "name": "Sample Client",
+        "company": "Sample Company",
+        "source": "Layout sample"
+      },
+      {
+        "id": "sample-client-two",
+        "_placeholder": true,
+        "consent": true,
+        "quote": "Sample Partner: This longer layout sample demonstrates how a two-sentence recommendation can read when a project handover is clear and the next steps are easy to follow.",
+        "role": "Project Lead",
+        "name": "Sample Partner",
+        "company": "Sample Organisation",
+        "source": "Layout sample",
+        "sourceUrl": "https://example.com/sample-recommendation",
+        "relatedUseCaseIds": ["rfp-bid-intelligence"]
+      },
+      {
+        "id": "sample-client-three",
+        "_placeholder": true,
+        "consent": true,
+        "quote": "Sample Founder: A medium-length layout sample for a concise recommendation.",
+        "role": "Founder",
+        "name": "Sample Founder",
+        "company": "Sample Startup"
+      }
+    ],
     "testimonialsMaxToShow": 6,
     "howItWorks": {
       "steps": [

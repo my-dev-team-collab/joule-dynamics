@@ -161,6 +161,7 @@ export const homeSchema = z.object({
   })),
   testimonials: z.array(z.object({
     id: z.string(),
+    _placeholder: z.boolean().optional(),
     published: z.boolean().optional(),
     hidden: z.boolean().optional(),
     needsConfirmation: z.boolean().optional(),
