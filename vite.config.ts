@@ -37,6 +37,15 @@ export function configSlicesPlugin() {
         return keys.map((key) => `export const ${key} = ${JSON.stringify(config[key])};`).join("\n");
       }
 
+      if (slice === "portfolio-enquiry") {
+        const home = config.home as Record<string, unknown>;
+        return [
+          `export const portfolioSolutions = ${JSON.stringify(home.solutions)};`,
+          `export const portfolioContactUi = ${JSON.stringify(home.ui)};`,
+          `export const portfolioContactForm = ${JSON.stringify((home.contact as Record<string, unknown>).form)};`,
+        ].join("\n");
+      }
+
       if (slice === "project-dates") {
         const projects = Array.isArray(config.projects) ? config.projects as Array<Record<string, unknown>> : [];
         const projectDates = projects

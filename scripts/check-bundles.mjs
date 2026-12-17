@@ -22,12 +22,14 @@ if (!entryFile) throw new Error("Could not find the production entry JavaScript 
 const entryChunk = resolve(dist, "assets", entryFile);
 const homeChunk = findChunk("HomePage-") ? resolve(dist, "assets", findChunk("HomePage-")) : null;
 const portfolioChunk = findChunk("PortfolioPage-") ? resolve(dist, "assets", findChunk("PortfolioPage-")) : null;
+const enquiryChunk = findChunk("submit-enquiry-") ? resolve(dist, "assets", findChunk("submit-enquiry-")) : null;
 
 const entryText = await readFile(entryChunk, "utf8");
 const homeText = homeChunk ? await readFile(homeChunk, "utf8") : "";
 const portfolioText = portfolioChunk ? await readFile(portfolioChunk, "utf8") : "";
-const homeChunksText = `${entryText}\n${homeText}`;
-const portfolioChunksText = `${entryText}\n${portfolioText}`;
+const enquiryText = enquiryChunk ? await readFile(enquiryChunk, "utf8") : "";
+const homeChunksText = `${entryText}\n${homeText}\n${enquiryText}`;
+const portfolioChunksText = `${entryText}\n${portfolioText}\n${enquiryText}`;
 
 const hiddenItems = [
   ...(config.projects ?? []),
@@ -57,8 +59,9 @@ for (const useCase of config.home?.useCases ?? []) {
 const entryGzip = gzipBytes(await readFile(entryChunk));
 const homeGzip = homeChunk ? gzipBytes(await readFile(homeChunk)) : 0;
 const portfolioGzip = portfolioChunk ? gzipBytes(await readFile(portfolioChunk)) : 0;
-const homeInitialGzipKb = (entryGzip + homeGzip) / 1024;
-const portfolioInitialGzipKb = (entryGzip + portfolioGzip) / 1024;
+const enquiryGzip = enquiryChunk ? gzipBytes(await readFile(enquiryChunk)) : 0;
+const homeInitialGzipKb = (entryGzip + homeGzip + enquiryGzip) / 1024;
+const portfolioInitialGzipKb = (entryGzip + portfolioGzip + enquiryGzip) / 1024;
 
 if (homeInitialGzipKb > 180) {
   failures.push(`Homepage initial JavaScript is ${homeInitialGzipKb.toFixed(2)} KB gzip; budget is 180 KB.`);

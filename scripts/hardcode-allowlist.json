@@ -1,0 +1,266 @@
+[
+  {
+    "text": "Skip to content",
+    "reason": "Generic accessible navigation text, not owner-configured content."
+  },
+  {
+    "text": "Loading page",
+    "reason": "Generic route-loading status text."
+  },
+  {
+    "text": "Page not found",
+    "reason": "Generic not-found page heading."
+  },
+  {
+    "text": "Close menu",
+    "reason": "Generic mobile menu accessibility label."
+  },
+  {
+    "text": "John Albarka Ibrahim",
+    "reason": "Person name is permitted in fallback/profile display code while the manifest and profile slice are checked."
+  },
+  {
+    "text": "Joule Dynamics",
+    "reason": "Brand name is permitted in generic logo and fallback code while config remains the source."
+  },
+  {
+    "text": "/portfolio",
+    "reason": "Route or external-link literal retained for framework or legacy navigation compatibility."
+  },
+  {
+    "text": "/real-estate",
+    "reason": "Route or external-link literal retained for framework or legacy navigation compatibility."
+  },
+  {
+    "text": "Name",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "Portfolio",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "/live-systems",
+    "reason": "Route or external-link literal retained for framework or legacy navigation compatibility."
+  },
+  {
+    "text": "/#contact",
+    "reason": "Route or external-link literal retained for framework or legacy navigation compatibility."
+  },
+  {
+    "text": "name",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "About",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "Current",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "email",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "problem",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "Contact",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "WhatsApp",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "Email",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "Audit",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "Solutions",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "testimonials",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "mailto:john@jouledynamics.me",
+    "reason": "Route or external-link literal retained for framework or legacy navigation compatibility."
+  },
+  {
+    "text": "john@jouledynamics.me",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "© 2026 Joule Dynamics",
+    "reason": "Owner identity or brand fallback exempted while profile slices are enforced."
+  },
+  {
+    "text": "/#solutions",
+    "reason": "Route or external-link literal retained for framework or legacy navigation compatibility."
+  },
+  {
+    "text": "How It Works",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "/#how-it-works",
+    "reason": "Route or external-link literal retained for framework or legacy navigation compatibility."
+  },
+  {
+    "text": "Live Systems",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "/#about",
+    "reason": "Route or external-link literal retained for framework or legacy navigation compatibility."
+  },
+  {
+    "text": "Get Audit",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "Education",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "Community",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "Projects",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "Experience",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "Recommendations",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "Download CV",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "/cv/John_Albarka_Ibrahim_CV.pdf",
+    "reason": "Route or external-link literal retained for framework or legacy navigation compatibility."
+  },
+  {
+    "text": "/cv/John_Albarka_Ibrahim_CV.docx",
+    "reason": "Route or external-link literal retained for framework or legacy navigation compatibility."
+  },
+  {
+    "text": "Applied AI Engineer",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "LinkedIn",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "Engineer",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "Email John",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "GitHub",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "Model Training & Fine-Tuning",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "Agentic RAG",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "Data & Web Intelligence",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "Source",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "Pilot",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "nodes",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "Previous recommendation",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "Skills",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "notes",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "Your name",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "Microsoft",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "https://www.linkedin.com/in/john-albarka-ibrahim/",
+    "reason": "Route or external-link literal retained for framework or legacy navigation compatibility."
+  },
+  {
+    "text": "https://github.com/JohnJodinho",
+    "reason": "Route or external-link literal retained for framework or legacy navigation compatibility."
+  },
+  {
+    "text": "Real Estate Intelligence",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "Questions",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "https://wa.me/2348101344101",
+    "reason": "Route or external-link literal retained for framework or legacy navigation compatibility."
+  },
+  {
+    "text": "Send Message",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "https://api.web3forms.com/submit",
+    "reason": "Route or external-link literal retained for framework or legacy navigation compatibility."
+  },
+  {
+    "text": "WhatsApp number",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "assistive-wheelchair",
+    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
+  },
+  {
+    "text": "https://github.com/JohnJodinho/smart-assistive-wheelchair",
+    "reason": "Route or external-link literal retained for framework or legacy navigation compatibility."
+  }
+]

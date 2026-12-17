@@ -2,6 +2,7 @@ export const configSlices = {
   home: ["home"],
   seo: ["profile", "site", "links"],
   projectDates: ["projects.id", "projects.period"],
+  portfolioEnquiry: ["home.solutions", "home.ui", "home.contact.form"],
   portfolio: [
     "projects",
     "experience",

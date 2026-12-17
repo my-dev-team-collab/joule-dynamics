@@ -78,3 +78,9 @@ declare module "virtual:config/solutions" {
 declare module "virtual:config/links" {
   export const links: import("./types/data").LinkNode[];
 }
+
+declare module "virtual:config/portfolio-enquiry" {
+  export const portfolioSolutions: Array<{ id: string; title: string }>;
+  export const portfolioContactUi: import("./data/home.schema").HomeData["ui"];
+  export const portfolioContactForm: import("./data/home.schema").HomeData["contact"]["form"];
+}

@@ -10,7 +10,7 @@
     "check:hardcoding": "node scripts/check-no-hardcoding.mjs",
     "validate:data": "node scripts/validate-data.mjs && vitest run tests/data/home-data.test.ts",
     "test:data": "vitest run",
-    "prebuild": "npm run validate:data && npm run generate:sitemap",
+    "prebuild": "npm run validate:data && npm run check:hardcoding && npm run generate:sitemap",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview"

@@ -1,8 +1,12 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { home } from "virtual:config/home";
 import { site } from "virtual:config/seo";
+import {
+  portfolioSolutions,
+  portfolioContactUi,
+  portfolioContactForm,
+} from "virtual:config/portfolio-enquiry";
 import { enquirySchema, type EnquiryValues } from "@/lib/validations/enquiry";
 import { buildEnquiryPayload, submitEnquiry } from "@/lib/submit-enquiry";
 
@@ -30,31 +34,31 @@ export function PortfolioEnquiryForm() {
       return;
     }
     if (!site?.contactForm) {
-      setError(home.contact.form.errorMessage);
+      setError(portfolioContactForm.errorMessage);
       return;
     }
-    const problemLabel = home.solutions.find((item) => item.id === values.problem)?.title
-      ?? home.ui.contactSomethingElse;
+    const problemLabel = portfolioSolutions.find((item) => item.id === values.problem)?.title
+      ?? portfolioContactUi.contactSomethingElse;
     const payload = buildEnquiryPayload(values, site, {
       problemLabel,
       sourcePage: "/portfolio",
     });
     if (!payload) {
-      setError(home.ui.contactValidation);
+      setError(portfolioContactUi.contactValidation);
       return;
     }
     try {
       await submitEnquiry(site, payload);
       setSubmitted(true);
     } catch (submitError) {
-      setError(submitError instanceof Error ? submitError.message : home.contact.form.errorMessage);
+      setError(submitError instanceof Error ? submitError.message : portfolioContactForm.errorMessage);
     }
   }
 
   if (submitted) {
     return (
       <div className="rounded-sm border border-border bg-background p-4 text-sm" role="status">
-        {home.contact.form.successMessage}
+        {portfolioContactForm.successMessage}
       </div>
     );
   }
@@ -66,12 +70,12 @@ export function PortfolioEnquiryForm() {
       noValidate
     >
       <div className="absolute -left-[10000px]" aria-hidden="true">
-        <label htmlFor="portfolio-contact-company">{home.ui.contactHoneypot}</label>
+        <label htmlFor="portfolio-contact-company">{portfolioContactUi.contactHoneypot}</label>
         <input id="portfolio-contact-company" tabIndex={-1} autoComplete="off" {...form.register("company")} />
       </div>
 
       <label className="grid gap-1 text-sm">
-        <span>{home.ui.contactName}</span>
+        <span>{portfolioContactUi.contactName}</span>
         <input
           id="portfolio-contact-name"
           className="min-h-11 rounded-sm border border-border bg-card px-3 text-base"
@@ -85,20 +89,20 @@ export function PortfolioEnquiryForm() {
       </label>
 
       <label className="grid gap-1 text-sm">
-        <span>{home.ui.contactPreference}</span>
+        <span>{portfolioContactUi.contactPreference}</span>
         <select
           className="min-h-11 rounded-sm border border-border bg-card px-3 text-base"
           {...form.register("contactPreference")}
         >
-          <option value="email">{home.ui.contactEmailChoice}</option>
-          <option value="whatsapp">{home.ui.contactWhatsAppChoice}</option>
-          <option value="either">{home.ui.contactEitherChoice}</option>
+          <option value="email">{portfolioContactUi.contactEmailChoice}</option>
+          <option value="whatsapp">{portfolioContactUi.contactWhatsAppChoice}</option>
+          <option value="either">{portfolioContactUi.contactEitherChoice}</option>
         </select>
       </label>
 
       {(preference === "email" || preference === "either") && (
         <label className="grid gap-1 text-sm">
-          <span>{home.ui.contactEmail}</span>
+          <span>{portfolioContactUi.contactEmail}</span>
           <input
             type="email"
             inputMode="email"
@@ -115,7 +119,7 @@ export function PortfolioEnquiryForm() {
 
       {(preference === "whatsapp" || preference === "either") && (
         <label className="grid gap-1 text-sm">
-          <span>{home.ui.contactWhatsApp}</span>
+          <span>{portfolioContactUi.contactWhatsApp}</span>
           <input
             type="tel"
             inputMode="tel"
@@ -131,21 +135,21 @@ export function PortfolioEnquiryForm() {
       )}
 
       <label className="grid gap-1 text-sm">
-        <span>{home.ui.contactProblem}</span>
+        <span>{portfolioContactUi.contactProblem}</span>
         <select
           className="min-h-11 rounded-sm border border-border bg-card px-3 text-base"
           {...form.register("problem")}
         >
-          <option value="">{home.ui.contactProblemPlaceholder}</option>
-          {home.solutions.map((solution) => (
+          <option value="">{portfolioContactUi.contactProblemPlaceholder}</option>
+          {portfolioSolutions.map((solution) => (
             <option key={solution.id} value={solution.id}>{solution.title}</option>
           ))}
-          <option value="something-else">{home.ui.contactSomethingElse}</option>
+          <option value="something-else">{portfolioContactUi.contactSomethingElse}</option>
         </select>
       </label>
 
       <label className="grid gap-1 text-sm">
-        <span>{home.ui.contactMessage}</span>
+        <span>{portfolioContactUi.contactMessage}</span>
         <textarea
           className="min-h-24 rounded-sm border border-border bg-card px-3 py-2 text-base"
           rows={4}
@@ -164,10 +168,10 @@ export function PortfolioEnquiryForm() {
         disabled={form.formState.isSubmitting}
         className="min-h-11 rounded-sm bg-primary px-4 text-sm font-semibold text-primary-foreground"
       >
-        {form.formState.isSubmitting ? home.ui.contactSending : home.contact.form.submitLabel}
+        {form.formState.isSubmitting ? portfolioContactUi.contactSending : portfolioContactForm.submitLabel}
       </button>
       <p className="text-xs text-muted-foreground" aria-live="polite">
-        {home.solutions.find((item) => item.id === form.watch("problem"))?.title ?? ""}
+        {portfolioSolutions.find((item) => item.id === form.watch("problem"))?.title ?? ""}
       </p>
     </form>
   );
