@@ -24,6 +24,7 @@ venv
 *.sln
 *.sw?
 .env*
+!.env.example
 
 __pycache__
 .venv
@@ -41,3 +42,5 @@ docs/revamp/*
 !docs/revamp/DECISIONS.md
 !docs/revamp/STAGE2_REPORT.md
 !docs/revamp/ADDENDUM_REPORT.md
+!docs/revamp/ADDENDUM_A_STAGE2_FIXES.md
+!docs/source
