@@ -15,6 +15,14 @@ import { createHomeSelectors } from "../../src/data/home-selectors";
 import { homeSchema } from "../../src/data/home.schema";
 import { ThemeProvider } from "../../src/components/theme-provider";
 import { auditFormSchema } from "../../src/lib/validations/audit";
+import { submitEnquiry } from "../../src/lib/submit-enquiry";
+
+vi.mock("../../src/lib/submit-enquiry", async () => {
+  const actual = await vi.importActual<typeof import("../../src/lib/submit-enquiry")>(
+    "../../src/lib/submit-enquiry",
+  );
+  return { ...actual, submitEnquiry: vi.fn().mockResolvedValue(undefined) };
+});
 
 const data = homeSchema.parse(homeJson);
 
@@ -291,8 +299,7 @@ describe("homepage components", () => {
   });
 
   it("submits a prefilled case-study enquiry with the homepage payload", async () => {
-    const fetchMock = vi.fn().mockResolvedValue({ ok: true, status: 200 });
-    vi.stubGlobal("fetch", fetchMock);
+    vi.mocked(submitEnquiry).mockResolvedValue(undefined);
     const prefill = {
       problem: "price-tracking",
       useCaseId: "rental-rate-monitoring",
@@ -313,18 +320,18 @@ describe("homepage components", () => {
     fireEvent.change(screen.getByLabelText(data.ui.contactEmail), { target: { value: "alex@example.com" } });
     fireEvent.click(screen.getByRole("button", { name: data.contact.form.submitLabel }));
 
-    await waitFor(() => expect(fetchMock).toHaveBeenCalledOnce());
-    const [, options] = fetchMock.mock.calls[0];
-    expect(JSON.parse(options.body)).toMatchObject({
+    await waitFor(() => expect(submitEnquiry).toHaveBeenCalledOnce());
+    const [, payload] = vi.mocked(submitEnquiry).mock.calls[0];
+    expect(payload).toMatchObject({
       problem: prefill.problem,
       useCaseId: prefill.useCaseId,
-      source: "home",
-      contactPreference: "email",
+      contactPreference: "either",
     });
     expect(await screen.findByText(data.contact.form.successMessage)).toBeTruthy();
   });
 
-  it("builds a WhatsApp draft from the selected contact preference", async () => {
+  it("submits a WhatsApp preference through the shared email provider", async () => {
+    vi.mocked(submitEnquiry).mockResolvedValue(undefined);
     render(
       <HomeContact
         data={data}
@@ -342,10 +349,13 @@ describe("homepage components", () => {
       target: { value: "whatsapp" },
     });
     fireEvent.click(screen.getByRole("button", { name: data.contact.form.submitLabel }));
-
-    const draftLink = await screen.findByRole("link", { name: data.ui.whatsAppOpen });
-    expect(new URL(draftLink.getAttribute("href")!).searchParams.get("text"))
-      .toContain("Case study: Rental rate monitoring");
+    await waitFor(() => expect(submitEnquiry).toHaveBeenCalledOnce());
+    const [, payload] = vi.mocked(submitEnquiry).mock.calls[0];
+    expect(payload).toMatchObject({
+      whatsapp: "+2348101344101",
+      contactPreference: "whatsapp",
+      useCaseTitle: "Rental rate monitoring",
+    });
   });
 
   it("keeps the existing portfolio contact request shape", () => {

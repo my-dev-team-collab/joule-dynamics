@@ -8,6 +8,8 @@ export interface ServiceMatrix {
   description: string;
   stack: string[];
   roiVector: string;
+  roiVectorNeedsConfirmation?: boolean;
+  needsConfirmation?: boolean;
 }
 
 export interface ProjectLab {
@@ -20,6 +22,7 @@ export interface ProjectLab {
   buttonLabel: string;
   architecture: string[];
   terminalPayload: string;
+  needsConfirmation?: boolean;
 }
 
 export interface OperationalDeployment {
@@ -28,6 +31,33 @@ export interface OperationalDeployment {
   organization: string;
   timeline: string;
   metrics: string[];
+  needsConfirmation?: boolean;
+}
+
+export type MetricBasis = "measured" | "documented" | "design" | "simulated";
+
+export interface Visibility {
+  portfolio?: boolean;
+  home?: boolean;
+}
+
+export interface EligibleItem {
+  id: string;
+  published?: boolean;
+  hidden?: boolean;
+  needsConfirmation?: boolean;
+  visibility?: Visibility;
+  order?: number;
+  rank?: number;
+}
+
+export interface MetricEvidence {
+  text: string;
+  basis: MetricBasis;
+  source?: string;
+  published?: boolean;
+  hidden?: boolean;
+  needsConfirmation?: boolean;
 }
 
 export interface ChassisTier {
@@ -35,19 +65,22 @@ export interface ChassisTier {
   subtitle: string;
   badge: string;
   accent?: boolean;
+  hidden?: boolean;
+  needsConfirmation?: boolean;
 }
 
-export interface PortfolioProject {
-  id: string;
-  rank: number;
+export interface PortfolioProject extends EligibleItem {
   title: string;
   displayTitle?: string;
   subtitle: string;
-  category: "Agentic RAG" | "Model Training & Fine-Tuning" | "Data & Web Intelligence" | "Embedded & Robotics";
-  status: "Live System" | "Live Pilot" | "Production" | "Fine-Tuned Model" | "Open Source" | "Applied Research";
+  category: string;
+  status: string;
   highlightMetric: string;
+  highlightMetricEvidence?: MetricEvidence;
   githubUrl: string;
+  githubUrlNeedsConfirmation?: boolean;
   liveUrl?: string;
+  liveUrlNeedsConfirmation?: boolean;
   techStack: string[];
   challenge: string;
   solutionLabel: string;
@@ -60,6 +93,7 @@ export interface PortfolioProject {
   results: string[];
   myRole?: string;
   scale?: string;
+  scaleEvidence?: MetricEvidence;
   businessUseCase?: string;
   architectureDiagram?: string;
   isFeatured?: boolean;
@@ -67,24 +101,61 @@ export interface PortfolioProject {
   bladeCode?: string;
   shortName?: string;
   chassisTiers?: ChassisTier[];
+  plainSummary?: string;
+  origin?: "client" | "employer" | "own-product" | "team" | "competition" | "academic";
+  clientLabel?: string;
+  period?: string;
+  myScope?: string;
+  resultsDetailed?: MetricEvidence[];
+  limits?: string[];
 }
 
-export interface CareerExperience {
-  id: string;
+export interface ExperienceBullet {
+  text: string;
+  hidden?: boolean;
+  needsConfirmation?: boolean;
+}
+
+export interface ExperienceMetric {
+  label: string;
+  value: string;
+  basis: MetricBasis;
+  source?: string;
+  published?: boolean;
+  hidden?: boolean;
+  needsConfirmation?: boolean;
+}
+
+export interface CareerExperience extends EligibleItem {
   role: string;
   organization: string;
   location: string;
   timeline: string;
   achievements: string[];
+  type?: "employment" | "contract" | "freelance" | "training" | "volunteer" | "internship";
+  mode?: "remote" | "on-site" | "hybrid";
+  start?: string;
+  end?: string | null;
+  track?: string;
+  organizationDisplay?: string;
+  myScope?: string;
+  stack?: string[];
+  metrics?: ExperienceMetric[];
+  relatedProjectIds?: string[];
+  group?: string;
+  achievementDetails?: ExperienceBullet[];
 }
 
-export interface ProfessionalCertification {
-  id: string;
+export interface ProfessionalCertification extends EligibleItem {
   title: string;
   issuer: string;
   year: string;
   code?: string;
   credentialUrl?: string;
+  issued?: string;
+  expires?: string | null;
+  renewedUntil?: string | null;
+  renewalNote?: string;
 }
 
 export interface AcademicEducation {
@@ -92,11 +163,133 @@ export interface AcademicEducation {
   honors: string;
   institution: string;
   timeline: string;
+  startYear?: number;
+  endYear?: number;
+  graduated?: string;
+  distinctions?: string[];
+  finalProject?: {
+    title: string;
+    summary: string;
+    metrics: MetricEvidence[];
+  };
 }
 
 export interface SkillCategoryGroup {
   category: string;
   skills: string[];
+}
+
+export interface SkillEvidence extends EligibleItem {
+  id: string;
+  skill: string;
+  since?: string;
+  usedIn: string[];
+  proof: string;
+}
+
+export interface ExperienceGroup extends EligibleItem {
+  label: string;
+  collapsedByDefault?: boolean;
+}
+
+export interface Award extends EligibleItem {
+  title: string;
+  placement?: string;
+  year: string;
+  context?: string;
+  metrics?: MetricEvidence[];
+}
+
+export interface CommunityRole extends EligibleItem {
+  role: string;
+  organization: string;
+  start: string;
+  end?: string | null;
+  summary: string;
+  metrics?: ExperienceMetric[];
+}
+
+export interface ProfessionalLanguage {
+  name: string;
+  level: string;
+}
+
+export interface Membership extends EligibleItem {
+  organization: string;
+  grade: string;
+  since: string;
+}
+
+export interface PortfolioNavItem extends EligibleItem {
+  label: string;
+  target: string;
+}
+
+export interface Recommendation extends EligibleItem {
+  consent: boolean;
+  quote: string;
+  name?: string;
+  author?: string;
+  role: string;
+  company?: string;
+  source?: string;
+  sourceUrl?: string;
+  date?: string;
+  avatar?: string;
+  rating?: number | null;
+  featured?: boolean;
+  relatedProjectIds?: string[];
+  relatedUseCaseIds?: string[];
+}
+
+export interface PortfolioProfile {
+  name: string;
+  role: string;
+  title?: string;
+  titlePlain?: string;
+  yearsExperience?: string;
+  availability?: string;
+}
+
+export interface SiteConfig {
+  brand: string;
+  email: string;
+  whatsapp: string;
+  linkedin: string;
+  github: string;
+  cvPdf: string;
+  cvDocx: string;
+  contactForm?: {
+    provider: "web3forms";
+    endpoint: string;
+    accessKey: string;
+    destinationEmail: string;
+    subjectTemplate: string;
+    defaultCountryCallingCode: string;
+    fallbackText: string;
+    timeoutMs: number;
+  };
+}
+
+export interface PortfolioSelectorData {
+  projects: PortfolioProject[];
+  experience: CareerExperience[];
+  experienceGroups: ExperienceGroup[];
+  groupedSkills: SkillCategoryGroup[];
+  skillsEvidence: SkillEvidence[];
+  certifications: ProfessionalCertification[];
+  education?: AcademicEducation;
+  awards: Award[];
+  community: CommunityRole[];
+  languages: ProfessionalLanguage[];
+  memberships: Membership[];
+  portfolioNav: PortfolioNavItem[];
+  profile?: PortfolioProfile;
+  site?: SiteConfig;
+  socialProof?: {
+    maxTestimonialsToShow?: number;
+    testimonials?: Recommendation[];
+  };
 }
 
 export interface LinkNode {
@@ -117,6 +310,7 @@ export interface ROIMetric {
   context?: string;
   metricType: MetricType;
   isBenchmark: boolean;
+  needsConfirmation?: boolean;
 }
 
 export interface DemoAsset {
@@ -171,11 +365,46 @@ export interface RootConfig {
     subheadline: string;
     cvUrl: string;
     location: string;
+    title?: string;
+    titlePlain?: string;
+    photo?: string;
+    yearsExperience?: string;
+    cvPdfUrl?: string;
+    cvDocxUrl?: string;
+    availability?: string;
   };
   experience?: CareerExperience[];
   certifications?: ProfessionalCertification[];
   education?: AcademicEducation;
   groupedSkills?: SkillCategoryGroup[];
+  experienceGroups?: ExperienceGroup[];
+  skillsEvidence?: SkillEvidence[];
+  awards?: Award[];
+  community?: CommunityRole[];
+  languages?: ProfessionalLanguage[];
+  memberships?: Membership[];
+  portfolioNav?: PortfolioNavItem[];
+  site?: {
+    brand: string;
+    email: string;
+    whatsapp: string;
+    linkedin: string;
+    github: string;
+    cvPdf: string;
+    cvDocx: string;
+    contactForm?: {
+      provider: "web3forms";
+      endpoint: string;
+      accessKey: string;
+      destinationEmail: string;
+      subjectTemplate: string;
+      defaultCountryCallingCode: string;
+      fallbackText: string;
+      timeoutMs: number;
+    };
+  };
+  _meta?: { schemaVersion: number; updated: string };
+  _deprecated?: { note: string; keys: string[] };
 
   // Revamp additions
   devHub: {
@@ -230,6 +459,21 @@ export interface RootConfig {
       author: string;
       role: string;
       company?: string;
+      id?: string;
+      published?: boolean;
+      consent?: boolean;
+      name?: string;
+      source?: string;
+      sourceUrl?: string;
+      date?: string;
+      avatar?: string;
+      rating?: number | null;
+      featured?: boolean;
+      relatedProjectIds?: string[];
+      relatedUseCaseIds?: string[];
+      visibility?: Visibility;
+      hidden?: boolean;
+      needsConfirmation?: boolean;
     }>;
   };
 }

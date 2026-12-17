@@ -4,7 +4,7 @@ import react from "@vitejs/plugin-react"
 import { defineConfig } from "vite"
 import tailwindcss from '@tailwindcss/vite'
 
-function configSlicesPlugin() {
+export function configSlicesPlugin() {
   const prefix = "virtual:config/";
   const resolvedPrefix = `\0${prefix}`;
   const configPath = path.resolve(__dirname, "./src/data/config.json");

@@ -2528,7 +2528,17 @@
     "linkedin": "https://www.linkedin.com/in/john-albarka-ibrahim/",
     "github": "https://github.com/JohnJodinho",
     "cvPdf": "/cv/John_Albarka_Ibrahim_CV.pdf",
-    "cvDocx": "/cv/John_Albarka_Ibrahim_CV.docx"
+    "cvDocx": "/cv/John_Albarka_Ibrahim_CV.docx",
+    "contactForm": {
+      "provider": "web3forms",
+      "endpoint": "https://api.web3forms.com/submit",
+      "accessKey": "",
+      "destinationEmail": "john@jouledynamics.me",
+      "subjectTemplate": "New enquiry: {problem} ({page})",
+      "defaultCountryCallingCode": "234",
+      "fallbackText": "If the form is unavailable, email or WhatsApp me directly.",
+      "timeoutMs": 10000
+    }
   },
   "_meta": {
     "schemaVersion": 3,
@@ -2588,6 +2598,7 @@
       "contactSending": "Sending...",
       "contactEmailChoice": "Email",
       "contactWhatsAppChoice": "WhatsApp",
+      "contactEitherChoice": "Either",
       "contactSomethingElse": "Something else",
       "contactHoneypot": "Company website",
       "contactValidation": "Add a valid email address or WhatsApp number, then choose the same contact preference.",

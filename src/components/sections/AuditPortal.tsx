@@ -38,6 +38,10 @@ import {
 import { contact } from "virtual:config/contact";
 import { CheckCircle } from "lucide-react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { site } from "virtual:config/seo";
+import { home } from "virtual:config/home";
+import { buildEnquiryPayload, submitEnquiry } from "@/lib/submit-enquiry";
+import type { EnquiryValues } from "@/lib/validations/enquiry";
 
 
 // Textarea field rendered without a dedicated shadcn primitive —
@@ -80,19 +84,31 @@ export default function AuditPortal() {
 
   async function onSubmit(data: AuditFormValues) {
     setGlobalError(null);
+    if (!site?.contactForm) {
+      setGlobalError("The form is unavailable. Please use email or WhatsApp.");
+      return;
+    }
+    const enquiry: EnquiryValues = {
+      name: data.name,
+      email: data.email,
+      whatsapp: "",
+      contactPreference: "email",
+      problem: data.problem ?? "something-else",
+      message: data.notes ?? "",
+      company: "",
+    };
+    const problemLabel = contact.fields.find((field) => field.name === "problem")?.options
+      ?.find((option) => option === data.problem) ?? (data.problem ?? home.ui.contactSomethingElse);
+    const payload = buildEnquiryPayload(enquiry, site, {
+      problemLabel,
+      sourcePage: "/",
+    });
+    if (!payload) {
+      setGlobalError("Please enter a valid email address.");
+      return;
+    }
     try {
-      const apiBase = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
-      const response = await fetch(`${apiBase}/api/audit/analyze`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-
-      if (!response.ok) {
-        const errorData = await response.json().catch(() => ({}));
-        throw new Error(errorData.detail || "Unable to send your request. Please try again.");
-      }
-
+      await submitEnquiry(site, payload);
       setSubmitted(true);
     } catch (err: unknown) {
       setGlobalError(

@@ -8,7 +8,7 @@ declare module "virtual:config/project-dates" {
 
 declare module "virtual:config/seo" {
   export const profile: NonNullable<import("./types/data").RootConfig["profile"]>;
-  export const site: import("./types/data").RootConfig["site"];
+  export const site: NonNullable<import("./types/data").RootConfig["site"]>;
   export const links: import("./types/data").RootConfig["links"];
 }
 

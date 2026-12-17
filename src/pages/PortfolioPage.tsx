@@ -1,26 +1,26 @@
-import { useState, useMemo, useEffect } from "react";
-import config from "@/data/config.json";
-import type { PortfolioProject, CareerExperience, ProfessionalCertification } from "@/types/data";
+import { useState, useMemo } from "react";
+import type { PortfolioProject } from "@/types/data";
+import { portfolioSelectors, TOWER_CATEGORIES } from "@/data/selectors";
+import { scrollToHash } from "@/lib/portfolio-scroll";
 import { ProjectDetailModal } from "@/components/portfolio/ProjectDetailModal";
 import { PortfolioIsoFigure } from "@/components/portfolio/PortfolioIsoFigure";
 import { WorkshopFloorFigure } from "@/components/portfolio/WorkshopFloorFigure";
 import { ProjectCard } from "@/components/portfolio/ProjectCard";
+import { ExperienceTimeline } from "@/components/portfolio/ExperienceTimeline";
+import { SkillsEvidenceSection } from "@/components/portfolio/SkillsEvidenceSection";
+import { EducationCredentialsSection } from "@/components/portfolio/EducationCredentialsSection";
 import { PortfolioNav } from "@/components/portfolio/PortfolioNav";
 import { PortfolioFooter } from "@/components/portfolio/PortfolioFooter";
+import { PortfolioEnquiryForm } from "@/components/portfolio/PortfolioEnquiryForm";
 import { matchesPortfolioProject } from "@/lib/portfolio";
 import {
   ArrowRight,
-  ExternalLink,
   Search,
   MessageCircle,
   Mail,
   Linkedin,
+  Github,
   Download,
-  Briefcase,
-  GraduationCap,
-  Award,
-  Layers,
-  CheckCircle2,
 } from "lucide-react";
 
 export default function PortfolioPage() {
@@ -28,67 +28,35 @@ export default function PortfolioPage() {
   const [hoveredCategory, setHoveredCategory] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [selectedProject, setSelectedProject] = useState<PortfolioProject | null>(null);
+  const [highlightedProjectId, setHighlightedProjectId] = useState<string | null>(null);
 
-  // Hash link handler on mount and hashchange
-  useEffect(() => {
-    const handleHashScroll = () => {
-      const hash = window.location.hash;
-      if (hash) {
-        const id = hash.replace("#", "");
-        const element = document.getElementById(id);
-        if (element) {
-          const navOffset = 72;
-          const elementPosition = element.getBoundingClientRect().top + window.scrollY;
-          window.scrollTo({
-            top: elementPosition - navOffset,
-            behavior: "smooth",
-          });
-        }
-      }
-    };
-
-    // Small delay to ensure all DOM elements are mounted
-    const timer = setTimeout(handleHashScroll, 50);
-    window.addEventListener("hashchange", handleHashScroll);
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener("hashchange", handleHashScroll);
-    };
-  }, []);
-
+  const profile = useMemo(() => portfolioSelectors.getProfile(), []);
+  const site = useMemo(() => portfolioSelectors.getSite(), []);
   const projects = useMemo(() => {
-    return (config.projects as PortfolioProject[]) || [];
+    return portfolioSelectors.getProjects();
   }, []);
 
-  const experiences = useMemo(() => {
-    return (config.experience as CareerExperience[]) || [];
-  }, []);
-
-  const certifications = useMemo(() => {
-    return (config.certifications as ProfessionalCertification[]) || [];
-  }, []);
-
-  const groupedSkills = useMemo(() => {
-    return config.groupedSkills || [];
-  }, []);
+  const experienceGroups = useMemo(() => portfolioSelectors.getExperienceGroups(), []);
+  const groupedSkills = useMemo(() => portfolioSelectors.getSkills(), []);
+  const certifications = useMemo(() => portfolioSelectors.getCertifications(), []);
+  const recommendations = useMemo(() => portfolioSelectors.getRecommendations(), []);
+  const recommendationLimit = useMemo(
+    () => portfolioSelectors.getRecommendationsToShow().length,
+    [],
+  );
 
   const categories = useMemo(() => {
-    const cats = Array.from(new Set(projects.map((p) => p.category)));
+    const cats = portfolioSelectors.getProjectCategories();
     return ["All", ...cats];
-  }, [projects]);
+  }, []);
 
-  // Data-driven split: featured vs other builds
   const featuredProjects = useMemo(() => {
-    return projects
-      .filter((p) => Boolean(p.isFeatured))
-      .sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0));
-  }, [projects]);
+    return portfolioSelectors.getFeaturedProjects();
+  }, []);
 
   const otherProjects = useMemo(() => {
-    return projects
-      .filter((p) => !p.isFeatured)
-      .sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0));
-  }, [projects]);
+    return portfolioSelectors.getOtherProjects();
+  }, []);
 
   const filteredFeaturedProjects = useMemo(
     () => featuredProjects.filter((project) => matchesPortfolioProject(project, selectedCategory, searchQuery)),
@@ -101,8 +69,22 @@ export default function PortfolioPage() {
   );
 
   const totalFilteredCount = filteredFeaturedProjects.length + filteredOtherProjects.length;
+  const filteredProjectIds = new Set([
+    ...filteredFeaturedProjects.map((project) => project.id),
+    ...filteredOtherProjects.map((project) => project.id),
+  ]);
+  const relatedProjectOutsideFilter = highlightedProjectId
+    ? projects.find((project) => project.id === highlightedProjectId
+      && !filteredProjectIds.has(project.id))
+    : undefined;
 
-  const cvPdfUrl = config.profile.cvPdfUrl || "/cv/John_Albarka_Ibrahim_CV.pdf";
+  const navigateToProject = (projectId: string) => {
+    setHighlightedProjectId(projectId);
+    window.setTimeout(() => scrollToHash(`#project-${projectId}`), 0);
+  };
+
+  const cvPdfUrl = site?.cvPdf || "/cv/John_Albarka_Ibrahim_CV.pdf";
+  const cvDocxUrl = site?.cvDocx || "/cv/John_Albarka_Ibrahim_CV.docx";
 
   return (
     <>
@@ -112,17 +94,19 @@ export default function PortfolioPage() {
         {/* Section 1: Hero */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 xl:gap-12 items-center">
           <div className="lg:col-span-5 space-y-4">
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-sm bg-muted text-foreground border border-border text-xs font-mono">
+            <div className="inline-flex max-w-full items-center gap-2 rounded-sm border border-border bg-muted px-2.5 py-1 text-xs font-mono text-foreground">
               <span className="size-1.5 rounded-full bg-primary" />
-              <span>AI ENGINEER · JOULE DYNAMICS</span>
+              <span className="break-words [overflow-wrap:anywhere]">
+                {(profile?.title || "Applied AI Engineer").toUpperCase()} · JOULE DYNAMICS
+              </span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground leading-[1.08]">
-              I build AI systems that turn messy data into decisions.
+              {profile?.name || "John Albarka Ibrahim"}
             </h1>
 
             <p className="max-w-xl text-base sm:text-lg text-muted-foreground leading-relaxed">
-              {config.profile.name} is an AI Engineer building production RAG backends, multilingual ML systems, and market intelligence tools for teams that need better answers, faster.
+              I build and evaluate RAG systems, multilingual models, and data pipelines for production, client, and research settings.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -152,8 +136,8 @@ export default function PortfolioPage() {
             </div>
 
             <div className="flex flex-wrap gap-x-4 gap-y-1 pt-2 text-xs font-mono text-muted-foreground">
-              <span>10 shipped systems</span>
-              <span>Azure AI Engineer</span>
+              <span>{projects.length} documented projects</span>
+              <span>First Class Honours</span>
             </div>
           </div>
 
@@ -166,11 +150,34 @@ export default function PortfolioPage() {
               onHoverCategory={setHoveredCategory}
               onSelectProject={setSelectedProject}
             />
-            <p className="sr-only">Four practice areas. Ten systems. Select a domain to explore.</p>
+            <p className="sr-only">
+              {TOWER_CATEGORIES.length} practice areas. {projects.length} projects. Select a domain to explore.
+            </p>
+          </div>
+
+          <div className="grid w-full grid-cols-2 gap-2 sm:hidden" aria-label="Filter projects by domain">
+            {TOWER_CATEGORIES.map((category) => (
+              <button
+                key={category}
+                type="button"
+                aria-pressed={selectedCategory === category}
+                onClick={() => setSelectedCategory((current) =>
+                  current === category ? "All" : category,
+                )}
+                className={`min-h-11 break-words rounded-sm border px-2 py-2 text-xs leading-snug [overflow-wrap:anywhere] ${
+                  selectedCategory === category
+                    ? "border-primary bg-primary/10 text-foreground"
+                    : "border-border bg-card text-muted-foreground"
+                }`}
+              >
+                {category}
+              </button>
+            ))}
           </div>
         </section>
 
         {/* Section 2: Projects */}
+        {projects.length > 0 && (
         <section id="projects" className="scroll-mt-24 space-y-8 pt-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-4">
             <div>
@@ -178,10 +185,10 @@ export default function PortfolioPage() {
                 // SELECTED WORK
               </p>
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-                Systems built for real decisions
+                Projects across four practice areas
               </h2>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                A small selection of production and applied systems. Open a case study to see the problem, my role, the outcome, and the architecture behind it.
+                Filter by domain or search by title, use case, and technology. Open a case study to read the project context, my role, evidence, and architecture.
               </p>
             </div>
             <span className="text-xs font-mono text-muted-foreground">
@@ -219,14 +226,14 @@ export default function PortfolioPage() {
             </div>
 
             {/* Search Box */}
-            <div className="relative min-w-[240px]">
+            <div className="relative min-w-0 w-full md:w-72">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search by title, use case, tech..."
-                className="w-full bg-background border border-border rounded-sm pl-9 pr-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary min-h-[44px]"
+                className="w-full bg-background border border-border rounded-sm pl-9 pr-3 py-2 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary min-h-[44px]"
               />
             </div>
           </div>
@@ -257,6 +264,21 @@ export default function PortfolioPage() {
                       key={p.id}
                       project={p}
                       isCategoryHighlighted={hoveredCategory === p.category}
+                      isProjectHighlighted={highlightedProjectId === p.id}
+                      onSelect={setSelectedProject}
+                    />
+                  ))}
+                </div>
+              )}
+
+              {filteredOtherProjects.length > 0 && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  {filteredOtherProjects.map((project) => (
+                    <ProjectCard
+                      key={project.id}
+                      project={project}
+                      isCategoryHighlighted={hoveredCategory === project.category}
+                      isProjectHighlighted={highlightedProjectId === project.id}
                       onSelect={setSelectedProject}
                     />
                   ))}
@@ -274,187 +296,46 @@ export default function PortfolioPage() {
               )}
             </div>
           )}
-        </section>
 
-        {/* Section 3: Experience */}
-        <section id="experience" className="scroll-mt-24 space-y-8 pt-8 border-t border-border">
-          <div className="space-y-1">
-            <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
-              // EXPERIENCE
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground flex items-center gap-2">
-              <Briefcase className="size-6 text-primary" />
-              <span>Work Experience</span>
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {experiences.map((exp) => (
-              <div
-                key={exp.id}
-                className="rounded-sm border border-border bg-card p-6 flex flex-col justify-between space-y-4"
-              >
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-mono text-primary font-semibold">
-                      {exp.timeline}
-                    </span>
-                    <span className="text-xs font-mono text-muted-foreground">
-                      {exp.location}
-                    </span>
-                  </div>
-
-                  <h3 className="text-lg font-bold text-foreground">
-                    {exp.role}
-                  </h3>
-                  <p className="text-sm font-mono text-muted-foreground">
-                    {exp.organization}
-                  </p>
-
-                  <ul className="space-y-2 pt-2 text-xs text-foreground/90 leading-relaxed">
-                    {exp.achievements.map((ach, i) => (
-                      <li key={i} className="flex items-start gap-2">
-                        <CheckCircle2 className="size-3.5 text-primary shrink-0 mt-0.5" />
-                        <span>{ach}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Section 4: Skills */}
-        <section id="skills" className="scroll-mt-24 space-y-8 pt-8 border-t border-border">
-          <div className="space-y-1">
-            <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
-              // TECHNICAL FOCUS
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground flex items-center gap-2">
-              <Layers className="size-6 text-primary" />
-              <span>Where I do my best work</span>
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {groupedSkills.map((group, idx) => (
-              <div
-                key={idx}
-                className="rounded-sm border border-border bg-card p-5 space-y-3"
-              >
-                <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-foreground border-b border-border pb-2">
-                  {group.category}
-                </h3>
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {group.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="px-2 py-1 rounded-sm bg-background border border-border text-xs font-mono text-foreground"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Section 5: Education and Certifications */}
-        <section id="education" className="scroll-mt-24 space-y-8 pt-8 border-t border-border">
-          <div className="space-y-1">
-            <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
-              // CREDENTIALS
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground flex items-center gap-2">
-              <GraduationCap className="size-6 text-primary" />
-              <span>Education and selected credentials</span>
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            {/* Academic Degree Card (5 of 12) */}
-            <div className="lg:col-span-5 rounded-sm border border-border bg-card p-6 space-y-4">
-              <div className="flex items-center gap-2 text-primary font-mono text-xs font-semibold">
-                <GraduationCap className="size-4" />
-                <span>UNIVERSITY DEGREE</span>
-              </div>
-
-              <div className="space-y-1.5">
-                <h3 className="text-xl font-bold text-foreground">
-                  {config.education.degree}
-                </h3>
-                <div className="inline-block px-2 py-0.5 rounded-sm bg-primary/10 text-primary border border-primary/20 text-xs font-mono font-semibold">
-                  {config.education.honors}
-                </div>
-              </div>
-
-              <div className="space-y-1 text-xs font-mono text-muted-foreground pt-2 border-t border-border">
-                <p className="text-foreground font-medium">{config.education.institution}</p>
-                <p>Timeline: {config.education.timeline}</p>
+          {relatedProjectOutsideFilter && (
+            <div className="space-y-3 rounded-sm border border-primary/40 bg-primary/5 p-4">
+              <p className="text-sm text-muted-foreground">
+                Related project shown without changing the selected domain or search.
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-2">
+                <ProjectCard
+                  project={relatedProjectOutsideFilter}
+                  isCategoryHighlighted={false}
+                  isProjectHighlighted
+                  onSelect={setSelectedProject}
+                />
               </div>
             </div>
-
-            {/* Certifications Grid (7 of 12) */}
-            <div className="lg:col-span-7 rounded-sm border border-border bg-card p-6 space-y-4">
-              <div className="flex items-center gap-2 text-primary font-mono text-xs font-semibold">
-                <Award className="size-4" />
-                <span>PROFESSIONAL CERTIFICATIONS</span>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                {certifications.slice(0, 4).map((cert) => {
-                  const isLink = Boolean(cert.credentialUrl);
-
-                  if (isLink) {
-                    return (
-                      <a
-                        key={cert.id}
-                        href={cert.credentialUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="rounded-sm border border-border bg-background p-3 flex flex-col justify-between hover:border-primary transition-colors group min-h-[44px]"
-                      >
-                        <div className="space-y-1">
-                          <span className="text-xs font-semibold text-foreground group-hover:text-primary transition-colors leading-snug block">
-                            {cert.title}
-                          </span>
-                          <span className="text-[11px] font-mono text-muted-foreground block">
-                            {cert.issuer} · {cert.year}
-                          </span>
-                        </div>
-                        <div className="pt-2 flex items-center gap-1 text-[11px] font-mono text-primary font-medium">
-                          <span>View Credential</span>
-                          <ExternalLink className="size-3" />
-                        </div>
-                      </a>
-                    );
-                  }
-
-                  return (
-                    <div
-                      key={cert.id}
-                      className="rounded-sm border border-border bg-background p-3 flex flex-col justify-between"
-                    >
-                      <div className="space-y-1">
-                        <span className="text-xs font-semibold text-foreground leading-snug block">
-                          {cert.title}
-                        </span>
-                        <span className="text-[11px] font-mono text-muted-foreground block">
-                          {cert.issuer} · {cert.year}
-                        </span>
-                      </div>
-                      <span className="pt-2 text-[11px] font-mono text-muted-foreground">
-                        Course Specialization
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
+          )}
         </section>
+        )}
+
+        <ExperienceTimeline
+          groups={experienceGroups}
+          projects={projects}
+          experienceYears={profile?.yearsExperience || "4+ since 2022"}
+          onProjectNavigate={navigateToProject}
+          recommendations={recommendations}
+          maxRecommendationsToShow={recommendationLimit}
+        />
+
+        <SkillsEvidenceSection
+          groups={groupedSkills}
+          getEvidence={portfolioSelectors.getSkillEvidence}
+          languages={portfolioSelectors.getLanguages()}
+        />
+
+        <EducationCredentialsSection
+          education={portfolioSelectors.getEducation()}
+          certifications={certifications}
+          awards={portfolioSelectors.getAwards()}
+          memberships={portfolioSelectors.getMemberships()}
+        />
 
         {/* Section 6: Hiring & Contact */}
         <section
@@ -465,20 +346,24 @@ export default function PortfolioPage() {
             <h3 className="text-xl sm:text-2xl font-bold text-foreground">
               Building something difficult?
             </h3>
-            <p className="text-sm text-muted-foreground leading-relaxed">
+            <p className="text-base text-muted-foreground leading-relaxed">
               I’m open to engineering roles, technical conversations, and carefully scoped applied AI work.
             </p>
-            {config.profile.availability && (
+            <a href="/" className="inline-flex min-h-11 items-center text-sm font-medium text-primary underline-offset-4 hover:underline">
+              Need a system built for your business? See what I build for clients.
+            </a>
+            {profile?.availability && (
               <div className="pt-1">
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-primary/10 text-primary border border-primary/20 text-xs font-mono font-medium">
                   <span className="size-1.5 rounded-full bg-primary" />
-                  <span>{config.profile.availability}</span>
+                  <span>{profile.availability}</span>
                 </span>
               </div>
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="flex flex-wrap items-center gap-3">
+            <PortfolioEnquiryForm />
             <a
               href={cvPdfUrl}
               download="John_Albarka_Ibrahim_CV.pdf"
@@ -489,7 +374,16 @@ export default function PortfolioPage() {
             </a>
 
             <a
-              href="mailto:john@jouledynamics.me"
+              href={cvDocxUrl}
+              download="John_Albarka_Ibrahim_CV.docx"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm border border-border bg-background hover:bg-muted text-foreground text-sm font-medium transition-colors min-h-[44px]"
+            >
+              <Download className="size-4" />
+              <span>Download CV (DOCX)</span>
+            </a>
+
+            <a
+              href={`mailto:${site?.email ?? ""}`}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm border border-border bg-background hover:bg-muted text-foreground text-sm font-medium transition-colors min-h-[44px]"
             >
               <Mail className="size-4" />
@@ -497,7 +391,7 @@ export default function PortfolioPage() {
             </a>
 
             <a
-              href="https://www.linkedin.com/in/john-albarka-ibrahim/"
+              href={site?.linkedin ?? ""}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Connect on LinkedIn"
@@ -508,7 +402,18 @@ export default function PortfolioPage() {
             </a>
 
             <a
-              href="https://wa.me/2348101344101"
+              href={site?.github ?? ""}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View GitHub profile"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm border border-border bg-background hover:bg-muted text-foreground text-sm font-medium transition-colors min-h-[44px]"
+            >
+              <Github className="size-4" />
+              <span>GitHub</span>
+            </a>
+
+            <a
+              href={site?.whatsapp ?? ""}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm border border-border bg-background hover:bg-muted text-foreground text-sm font-medium transition-colors min-h-[44px]"
