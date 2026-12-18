@@ -16,7 +16,15 @@ const template = await readFile(resolve(root, "dist/index.html"), "utf8");
 
 // Vite puts the entry script and stylesheet links inside <head>, so keep
 // those asset tags when the head is replaced with the prerendered SEO head.
-const assetTags = [...template.matchAll(/<(?:script|link)[^>]*\/assets\/[^>]*>/g)]
+// A <script> tag must keep its closing </script>: capturing only the opening
+// tag left an unclosed script in <head>, which made browsers swallow the
+// <body> (including <div id="root">) as script text, so the app never mounted
+// and the page was blank with "Cannot read properties of null (reading
+// 'hasChildNodes')". Capture the whole script element, link tags as-is.
+const assetTags = [
+  ...template.matchAll(/<script[^>]*\/assets\/[^>]*>[\s\S]*?<\/script>/g),
+  ...template.matchAll(/<link[^>]*\/assets\/[^>]*>/g),
+]
   .map((match) => match[0])
   .join("\n    ");
 
