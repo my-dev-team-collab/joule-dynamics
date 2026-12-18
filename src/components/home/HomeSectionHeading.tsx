@@ -13,7 +13,7 @@ export function HomeSectionHeading({ number, label, heading, intro }: Props) {
         <span aria-hidden="true"> / </span>
         {label}
       </p>
-      <h2>{heading}</h2>
+      <h2 tabIndex={-1}>{heading}</h2>
       <p>{intro}</p>
     </header>
   );

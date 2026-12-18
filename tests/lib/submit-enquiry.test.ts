@@ -4,7 +4,7 @@ import type { SiteConfig } from "../../src/types/data";
 
 const site: SiteConfig = {
   brand: "Joule Dynamics",
-  email: "john@jouledynamics.me",
+  email: "john.albarka.ibrahim@gmail.com",
   whatsapp: "https://wa.me/2348101344101",
   linkedin: "https://www.linkedin.com/in/john-albarka-ibrahim/",
   github: "https://github.com/JohnJodinho",
@@ -14,7 +14,7 @@ const site: SiteConfig = {
     provider: "web3forms",
     endpoint: "https://api.web3forms.com/submit",
     accessKey: "test-public-key",
-    destinationEmail: "john@jouledynamics.me",
+    destinationEmail: "john.albarka.ibrahim@gmail.com",
     subjectTemplate: "New enquiry: {problem} ({page})",
     defaultCountryCallingCode: "234",
     fallbackText: "Email or WhatsApp me.",

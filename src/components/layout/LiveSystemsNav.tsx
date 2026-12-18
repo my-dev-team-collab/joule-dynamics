@@ -21,19 +21,26 @@ export default function LiveSystemsNav() {
   const location = useLocation();
   const isScrollingToHash = useRef(false);
 
+  // Sync the active section with the URL hash during render (the documented
+  // "adjusting state when a prop changes" pattern) instead of in an effect,
+  // so no setState runs inside an effect body.
+  const hash = location.hash.replace("#", "") as SectionId;
+  const hashSection = SECTIONS.some((s) => s.id === hash) ? hash : null;
+  if (hashSection !== null && hashSection !== active) {
+    setActive(hashSection);
+  }
+
   // Initial scroll and hash sync
   useEffect(() => {
-    const hash = location.hash.replace("#", "") as SectionId;
-    if (SECTIONS.some((s) => s.id === hash)) {
-      setActive(hash);
+    if (hashSection !== null) {
       // Wait for layout to settle, then scroll to the correct section
       // We do this in a few cascading timeouts to handle React's render cycles and async data loading layout shifts.
       isScrollingToHash.current = true;
       const scrollIt = () => {
-        const el = document.getElementById(hash);
+        const el = document.getElementById(hashSection);
         if (el) el.scrollIntoView({ behavior: "smooth" });
       };
-      
+
       scrollIt();
       const t1 = setTimeout(scrollIt, 500);
       const t2 = setTimeout(() => {
@@ -46,7 +53,7 @@ export default function LiveSystemsNav() {
         clearTimeout(t2);
       };
     }
-  }, [location.hash]);
+  }, [location.hash, hashSection]);
 
   // Robust scroll spy
   useEffect(() => {

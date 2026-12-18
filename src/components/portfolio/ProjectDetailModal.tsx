@@ -16,7 +16,16 @@ import { MetricBasisChip } from "./MetricBasisChip";
 import { isVisibleMetric } from "@/data/metrics";
 
 function useMediaQuery(query: string) {
-  const [value, setValue] = useState(false);
+  // Initialise from the current match so the first render already picks the
+  // right layout; the effect below only subscribes to later changes. The
+  // `typeof window` guard keeps prerendering safe (no matchMedia on server).
+  // The query is a constant string literal at every call site.
+  const [value, setValue] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia(query).matches
+  );
 
   useEffect(() => {
     function onChange(event: MediaQueryListEvent) {
@@ -25,7 +34,6 @@ function useMediaQuery(query: string) {
 
     const result = matchMedia(query);
     result.addEventListener("change", onChange);
-    setValue(result.matches);
 
     return () => result.removeEventListener("change", onChange);
   }, [query]);
@@ -80,28 +88,24 @@ function ArchitectureFlow({ diagram }: { diagram: string }) {
   );
 }
 
-export function ProjectDetailModal({ project, open, onOpenChange }: ProjectDetailModalProps) {
-  const isDesktop = useMediaQuery("(min-width: 768px)");
+function getStatusBadge(status: string) {
+  let dotColor = "bg-muted-foreground";
+  if (status === "Production" || status === "Live System") {
+    dotColor = "bg-primary";
+  } else if (status === "Live Pilot" || status === "Applied Research") {
+    dotColor = "bg-accent";
+  }
 
-  if (!project) return null;
+  return (
+    <span className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground">
+      <span className={`size-1.5 rounded-full ${dotColor} shrink-0`} />
+      <span>{status}</span>
+    </span>
+  );
+}
 
-  const getStatusBadge = (status: string) => {
-    let dotColor = "bg-muted-foreground";
-    if (status === "Production" || status === "Live System") {
-      dotColor = "bg-primary";
-    } else if (status === "Live Pilot" || status === "Applied Research") {
-      dotColor = "bg-accent";
-    }
-
-    return (
-      <span className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground">
-        <span className={`size-1.5 rounded-full ${dotColor} shrink-0`} />
-        <span>{status}</span>
-      </span>
-    );
-  };
-
-  const Content = () => (
+function ProjectDetailContent({ project }: { project: PortfolioProject }) {
+  return (
     <div className="flex min-w-0 flex-col gap-6 py-2 text-sm">
       <div className="flex min-w-0 flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
         <div className="flex flex-wrap items-center gap-3">
@@ -294,6 +298,12 @@ export function ProjectDetailModal({ project, open, onOpenChange }: ProjectDetai
       </div>
     </div>
   );
+}
+
+export function ProjectDetailModal({ project, open, onOpenChange }: ProjectDetailModalProps) {
+  const isDesktop = useMediaQuery("(min-width: 768px)");
+
+  if (!project) return null;
 
   if (isDesktop) {
     return (
@@ -304,7 +314,7 @@ export function ProjectDetailModal({ project, open, onOpenChange }: ProjectDetai
               {project.displayTitle || project.title}
             </DialogTitle>
           </DialogHeader>
-          <Content />
+          <ProjectDetailContent project={project} />
         </DialogContent>
       </Dialog>
     );
@@ -319,7 +329,7 @@ export function ProjectDetailModal({ project, open, onOpenChange }: ProjectDetai
           </DrawerTitle>
         </div>
         <div className="p-4 overflow-y-auto assistant-scrollbar">
-          <Content />
+          <ProjectDetailContent project={project} />
         </div>
       </DrawerContent>
     </Drawer>

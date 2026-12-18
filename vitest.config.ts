@@ -1,10 +1,10 @@
 import { fileURLToPath, URL } from "node:url";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
-import { configSlicesPlugin } from "./vite.config";
+import { assetManifestPlugin, configSlicesPlugin } from "./vite.config";
 
 export default defineConfig({
-  plugins: [react(), configSlicesPlugin()],
+  plugins: [react(), configSlicesPlugin(), assetManifestPlugin()],
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),

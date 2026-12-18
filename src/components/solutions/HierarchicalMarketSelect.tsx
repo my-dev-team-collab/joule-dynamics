@@ -71,17 +71,22 @@ export default function HierarchicalMarketSelect({
     return initial;
   });
 
-  // Ensure selected country is expanded when selectedMarket changes
-  useEffect(() => {
-    if (selectedMarket !== "all") {
-      const country = getMarketCountry(selectedMarket);
-      if (country) {
-        setExpandedCountries(prev => ({ ...prev, [country]: true }));
-      }
-    } else if (selectedCountry !== "all") {
-      setExpandedCountries(prev => ({ ...prev, [selectedCountry]: true }));
-    }
-  }, [selectedMarket, selectedCountry]);
+  // Ensure the selected country is expanded when the selection changes.
+  // Adjusted during render (the documented "adjusting state when a prop
+  // changes" pattern) instead of in an effect, so no setState runs inside
+  // an effect body.
+  const selectedCountryToExpand =
+    selectedMarket !== "all"
+      ? getMarketCountry(selectedMarket)
+      : selectedCountry !== "all"
+        ? selectedCountry
+        : null;
+  if (
+    selectedCountryToExpand !== null &&
+    expandedCountries[selectedCountryToExpand] !== true
+  ) {
+    setExpandedCountries((prev) => ({ ...prev, [selectedCountryToExpand]: true }));
+  }
 
   // Close on outside click
   useEffect(() => {

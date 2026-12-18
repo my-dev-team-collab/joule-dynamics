@@ -29,7 +29,7 @@ import { getMarketCountry, getCountryFlag } from "@/lib/marketConfig";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
-interface RateRow {
+export interface RateRow {
   id: string;
   property_id: string;
   property_name: string;
@@ -601,15 +601,14 @@ export default function RealEstateDemo({ data, loading, startDate, endDate }: Re
                     <Tooltip
                       contentStyle={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)", borderRadius: "6px", maxWidth: "260px", padding: "8px 12px" }}
                       itemStyle={{ fontSize: "11px" }}
-                      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                      formatter={((value: unknown, name: unknown, item: any) => {
+                      formatter={(value, name, item) => {
                         if (value == null) return ["N/A", name === "nightly_rate" ? "Nightly Rate" : trailingAvgLabel];
                         const formatted = `$${Number(value).toFixed(0)}/night`;
                         const labelName = name === "nightly_rate"
                           ? (item?.payload?.isAggregated && item?.payload?.samplesCount > 1 ? `Daily Avg (${item.payload.samplesCount} checks)` : "Nightly Rate")
                           : trailingAvgLabel;
                         return [formatted, labelName];
-                      }) as any}
+                      }}
                       labelFormatter={(label, payload) => {
                         if (payload && payload.length && payload[0].payload) {
                           return payload[0].payload.dateShort;

@@ -269,6 +269,9 @@ export interface SiteConfig {
     fallbackText: string;
     timeoutMs: number;
   };
+  images?: {
+    caseStudyWidths: number[];
+  };
 }
 
 export interface PortfolioSelectorData {
@@ -402,6 +405,21 @@ export interface RootConfig {
       fallbackText: string;
       timeoutMs: number;
     };
+    images?: {
+      caseStudyWidths: number[];
+    };
+  };
+  seo?: {
+    siteName: string;
+    siteUrl: string;
+    caseStudyMinWords: number;
+    routes: Array<{
+      path: string;
+      indexable: boolean;
+      title: string;
+      description: string;
+      type: "website" | "profile";
+    }>;
   };
   _meta?: { schemaVersion: number; updated: string };
   _deprecated?: { note: string; keys: string[] };

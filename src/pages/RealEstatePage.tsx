@@ -13,21 +13,30 @@
  *  - A multi-select searchable checkbox dropdown for the "Properties" filter
  *    sits at the front of the Global Filters bar.
  */
-import { useEffect, useState, useRef, useCallback } from "react";
+import { useEffect, useState, useRef, useCallback, lazy, Suspense, type ComponentType, type ReactNode } from "react";
 import { useSearchParams } from "react-router-dom";
 import { supabase } from "@/lib/supabaseClient";
 import { SystemStatusBar } from "@/components/layout/SystemStatusBar";
 import { LogoIcon } from "@/components/ui/Logo";
 import CredentialFooter from "@/components/layout/CredentialFooter";
-import RealEstateDemo from "@/components/solutions/RealEstateDemo";
-import PropertyMap from "@/components/solutions/PropertyMap";
 import ServiceTierSection from "@/components/solutions/ServiceTierSection";
-import RealEstateChatWidget from "@/components/solutions/RealEstateChatWidget";
 import ScrapeHealthStrip from "@/components/solutions/ScrapeHealthStrip";
 import { ErrorBoundary } from "@/components/ui/ErrorBoundary";
-import { ChevronDown, Search, Check, ArrowLeft, Activity } from "lucide-react";
+import { ChevronDown, Search, Check, ArrowLeft, Activity, Bot } from "lucide-react";
 import { getMarketCountry } from "@/lib/marketConfig";
 import HierarchicalMarketSelect from "@/components/solutions/HierarchicalMarketSelect";
+import type { RateRow } from "@/components/solutions/RealEstateDemo";
+
+// ── Heavy sections, split out of the initial /real-estate chunk ───────────────
+// RealEstateDemo pulls in recharts, PropertyMap pulls in mapbox-gl. Both are
+// code-split and only mounted once their section is near the viewport, so the
+// initial JavaScript for the route stays small. The chat widget (react-markdown
+// + remark-gfm) is only fetched when the user opens it, via the floating button
+// below or the "open-pulse" event fired by ServiceTierSection.
+const RealEstateDemo = lazy(() => import("@/components/solutions/RealEstateDemo"));
+const PropertyMap = lazy(() => import("@/components/solutions/PropertyMap"));
+type ChatWidgetProps = { defaultOpen?: boolean };
+type ChatWidgetComponent = ComponentType<ChatWidgetProps>;
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -211,6 +220,65 @@ function PropertyMultiSelect({ allProperties, selectedIds, onChange }: PropertyM
   );
 }
 
+// ── Lazy section mount ────────────────────────────────────────────────────────
+// Renders `fallback` until the section scrolls near the viewport, then mounts
+// `children` once and keeps them mounted. Used for the heavy chart/map sections
+// so their code-split chunks are only fetched when the user is about to see them.
+function LazyMount({ fallback, children }: { fallback: ReactNode; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  // No IntersectionObserver (older browser / SSR): mount immediately.
+  const [visible, setVisible] = useState(() => typeof IntersectionObserver === "undefined");
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "400px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return <div ref={ref}>{visible ? children : fallback}</div>;
+}
+
+// Skeleton placeholders matching the lazy sections' size, shown while their
+// chunks load so the page layout does not jump.
+function DemoSkeleton() {
+  return (
+    <div className="flex w-full flex-col gap-6 bg-card p-6 text-sm animate-pulse min-h-[400px]">
+      <div className="flex flex-col gap-3">
+        <div className="flex justify-between">
+          <div className="h-5 w-36 rounded bg-muted/60" />
+          <div className="h-6 w-24 rounded bg-muted/60" />
+        </div>
+        <div className="h-52 w-full rounded-md bg-muted/40" />
+      </div>
+      <div className="h-32 w-full rounded-md bg-muted/40" />
+    </div>
+  );
+}
+
+function MapSkeleton() {
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex items-center gap-2">
+        <div className="h-5 w-40 rounded bg-muted/60 animate-pulse" />
+      </div>
+      <div className="h-[380px] w-full rounded-lg border border-border bg-muted/20 animate-pulse" />
+    </div>
+  );
+}
+
 // ── Main Page ─────────────────────────────────────────────────────────────────
 
 export default function RealEstatePage() {
@@ -293,11 +361,31 @@ export default function RealEstatePage() {
 
   // ── State ──────────────────────────────────────────────────────────────────
   const [kpis, setKpis]           = useState<RealEstateKPIs | null>(null);
-  const [data, setData]           = useState<any[]>([]);
+  const [data, setData]           = useState<RateRow[]>([]);
   const [scrapeHealth, setScrapeHealth] = useState<ScrapeHealthRow[]>([]);
   const [recentRuns, setRecentRuns]     = useState<RecentRunRow[]>([]);
   const [loading, setLoading]     = useState(true);
   const [allProperties, setAllProperties] = useState<PropertyMeta[]>([]);
+
+  // ── Chat widget: fetched on demand only ──────────────────────────────────────
+  // The widget pulls in react-markdown + remark-gfm, so it is not bundled with
+  // the page. It loads the first time the user opens it — via the floating
+  // button below, or via the "open-pulse" event fired by ServiceTierSection.
+  const [ChatWidget, setChatWidget] = useState<ChatWidgetComponent | null>(null);
+  const chatWidgetRef = useRef<ChatWidgetComponent | null>(null);
+  const loadChatWidget = useCallback(() => {
+    if (chatWidgetRef.current) return;
+    void import("@/components/solutions/RealEstateChatWidget").then((m) => {
+      chatWidgetRef.current = m.default;
+      setChatWidget(() => m.default);
+    });
+  }, []);
+
+  useEffect(() => {
+    const handleOpenPulse = () => loadChatWidget();
+    window.addEventListener("open-pulse", handleOpenPulse);
+    return () => window.removeEventListener("open-pulse", handleOpenPulse);
+  }, [loadChatWidget]);
 
   // ── Once-only: fetch distinct property metadata for filter dropdown options ──
   // Uses v_rate_volatility (has anon SELECT grant) rather than the properties
@@ -365,6 +453,8 @@ export default function RealEstatePage() {
   )].sort((a, b) => a - b);
 
   // ── Server-side filtered fetch — re-fires on every filter change ───────────
+  // Stringify the property-id array to get a stable dependency value.
+  const filterPropertyIdsKey = filterPropertyIds.join(",");
   useEffect(() => {
     const fetchData = async () => {
       setLoading(true);
@@ -381,8 +471,11 @@ export default function RealEstatePage() {
           ? [...new Set(allProperties.filter(p => getMarketCountry(p.market) === filterCountry).map(p => p.market))]
           : [];
 
-        // Determine effective property IDs for RPC and filtering
-        let effectivePropertyIds: string[] | null = filterPropertyIds.length > 0 ? filterPropertyIds : null;
+        // Determine effective property IDs for RPC and filtering.
+        // Derived from the stable joined key (not the fresh array built
+        // from search params each render) so the effect only re-runs when
+        // the selected IDs actually change.
+        let effectivePropertyIds: string[] | null = filterPropertyIdsKey ? filterPropertyIdsKey.split(",") : null;
         if (filterCountry !== "all" && filterMarket === "all") {
           const countryPropIds = allProperties
             .filter(p => getMarketCountry(p.market) === filterCountry)
@@ -453,10 +546,8 @@ export default function RealEstatePage() {
     };
 
     void fetchData();
-    // Stringify array to get a stable dependency value
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filterCountry, filterMarket, filterPlatform, filterBedrooms, filterTracked,
-      filterStartDate, filterEndDate, filterPropertyIds.join(",")]);
+      filterStartDate, filterEndDate, filterPropertyIdsKey, allProperties]);
 
   // ── Helpers ────────────────────────────────────────────────────────────────
   const renderSkeleton = (count = 4) => (
@@ -717,27 +808,35 @@ export default function RealEstatePage() {
           })()}
         </ErrorBoundary>
 
-        {/* Main Dashboard Widget */}
+        {/* Main Dashboard Widget — recharts loads with this section */}
         <ErrorBoundary fallbackMessage="Failed to load Rate Monitor dashboard.">
           <div className="border border-border rounded-lg overflow-hidden bg-card/30">
-            <RealEstateDemo
-              data={data}
-              loading={loading}
-              startDate={filterStartDate}
-              endDate={filterEndDate}
-            />
+            <LazyMount fallback={<DemoSkeleton />}>
+              <Suspense fallback={<DemoSkeleton />}>
+                <RealEstateDemo
+                  data={data}
+                  loading={loading}
+                  startDate={filterStartDate}
+                  endDate={filterEndDate}
+                />
+              </Suspense>
+            </LazyMount>
           </div>
         </ErrorBoundary>
 
-        {/* Property Map */}
+        {/* Property Map — mapbox-gl loads with this section */}
         <ErrorBoundary fallbackMessage="Failed to load property map.">
-          <PropertyMap
-            data={data}
-            loading={loading}
-            totalProperties={kpis?.properties_tracked}
-            activeMarket={filterMarket}
-            activeCountry={filterCountry}
-          />
+          <LazyMount fallback={<MapSkeleton />}>
+            <Suspense fallback={<MapSkeleton />}>
+              <PropertyMap
+                data={data}
+                loading={loading}
+                totalProperties={kpis?.properties_tracked}
+                activeMarket={filterMarket}
+                activeCountry={filterCountry}
+              />
+            </Suspense>
+          </LazyMount>
         </ErrorBoundary>
 
         {/* Service Tier Section */}
@@ -748,7 +847,22 @@ export default function RealEstatePage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
         <ScrapeHealthStrip />
 
-        <RealEstateChatWidget />
+        {/* Chat widget — fetched on first open, not with the initial bundle.
+            The stand-in button below is identical to the widget's own floating
+            button; once loaded, the widget renders its own button/panel. */}
+        {ChatWidget ? (
+          <ChatWidget defaultOpen />
+        ) : (
+          <button
+            onClick={loadChatWidget}
+            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 p-3 sm:p-4 bg-primary hover:bg-primary/90 text-primary-foreground font-medium rounded-full shadow-lg flex items-center gap-2 transition-all active:scale-95"
+            aria-label="Toggle Intelligence Assistant"
+          >
+            <Bot className="w-5 h-5 sm:w-6 sm:h-6" />
+            {/* Hide text on small screens for responsiveness */}
+            <span className="hidden sm:inline-block text-sm font-semibold pr-1">Ask Pulse</span>
+          </button>
+        )}
 
         <CredentialFooter />
       </div>

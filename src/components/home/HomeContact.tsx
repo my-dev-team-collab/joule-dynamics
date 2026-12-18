@@ -45,6 +45,10 @@ export function HomeContact({ data, solutions, number, prefill, onContactVisible
   }, [form, prefill]);
 
   useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") {
+      onContactVisible(false);
+      return;
+    }
     const section = document.getElementById(data.sections.contact.id);
     if (!section) return;
     const observer = new IntersectionObserver(([entry]) => onContactVisible(entry.isIntersecting), {

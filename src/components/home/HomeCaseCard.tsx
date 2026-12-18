@@ -34,10 +34,17 @@ export function HomeCaseCard({ data, useCase, year, onOpen }: Props) {
               ))}
             </ul>
           )}
-          <button type="button" className="home-text-link" onClick={() => onOpen(useCase)}>
+          <a
+            href={`/case-studies/${useCase.id}`}
+            className="home-text-link"
+            onClick={(event) => {
+              event.preventDefault();
+              onOpen(useCase);
+            }}
+          >
             {ui.caseStudiesLabel}
             <span aria-hidden="true"> ↗</span>
-          </button>
+          </a>
         </div>
         <HomeArtifactFrame useCase={useCase} />
       </div>

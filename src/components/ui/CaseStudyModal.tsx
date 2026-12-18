@@ -14,7 +14,16 @@ import type { CaseStudy } from "@/data/caseStudies"
 import { Badge } from "@/components/ui/badge"
 
 function useMediaQuery(query: string) {
-  const [value, setValue] = React.useState(false)
+  // Initialise from the current match so the first render already picks the
+  // right layout; the effect below only subscribes to later changes. The
+  // `typeof window` guard keeps prerendering safe (no matchMedia on server).
+  // The query is a constant string literal at every call site.
+  const [value, setValue] = React.useState(
+    () =>
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia(query).matches
+  )
 
   React.useEffect(() => {
     function onChange(event: MediaQueryListEvent) {
@@ -23,7 +32,6 @@ function useMediaQuery(query: string) {
 
     const result = matchMedia(query)
     result.addEventListener("change", onChange)
-    setValue(result.matches)
 
     return () => result.removeEventListener("change", onChange)
   }, [query])
@@ -31,25 +39,17 @@ function useMediaQuery(query: string) {
   return value
 }
 
-interface CaseStudyModalProps {
-  caseStudy: CaseStudy | CaseStudy[]
-  open: boolean
-  onOpenChange: (open: boolean) => void
+function getStatusColor(status: string) {
+  if (status === "Available Now") return "bg-green-500/10 text-green-500 border-green-500/20";
+  if (status === "In Development") return "bg-yellow-500/10 text-yellow-500 border-yellow-500/20";
+  if (status === "On Request") return "bg-blue-500/10 text-blue-500 border-blue-500/20";
+  return "bg-muted text-muted-foreground border-border";
 }
 
-export function CaseStudyModal({ caseStudy, open, onOpenChange }: CaseStudyModalProps) {
-  const isDesktop = useMediaQuery("(min-width: 768px)")
-
-  const getStatusColor = (status: string) => {
-    if (status === "Available Now") return "bg-green-500/10 text-green-500 border-green-500/20";
-    if (status === "In Development") return "bg-yellow-500/10 text-yellow-500 border-yellow-500/20";
-    if (status === "On Request") return "bg-blue-500/10 text-blue-500 border-blue-500/20";
-    return "bg-muted text-muted-foreground border-border";
-  };
-
-  const ContentBlock = ({ study, isLast }: { study: CaseStudy, isLast: boolean }) => (
+function ContentBlock({ study, isLast, showTitle }: { study: CaseStudy, isLast: boolean, showTitle: boolean }) {
+  return (
     <div className="flex flex-col gap-6 text-sm mb-6">
-      {Array.isArray(caseStudy) && (
+      {showTitle && (
         <h3 className="font-bold text-lg text-foreground border-l-4 border-primary pl-3">{study.title}</h3>
       )}
       <div className="flex items-center gap-2">
@@ -98,17 +98,28 @@ export function CaseStudyModal({ caseStudy, open, onOpenChange }: CaseStudyModal
       {!isLast && <hr className="border-border mt-6" />}
     </div>
   )
+}
 
-  const Content = () => {
-    const studies = Array.isArray(caseStudy) ? caseStudy : [caseStudy];
-    return (
-      <div className="flex flex-col">
-        {studies.map((study, i) => (
-          <ContentBlock key={study.id} study={study} isLast={i === studies.length - 1} />
-        ))}
-      </div>
-    );
-  };
+function Content({ caseStudy }: { caseStudy: CaseStudy | CaseStudy[] }) {
+  const studies = Array.isArray(caseStudy) ? caseStudy : [caseStudy];
+  const showTitle = Array.isArray(caseStudy);
+  return (
+    <div className="flex flex-col">
+      {studies.map((study, i) => (
+        <ContentBlock key={study.id} study={study} isLast={i === studies.length - 1} showTitle={showTitle} />
+      ))}
+    </div>
+  );
+}
+
+interface CaseStudyModalProps {
+  caseStudy: CaseStudy | CaseStudy[]
+  open: boolean
+  onOpenChange: (open: boolean) => void
+}
+
+export function CaseStudyModal({ caseStudy, open, onOpenChange }: CaseStudyModalProps) {
+  const isDesktop = useMediaQuery("(min-width: 768px)")
 
   const modalTitle = Array.isArray(caseStudy) ? "Pulse — Intelligence Implementations" : caseStudy.title;
 
@@ -120,7 +131,7 @@ export function CaseStudyModal({ caseStudy, open, onOpenChange }: CaseStudyModal
             <DialogTitle className="text-2xl font-bold tracking-tight text-foreground text-left">{modalTitle}</DialogTitle>
           </DialogHeader>
           <div className="mt-2">
-            <Content />
+            <Content caseStudy={caseStudy} />
           </div>
         </DialogContent>
       </Dialog>
@@ -134,7 +145,7 @@ export function CaseStudyModal({ caseStudy, open, onOpenChange }: CaseStudyModal
           <DrawerTitle className="text-2xl font-bold tracking-tight text-foreground text-left">{modalTitle}</DrawerTitle>
         </div>
         <div className="p-4 overflow-y-auto">
-          <Content />
+          <Content caseStudy={caseStudy} />
         </div>
       </DrawerContent>
     </Drawer>

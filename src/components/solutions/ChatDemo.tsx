@@ -74,7 +74,7 @@ export default function ChatDemo() {
 
       const data = (await response.json()) as RagResponse;
       appendMessage({ role: "assistant", text: getAssistantText(data) });
-    } catch (error) {
+    } catch {
       appendMessage({
         role: "assistant",
         text: "Sorry, I couldn't fetch an answer right now. Please try again in a moment.",

@@ -1,5 +1,7 @@
 # Stage 1 Reconnaissance
 
+> Historical: Stage 1 reconnaissance. See docs/revamp/STAGE2_REPORT.md and ADDENDUM_REPORT.md for current status.
+
 ## Scope and baseline
 
 - Stage: `/portfolio` only. Stage 2 has not started.

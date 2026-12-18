@@ -26,6 +26,63 @@ interface TowerMeta {
   textAnchor: "start" | "end";
 }
 
+// Static tower layout: hoisted to module scope so the useMemo below
+// (and the idle-pulse effect) can rely on a stable reference.
+const towers: TowerMeta[] = [
+  {
+    id: "agentic-rag",
+    category: "Agentic RAG",
+    shortName: "Agentic RAG",
+    x: -125,
+    y: -20,
+    crownType: "routing",
+    leaderElbow: [140, 74],
+    leaderShelfEnd: [20, 74],
+    titlePos: [20, 50],
+    countPos: [20, 68],
+    textAnchor: "start",
+  },
+  {
+    id: "model-training",
+    category: "Model Training & Fine-Tuning",
+    shortName: "Model Training & Fine-Tuning",
+    x: -20,
+    y: -125,
+    crownType: "quant",
+    leaderElbow: [500, 74],
+    leaderShelfEnd: [620, 74],
+    titlePos: [620, 50],
+    countPos: [620, 68],
+    textAnchor: "end",
+  },
+  {
+    id: "data-intel",
+    category: "Data & Web Intelligence",
+    shortName: "Data & Web Intelligence",
+    x: -50,
+    y: 85,
+    crownType: "conveyor",
+    leaderElbow: [140, 406],
+    leaderShelfEnd: [20, 406],
+    titlePos: [20, 424],
+    countPos: [20, 442],
+    textAnchor: "start",
+  },
+  {
+    id: "embedded-robotics",
+    category: "Embedded & Robotics",
+    shortName: "Embedded & Robotics",
+    x: 85,
+    y: -50,
+    crownType: "ultrasonic",
+    leaderElbow: [500, 406],
+    leaderShelfEnd: [620, 406],
+    titlePos: [620, 424],
+    countPos: [620, 442],
+    textAnchor: "end",
+  },
+];
+
 export function PortfolioIsoFigure({
   projects: projectsProp,
   selectedCategory = "All",
@@ -49,60 +106,6 @@ export function PortfolioIsoFigure({
     return projectsProp ?? portfolioSelectors.getProjects();
   }, [projectsProp]);
 
-  const towers: TowerMeta[] = [
-    {
-      id: "agentic-rag",
-      category: "Agentic RAG",
-      shortName: "Agentic RAG",
-      x: -125,
-      y: -20,
-      crownType: "routing",
-      leaderElbow: [140, 74],
-      leaderShelfEnd: [20, 74],
-      titlePos: [20, 50],
-      countPos: [20, 68],
-      textAnchor: "start",
-    },
-    {
-      id: "model-training",
-      category: "Model Training & Fine-Tuning",
-      shortName: "Model Training & Fine-Tuning",
-      x: -20,
-      y: -125,
-      crownType: "quant",
-      leaderElbow: [500, 74],
-      leaderShelfEnd: [620, 74],
-      titlePos: [620, 50],
-      countPos: [620, 68],
-      textAnchor: "end",
-    },
-    {
-      id: "data-intel",
-      category: "Data & Web Intelligence",
-      shortName: "Data & Web Intelligence",
-      x: -50,
-      y: 85,
-      crownType: "conveyor",
-      leaderElbow: [140, 406],
-      leaderShelfEnd: [20, 406],
-      titlePos: [20, 424],
-      countPos: [20, 442],
-      textAnchor: "start",
-    },
-    {
-      id: "embedded-robotics",
-      category: "Embedded & Robotics",
-      shortName: "Embedded & Robotics",
-      x: 85,
-      y: -50,
-      crownType: "ultrasonic",
-      leaderElbow: [500, 406],
-      leaderShelfEnd: [620, 406],
-      titlePos: [620, 424],
-      countPos: [620, 442],
-      textAnchor: "end",
-    },
-  ];
 
   // Map category to projects list
   const categoryProjectsMap = useMemo(() => {
@@ -165,7 +168,7 @@ export function PortfolioIsoFigure({
       stopTimer();
       document.removeEventListener("visibilitychange", handleVisibility);
     };
-  }, [isIntersecting, towers.length]);
+  }, [isIntersecting]);
 
   // IntersectionObserver to pause idle pulse when off-screen
   useEffect(() => {

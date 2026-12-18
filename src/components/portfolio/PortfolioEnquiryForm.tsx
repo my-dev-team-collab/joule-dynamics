@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { site } from "virtual:config/seo";
 import {
@@ -25,7 +25,10 @@ export function PortfolioEnquiryForm() {
       company: "",
     },
   });
-  const preference = form.watch("contactPreference");
+  // useWatch (rather than form.watch) so the values stay memoizable by the
+  // React Compiler: form.watch() returns a function that cannot be memoized.
+  const preference = useWatch({ control: form.control, name: "contactPreference" });
+  const problem = useWatch({ control: form.control, name: "problem" });
 
   async function onSubmit(values: EnquiryValues) {
     setError("");
@@ -171,7 +174,7 @@ export function PortfolioEnquiryForm() {
         {form.formState.isSubmitting ? portfolioContactUi.contactSending : portfolioContactForm.submitLabel}
       </button>
       <p className="text-xs text-muted-foreground" aria-live="polite">
-        {portfolioSolutions.find((item) => item.id === form.watch("problem"))?.title ?? ""}
+        {portfolioSolutions.find((item) => item.id === problem)?.title ?? ""}
       </p>
     </form>
   );

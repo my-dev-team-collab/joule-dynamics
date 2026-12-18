@@ -57,7 +57,16 @@ Each case needs a unique `id`, `order`, `status`, `origin`, buyer `niche`, `indu
 }
 ```
 
-The case title block always shows status and buyer; evidence and year appear only when present. Set `year` if the project period cannot supply one. For `built` and `pilot`, year can otherwise be derived from the last year in the first linked project's `period`. On-request cases omit the year.
+The case title block always shows status and buyer; evidence and year appear only when present. Set `year` if the project period cannot supply one. For `built` and `pilot`, year can otherwise be derived from the last year in the first linked project's `period`. On-request cases omit the year. Five cases have no source date at all (`rental-rate-monitoring`, `chat-sentiment-analytics`, `nigerian-language-sentiment`, `humanitarian-data-pipeline`, `site-audit-crawler`); their Year cell is omitted and no date is invented.
+
+### Case-study demo images
+
+A case `demo` is either `{ "kind": "none", "url": "", "label": "" }` or the
+screenshot shape `{ "kind": "screenshot", "image": "case-studies/<name>", "url": "", "label": "", "alt": "", "caption": "" }`. `image` is the path under `public/images/` without the width suffix or extension. Width variants are generated with `npm run images:make -- <input-file> <name>` (see [`docs/CASE_STUDY_IMAGES.md`](CASE_STUDY_IMAGES.md)). The component renders the image only when the build-time asset manifest (`virtual:config/asset-manifest`) lists the width-variant files; otherwise it renders a typographic placeholder and requests nothing.
+
+### Case-study pages
+
+Each eligible case has a standalone URL `/case-studies/<id>`, prerendered at build time by `scripts/prerender.mjs`. The case card on `/` is a real link to that URL; clicking it opens the existing dialog over the home page, while a direct visit or shared link renders the standalone page. Old `#case-<id>` hashes redirect to the path. Case pages are `noindex, follow` and excluded from the sitemap unless their body text passes the 200-word gate in `config.seo.caseStudyMinWords` (see SEO below).
 
 ### Testimonials, sections, and other homepage arrays
 
@@ -65,7 +74,7 @@ The case title block always shows status and buyer; evidence and year appear onl
 - `nav.items[]` uses `label` and `target`; `sections{}` stores section IDs, labels, headings, and introductions. Keep targets aligned with section IDs. Empty content sections automatically drop from navigation.
 - `hero.trustItems[]` uses `label` and optional ISO `expires`. Expired credentials are not shown.
 - `howItWorks.steps[]` entries use `n`, `title`, `body`, `youProvide`, and `youGet`; `engagement[]` uses `id`, `title`, and `body`.
-- `about.story[]`, `about.credentials[]`, and `about.languages[]` hold the profile story, verified credentials, and language levels. `about.photo.src` points to the photo; the component falls back to the monogram if it fails to load.
+- `about.story[]`, `about.credentials[]`, and `about.languages[]` hold the profile story, verified credentials, and language levels. `about.photo.src` points to the photo; the component renders the photo only when the build-time asset manifest lists the file, and otherwise shows the `JI` monogram immediately without requesting a missing file.
 - `faq[]` entries use unique `id`, `order`, `q`, and `a`; only eligible entries render.
 - `contact.channels[]` uses `id`, `label`, and `href`; `contact.form` stores its field list, labels, success/error copy, and trust/privacy lines. Do not change the homepage source or payload contract without checking the API.
 - `footer.links[]` uses `id`, `label`, and `href`; `ui` contains accessible labels and shared interface copy.
@@ -75,6 +84,18 @@ Validate changes with `npm run validate:data`; run `npm run test:data` for selec
 ## Profile and site details
 
 `profile` holds the person's name, visible title, plain-language summary, experience line, and availability. `site` holds the public contact destinations and CV download paths used by the revised portfolio header, contact block, and footer. Edit the existing values rather than adding profile or contact copy to a component. The legacy `profile.role` and CV fields remain for older consumers.
+
+### `site.contactForm`
+
+Both forms (`/` and `/portfolio`) send through the shared `submitEnquiry()` in `src/lib/submit-enquiry.ts` and take their settings from `site.contactForm`: `endpoint` (`https://api.web3forms.com/submit`), `accessKey` (empty in the repo; set in Vercel as `VITE_WEB3FORMS_ACCESS_KEY` for Preview/Production), `destinationEmail`, `subjectPrefix`, `successMessage`, `errorMessage`, and `timeoutMs`. Never put a real access key in `config.json` or git. `ContactModal.tsx` (used by `ServiceTierSection`, not by `/` or `/portfolio`) still reads `VITE_WEB3FORMS_ACCESS_KEY` directly.
+
+### `site.images`
+
+`site.images.caseStudyWidths` lists the pixel widths generated for case-study screenshots (currently `[640, 1280]`). The build-time asset manifest (`virtual:config/asset-manifest`, exposed by `assetManifestPlugin()` in `vite.config.ts`) lists every file under `public/images/` so components render an image only when its files exist.
+
+### `seo`
+
+`config.seo` holds `siteName`, `siteUrl`, `caseStudyMinWords` (200), and `routes` — the per-route title, description, and `indexable` flag, copied from `src/data/publicRoutes.json`. `src/lib/build-head.ts` is the single shared head builder used by the prerender script and by `SeoManager.tsx`; do not add per-route head logic elsewhere. The Person entity uses job title `Applied AI Engineer`. Open Graph images are per-route PNGs generated at build time into `public/og/` by `scripts/generate-og-images.mjs` (gitignored; regenerate with `npm run generate:og-images`).
 
 ## Publishing, hiding, and ordering
 
@@ -222,7 +243,7 @@ Required: `id`, `label`, `target`, and `order`. Use the real section anchor (for
 
 ### `socialProof.testimonials[]`
 
-This nested array is currently empty. Add only exact client wording with permission. Required fields: `id`, `consent` (boolean), `quote` (at most 400 characters), and `role`. The selector additionally requires consent; never create placeholder recommendations.
+This nested array currently holds three placeholders (`_placeholder: true`), approved for the preview build only. Replace them with exact client wording with permission before production. Required fields: `id`, `consent` (boolean), `quote` (at most 400 characters), and `role`. The selector additionally requires consent; never create placeholder recommendations. The validator fails in strict mode or when `VERCEL_ENV === "production"` while `_placeholder: true` entries exist.
 
 ```json
 { "id": "recommendation-001", "published": true, "consent": true, "quote": "Exact approved words.", "name": "Anonymous client", "role": "Project lead", "source": "Email", "visibility": { "portfolio": true } }
@@ -244,6 +265,6 @@ These legacy arrays remain in `config.json` because other routes consume them. S
 | `sections[]` | Required: `id`, `label`. Template: `{"id":"contact","label":"CONTACT"}` | Existing homepage section labels. |
 | `links[]` | Required: `id`, `label`, `href`. Template: `{"id":"portfolio","label":"Portfolio","href":"/portfolio"}` | Preserve IDs and destinations used by existing navigation. |
 
-For Stage 2 only, new homepage copy belongs in `src/data/home.json`; it is not part of this portfolio stage. Do not add a second route/content registry or duplicate project descriptions there.
+For Stage 2, homepage copy lives in `config.home` inside `src/data/config.json`; the old `src/data/home.json` file no longer exists. Do not add a second route/content registry or duplicate project descriptions there.
 
 Other nested arrays currently used include `contact.fields[]` (`name`, `label`, `type`, `required`, optional `options`), `about.credentials[]` (plain strings), `education.distinctions[]` (plain strings), and `solutions[].roiMetrics[]` (`label`, `value`, `metricType`, `isBenchmark`, optional `context`). Preserve their existing shape when editing them.

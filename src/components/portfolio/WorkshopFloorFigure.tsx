@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useMemo } from "react";
+import { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import type { ChassisTier, PortfolioProject } from "@/types/data";
 import { matchesPortfolioProject } from "@/lib/portfolio";
 import { ArrowRight, Github, ExternalLink } from "lucide-react";
@@ -12,6 +12,130 @@ interface WorkshopFloorFigureProps {
   searchQuery?: string;
   onSelectProjectForModal: (project: PortfolioProject) => void;
 }
+
+// Isometric projection kernel from system_stack.html.
+// Pure helpers hoisted to module scope so the svgMarkup useMemo below
+// only depends on data values, not on functions recreated every render.
+const C = Math.cos(Math.PI / 6); // 0.866025
+const S = Math.sin(Math.PI / 6); // 0.5
+
+const P = (x: number, y: number, z: number, ox: number, oy: number): [number, number] => [
+  (x - y) * C + ox,
+  (x + y) * S - z + oy,
+];
+
+const D = (x: number, y: number, z: number): [number, number] => [
+  (x - y) * C,
+  (x + y) * S - z,
+];
+
+const plane = (
+  O: [number, number, number],
+  U: [number, number, number],
+  V: [number, number, number],
+  ox: number,
+  oy: number
+): string => {
+  const o = P(O[0], O[1], O[2], ox, oy);
+  const u = D(U[0], U[1], U[2]);
+  const v = D(V[0], V[1], V[2]);
+  return `matrix(${u[0]} ${u[1]} ${v[0]} ${v[1]} ${o[0]} ${o[1]})`;
+};
+
+const slits = (
+  a0: number,
+  a1: number,
+  step: number,
+  b0: number,
+  b1: number,
+  vertical = true,
+  cls = "detail"
+): string => {
+  let s = "";
+  for (let a = a0; a <= a1 + 1e-6; a += step) {
+    s += vertical
+      ? `<line class="${cls}" x1="${a}" y1="${b0}" x2="${a}" y2="${b1}"/>`
+      : `<line class="${cls}" x1="${b0}" y1="${a}" x2="${b1}" y2="${a}"/>`;
+  }
+  return s;
+};
+
+const path = (pts: [number, number, number][], ox: number, oy: number): string =>
+  "M" + pts.map((p) => P(p[0], p[1], p[2], ox, oy).map((n) => n.toFixed(2)).join(" ")).join("L");
+
+// Rounded box algorithm from system_stack.html
+const rounded = (
+  x: number,
+  y: number,
+  z: number,
+  w: number,
+  d: number,
+  h: number,
+  r: number,
+  cls: string,
+  ox: number,
+  oy: number
+): string => {
+  r = Math.min(r, w / 2, d / 2);
+  const n = 10;
+  const z1 = z + h;
+  const q = Math.PI / 4;
+  const H = Math.PI / 2;
+  const c = cls ? " " + cls : "";
+  const arc = (cx: number, cy: number, a0: number, a1: number): [number, number][] => {
+    const o: [number, number][] = [];
+    for (let i = 0; i <= n; i++) {
+      const a = a0 + ((a1 - a0) * i) / n;
+      o.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+    }
+    return o;
+  };
+  const ring = [
+    ...arc(x + w - r, y + r, -H, 0),
+    ...arc(x + w - r, y + d - r, 0, H),
+    ...arc(x + r, y + d - r, H, 2 * H),
+    ...arc(x + r, y + r, 2 * H, 3 * H),
+  ];
+  const vis = [
+    ...arc(x + w - r, y + r, -q, 0),
+    ...arc(x + w - r, y + d - r, 0, H),
+    ...arc(x + r, y + d - r, H, 3 * q),
+  ];
+  const d3 = (pts: [number, number, number][]) =>
+    "M" + pts.map((p) => P(p[0], p[1], p[2], ox, oy).map((v) => v.toFixed(2)).join(" ")).join("L") + "Z";
+  const wall: [number, number, number][] = [
+    ...vis.map(([a, b]) => [a, b, z] as [number, number, number]),
+    ...vis
+      .slice()
+      .reverse()
+      .map(([a, b]) => [a, b, z1] as [number, number, number]),
+  ];
+  return `<path class="face${c}" d="${d3(wall)}"/><path class="face top${c}" d="${d3(
+    ring.map(([a, b]) => [a, b, z1] as [number, number, number])
+  )}"/>`;
+};
+
+const box = (
+  x: number,
+  y: number,
+  z: number,
+  w: number,
+  d: number,
+  h: number,
+  r: number,
+  ox: number,
+  oy: number
+): string => rounded(x, y, z, w, d, h, r, "", ox, oy);
+
+const cy = (i: number) => 180 + 26 * i;
+
+const formatCategory = (cat: string) => {
+  if (cat === "Data & Web Intelligence") return "DATA INGESTION PIPELINE";
+  if (cat === "Model Training & Fine-Tuning") return "MODEL INFERENCE PIPELINE";
+  if (cat === "Embedded & Robotics") return "EDGE HARDWARE PIPELINE";
+  if (cat === "Agentic RAG") return "RAG ORCHESTRATION PIPELINE";
+  return cat.toUpperCase();
+};
 
 export function WorkshopFloorFigure({
   projects,
@@ -58,117 +182,6 @@ export function WorkshopFloorFigure({
     return getWorkshopVisual(activeProject, projectIndex).tiers;
   }, [activeProject, filteredCartridges]);
 
-  // Isometric Projection Kernel from system_stack.html
-  const C = Math.cos(Math.PI / 6); // 0.866025
-  const S = Math.sin(Math.PI / 6); // 0.5
-
-  const P = (x: number, y: number, z: number, ox: number, oy: number): [number, number] => [
-    (x - y) * C + ox,
-    (x + y) * S - z + oy,
-  ];
-
-  const D = (x: number, y: number, z: number): [number, number] => [
-    (x - y) * C,
-    (x + y) * S - z,
-  ];
-
-  const plane = (
-    O: [number, number, number],
-    U: [number, number, number],
-    V: [number, number, number],
-    ox: number,
-    oy: number
-  ): string => {
-    const o = P(O[0], O[1], O[2], ox, oy);
-    const u = D(U[0], U[1], U[2]);
-    const v = D(V[0], V[1], V[2]);
-    return `matrix(${u[0]} ${u[1]} ${v[0]} ${v[1]} ${o[0]} ${o[1]})`;
-  };
-
-  const slits = (
-    a0: number,
-    a1: number,
-    step: number,
-    b0: number,
-    b1: number,
-    vertical = true,
-    cls = "detail"
-  ): string => {
-    let s = "";
-    for (let a = a0; a <= a1 + 1e-6; a += step) {
-      s += vertical
-        ? `<line class="${cls}" x1="${a}" y1="${b0}" x2="${a}" y2="${b1}"/>`
-        : `<line class="${cls}" x1="${b0}" y1="${a}" x2="${b1}" y2="${a}"/>`;
-    }
-    return s;
-  };
-
-  const path = (pts: [number, number, number][], ox: number, oy: number): string =>
-    "M" + pts.map((p) => P(p[0], p[1], p[2], ox, oy).map((n) => n.toFixed(2)).join(" ")).join("L");
-
-  // Rounded box algorithm from system_stack.html
-  const rounded = (
-    x: number,
-    y: number,
-    z: number,
-    w: number,
-    d: number,
-    h: number,
-    r: number,
-    cls: string,
-    ox: number,
-    oy: number
-  ): string => {
-    r = Math.min(r, w / 2, d / 2);
-    const n = 10;
-    const z1 = z + h;
-    const q = Math.PI / 4;
-    const H = Math.PI / 2;
-    const c = cls ? " " + cls : "";
-    const arc = (cx: number, cy: number, a0: number, a1: number): [number, number][] => {
-      const o: [number, number][] = [];
-      for (let i = 0; i <= n; i++) {
-        const a = a0 + ((a1 - a0) * i) / n;
-        o.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
-      }
-      return o;
-    };
-    const ring = [
-      ...arc(x + w - r, y + r, -H, 0),
-      ...arc(x + w - r, y + d - r, 0, H),
-      ...arc(x + r, y + d - r, H, 2 * H),
-      ...arc(x + r, y + r, 2 * H, 3 * H),
-    ];
-    const vis = [
-      ...arc(x + w - r, y + r, -q, 0),
-      ...arc(x + w - r, y + d - r, 0, H),
-      ...arc(x + r, y + d - r, H, 3 * q),
-    ];
-    const d3 = (pts: [number, number, number][]) =>
-      "M" + pts.map((p) => P(p[0], p[1], p[2], ox, oy).map((v) => v.toFixed(2)).join(" ")).join("L") + "Z";
-    const wall: [number, number, number][] = [
-      ...vis.map(([a, b]) => [a, b, z] as [number, number, number]),
-      ...vis
-        .slice()
-        .reverse()
-        .map(([a, b]) => [a, b, z1] as [number, number, number]),
-    ];
-    return `<path class="face${c}" d="${d3(wall)}"/><path class="face top${c}" d="${d3(
-      ring.map(([a, b]) => [a, b, z1] as [number, number, number])
-    )}"/>`;
-  };
-
-  const box = (
-    x: number,
-    y: number,
-    z: number,
-    w: number,
-    d: number,
-    h: number,
-    r: number,
-    ox: number,
-    oy: number
-  ): string => rounded(x, y, z, w, d, h, r, "", ox, oy);
 
   // SVG Geometry Dimensions
   const SX = 200;
@@ -185,7 +198,6 @@ export function WorkshopFloorFigure({
   const CH = 6;
 
   const N = Math.max(1, filteredCartridges.length);
-  const cy = (i: number) => 180 + 26 * i;
 
   // Dynamic stack height based on active tiers
   const numWorkers = activeTiers.length;
@@ -206,7 +218,6 @@ export function WorkshopFloorFigure({
   // Center-justified holes and wire targets across slab front width (SW = 180)
   const totalHolesSpan = (N - 1) * 20 + 8;
   const startLocalX = (SW - totalHolesSpan) / 2;
-  const xw = (i: number) => SX + startLocalX + 4 + i * 20;
 
   // Frame calculation for viewBox
   const frameCorners: [number, number, number][] = [
@@ -234,45 +245,43 @@ export function WorkshopFloorFigure({
 
   const viewBox = `0 0 ${vW.toFixed(1)} ${vH.toFixed(1)}`;
 
-  const TOP = (x: number, y: number, z: number) =>
-    plane([x, y, z], [1, 0, 0], [0, 1, 0], ox, oy);
-  const FRONT = (x: number, y: number, z: number) =>
-    plane([x, y, z], [1, 0, 0], [0, 0, -1], ox, oy);
-  const SIDE = (x: number, y: number, z: number) =>
-    plane([x, y, z], [0, -1, 0], [0, 0, -1], ox, oy);
 
-  // Wire paths with smooth 90-degree corner arc (R = 9)
-  const R = 9;
-  const wireD = (i: number): string => {
-    const yVal = cy(i) + CW / 2;
-    const xVal = xw(i);
-    const pts: [number, number, number][] = [
-      [CX + CL, yVal, WIREZ],
-      [xVal - R, yVal, WIREZ],
-    ];
-    for (let t = 1; t <= 8; t++) {
-      const a = (t / 8) * (Math.PI / 2);
-      pts.push([
-        xVal - R + R * Math.sin(a),
-        yVal - R + R * Math.cos(a),
-        WIREZ,
-      ]);
-    }
-    pts.push([xVal, SF, WIREZ]);
-    return path(pts, ox, oy);
-  };
 
-  const formatCategory = (cat: string) => {
-    if (cat === "Data & Web Intelligence") return "DATA INGESTION PIPELINE";
-    if (cat === "Model Training & Fine-Tuning") return "MODEL INFERENCE PIPELINE";
-    if (cat === "Embedded & Robotics") return "EDGE HARDWARE PIPELINE";
-    if (cat === "Agentic RAG") return "RAG ORCHESTRATION PIPELINE";
-    return cat.toUpperCase();
-  };
 
   // Generate SVG markup
   const svgMarkup = useMemo(() => {
     let s = "";
+
+    // Projection helpers bound to this render's offsets; defined inside
+    // the memo so the memo only depends on data values.
+    const TOP = (x: number, y: number, z: number) =>
+      plane([x, y, z], [1, 0, 0], [0, 1, 0], ox, oy);
+    const FRONT = (x: number, y: number, z: number) =>
+      plane([x, y, z], [1, 0, 0], [0, 0, -1], ox, oy);
+    const SIDE = (x: number, y: number, z: number) =>
+      plane([x, y, z], [0, -1, 0], [0, 0, -1], ox, oy);
+
+    // Wire paths with smooth 90-degree corner arc (R = 9)
+    const R = 9;
+    const xw = (i: number) => SX + startLocalX + 4 + i * 20;
+    const wireD = (i: number): string => {
+      const yVal = cy(i) + CW / 2;
+      const xVal = xw(i);
+      const pts: [number, number, number][] = [
+        [CX + CL, yVal, WIREZ],
+        [xVal - R, yVal, WIREZ],
+      ];
+      for (let t = 1; t <= 8; t++) {
+        const a = (t / 8) * (Math.PI / 2);
+        pts.push([
+          xVal - R + R * Math.sin(a),
+          yVal - R + R * Math.cos(a),
+          WIREZ,
+        ]);
+      }
+      pts.push([xVal, SF, WIREZ]);
+      return path(pts, ox, oy);
+    };
 
     // 1. Faint plate-shaped shadow outline below the floating stack
     s += `<g transform="${TOP(SX - 10, SY - 10, -30)}">
@@ -374,7 +383,7 @@ export function WorkshopFloorFigure({
     });
 
     return s;
-  }, [filteredCartridges, activeTiers, counts, activeProject, ox, oy, WZ, IZ, TZ, N, activeCartIdx, startLocalX]);
+  }, [filteredCartridges, activeTiers, counts, activeProject, ox, oy, WZ, IZ, TZ, activeCartIdx, startLocalX, CZ, SF, WIREZ]);
 
   // Sequential Tray Activation and Physical Z-Axis Wedge Displacement
   const runActivationSequence = (cartIdx: number, workerCount: number) => {
@@ -535,7 +544,7 @@ export function WorkshopFloorFigure({
   };
 
   // Request trigger
-  const sendRequest = (index: number) => {
+  const sendRequest = useCallback((index: number) => {
     if (index < 0 || index >= filteredCartridges.length) return;
     const targetProject = filteredCartridges[index];
     setSelectedCartridgeId(targetProject.id);
@@ -549,7 +558,7 @@ export function WorkshopFloorFigure({
       ...prev,
       [targetProject.id]: (prev[targetProject.id] || 0) + 1,
     }));
-  };
+  }, [filteredCartridges, totalRequests]);
 
   // Run activation sequence after render updates DOM
   useEffect(() => {
@@ -580,7 +589,7 @@ export function WorkshopFloorFigure({
 
     stage.addEventListener("click", clickHandler);
     return () => stage.removeEventListener("click", clickHandler);
-  }, [filteredCartridges, numWorkers, totalRequests, activeTiers]);
+  }, [filteredCartridges, numWorkers, totalRequests, activeTiers, sendRequest]);
 
   // Keyboard navigation
   const handleKeyDown = (e: React.KeyboardEvent) => {

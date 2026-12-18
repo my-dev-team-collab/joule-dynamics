@@ -1,8 +1,1 @@
-{
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
-  ]
-}
+{"rewrites":[{"destination":"/index.html","source":"/live-systems"},{"destination":"/index.html","source":"/real-estate"},{"destination":"/index.html","source":"/wheelchair-demo"},{"destination":"/index.html","source":"/wheelchair"},{"destination":"/index.html","source":"/audit"},{"destination":"/404.html","source":"/(.*)"}]}

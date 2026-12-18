@@ -92,15 +92,15 @@
     "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
   },
   {
-    "text": "mailto:john@jouledynamics.me",
+    "text": "mailto:john.albarka.ibrahim@gmail.com",
     "reason": "Route or external-link literal retained for framework or legacy navigation compatibility."
   },
   {
-    "text": "john@jouledynamics.me",
+    "text": "john.albarka.ibrahim@gmail.com",
     "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
   },
   {
-    "text": "© 2026 Joule Dynamics",
+    "text": "\u00a9 2026 Joule Dynamics",
     "reason": "Owner identity or brand fallback exempted while profile slices are enforced."
   },
   {
@@ -262,5 +262,9 @@
   {
     "text": "https://github.com/JohnJodinho/smart-assistive-wheelchair",
     "reason": "Route or external-link literal retained for framework or legacy navigation compatibility."
+  },
+  {
+    "text": "https://huggingface.co/JohnAlbarkaIbrahim",
+    "reason": "Hugging Face profile URL used only for Person sameAs in structured data; not added to config links because links render as footer navigation."
   }
 ]

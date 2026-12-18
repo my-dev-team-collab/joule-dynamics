@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { assetFiles } from "virtual:config/asset-manifest";
 import { HomeSectionHeading } from "@/components/home/HomeSectionHeading";
 import type { HomeData } from "@/data/home.schema";
 
@@ -13,7 +14,8 @@ function isCurrent(expires?: string): boolean {
 }
 
 export function HomeAbout({ data, number }: Props) {
-  const [photoAvailable, setPhotoAvailable] = useState(true);
+  const photoPath = data.about.photo.src.replace(/^\/images\//, "");
+  const [photoAvailable, setPhotoAvailable] = useState(assetFiles.includes(photoPath));
   const section = data.sections.about;
   const credentials = data.about.credentials.filter((item) => isCurrent(item.expires));
 

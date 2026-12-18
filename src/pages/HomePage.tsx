@@ -2,6 +2,8 @@ import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRe
 import { useLocation, useNavigate } from "react-router-dom";
 import { home as homeJson } from "virtual:config/home";
 import { projectDates } from "virtual:config/project-dates";
+import { links, profile, seo, site } from "virtual:config/seo";
+import { applyHead, buildHead } from "@/lib/build-head";
 import type { HomeData, HomeUseCase } from "@/data/home.schema";
 import { createHomeSelectors } from "@/data/home-selectors";
 import { HomeAbout } from "@/components/home/HomeAbout";
@@ -65,7 +67,10 @@ export function HomePage({ sourceData = realHomeData }: Props) {
   const suppressModalRestore = useRef(false);
   const focusContactAfterNavigation = useRef(false);
 
-  const caseId = getCaseId(location.hash);
+  const pathCaseId = location.pathname.startsWith("/case-studies/")
+    ? (location.pathname.split("/")[2] ?? "")
+    : "";
+  const caseId = pathCaseId || getCaseId(location.hash);
   const activeCase = content.cases.find((item) => item.id === caseId);
   const sectionIds = useMemo(
     () => content.nav.map((item) => item.target.slice(1)),
@@ -73,6 +78,19 @@ export function HomePage({ sourceData = realHomeData }: Props) {
   );
   const updateActiveSection = useCallback((id: string) => setActiveSection(id), []);
   const updateContactVisibility = useCallback((visible: boolean) => setContactVisible(visible), []);
+
+  useEffect(() => {
+    if (isCaseHash(location.hash)) {
+      navigate(`/case-studies/${getCaseId(location.hash)}`, { replace: true });
+    }
+  }, [location.hash, navigate]);
+
+  useEffect(() => {
+    if (!activeCase) return;
+    applyHead(buildHead(`/case-studies/${activeCase.id}`, {
+      profile, site, links, seo, useCase: activeCase,
+    }), seo?.siteName, `${profile.name} | ${seo?.siteName ?? "Joule Dynamics"}`);
+  }, [activeCase]);
 
   useLayoutEffect(() => {
     if (isCaseHash(location.hash)) return;
@@ -150,7 +168,7 @@ export function HomePage({ sourceData = realHomeData }: Props) {
   function openCase(useCase: HomeUseCase) {
     rememberTrigger();
     modalOpenedHere.current = true;
-    navigate({ pathname: location.pathname, search: location.search, hash: `#case-${useCase.id}` });
+    navigate(`/case-studies/${useCase.id}`);
   }
 
   function closeCase() {
@@ -158,7 +176,7 @@ export function HomePage({ sourceData = realHomeData }: Props) {
       navigate(-1);
       return;
     }
-    navigate({ pathname: location.pathname, search: location.search, hash: "" }, { replace: true });
+    navigate("/", { replace: true });
   }
 
   function chooseProblem(solutionId: string) {
@@ -183,7 +201,7 @@ export function HomePage({ sourceData = realHomeData }: Props) {
     suppressModalRestore.current = true;
     focusReturnTarget.current = null;
     focusContactAfterNavigation.current = true;
-    navigate({ pathname: location.pathname, search: location.search, hash: "#contact" }, { replace: true });
+    navigate({ pathname: "/", search: location.search, hash: "#contact" }, { replace: true });
   }
 
   function sectionNumber(id: string): number {

@@ -1,8 +1,37 @@
 import path from "path"
-import { readFileSync } from "node:fs"
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
 import react from "@vitejs/plugin-react"
 import { defineConfig } from "vite"
 import tailwindcss from '@tailwindcss/vite'
+
+export function assetManifestPlugin() {
+  const prefix = "virtual:config/asset-manifest";
+  const resolved = `\0${prefix}`;
+  const imagesDir = path.resolve(__dirname, "./public/images");
+
+  function listImages(dir: string, base: string): string[] {
+    if (!existsSync(dir)) return [];
+    const out: string[] = [];
+    for (const entry of readdirSync(dir)) {
+      const full = path.join(dir, entry);
+      const rel = base ? `${base}/${entry}` : entry;
+      if (statSync(full).isDirectory()) out.push(...listImages(full, rel));
+      else out.push(rel);
+    }
+    return out.sort();
+  }
+
+  return {
+    name: "joule-asset-manifest",
+    resolveId(id: string) {
+      return id === prefix ? resolved : undefined;
+    },
+    load(id: string) {
+      if (id !== resolved) return undefined;
+      return `export const assetFiles = ${JSON.stringify(listImages(imagesDir, ""))};`;
+    },
+  };
+}
 
 export function configSlicesPlugin() {
   const prefix = "virtual:config/";
@@ -16,11 +45,13 @@ export function configSlicesPlugin() {
   return {
     name: "joule-config-slices",
     resolveId(id: string) {
+      if (id === "virtual:config/asset-manifest") return undefined;
       return id.startsWith(prefix) ? `${resolvedPrefix}${id.slice(prefix.length)}` : undefined;
     },
     load(id: string) {
       if (!id.startsWith(resolvedPrefix)) return undefined;
       const slice = id.slice(resolvedPrefix.length);
+      if (slice === "asset-manifest") return undefined;
       const config = readConfig();
 
       if (slice === "portfolio") {
@@ -29,12 +60,26 @@ export function configSlicesPlugin() {
           "socialProof", "profile", "site", "languages", "memberships", "awards",
           "community", "experienceGroups", "portfolioNav", "skillsEvidence",
         ];
-        return keys.map((key) => `export const ${key} = ${JSON.stringify(config[key])};`).join("\n");
+        return keys.map((key) => {
+          if (key === "socialProof") {
+            const socialProof = config.socialProof as Record<string, unknown>;
+            const testimonials = Array.isArray(socialProof?.testimonials)
+              ? (socialProof.testimonials as Array<Record<string, unknown>>)
+                .map((testimonial) => {
+                  const copy = { ...testimonial };
+                  delete copy.relatedUseCaseIds;
+                  return copy;
+                })
+              : socialProof?.testimonials;
+            return `export const socialProof = ${JSON.stringify({ ...socialProof, testimonials })};`;
+          }
+          return `export const ${key} = ${JSON.stringify(config[key])};`;
+        }).join("\n");
       }
 
       if (slice === "seo") {
-        const keys = ["profile", "site", "links"];
-        return keys.map((key) => `export const ${key} = ${JSON.stringify(config[key])};`).join("\n");
+        const keys = ["profile", "site", "links", "seo"];
+        return keys.map((key) => `export const ${key} = ${JSON.stringify(config[key] ?? null)};`).join("\n");
       }
 
       if (slice === "portfolio-enquiry") {
@@ -80,7 +125,7 @@ export default defineConfig({
   json: {
     stringify: false,
   },
-  plugins: [react(), tailwindcss(), configSlicesPlugin()],
+  plugins: [react(), tailwindcss(), configSlicesPlugin(), assetManifestPlugin()],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

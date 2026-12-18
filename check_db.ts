@@ -9,11 +9,11 @@ const supabase = createClient(supabaseUrl, supabaseKey);
 
 async function run() {
   console.log("Checking leads where email is null...");
-  const { data: nullEmailLeads, error: err1 } = await supabase.from('leads').select('id, email, phone').is('email', null).limit(3);
+  const { data: nullEmailLeads } = await supabase.from('leads').select('id, email, phone').is('email', null).limit(3);
   console.log("Null email leads:", nullEmailLeads);
   
   console.log("Checking v_recent_leads view for email column...");
-  const { data: viewLeads, error: err2 } = await supabase.from('v_recent_leads').select('id, email, phone').limit(3);
+  const { data: viewLeads } = await supabase.from('v_recent_leads').select('id, email, phone').limit(3);
   console.log("v_recent_leads:", viewLeads);
 }
 

@@ -63,11 +63,11 @@ export default function CredentialFooter() {
               Built on Industrial Logic.
             </p>
             <a
-              href="mailto:john@jouledynamics.me"
+              href="mailto:john.albarka.ibrahim@gmail.com"
               className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors font-mono"
             >
               <Mail className="size-3" />
-              john@jouledynamics.me
+              john.albarka.ibrahim@gmail.com
             </a>
             <p className="text-xs text-muted-foreground font-mono">
               © 2026 Joule Dynamics

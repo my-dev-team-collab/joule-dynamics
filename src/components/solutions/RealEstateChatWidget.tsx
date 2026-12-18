@@ -4,22 +4,7 @@ import { Bot, X, AlertCircle, Activity, Loader2, Maximize2, Minimize2, MessageSq
 import ReactMarkdown from 'react-markdown';
 import type { Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import html2pdf from 'html2pdf.js';
-
-export const exportMarkdownToPdf = (elementId: string, filename: string = 'Real_Estate_Report.pdf') => {
-  const element = document.getElementById(elementId);
-  if (!element) return;
-  
-  const opt = {
-    margin:       [10, 10, 10, 10] as [number, number, number, number],
-    filename:     filename,
-    image:        { type: 'jpeg' as const, quality: 0.98 },
-    html2canvas:  { scale: 2, useCORS: true },
-    jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' } as const
-  };
-
-  html2pdf().set(opt).from(element).save();
-};
+import { exportMarkdownToPdf } from '@/lib/export-markdown-to-pdf';
 
 interface Message {
   sender: 'assistant' | 'user';
@@ -195,7 +180,7 @@ const TOOL_LABELS: Record<string, string> = {
   suggest_actions:               "Preparing suggested actions...",
 };
 
-function formatToolLabel(tool: string, args?: Record<string, any>): string {
+function formatToolLabel(tool: string, args?: Record<string, string | number | boolean | null | undefined>): string {
   if (args) {
     const market = args.market || args.p_market;
     const property = args.property_name || args.name || args.p_property_name;
@@ -251,8 +236,8 @@ function repairBrokenMarkdownTable(text: string): string {
   return repaired;
 }
 
-export default function RealEstateChatWidget() {
-  const [isOpen, setIsOpen] = useState(false);
+export default function RealEstateChatWidget({ defaultOpen = false }: { defaultOpen?: boolean }) {
+  const [isOpen, setIsOpen] = useState(defaultOpen);
   const [messages, setMessages] = useState<Message[]>([
     {
       sender: 'assistant',
@@ -474,7 +459,7 @@ export default function RealEstateChatWidget() {
                 case "error":
                   throw payload;
               }
-            } catch (e: any) {
+            } catch (e: unknown) {
               if (currentEvent === "error") throw e;
             }
             currentEvent = "";
@@ -485,24 +470,36 @@ export default function RealEstateChatWidget() {
       if (!receivedDoneEvent) {
         throw { message: "Connection to Pulse was interrupted mid-stream. Please check your network and try again.", retryable: true };
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
+      // The stream can throw a string, an Error, or a plain object shaped
+      // like { message, retryable }, so narrow from unknown instead of any.
+      const errRecord = (typeof err === "object" && err !== null ? err : {}) as {
+        message?: unknown;
+        error?: unknown;
+        name?: unknown;
+        retryable?: unknown;
+      };
+      const rawMessage = errRecord.message || errRecord.error;
+      const messageText = typeof errRecord.message === "string" ? errRecord.message : "";
       let errorMessage = typeof err === 'string'
         ? err
-        : (err.message || err.error || "An unexpected error occurred. Please try again later.");
-      let isRetryable = typeof err === 'object' && err !== null && err.retryable !== undefined
-        ? Boolean(err.retryable)
+        : (typeof rawMessage === 'string' && rawMessage
+          ? rawMessage
+          : "An unexpected error occurred. Please try again later.");
+      let isRetryable = typeof err === 'object' && err !== null && errRecord.retryable !== undefined
+        ? Boolean(errRecord.retryable)
         : true;
 
       // Handle native network failures across all browsers (Chrome, Safari, Firefox)
       if (
-        (err.name === 'TypeError' && (err.message?.includes('fetch') || err.message?.includes('Failed to fetch') || err.message?.includes('Load failed'))) ||
-        err.message?.toLowerCase().includes('failed to fetch') ||
-        err.message?.toLowerCase().includes('networkerror') ||
-        err.message?.toLowerCase().includes('load failed')
+        (errRecord.name === 'TypeError' && (messageText.includes('fetch') || messageText.includes('Failed to fetch') || messageText.includes('Load failed'))) ||
+        messageText.toLowerCase().includes('failed to fetch') ||
+        messageText.toLowerCase().includes('networkerror') ||
+        messageText.toLowerCase().includes('load failed')
       ) {
         errorMessage = "Failed to connect to the server. Please check your internet connection.";
         isRetryable = true;
-      } else if (err.name === 'AbortError') {
+      } else if (errRecord.name === 'AbortError') {
         errorMessage = "Request was cancelled.";
         isRetryable = false;
       }
@@ -661,7 +658,7 @@ export default function RealEstateChatWidget() {
                 td: ({ children, ...props }) => (
                   <td className="p-2 border-b border-border/50" {...props}>{children}</td>
                 ),
-                a: ({ children, href, title, ...props }: any) => {
+                a: ({ children, href, ...props }: React.ComponentProps<"a">) => {
                   const isWhatsApp = href?.startsWith('https://wa.me');
                   const isEmail = href?.startsWith('mailto:');
                   
@@ -694,7 +691,7 @@ export default function RealEstateChatWidget() {
                           <span>MD</span>
                         </a>
                         <button
-                          onClick={() => exportMarkdownToPdf(`msg-${idx}`, `Real_Estate_Report_${sessionId}.pdf`)}
+                          onClick={() => void exportMarkdownToPdf(`msg-${idx}`, `Real_Estate_Report_${sessionId}.pdf`)}
                           className="inline-flex items-center gap-2 px-3.5 py-1.5 font-medium text-primary dark:text-primary bg-primary/10 border border-primary/30 hover:bg-primary/20 rounded-lg transition-colors no-underline"
                         >
                           <FileText className="w-4 h-4" />

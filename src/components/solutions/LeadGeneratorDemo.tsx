@@ -62,7 +62,7 @@ const displayContact = (item: LeadRow) => {
   }
 
   const activeSocials = item.socials
-    ? Object.entries(item.socials).filter(([_, links]) => Array.isArray(links) && links.length > 0)
+    ? Object.entries(item.socials).filter(([, links]) => Array.isArray(links) && links.length > 0)
     : [];
 
   return (

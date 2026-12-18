@@ -9,6 +9,7 @@ export function HomeSignal({ sectionIds, onActiveChange }: Props) {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
     const sections = sectionIds
       .map((id) => document.getElementById(id))
       .filter((element): element is HTMLElement => element !== null);
@@ -35,6 +36,8 @@ export function HomeSignal({ sectionIds, onActiveChange }: Props) {
       window.removeEventListener("resize", updateProgress);
     };
   }, [onActiveChange, sectionIds]);
+
+  if (typeof IntersectionObserver === "undefined") return null;
 
   return (
     <div className="home-signal" aria-hidden="true">

@@ -10,10 +10,14 @@
     "check:hardcoding": "node scripts/check-no-hardcoding.mjs",
     "validate:data": "node scripts/validate-data.mjs && vitest run tests/data/home-data.test.ts",
     "test:data": "vitest run",
-    "prebuild": "npm run validate:data && npm run check:hardcoding && npm run generate:sitemap",
+    "prebuild": "npm run validate:data && npm run check:hardcoding && npm run generate:sitemap && npm run generate:og-images",
     "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist/server && node scripts/prerender.mjs",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "generate:og-images": "node scripts/generate-og-images.mjs",
+    "images:make": "node scripts/make-case-image.mjs",
+    "test:seo": "node scripts/test-seo.mjs",
+    "verify": "npm run lint && npx tsc -b && npm run validate:data && npm run check:hardcoding && npm run test:data && npm run build && npm run test:seo && npm run check:bundles"
   },
   "dependencies": {
     "@fontsource/barlow-condensed": "^5.3.0",
@@ -54,6 +58,7 @@
     "globals": "^16.5.0",
     "jsdom": "^29.1.1",
     "shadcn": "^3.8.4",
+    "sharp": "^0.35.6",
     "tw-animate-css": "^1.4.0",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.48.0",

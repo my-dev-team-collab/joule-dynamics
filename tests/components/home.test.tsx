@@ -172,12 +172,9 @@ describe("homepage components", () => {
     expect(onDiscuss).toHaveBeenCalledWith(useCase);
   });
 
-  it("falls back to the monogram when the profile image fails", () => {
+  it("shows the monogram without requesting the portrait when no portrait file exists", () => {
     const { container } = renderWithRouter(<HomeAbout data={data} number={1} />);
-    const image = container.querySelector("img");
-    if (!image) throw new Error("Expected the profile image before the fallback is triggered.");
-    expect(image.getAttribute("src")).toBe("/images/john.webp");
-    fireEvent.error(image);
+    expect(container.querySelector("img")).toBeNull();
     expect(screen.getByRole("img", { name: data.ui.profileImageLabel }).textContent)
       .toBe(data.ui.profileImageFallback);
   });
@@ -191,7 +188,7 @@ describe("homepage components", () => {
     expect(screen.queryByRole("complementary", { name: "Contact shortcuts" })).toBeNull();
   });
 
-  it("renders one main heading, links to the portfolio, and opens FAQ answers", () => {
+  it("renders one main heading, links to the portfolio, and opens FAQ answers", async () => {
     vi.spyOn(window, "scrollTo").mockImplementation(() => undefined);
     const fixture = homeFixture("rental-rate-monitoring");
     render(
@@ -208,7 +205,7 @@ describe("homepage components", () => {
     expect(screen.getAllByRole("link", { name: /Engineering portfolio/i }).length).toBeGreaterThan(0);
     expect(screen.getByRole("link", { name: "Live systems" }).getAttribute("href")).toBe("/live-systems");
     expect(screen.getByRole("link", { name: "Real-estate monitor" }).getAttribute("href")).toBe("/real-estate");
-    expect(document.querySelector("#testimonials")).not.toBeNull();
+    await waitFor(() => expect(document.querySelector("#testimonials")).not.toBeNull());
     expect(document.getElementById(`faq-answer-${data.faq[0].id}`)?.hasAttribute("hidden")).toBe(true);
   });
 
@@ -239,7 +236,7 @@ describe("homepage components", () => {
         </MemoryRouter>
       </ThemeProvider>,
     );
-    const trigger = container.querySelector(".home-case-card button");
+    const trigger = container.querySelector(".home-case-card a");
     if (!trigger) throw new Error("Expected a case-study trigger.");
     trigger.focus();
     fireEvent.click(trigger);
@@ -288,7 +285,7 @@ describe("homepage components", () => {
         </MemoryRouter>
       </ThemeProvider>,
     );
-    const trigger = container.querySelector(".home-case-card button");
+    const trigger = container.querySelector(".home-case-card a");
     if (!trigger) throw new Error("Expected a case-study trigger.");
     trigger.focus();
     fireEvent.click(trigger);

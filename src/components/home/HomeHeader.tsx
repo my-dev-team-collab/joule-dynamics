@@ -54,6 +54,19 @@ export function HomeHeader({ data, nav, activeSection }: Props) {
     setMenuOpen(false);
   }
 
+  function focusSection(target: string) {
+    closeMenu();
+    const id = target.replace(/^#/, "");
+    window.requestAnimationFrame(() => {
+      const section = document.getElementById(id);
+      const heading = section?.querySelector<HTMLElement>("h2");
+      if (heading) {
+        heading.tabIndex = -1;
+        heading.focus();
+      }
+    });
+  }
+
   return (
     <header className="home-header sticky top-0 z-40 border-b border-border bg-background">
       <div className="mx-auto flex h-14 max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-6">
@@ -123,7 +136,7 @@ export function HomeHeader({ data, nav, activeSection }: Props) {
                 key={item.target}
                 href={item.target}
                 aria-current={activeSection === item.target.slice(1) ? "location" : undefined}
-                onClick={closeMenu}
+                onClick={() => focusSection(item.target)}
                 className="border-b border-border py-5 font-mono text-sm uppercase tracking-wide text-foreground"
               >
                 {item.label}

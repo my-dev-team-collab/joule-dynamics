@@ -60,15 +60,27 @@ interface AlertRow {
   acknowledged: boolean;
 }
 
-const CustomTrendTooltip = ({ active, payload, label }: any) => {
+interface TrendTooltipEntry {
+  dataKey?: string | number;
+  name?: React.ReactNode;
+  value?: number | string | Array<number | string>;
+  color?: string;
+  payload?: Record<string, unknown>;
+}
+
+const CustomTrendTooltip = ({ active, payload, label }: {
+  active?: boolean;
+  payload?: TrendTooltipEntry[];
+  label?: string | number;
+}) => {
   if (active && payload && payload.length) {
     return (
       <div className="bg-card border border-border rounded-md p-3 shadow-md z-50">
         <p className="text-muted-foreground text-xs mb-2 font-medium">{label}</p>
-        {payload.map((entry: any, index: number) => {
+        {payload.map((entry, index: number) => {
           const cat = entry.dataKey;
-          const reporting = entry.payload[`${cat}_reporting`] || 0;
-          const total = entry.payload[`${cat}_total`] || 0;
+          const reporting = Number(entry.payload?.[`${cat}_reporting`] ?? 0);
+          const total = Number(entry.payload?.[`${cat}_total`] ?? 0);
           const isLowConfidence = total > 0 && reporting < total / 2;
           
           return (
@@ -93,13 +105,19 @@ const CustomTrendTooltip = ({ active, payload, label }: any) => {
   return null;
 };
 
-const CustomConfidenceDot = (props: any) => {
+const CustomConfidenceDot = (props: {
+  cx?: number;
+  cy?: number;
+  stroke?: string;
+  payload?: Record<string, unknown>;
+  dataKey?: string | number;
+}) => {
   const { cx, cy, stroke, payload, dataKey } = props;
   if (cx == null || cy == null) return null;
-  
+
   const cat = dataKey;
-  const reporting = payload[`${cat}_reporting`] || 0;
-  const total = payload[`${cat}_total`] || 0;
+  const reporting = Number(payload?.[`${cat}_reporting`] ?? 0);
+  const total = Number(payload?.[`${cat}_total`] ?? 0);
   const isLowConfidence = total > 0 && reporting < total / 2;
 
   if (isLowConfidence) {
@@ -230,7 +248,12 @@ export default function PriceMonitorDemo() {
   const categories = Array.from(new Set(trendData.map(d => d.category || "Uncategorized")));
   
   // Pivot trendData: { dayShort: '...', timestamp: 12345, Electronics: 105, Electronics_reporting: 5, Electronics_total: 10 }
-  const trendPivotMap = new Map<string, any>();
+  type TrendPivotRow = {
+    dayShort: string;
+    timestamp: number;
+    [key: string]: string | number;
+  };
+  const trendPivotMap = new Map<string, TrendPivotRow>();
   trendData.forEach(r => {
     const d = new Date(r.bucket);
     const dShort = d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
@@ -238,7 +261,7 @@ export default function PriceMonitorDemo() {
       trendPivotMap.set(dShort, { dayShort: dShort, timestamp: d.getTime() });
     }
     const cat = r.category || "Uncategorized";
-    const bucketObj = trendPivotMap.get(dShort);
+    const bucketObj = trendPivotMap.get(dShort)!;
     bucketObj[cat] = r.category_index;
     bucketObj[`${cat}_reporting`] = r.products_reporting;
     bucketObj[`${cat}_total`] = categoryTotals[cat] || 0;
@@ -446,15 +469,20 @@ function DrillDownChart({ sku, volatilityData }: { sku: string; volatilityData: 
 
   // Pivot data by retailer
   const retailers = Array.from(new Set(skuData.map(d => d.retailer || "Unknown")));
-  const pivotMap = new Map<string, any>();
-  
+  type SkuPivotRow = {
+    dateShort: string;
+    timestamp: number;
+    [key: string]: string | number;
+  };
+  const pivotMap = new Map<string, SkuPivotRow>();
+
   skuData.forEach(r => {
     const dShort = new Date(r.created_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
     if (!pivotMap.has(dShort)) {
       pivotMap.set(dShort, { dateShort: dShort, timestamp: new Date(r.created_at).getTime() });
     }
     const ret = r.retailer || "Unknown";
-    pivotMap.get(dShort)[ret] = r.price;
+    pivotMap.get(dShort)![ret] = r.price;
   });
 
   const chartData = Array.from(pivotMap.values()).sort((a, b) => a.timestamp - b.timestamp);
@@ -499,7 +527,7 @@ function DrillDownChart({ sku, volatilityData }: { sku: string; volatilityData: 
               contentStyle={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)", borderRadius: "6px", boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)" }}
               itemStyle={{ color: "var(--color-foreground)", fontSize: "11px", fontWeight: 500 }}
               labelStyle={{ color: "var(--color-muted-foreground)", marginBottom: "4px", fontSize: "10px" }}
-              formatter={(value: any, name: any) => [`$${Number(value).toFixed(2)}`, String(name)]}
+              formatter={(value, name) => [`$${Number(value).toFixed(2)}`, String(name)]}
             />
             {retailers.map((ret, i) => {
               if (hasMultiplePoints) {

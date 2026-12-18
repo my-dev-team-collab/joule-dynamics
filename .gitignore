@@ -43,4 +43,8 @@ docs/revamp/*
 !docs/revamp/STAGE2_REPORT.md
 !docs/revamp/ADDENDUM_REPORT.md
 !docs/revamp/ADDENDUM_A_STAGE2_FIXES.md
+!docs/revamp/seo-snapshots/
+!docs/revamp/seo-snapshots/**
+!docs/CASE_STUDY_IMAGES.md
 !docs/source
+public/og/

@@ -35,7 +35,7 @@ export function SystemStatusBar() {
         if (data && !error) {
           setTelemetry(data as TelemetryData);
         }
-      } catch (err) {
+      } catch {
         // Silently ignore, just means we won't render telemetry
       }
     }

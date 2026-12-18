@@ -147,6 +147,8 @@ export const homeSchema = z.object({
       url: z.string(),
       label: z.string(),
       alt: z.string().optional(),
+      image: z.string().optional(),
+      caption: z.string().optional(),
     }),
     techForYourTeam: z.object({ stack: z.array(z.string()), note: z.string() }),
     cta: z.object({ label: z.string() }),

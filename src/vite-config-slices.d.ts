@@ -10,6 +10,7 @@ declare module "virtual:config/seo" {
   export const profile: NonNullable<import("./types/data").RootConfig["profile"]>;
   export const site: NonNullable<import("./types/data").RootConfig["site"]>;
   export const links: import("./types/data").RootConfig["links"];
+  export const seo: import("./types/data").RootConfig["seo"];
 }
 
 declare module "virtual:config/portfolio" {
@@ -77,6 +78,10 @@ declare module "virtual:config/solutions" {
 }
 declare module "virtual:config/links" {
   export const links: import("./types/data").LinkNode[];
+}
+
+declare module "virtual:config/asset-manifest" {
+  export const assetFiles: string[];
 }
 
 declare module "virtual:config/portfolio-enquiry" {

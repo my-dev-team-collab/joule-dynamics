@@ -6,7 +6,7 @@ import { useRef, useEffect, useState, useMemo, useCallback } from "react";
 import mapboxgl from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
 import { MapPin } from "lucide-react";
-import { useTheme } from "../theme-provider";
+import { useTheme } from "@/components/theme-context";
 import { getMarketCountry, getCountryFlag } from "@/lib/marketConfig";
 
 interface PropertyPoint {
@@ -15,13 +15,20 @@ interface PropertyPoint {
   url: string;
   market: string;
   platform: string;
-  latitude: number;
-  longitude: number;
+  latitude: number | null;
+  longitude: number | null;
   nightly_rate: number | null;
   is_available: boolean;
   currency: string;
   pct_above_trailing_avg: number | null;
 }
+
+// A PropertyPoint with coordinates confirmed present (after the dedupe
+// memo's null checks); map bounds and markers only ever use these.
+type MappedPropertyPoint = PropertyPoint & {
+  latitude: number;
+  longitude: number;
+};
 
 interface PropertyMapProps {
   data: PropertyPoint[];
@@ -39,14 +46,20 @@ export default function PropertyMap({ data, loading, totalProperties, activeMark
 
   const [mapReady, setMapReady] = useState(false);
 
+  // Theme at mount only: the map is created once, and the style-sync effect
+  // below handles later theme changes, so the map must not be recreated
+  // when the theme toggles.
+  const mountThemeRef = useRef(theme);
+
   // Deduplicate properties (one marker per location)
   const properties = useMemo(() => {
     const seen = new Set<string>();
-    const unique: PropertyPoint[] = [];
+    const unique: MappedPropertyPoint[] = [];
     for (const row of data) {
-      if (!seen.has(row.property_id) && row.latitude !== null && row.longitude !== null) {
+      const { latitude, longitude } = row;
+      if (!seen.has(row.property_id) && latitude !== null && longitude !== null) {
         seen.add(row.property_id);
-        unique.push(row);
+        unique.push({ ...row, latitude, longitude });
       }
     }
     return unique;
@@ -63,7 +76,7 @@ export default function PropertyMap({ data, loading, totalProperties, activeMark
   }, [properties]);
 
   // ── Dynamic bounds-fitting (prevents any market from rendering off-screen) ──
-  const fitMapToProperties = useCallback((targetProps: PropertyPoint[]) => {
+  const fitMapToProperties = useCallback((targetProps: MappedPropertyPoint[]) => {
     if (!mapRef.current || targetProps.length === 0) return;
 
     if (targetProps.length === 1) {
@@ -76,7 +89,7 @@ export default function PropertyMap({ data, loading, totalProperties, activeMark
     }
 
     const bounds = new mapboxgl.LngLatBounds();
-    targetProps.forEach((p: PropertyPoint) => {
+    targetProps.forEach((p: MappedPropertyPoint) => {
       bounds.extend([p.longitude, p.latitude]);
     });
 
@@ -97,8 +110,8 @@ export default function PropertyMap({ data, loading, totalProperties, activeMark
       return;
     }
 
-    const initialStyle = theme === 'light' 
-      ? "mapbox://styles/mapbox/light-v11" 
+    const initialStyle = mountThemeRef.current === 'light'
+      ? "mapbox://styles/mapbox/light-v11"
       : "mapbox://styles/mapbox/dark-v11";
 
     // Initial center is neutral global Atlantic view before fitBounds takes over
@@ -142,7 +155,7 @@ export default function PropertyMap({ data, loading, totalProperties, activeMark
     markersRef.current.forEach(m => m.remove());
     markersRef.current = [];
 
-    properties.forEach((prop: PropertyPoint) => {
+    properties.forEach((prop: MappedPropertyPoint) => {
       const isSurge = prop.pct_above_trailing_avg !== null && prop.pct_above_trailing_avg >= 25;
       const isDrop  = prop.pct_above_trailing_avg !== null && prop.pct_above_trailing_avg <= -25;
       const isUnavailable = !prop.is_available;
