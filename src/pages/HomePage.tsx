@@ -133,26 +133,45 @@ export function HomePage({ sourceData = realHomeData }: Props) {
     if (!page) return;
     page.classList.add("home-enhanced");
     document.documentElement.classList.add("home-scroll");
-    const elements = [...page.querySelectorAll<HTMLElement>(".home-reveal")];
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      || typeof IntersectionObserver === "undefined") {
-      elements.forEach((element) => element.classList.add("is-visible"));
-      return () => {
-        page.classList.remove("home-enhanced");
-        document.documentElement.classList.remove("home-scroll");
-      };
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      || typeof IntersectionObserver === "undefined";
+    const reveal = (element: HTMLElement) => {
+      if (element.classList.contains("is-visible")) return;
+      if (reduceMotion) {
+        element.classList.add("is-visible");
+        return;
+      }
+      revealObserver?.observe(element);
+    };
+    let revealObserver: IntersectionObserver | undefined;
+    if (!reduceMotion) {
+      revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          revealObserver?.unobserve(entry.target);
+        });
+      }, { threshold: 0.1 });
     }
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
+    // Observe the elements present at mount, and any that mount later.
+    // Filtering the case studies unmounts cards and mounts new ones; the
+    // old code only observed the mount-time set, so cards mounted by a
+    // later filter (including going back to All) never got .is-visible
+    // and stayed at opacity 0, looking like the filter had emptied the grid.
+    page.querySelectorAll<HTMLElement>(".home-reveal").forEach(reveal);
+    const mutations = new MutationObserver((records) => {
+      records.forEach((record) => {
+        record.addedNodes.forEach((node) => {
+          if (!(node instanceof HTMLElement)) return;
+          if (node.classList.contains("home-reveal")) reveal(node);
+          node.querySelectorAll<HTMLElement>(".home-reveal").forEach(reveal);
+        });
       });
-    }, { threshold: 0.1 });
-    elements.forEach((element) => observer.observe(element));
+    });
+    mutations.observe(page, { childList: true, subtree: true });
     return () => {
-      observer.disconnect();
+      mutations.disconnect();
+      revealObserver?.disconnect();
       page.classList.remove("home-enhanced");
       document.documentElement.classList.remove("home-scroll");
     };

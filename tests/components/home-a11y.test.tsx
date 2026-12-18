@@ -11,12 +11,17 @@ import { createHomeSelectors } from "../../src/data/home-selectors";
 const data = homeSchema.parse(homeJson);
 
 describe("homepage accessibility fallbacks", () => {
-  it("hides the signal line when IntersectionObserver is unavailable", () => {
+  it("still renders the signal line when IntersectionObserver is unavailable", () => {
+    // The signal markup must be identical on server and client, or
+    // hydration fails with React error #418. Without the observer the
+    // line simply never tracks progress; it is aria-hidden either way.
     vi.stubGlobal("IntersectionObserver", undefined);
     const { container } = render(
       <HomeSignal sectionIds={["solutions", "case-studies"]} onActiveChange={() => undefined} />,
     );
-    expect(container.querySelector(".home-signal")).toBeNull();
+    const signal = container.querySelector(".home-signal");
+    expect(signal).not.toBeNull();
+    expect(signal?.getAttribute("aria-hidden")).toBe("true");
   });
 
   it("keeps the mobile action bar visible when IntersectionObserver is unavailable", () => {

@@ -1,0 +1,104 @@
+import { describe, expect, it, vi } from "vitest";
+import { renderToString } from "react-dom/server";
+import { hydrateRoot } from "react-dom/client";
+import { MemoryRouter } from "react-router-dom";
+import { act } from "react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { ThemeProvider } from "@/components/theme-provider";
+import { HomePage } from "@/pages/HomePage";
+
+// @ts-expect-error test env flag
+globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+
+function visibleCardTitles(): string[] {
+  return [...document.querySelectorAll(".home-case-card.is-visible h3")].map(
+    (heading) => heading.textContent ?? "",
+  );
+}
+
+describe("home case-study filters", () => {
+  it("shows the filtered cards, then the next filter, then All again", async () => {
+    render(
+      <ThemeProvider defaultTheme="dark" storageKey="joule-ui-theme">
+        <MemoryRouter initialEntries={["/"]}>
+          <HomePage />
+        </MemoryRouter>
+      </ThemeProvider>,
+    );
+    // Reduced-motion is stubbed on in tests/setup.ts, so the reveal
+    // observer marks cards visible as soon as they are observed. Before
+    // the fix, cards mounted by a later filter were never observed and
+    // stayed at opacity 0, so the grid looked empty.
+    expect(visibleCardTitles()).toHaveLength(16);
+
+    fireEvent.click(screen.getByRole("button", { name: "Price and rate tracking" }));
+    // Newly mounted cards are revealed by a MutationObserver, which
+    // runs asynchronously, so wait for them to become visible.
+    await waitFor(() => expect(visibleCardTitles()).toHaveLength(3));
+
+    fireEvent.click(screen.getByRole("button", { name: "Answers from your documents" }));
+    await waitFor(() => expect(visibleCardTitles()).toHaveLength(4));
+
+    fireEvent.click(screen.getAllByRole("button", { name: "All" })[0]);
+    await waitFor(() => expect(visibleCardTitles()).toHaveLength(16));
+  });
+
+  it("hydrates the prerendered page without a mismatch", async () => {
+    const errors: string[] = [];
+    let serverHtml = "";
+    const origError = console.error;
+    console.error = (...args: unknown[]) => {
+      errors.push(args.map(String).join(" "));
+    };
+    try {
+      // Server: no IntersectionObserver in Node, as in prerender.
+      vi.unstubAllGlobals();
+      serverHtml = renderToString(
+        <ThemeProvider defaultTheme="dark" storageKey="joule-ui-theme">
+          <MemoryRouter initialEntries={["/"]}>
+            <HomePage />
+          </MemoryRouter>
+        </ThemeProvider>,
+      );
+      document.body.innerHTML = `<div id="root">${serverHtml}</div>`;
+      // Client: the browser has IntersectionObserver. Before the fix,
+      // HomeSignal returned null on the server and a div in the browser,
+      // which threw React error #418 on hydration.
+      class MockIO implements IntersectionObserver {
+        readonly root = null;
+        readonly rootMargin = "";
+        readonly thresholds: readonly number[] = [];
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+        takeRecords(): IntersectionObserverEntry[] { return []; }
+      }
+      vi.stubGlobal("IntersectionObserver", MockIO);
+      await act(async () => {
+        hydrateRoot(
+          document.getElementById("root")!,
+          <ThemeProvider defaultTheme="dark" storageKey="joule-ui-theme">
+            <MemoryRouter initialEntries={["/"]}>
+              <HomePage />
+            </MemoryRouter>
+          </ThemeProvider>,
+          {
+            // React reports a hydration failure here, not on console.error.
+            onUncaughtError: (error) => errors.push(String(error)),
+            onCaughtError: (error) => errors.push(String(error)),
+          },
+        );
+      });
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    } finally {
+      console.error = origError;
+    }
+    expect(errors.filter((error) => error.includes("Hydration failed"))).toEqual([]);
+    // The mismatch itself: on the old code the server HTML had no
+    // home-signal element while the client rendered one, so hydration
+    // failed. The server render must already contain it.
+    expect(serverHtml).toContain("home-signal");
+    expect(document.querySelector(".home-signal")).not.toBeNull();
+    expect(document.querySelectorAll(".home-case-card")).toHaveLength(16);
+  });
+});

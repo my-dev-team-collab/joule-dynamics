@@ -37,8 +37,12 @@ export function HomeSignal({ sectionIds, onActiveChange }: Props) {
     };
   }, [onActiveChange, sectionIds]);
 
-  if (typeof IntersectionObserver === "undefined") return null;
-
+  // Render the same markup on server and client. Returning null on the
+  // server (where IntersectionObserver is undefined) while rendering the
+  // div in the browser made hydration fail with React error #418: the
+  // client tree had an extra <div class="home-signal"> the server HTML
+  // did not. The observer is only wired up in the effect above, so
+  // rendering the div unconditionally is safe when the API is missing.
   return (
     <div className="home-signal" aria-hidden="true">
       <div className="home-signal-track">
