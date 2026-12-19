@@ -58,9 +58,9 @@ export function HomeAbout({ data, number }: Props) {
               {credentials.map((item) => (
                 <li key={item.label}>
                   <span>{item.label}</span>
-                  {item.basis && (
+                  {item.basis && item.basis !== "documented" && (
                     <span className="home-basis-chip">
-                      {`${item.basis === "documented" ? data.ui.basisLabels.documented : data.ui.basisLabels[item.basis]}${item.source ? ` · ${item.source}` : ""}`}
+                      {`${data.ui.basisLabels[item.basis]}${item.source ? ` · ${item.source}` : ""}`}
                     </span>
                   )}
                 </li>

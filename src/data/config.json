@@ -38,7 +38,6 @@
       "location": "Jos, Nigeria",
       "timeline": "Jan 2024 : Present",
       "achievements": [
-        "Lead AI/ML and data engineering work while teaching and mentoring learners.",
         "Mentor software and AI/ML learners through end-to-end data science projects from problem formulation to model evaluation.",
         "Coordinate technical delivery across engineering cohorts."
       ],
@@ -60,9 +59,6 @@
       ],
       "metrics": [],
       "achievementDetails": [
-        {
-          "text": "Lead AI/ML and data engineering work while teaching and mentoring learners."
-        },
         {
           "text": "Mentor 50+ software and AI/ML learners through end-to-end data science projects."
         },
@@ -560,7 +556,6 @@
     "endYear": 2024,
     "graduated": "September 2024",
     "distinctions": [
-      "Departmental Best Graduating Student",
       "Option: Processing and Energy"
     ],
     "finalProject": {
@@ -2153,7 +2148,7 @@
       "origin": "employer",
       "clientLabel": "Zibeh Institute of Technology",
       "period": "Within the Zibeh role; software, AI/ML and data track from Jul 2024",
-      "myScope": "Lead for AI/ML and data engineering at Zibeh. The sources do not split assistant tasks between team members.",
+      "myScope": "The sources do not split assistant tasks between team members.",
       "resultsDetailed": [
         {
           "text": "274 chunks in active releases",
@@ -2335,20 +2330,6 @@
   ],
   "awards": [
     {
-      "id": "adtc-semifinalist",
-      "title": "Africa Deep Tech Challenge",
-      "placement": "Top 20 semifinalist",
-      "year": "2026",
-      "context": "Homa team project. About 200 teams submitted; semifinalists were announced without a rank.",
-      "metrics": [
-        {
-          "text": "About 200 teams submitted",
-          "basis": "documented",
-          "source": "Organisers' announcement"
-        }
-      ]
-    },
-    {
       "id": "nse-kenol-creativity",
       "title": "NSE Kenol Creativity Challenge",
       "placement": "2nd place",
@@ -2368,11 +2349,6 @@
           "source": "CV"
         }
       ]
-    },
-    {
-      "id": "departmental-best-graduate",
-      "title": "Departmental Best Graduating Student",
-      "year": "2024"
     }
   ],
   "community": [],
@@ -2624,7 +2600,7 @@
       "techDisclosure": "For your tech team",
       "sourceLabel": "Source",
       "discussCase": "Discuss this for my business",
-      "caseStudiesLabel": "Case studies",
+      "caseStudiesLabel": "Read this case study",
       "faqExpand": "Open answer",
       "faqCollapse": "Close answer",
       "contactName": "Your name",
@@ -2646,7 +2622,8 @@
       "contactError": "I could not send that request. Try again or contact me directly.",
       "contactSuccess": "Your request was sent. I will reply directly within 24 hours.",
       "contactAuditFallback": "If the form does not work, email me or send a WhatsApp message.",
-      "contactDetailsPlaceholder": "you@example.com or +234 800 000 0000",
+      "contactEmailPlaceholder": "you@company.com",
+      "contactWhatsAppPlaceholder": "+234 800 000 0000",
       "contactMessagePlaceholder": "A sentence about the process or document you want to improve.",
       "contactProblemPlaceholder": "Choose a problem",
       "whatsAppOpen": "Open WhatsApp to send the message",
@@ -2826,7 +2803,8 @@
           "Generate an optional report from approved results."
         ],
         "cta": {
-          "label": "See the tender case study"
+          "label": "See the tender case study",
+          "openDirect": true
         }
       },
       {
@@ -3490,7 +3468,7 @@
           "data-collection"
         ],
         "title": "Check every page the same way, every time",
-        "plainSummary": "A crawler that visits your pages, runs the same 16 checks on each one, and puts the results in one place for a person to review. No AI guessing: every check is a fixed rule, so the same page gets the same result every time. And the whole backend is exposed through MCP, so you can plug it into an AI chat assistant and ask questions about your site — the assistant fetches the answers from the crawl data, back and forth.",
+        "plainSummary": "A crawler that visits your pages, runs the same 16 checks on each one, and puts the results in one place for a person to review. No AI guessing: every check is a fixed rule, so the same page gets the same result every time. And the whole backend is exposed through MCP, so you can plug it into an AI chat assistant and ask questions about your site — the assistant fetches the answers from the crawl data.",
         "challenge": "Checking a website by hand means opening every page, and the checks change with whoever does them. A site with hundreds of pages never gets checked the same way twice.",
         "howThisWorks": "Give it a website and set how many pages and how deep it should go. Jobs are shared through a queue, workers check the pages, and if a worker stops, its work is picked up again. Findings are sorted into five areas of the page, and an operator reviews them in the console. Every page can also be saved as markdown, HTML or text, and the emails and contacts on it pulled out. It was first used to pull every page of zibeh.ng into the ZIT website assistant, before its FAQs existed. The backend is also exposed through MCP, so an AI assistant can start a crawl and query the findings: ask it which pages are missing titles, and it answers from the crawl data instead of guessing.",
         "before": "Page checks are manual, hard to repeat and difficult to compare over time.",
@@ -3862,7 +3840,7 @@
       "headline": "Mechanical engineering discipline, applied to software.",
       "story": [
         "I am John Albarka Ibrahim, an AI Engineer based in Nigeria. My mechanical engineering background taught me to define constraints, check assumptions and test a system against how it will be used.",
-        "At Joule Dynamics I build software that collects data, answers questions from documents, and reduces repeated manual work. I also lead AI/ML and data engineering work at Zibeh Institute of Technology."
+        "At Joule Dynamics I build software that collects data, answers questions from documents, and reduces repeated manual work."
       ],
       "photo": {
         "src": "/images/john.webp",
@@ -3873,9 +3851,6 @@
           "label": "First Class Honours, B.Eng. Mechanical Engineering"
         },
         {
-          "label": "Departmental Best Graduating Student"
-        },
-        {
           "label": "Azure AI Engineer Associate",
           "expires": "2026-12-28"
         },
@@ -3883,9 +3858,7 @@
           "label": "Zibeh software, AI and data lead since Jul 2024"
         },
         {
-          "label": "Africa Deep Tech Challenge 2026 top-20 semifinalist",
-          "basis": "documented",
-          "source": "Organiser announcement"
+          "label": "Microsoft Learn Student Ambassador (MLSA), 2023–2025"
         },
         {
           "label": "4+ years of software and data work since 2022",

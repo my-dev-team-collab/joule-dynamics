@@ -30,7 +30,9 @@ export function HomeCaseCard({ data, useCase, year, onOpen }: Props) {
               {evidence.slice(0, 2).map((item) => (
                 <li key={item.text}>
                   <span><HomeCountUp text={item.text} /></span>
-                  <span className="home-basis-chip">{ui.basisLabels[item.basis]}</span>
+                  {item.basis !== "documented" && (
+                    <span className="home-basis-chip">{ui.basisLabels[item.basis]}</span>
+                  )}
                 </li>
               ))}
             </ul>

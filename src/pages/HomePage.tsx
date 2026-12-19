@@ -14,6 +14,7 @@ import { HomeFooter } from "@/components/home/HomeFooter";
 import { HomeHeader } from "@/components/home/HomeHeader";
 import { HomeHero } from "@/components/home/HomeHero";
 import { HomeMobileActionBar } from "@/components/home/HomeMobileActionBar";
+import { HomeParticleNet } from "@/components/home/HomeParticleNet";
 import { HomeProcess } from "@/components/home/HomeProcess";
 import { HomeSignal } from "@/components/home/HomeSignal";
 import { HomeSolutions } from "@/components/home/HomeSolutions";
@@ -60,7 +61,7 @@ export function HomePage({ sourceData = realHomeData }: Props) {
   const [filters, setFilters] = useState<CaseFilters>({ solutionId: "", status: "" });
   const [contactPrefill, setContactPrefill] = useState<ContactPrefill | undefined>();
   const [contactVisible, setContactVisible] = useState(false);
-  const previousScrollY = useRef(0);
+  const previousPathname = useRef(location.pathname);
   const modalOpenedHere = useRef(false);
   const focusReturnTarget = useRef<HTMLElement | null>(null);
   const wasCaseOpen = useRef(false);
@@ -93,9 +94,13 @@ export function HomePage({ sourceData = realHomeData }: Props) {
   }, [activeCase]);
 
   useLayoutEffect(() => {
+    const cameFromCase = previousPathname.current.startsWith("/case-studies/");
+    previousPathname.current = location.pathname;
     if (isCaseHash(location.hash)) return;
     if (!location.hash) {
-      if (location.pathname === "/") window.scrollTo({ top: 0, behavior: "auto" });
+      // Returning from a case overlay must not move the page: the
+      // background never moved while the case was open.
+      if (location.pathname === "/" && !cameFromCase) window.scrollTo({ top: 0, behavior: "auto" });
       return;
     }
 
@@ -107,12 +112,13 @@ export function HomePage({ sourceData = realHomeData }: Props) {
 
   useEffect(() => {
     if (!activeCase && wasCaseOpen.current) {
+      // The page behind the case never moved while it was open, so
+      // closing returns to the exact same spot: no scroll restore, only
+      // focus back on the card that opened it (without scrolling).
+      const focusTarget = focusReturnTarget.current;
       if (!suppressModalRestore.current) {
-        const restorePosition = previousScrollY.current;
-        const focusTarget = focusReturnTarget.current;
         window.requestAnimationFrame(() => {
-          window.scrollTo({ top: restorePosition, behavior: "auto" });
-          focusTarget?.focus();
+          focusTarget?.focus({ preventScroll: true });
         });
       }
       suppressModalRestore.current = false;
@@ -125,7 +131,7 @@ export function HomePage({ sourceData = realHomeData }: Props) {
   useEffect(() => {
     if (location.hash !== "#contact" || !focusContactAfterNavigation.current) return;
     focusContactAfterNavigation.current = false;
-    window.requestAnimationFrame(() => document.getElementById("contact-name")?.focus());
+    window.requestAnimationFrame(() => document.getElementById("contact-name")?.focus({ preventScroll: true }));
   }, [location.hash]);
 
   useEffect(() => {
@@ -137,11 +143,24 @@ export function HomePage({ sourceData = realHomeData }: Props) {
       || typeof IntersectionObserver === "undefined";
     const reveal = (element: HTMLElement) => {
       if (element.classList.contains("is-visible")) return;
-      if (reduceMotion) {
-        element.classList.add("is-visible");
+      if (!reduceMotion) {
+        // Stagger the entrance by the element's position among its
+        // siblings (at most ~300ms). The delay is cleared when the
+        // entrance finishes so hover transitions are never delayed.
+        const siblings = element.parentElement
+          ? [...element.parentElement.querySelectorAll(":scope > .home-reveal")]
+          : [];
+        const index = Math.max(0, siblings.indexOf(element));
+        element.style.setProperty("--stagger", `${Math.min(index, 5) * 60}ms`);
+        element.addEventListener(
+          "transitionend",
+          () => element.style.removeProperty("--stagger"),
+          { once: true },
+        );
+        revealObserver?.observe(element);
         return;
       }
-      revealObserver?.observe(element);
+      element.classList.add("is-visible");
     };
     let revealObserver: IntersectionObserver | undefined;
     if (!reduceMotion) {
@@ -178,7 +197,6 @@ export function HomePage({ sourceData = realHomeData }: Props) {
   }, [sourceData]);
 
   function rememberTrigger() {
-    previousScrollY.current = window.scrollY;
     focusReturnTarget.current = document.activeElement instanceof HTMLElement
       ? document.activeElement
       : null;
@@ -198,14 +216,31 @@ export function HomePage({ sourceData = realHomeData }: Props) {
     navigate("/", { replace: true });
   }
 
-  function chooseProblem(solutionId: string) {
-    setContactPrefill({ problem: solutionId });
-  }
-
   function showCasesForSolution(solutionId: string) {
-    chooseProblem(solutionId);
+    // A solution can ask to open one case directly (the tender link):
+    // the earliest built case for that solution. Anything else filters
+    // the grid below.
+    const solution = content.solutions.find((item) => item.id === solutionId);
+    if (solution?.cta.openDirect) {
+      const directCase = content.cases
+        .filter((item) => item.solutionIds.includes(solutionId) && item.status !== "on-request")
+        .sort((a, b) => a.order - b.order)[0];
+      if (directCase) {
+        openCase(directCase);
+        return;
+      }
+    }
     setFilters({ solutionId, status: "" });
-    navigate({ pathname: location.pathname, search: location.search, hash: "#case-studies" });
+    // Filter the grid and scroll to it through the single smooth-scroll
+    // helper. When the hash is already #case-studies the hash effect
+    // would not re-run, so scroll directly instead.
+    // The contact form is not prefilled here: prefill happens only from
+    // the case detail's discuss button.
+    if (location.hash === "#case-studies") {
+      window.requestAnimationFrame(() => scrollHomeHash("#case-studies"));
+    } else {
+      navigate({ pathname: location.pathname, search: location.search, hash: "#case-studies" });
+    }
   }
 
   function discussCase(useCase: HomeUseCase) {
@@ -227,18 +262,39 @@ export function HomePage({ sourceData = realHomeData }: Props) {
     return content.nav.findIndex((item) => item.target === `#${id}`) + 1;
   }
 
+  // In-page anchors (header nav, hero CTAs, problem chips, skip link)
+  // all go through the single scrollHomeHash helper. The browser's
+  // native jump is prevented, so there is exactly one smooth-scroll
+  // path and no jump-then-scroll. Plain clicks only: modifier keys and
+  // non-primary buttons keep their default behaviour.
+  function handleAnchorClick(event: React.MouseEvent) {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const anchor = (event.target as Element | null)?.closest?.("a[href^='#']");
+    if (!anchor) return;
+    const href = anchor.getAttribute("href");
+    if (!href || href === "#") return;
+    if (!document.getElementById(href.slice(1))) return;
+    event.preventDefault();
+    if (location.hash === href) {
+      window.requestAnimationFrame(() => scrollHomeHash(href));
+    } else {
+      navigate({ pathname: location.pathname, search: location.search, hash: href });
+    }
+  }
+
   const testimonialsById = useCallback(
     (id: string) => content.selectors.getTestimonial(id),
     [content.selectors],
   );
 
   return (
-    <div className="home-page">
+    <div className="home-page" onClickCapture={handleAnchorClick}>
+      <HomeParticleNet />
       <a className="home-skip-link" href="#main-content">Skip to content</a>
       <HomeHeader data={sourceData} nav={content.nav} activeSection={activeSection} />
       <HomeSignal sectionIds={sectionIds} onActiveChange={updateActiveSection} />
       <main id="main-content">
-        <HomeHero data={sourceData} solutions={content.solutions} onChooseProblem={chooseProblem} />
+        <HomeHero data={sourceData} solutions={content.solutions} />
         {content.selectors.getSectionAvailability().solutions && (
           <HomeSolutions
             data={sourceData}

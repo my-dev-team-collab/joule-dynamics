@@ -100,7 +100,7 @@
     "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
   },
   {
-    "text": "\u00a9 2026 Joule Dynamics",
+    "text": "© 2026 Joule Dynamics",
     "reason": "Owner identity or brand fallback exempted while profile slices are enforced."
   },
   {
@@ -266,5 +266,9 @@
   {
     "text": "https://huggingface.co/JohnAlbarkaIbrahim",
     "reason": "Hugging Face profile URL used only for Person sameAs in structured data; not added to config links because links render as footer navigation."
+  },
+  {
+    "text": "you@company.com",
+    "reason": "Generic example email placeholder. The home contact value lives in config (home.ui.contactEmailPlaceholder); the same example is hardcoded in the older AuditPortal and ContactModal forms."
   }
 ]

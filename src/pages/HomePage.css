@@ -164,7 +164,11 @@
   line-height: 1.35;
   text-align: center;
   text-decoration: none;
-  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 120ms ease;
+}
+
+.home-button:active {
+  transform: scale(0.98);
 }
 
 .home-button-primary {
@@ -275,6 +279,13 @@
   line-height: 1.7;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .home-solution:hover {
+    border-color: color-mix(in srgb, var(--primary) 45%, transparent);
+    box-shadow: 0 12px 28px rgb(3 105 161 / 0.12);
+  }
+}
+
 .home-solution-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -291,6 +302,10 @@
   border-right: 1px solid var(--home-rule);
   border-bottom: 1px solid var(--home-rule);
   padding: 1.5rem;
+  /* Glassy, matching the case cards. */
+  background: color-mix(in srgb, var(--card) 62%, transparent);
+  backdrop-filter: blur(14px) saturate(1.25);
+  -webkit-backdrop-filter: blur(14px) saturate(1.25);
 }
 
 .home-solution:nth-child(3n + 1) {
@@ -357,3 +372,32 @@
   text-underline-offset: 0.2em;
 }
 
+
+/* Particle net background (option C). The canvas is fixed behind the
+   page content and never takes pointer input; main and footer sit above
+   it, and the sticky header paints above it on its own z-index. The
+   fallback is a static, very subtle gradient: it is what visitors with
+   reduced motion see, and a soft base for everyone else. */
+.home-particle-net {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.home-particle-fallback {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(55% 45% at 18% 12%, rgb(14 165 233 / 0.07), transparent 70%),
+    radial-gradient(50% 45% at 85% 88%, rgb(249 115 22 / 0.05), transparent 70%);
+}
+
+.home-page > main,
+.home-page > footer {
+  position: relative;
+  z-index: 1;
+}

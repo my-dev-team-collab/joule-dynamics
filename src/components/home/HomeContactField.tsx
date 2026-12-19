@@ -43,7 +43,7 @@ function ContactDetailField({ fieldName, data, form }: Props) {
         type={isEmail ? "email" : "tel"}
         inputMode={isEmail ? "email" : "tel"}
         autoComplete={isEmail ? "email" : "tel"}
-        placeholder={data.ui.contactDetailsPlaceholder}
+        placeholder={isEmail ? data.ui.contactEmailPlaceholder : data.ui.contactWhatsAppPlaceholder}
         aria-describedby={error ? errorId : undefined}
         {...form.register(contactField)}
       />

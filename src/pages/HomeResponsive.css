@@ -276,7 +276,10 @@
 
 @media (prefers-reduced-motion: no-preference) {
   html.home-scroll {
-    scroll-behavior: smooth;
+    /* No scroll-behavior here: anchor navigation goes through the single
+       scrollHomeHash helper instead, so there is only one smooth-scroll
+       path. scroll-padding keeps targets clear of the sticky header for
+       any native scroll that still happens. */
     scroll-padding-top: calc(56px + 8px);
   }
 }

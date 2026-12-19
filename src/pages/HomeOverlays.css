@@ -199,6 +199,52 @@
 }
 
 .home-reveal {
-  transition: opacity 400ms ease, transform 400ms ease;
+  transition: opacity 400ms ease, transform 400ms ease, border-color 200ms ease, box-shadow 200ms ease;
+  /* Staggered entrances: HomePage sets --stagger per element from its
+     position among its siblings, and clears it once the entrance
+     finishes, so later hover transitions are never delayed. */
+  transition-delay: var(--stagger, 0ms);
 }
 
+
+/* Mobile bottom sheet for a case study. The sheet is portalled outside
+   .home-page like the dialog, so it needs the same system sans stack.
+   Vaul's DrawerContent already supplies the drag handle, the rounded
+   top corners and the backdrop; the sheet itself scrolls up to 90dvh
+   and the page behind it stays locked. */
+.home-case-sheet {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.home-case-sheet .home-case-dialog-header {
+  padding-top: 0.5rem;
+}
+
+.home-case-sheet-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 1;
+  display: inline-flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--foreground);
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.home-case-sheet-close:hover {
+  opacity: 1;
+}
+
+.home-case-sheet-close svg {
+  width: 1rem;
+  height: 1rem;
+}

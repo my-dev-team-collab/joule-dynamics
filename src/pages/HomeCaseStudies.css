@@ -64,7 +64,11 @@
 .home-case-card {
   min-width: 0;
   border: 1px solid var(--home-rule);
-  background: var(--card);
+  /* Glassy: translucent with a blur behind it, so the page background
+     shows through softly instead of a flat solid card. */
+  background: color-mix(in srgb, var(--card) 72%, transparent);
+  backdrop-filter: blur(14px) saturate(1.25);
+  -webkit-backdrop-filter: blur(14px) saturate(1.25);
 }
 
 .home-case-featured {
@@ -468,7 +472,29 @@
 @media (hover: hover) and (pointer: fine) {
   .home-case-card:hover {
     transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--primary) 55%, transparent);
+    box-shadow: 0 14px 34px rgb(3 105 161 / 0.16);
   }
+
+  .home-case-card .home-browser-frame img {
+    transition: transform 400ms ease;
+  }
+
+  .home-case-card:hover .home-browser-frame img {
+    transform: scale(1.03);
+  }
+
+  .home-filter:hover {
+    border-color: var(--primary);
+  }
+}
+
+.home-filter {
+  transition: border-color 160ms ease, color 160ms ease, transform 120ms ease;
+}
+
+.home-filter:active {
+  transform: scale(0.97);
 }
 
 .home-testimonials {

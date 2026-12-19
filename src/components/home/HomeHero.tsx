@@ -3,14 +3,13 @@ import type { HomeData, HomeSolution } from "@/data/home.schema";
 type Props = {
   data: HomeData;
   solutions: HomeSolution[];
-  onChooseProblem: (solutionId: string) => void;
 };
 
 function isCredentialCurrent(expires?: string): boolean {
   return !expires || new Date(`${expires}T23:59:59`) >= new Date();
 }
 
-export function HomeHero({ data, solutions, onChooseProblem }: Props) {
+export function HomeHero({ data, solutions }: Props) {
   const trustItems = data.hero.trustItems.filter((item) => isCredentialCurrent(item.expires));
 
   return (
@@ -41,7 +40,6 @@ export function HomeHero({ data, solutions, onChooseProblem }: Props) {
               <li key={solution.id}>
                 <a
                   href={`#solution-${solution.id}`}
-                  onClick={() => onChooseProblem(solution.id)}
                   className="home-problem-chip"
                 >
                   <span className="font-mono text-xs text-primary">{String(index + 1).padStart(2, "0")}</span>

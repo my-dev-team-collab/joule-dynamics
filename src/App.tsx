@@ -18,10 +18,14 @@ function RouteLoading() {
 function RouteFocus() {
   const location = useLocation();
   useEffect(() => {
+    // A case study opens as an overlay on the home page, not a new page:
+    // focusing the first heading would scroll the page behind it to the
+    // top, so case routes are left alone entirely.
+    if (location.pathname.startsWith("/case-studies/")) return;
     const heading = document.querySelector<HTMLElement>("h1");
     if (!heading) return;
     heading.tabIndex = -1;
-    heading.focus();
+    heading.focus({ preventScroll: true });
   }, [location.pathname]);
   return null;
 }

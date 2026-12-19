@@ -65,7 +65,8 @@ export const homeSchema = z.object({
     contactError: z.string(),
     contactSuccess: z.string(),
     contactAuditFallback: z.string(),
-    contactDetailsPlaceholder: z.string(),
+    contactEmailPlaceholder: z.string(),
+    contactWhatsAppPlaceholder: z.string(),
     contactMessagePlaceholder: z.string(),
     contactProblemPlaceholder: z.string(),
     whatsAppOpen: z.string(),
@@ -118,7 +119,7 @@ export const homeSchema = z.object({
     title: z.string(),
     plainSummary: z.string(),
     examples: z.array(z.string()),
-    cta: z.object({ label: z.string() }),
+    cta: z.object({ label: z.string(), openDirect: z.boolean().optional() }),
   })),
   useCases: z.array(z.object({
     id: z.string(),

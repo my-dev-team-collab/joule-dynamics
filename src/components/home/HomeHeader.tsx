@@ -63,7 +63,7 @@ export function HomeHeader({ data, nav, activeSection }: Props) {
       const heading = section?.querySelector<HTMLElement>("h2");
       if (heading) {
         heading.tabIndex = -1;
-        heading.focus();
+        heading.focus({ preventScroll: true });
       }
     });
   }
