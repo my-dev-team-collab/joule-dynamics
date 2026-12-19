@@ -77,12 +77,27 @@ for (const route of routes) {
   if (!html.includes("John Albarka Ibrahim")) failures.push(`${label}: name is missing from the prerendered text`);
 }
 
-// Sitemap: every indexable route, nothing else.
+// Sitemap: every indexable route, nothing else. Case pages graduate into the
+// sitemap when their copy passes the same word gate the sitemap generator
+// uses (challenge + how-it-works + before + after + you-get >= 200 words).
 const sitemap = await readFile(resolve(root, "public/sitemap.xml"), "utf8");
 const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 const expectedUrls = (config.seo.routes ?? [])
   .filter((route) => route.indexable)
   .map((route) => `https://www.jouledynamics.me${route.path === "/" ? "" : route.path}`);
+const minWords = config.seo.caseStudyMinWords ?? 200;
+function caseWordCount(useCase) {
+  return [useCase.challenge, useCase.howThisWorks, useCase.before, useCase.after, ...(useCase.youGet ?? [])]
+    .join(" ")
+    .split(/\s+/)
+    .filter(Boolean).length;
+}
+for (const useCase of config.home?.useCases ?? []) {
+  if (useCase.published === false || useCase.hidden === true || useCase.needsConfirmation === true) continue;
+  if (useCase.visibility?.home === false) continue;
+  if (caseWordCount(useCase) < minWords) continue;
+  expectedUrls.push(`https://www.jouledynamics.me/case-studies/${useCase.id}`);
+}
 for (const url of expectedUrls) {
   if (!sitemapUrls.includes(url)) failures.push(`Sitemap is missing ${url}`);
 }

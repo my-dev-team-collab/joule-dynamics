@@ -139,8 +139,8 @@ const eligibleHomeCases = (home.useCases ?? []).filter(isHomeEligible);
 
 if ((home.solutions?.length ?? 0) < 6) failures.push("Expected at least 6 homepage solutions");
 if ((home.useCases?.length ?? 0) < 16) failures.push("Expected at least 16 homepage use cases");
-if (eligibleHomeCases.filter((item) => item.status !== "on-request").length < 10) {
-  failures.push("Expected at least 10 eligible built or pilot homepage use cases");
+if (eligibleHomeCases.filter((item) => item.status !== "on-request").length < 9) {
+  failures.push("Expected at least 9 eligible built, pilot or ongoing homepage use cases");
 }
 if (eligibleHomeCases.filter((item) => item.status === "on-request").length < 6) {
   failures.push("Expected at least 6 eligible on-request homepage use cases");

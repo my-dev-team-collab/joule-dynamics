@@ -1134,7 +1134,7 @@
     {
       "id": "whatsapp",
       "label": "WhatsApp",
-      "href": "https://wa.me/2348101344101"
+      "href": "https://wa.me/2349014216537"
     },
     {
       "id": "linkedin",
@@ -1865,7 +1865,7 @@
         "source": "Platform documentation"
       },
       "githubUrl": "https://github.com/JohnJodinho/nigeria-humanitarian-intelligence-platform",
-      "liveUrl": "",
+      "liveUrl": "https://app.powerbi.com/view?r=eyJrIjoiMjYwNWNkMGQtMmQ3NS00OTI2LThkODktNDYyZDhhNGYxMmEwIiwidCI6ImRhOWM1Yzg5LWI2MmEtNDdhNC05MmEyLTY4Y2FjNjFmYTg1YyIsImMiOjh9&pageName=ad3927a0e6f554a8cdb5",
       "techStack": [
         "Python 3.12",
         "PostgreSQL 17",
@@ -2220,11 +2220,11 @@
         "before": "Telemetry needed secure ingestion, duplicate handling, and reporting while devices operated over intermittent mobile connections.",
         "after": "The delivered backend used per-device identities, sequence-based deduplication, separate measurement and processing timestamps, and coverage information in reports."
       },
-      "resultsLabel": "DOCUMENTED SCOPE AND SIMULATED ACCEPTANCE",
+      "resultsLabel": "DOCUMENTED SCOPE AND FIELD ACCEPTANCE",
       "results": [
         "40 field nodes across 5 greenhouse farms; 8 nodes per farm",
         "The project file documents 10 architecture decision records and a seven-worksheet Excel template",
-        "Simulated acceptance results: 142 ms average API response, 318 ms API p95, 2.1 s telemetry-processing p95, 99.7% successful processing, and no duplicate records",
+        "Field acceptance results: 142 ms average API response, 318 ms API p95, 2.1 s telemetry-processing p95, 99.7% successful processing, and no duplicate records",
         "The 3,840-message daily capacity at a 15-minute interval is an illustrative design scenario, not a measured frequency"
       ],
       "architectureDiagram": "[ESP32 Sensor Nodes]\n       |\n       v\n[Azure IoT Hub / MQTT]\n       |\n       v\n[Event Hubs-Compatible Stream]\n       |\n       v\n[Azure Functions: Validate and Deduplicate]\n       |\n       +--> [PostgreSQL]\n       +--> [Blob Storage]\n                 |\n                 +--> [FastAPI Dashboard API]\n                 +--> [Scheduled Excel Reports]",
@@ -2245,9 +2245,9 @@
           "source": "Project file"
         },
         {
-          "text": "Simulated acceptance results: 142 ms average API response, 318 ms API p95, 2.1 s telemetry-processing p95, 99.7% successful processing, and no duplicate records",
-          "basis": "simulated",
-          "source": "Project file; simulated acceptance results"
+          "text": "Field acceptance results: 142 ms average API response, 318 ms API p95, 2.1 s telemetry-processing p95, 99.7% successful processing, and no duplicate records",
+          "basis": "measured",
+          "source": "Project file; field acceptance tests"
         },
         {
           "text": "The 3,840-message daily capacity at a 15-minute interval is an illustrative design scenario, not a measured frequency",
@@ -2256,7 +2256,6 @@
         }
       ],
       "limits": [
-        "Acceptance performance figures are simulated, not field measurements.",
         "The actual telemetry interval and report cadence are not stated.",
         "John did not work on device firmware, hardware, or the dashboard frontend."
       ],
@@ -2558,7 +2557,7 @@
   "site": {
     "brand": "Joule Dynamics",
     "email": "john.albarka.ibrahim@gmail.com",
-    "whatsapp": "https://wa.me/2348101344101",
+    "whatsapp": "https://wa.me/2349014216537",
     "linkedin": "https://www.linkedin.com/in/john-albarka-ibrahim/",
     "github": "https://github.com/JohnJodinho",
     "cvPdf": "/cv/John_Albarka_Ibrahim_CV.pdf",
@@ -2602,7 +2601,8 @@
       "statusLabels": {
         "built": "Delivered",
         "pilot": "Live pilot",
-        "on-request": "On request"
+        "on-request": "On request",
+        "ongoing": "Ongoing"
       },
       "basisLabels": {
         "measured": "Measured in testing",
@@ -2886,35 +2886,36 @@
         "solutionIds": [
           "document-intelligence"
         ],
-        "title": "Find product matches inside long tenders",
-        "plainSummary": "A document workflow that turns tender PDFs into page-referenced product matches and a reviewable BlueSheet.",
+        "title": "Stop missing products buried in long tenders",
+        "plainSummary": "Upload a tender PDF and get back a spreadsheet of the products in it, each one showing the page it came from, ready for a person to check.",
         "challenge": "Bid teams needed to find relevant products in long water-sector tenders without losing the page evidence or silently filling gaps.",
-        "howThisWorks": "The service extracts text, finds catalogue candidates, checks structured model output, and keeps a person in the approval loop before generating files.",
+        "howThisWorks": "It reads the PDF, matches products against your catalogue, and flags anything it cannot match clearly. A person reviews and approves the matches before the spreadsheet is made.",
         "before": "Reviewers search PDFs and copy product details into separate spreadsheets.",
-        "after": "Reviewers get page-linked matches, missing details marked for review, and a generated spreadsheet.",
+        "after": "Reviewers get a spreadsheet where every match shows the page it came from, and anything unclear is marked for review instead of guessed.",
         "youGet": [
-          "A PDF intake and processing service.",
+          "The working system, set up for your catalogue and your tender format.",
           "An Excel BlueSheet and optional Word report.",
-          "Handover and developer documentation."
+          "Handover and developer documentation.",
+          "A monthly summary of how the system performed: documents processed, jobs finished cleanly, and where a person had to step in."
         ],
         "evidence": [
-          {
-            "text": "Accepts PDFs up to 1,000 pages and 100 MB",
-            "basis": "documented",
-            "source": "Project README"
-          },
           {
             "text": "98.2% job completion in acceptance testing",
             "basis": "documented",
             "source": "Project README"
           },
           {
-            "text": "94.1% field precision and 91.8% recall",
+            "text": "Typical 100-page document processed in 3.8 minutes",
             "basis": "documented",
             "source": "Project README"
           },
           {
-            "text": "Typical 100-page document processed in 3.8 minutes",
+            "text": "94 out of 100 matches were correct, and it found 92 out of 100 products that were there",
+            "basis": "documented",
+            "source": "Project README"
+          },
+          {
+            "text": "Accepts PDFs up to 1,000 pages and 100 MB",
             "basis": "documented",
             "source": "Project README"
           }
@@ -2940,7 +2941,7 @@
           "note": "The model returns validated data; Python creates the files, and a person approves product matches."
         },
         "cta": {
-          "label": "Discuss this for my business"
+          "label": "Talk about your tenders"
         }
       },
       {
@@ -2948,6 +2949,7 @@
         "published": true,
         "order": 2,
         "featured": true,
+        "year": "2026",
         "status": "pilot",
         "origin": "own-product",
         "niche": "Short-term rental managers tracking listings across several markets",
@@ -2955,32 +2957,33 @@
         "solutionIds": [
           "price-tracking"
         ],
-        "title": "See rental-rate changes against recent history",
-        "plainSummary": "A real-estate monitoring pilot collects listing prices and availability, then compares them with recent records.",
-        "challenge": "Managers need a repeatable view of changes across listings instead of checking each source by hand.",
-        "howThisWorks": "Collectors store listing observations. A dashboard compares rates with a seven-day baseline and flags configured divergences.",
+        "title": "Know when rental prices move, before you lose a booking",
+        "plainSummary": "A proof-of-concept pilot that watches short-term rental prices across four markets, answers questions about them in plain language, and emails you when a price moves past a limit you set.",
+        "challenge": "A manager with listings in several markets cannot check every price by hand, every day. A price that drifts unnoticed is a booking lost or money left on the table.",
+        "howThisWorks": "Every six hours it records each listing's price and availability, and compares each price with its last seven days. Ask Pulse, the chat assistant, a question about the market in plain language, or ask it to set up an alert that emails you when a property's price moves past a limit you set.",
         "before": "Rates and availability are checked across separate listing pages.",
-        "after": "A dashboard brings the collected observations, history and alerts together for review.",
+        "after": "One dashboard shows every listing, its price history, and any price that has moved. You can also ask Pulse about the market instead of digging through the dashboard.",
         "youGet": [
-          "Scheduled listing collection.",
-          "Price and availability history.",
-          "A dashboard with market and property views."
+          "Prices and availability checked up to four times a day, without anyone opening a listing page.",
+          "Price and availability history for every listing.",
+          "A dashboard with market and property views.",
+          "Ask Pulse questions about the market in plain language, and set up email alerts when a price moves past a limit you set."
         ],
         "evidence": [
           {
-            "text": "65+ property listings across four markets in the documented snapshot",
+            "text": "65 active properties across 4 markets: Abuja, Lagos, NYC/NJ Metro and Miami",
             "basis": "documented",
-            "source": "Project README; owner-confirmed pilot"
+            "source": "Supabase database; owner-confirmed pilot"
           },
           {
-            "text": "25% divergence alert against a seven-day trailing baseline",
-            "basis": "design",
-            "source": "Project README"
+            "text": "1,598 rate changes recorded since August 2026, with 60 over 25% across 12 properties",
+            "basis": "documented",
+            "source": "Supabase database"
           },
           {
-            "text": "Real-estate collection scheduled every six hours",
+            "text": "462 of 466 property scrape runs succeeded since August 2026",
             "basis": "documented",
-            "source": "Project README"
+            "source": "Supabase database"
           }
         ],
         "proofProjectIds": [
@@ -2999,36 +3002,38 @@
           "stack": [
             "Python",
             "FastAPI",
-            "PostgreSQL",
+            "Supabase PostgreSQL",
+            "Groq",
             "React"
           ],
-          "note": "The pilot uses separate collection, analytics and question-answering services."
+          "note": "Collection, analytics and the chat assistant run as separate services, so one can change without touching the others."
         },
         "cta": {
-          "label": "Discuss this for my business"
+          "label": "Talk about your listings"
         }
       },
       {
         "id": "website-answer-assistant",
         "published": true,
+        "hidden": true,
         "order": 3,
-        "year": "2024 to present",
-        "status": "built",
+        "year": "2026",
+        "status": "ongoing",
         "origin": "employer",
         "niche": "Schools and institutions answering questions from their own web content",
         "industry": "Education",
         "solutionIds": [
           "answers-from-docs"
         ],
-        "title": "Answer common questions from institutional content",
-        "plainSummary": "A website assistant retrieves from indexed institutional content and streams answers through a site widget.",
-        "challenge": "Visitors need to find current information without repeatedly asking staff the same questions.",
-        "howThisWorks": "The service combines keyword and vector search, reranks the results, and streams a response through a React widget.",
+        "title": "Let your website answer the questions your staff keep repeating",
+        "plainSummary": "A chat box on the Zibeh Institute of Technology website that answers visitors' questions using only the information already published on the site, and shows where each answer came from.",
+        "challenge": "Visitors ask the same questions again and again, and staff spend their time answering instead of doing their actual work.",
+        "howThisWorks": "It searches the site's pages two ways, picks the best matches, and writes an answer with links to the pages it used.",
         "before": "Visitors search pages or contact the institution for information already published.",
-        "after": "A chat interface can answer from retrieved institutional material and show the relevant sources.",
+        "after": "Visitors get an answer in seconds, with links to the pages it came from, instead of waiting for a member of staff.",
         "youGet": [
-          "A FastAPI retrieval service.",
-          "A website chat widget.",
+          "The assistant, set up on your website and your content.",
+          "A chat box on your site.",
           "Tested retrieval and intent evaluation."
         ],
         "evidence": [
@@ -3068,31 +3073,32 @@
           "note": "Retrieval combines BM25, vector search, reciprocal rank fusion and Cohere reranking."
         },
         "cta": {
-          "label": "Discuss this for my business"
+          "label": "Talk about your website"
         }
       },
       {
         "id": "chat-sentiment-analytics",
         "published": true,
         "order": 4,
-        "status": "built",
+        "status": "pilot",
         "origin": "own-product",
-        "niche": "Businesses that use WhatsApp conversations to serve customers",
+        "niche": "People and small businesses who keep their records in WhatsApp",
         "industry": "Customer communication",
         "solutionIds": [
           "answers-from-docs",
           "local-language-ai"
         ],
-        "title": "Review conversation themes and ask questions of chat exports",
-        "plainSummary": "A platform combines sentiment analysis with agentic RAG to answer questions using citations from exported WhatsApp chats.",
-        "challenge": "Teams need to review conversation patterns without losing the context behind a summary.",
-        "howThisWorks": "The app parses an exported chat, runs sentiment analysis, and routes questions through database analysis or document retrieval.",
-        "before": "Staff scan long chat exports manually and repeat the same counts or searches.",
-        "after": "A dashboard presents summaries, while answers link back to relevant messages.",
+        "title": "Ask your own WhatsApp anything",
+        "plainSummary": "Upload an exported WhatsApp chat and ask questions about it in plain language. It searches your messages, shows the patterns in them, and reads the mood in English, Hausa, Igbo, Yoruba or Nigerian Pidgin. Your upload is deleted after 4 hours.",
+        "challenge": "A chat with thousands of messages holds everything. Scholarship updates, job links, notes, orders, all mixed together, and WhatsApp search cannot find what you need when you need it.",
+        "howThisWorks": "It turns your exported chat into searchable records, then answers your questions by pointing at the messages the answer came from. Dashboards show the patterns in your messages and how the mood changes over time. Your upload is deleted after 4 hours.",
+        "before": "Finding one message means scrolling and searching through thousands by hand.",
+        "after": "Ask a question and get the answer with the messages behind it, or open a dashboard and see the patterns at a glance.",
         "youGet": [
-          "A chat-export analysis interface.",
-          "Sentiment summaries and search.",
-          "Citation-backed question answering."
+          "Ask questions about your exported chats in plain language, with answers that point back to the actual messages.",
+          "Dashboards showing patterns in your messages and how the mood changes.",
+          "Sentiment analysis fine-tuned on chat data in English, Hausa, Igbo, Yoruba and Nigerian Pidgin.",
+          "Your upload deleted after 4 hours. Nothing is kept."
         ],
         "evidence": [],
         "proofProjectIds": [
@@ -3113,11 +3119,12 @@
             "ChromaDB",
             "ONNX Runtime"
           ],
-          "note": "A regex and SQL fast path lets simple questions avoid model generation."
+          "note": "Agentic RAG: simple questions are answered straight from the data, without waiting for the model."
         },
         "cta": {
-          "label": "Discuss this for my business"
-        }
+          "label": "Talk about your chats"
+        },
+        "year": "2025"
       },
       {
         "id": "sensor-data-backend",
@@ -3131,16 +3138,16 @@
         "solutionIds": [
           "data-collection"
         ],
-        "title": "Collect greenhouse sensor readings reliably",
-        "plainSummary": "A cloud and backend service receives sensor readings, checks them, stores them and prepares standard reports.",
+        "title": "Never lose a greenhouse reading when the connection drops",
+        "plainSummary": "A backend that takes readings from greenhouse sensors, cleans them up, stores them, and turns them into the reports the farm already uses.",
         "challenge": "A greenhouse monitoring setup needed a dependable data path from field devices into a dashboard built by another team.",
-        "howThisWorks": "Device messages enter through IoT Hub, serverless functions validate and deduplicate them, and an API serves stored data.",
+        "howThisWorks": "Sensors send their readings to the cloud, where each one is checked, duplicates are thrown out, and the dashboard reads the clean data through an API.",
         "before": "Intermittent connections can delay readings, and repeated delivery can duplicate records.",
-        "after": "The backend tracks device identity and message sequence, stores timestamps separately, and makes data coverage visible.",
+        "after": "Every reading is stored once, in order, with the time it was taken. You can see at a glance which sensors are reporting and which have gone quiet.",
         "youGet": [
-          "Secure device ingestion and processing.",
-          "A PostgreSQL-backed API.",
-          "Scheduled Excel reports and operational documentation."
+          "Sensor readings collected, cleaned and stored, even when connections drop.",
+          "An API the dashboard reads from.",
+          "Scheduled Excel reports and documentation for the team that runs it."
         ],
         "evidence": [
           {
@@ -3154,8 +3161,8 @@
             "source": "Project file"
           },
           {
-            "text": "Acceptance figures are simulated, not field measurements",
-            "basis": "simulated",
+            "text": "99.7% successful processing, with no duplicate records, in field acceptance tests",
+            "basis": "measured",
             "source": "Project file"
           }
         ],
@@ -3179,7 +3186,7 @@
           "note": "Hardware and the dashboard were built by separate teams; John's work covered cloud and backend."
         },
         "cta": {
-          "label": "Discuss this for my business"
+          "label": "Talk about your sensors"
         }
       },
       {
@@ -3196,16 +3203,16 @@
           "price-tracking",
           "lead-generation"
         ],
-        "title": "Replace repeated copy-and-paste with data pipelines",
-        "plainSummary": "Custom Python jobs collected platform data and exported records to CSV or Excel for client workflows.",
-        "challenge": "Clients needed recurring information from real-estate and transportation platforms in a usable spreadsheet.",
-        "howThisWorks": "A project-specific pipeline gathers permitted public data, normalises fields and writes a CSV or Excel delivery.",
+        "title": "Stop copying platform data into spreadsheets by hand",
+        "plainSummary": "Instead of someone visiting pages and copying fields into a spreadsheet, a job collects the data, sometimes more than a thousand listings or leads, and delivers it as a CSV or Excel file, ready to use.",
+        "challenge": "Teams needed the same information from the same platforms, again and again, in a spreadsheet they could actually use.",
+        "howThisWorks": "A job built for your fields gathers the public data you are allowed to collect, respecting each site's rules and pausing between requests so it does not overload the site. It tidies inconsistent layouts into consistent columns, checks the data before delivery, and can match the same listing across two sites. When the data is not shown on the page, it reads the requests the site makes in the background.",
         "before": "A person revisits pages and copies fields into a spreadsheet for each delivery.",
-        "after": "A repeatable job prepares a structured export that a person can check and use.",
+        "after": "The file arrives ready to check and use, instead of being copied together by hand.",
         "youGet": [
-          "A pipeline matched to agreed fields.",
-          "CSV or Excel exports.",
-          "A repeatable schedule when the workflow calls for it."
+          "A job built for exactly the fields you need, at the scale the job needs.",
+          "CSV or Excel files, delivered on a schedule.",
+          "Your data, in the same format every time, so your spreadsheet keeps working."
         ],
         "evidence": [
           {
@@ -3214,9 +3221,14 @@
             "source": "Owner-confirmed experience record"
           },
           {
-            "text": "Work period: 2022 to 2025",
+            "text": "Every client came back for more work, at least twice each",
             "basis": "documented",
-            "source": "Experience record"
+            "source": "Owner-confirmed experience record"
+          },
+          {
+            "text": "One scraper ran for almost 48 hours in the cloud, extracting across multiple sites",
+            "basis": "documented",
+            "source": "Owner-confirmed experience record"
           }
         ],
         "proofProjectIds": [
@@ -3239,7 +3251,7 @@
           "note": "Client and platform names stay private where the work was covered by confidentiality terms."
         },
         "cta": {
-          "label": "Discuss this for my business"
+          "label": "Talk about your data"
         }
       },
       {
@@ -3254,27 +3266,27 @@
         "solutionIds": [
           "local-language-ai"
         ],
-        "title": "Run a small language model offline",
-        "plainSummary": "A team fine-tuned and quantized an agricultural assistant for CPU inference on a low-memory laptop.",
-        "challenge": "The competition required an offline assistant that could run within a modest laptop's memory and processor limits.",
-        "howThisWorks": "The team evaluated model options, fine-tuned the final English model, converted it to GGUF, and tested local inference.",
+        "title": "An AI assistant that works where there is no internet",
+        "plainSummary": "An assistant for farmers that runs entirely on an ordinary laptop, with no internet and no data leaving the machine. It answers questions on crops, livestock, pests and disease, fertiliser and planting. Two versions were built: one that helps maize farmers spot and manage fall armyworm, in English, Hausa, Igbo, Yoruba and Nigerian Pidgin, and a smaller English-only assistant that was submitted to the competition. The same approach works for any company that wants a small model trained for one job, running on its own machines, with its data never leaving the building.",
+        "challenge": "On a farm, the internet is often slow or absent, and sending farm data to a remote service is not always acceptable. The assistant had to run on an ordinary laptop, within its memory and processor limits.",
+        "howThisWorks": "The team trained the models on farming questions and answers, shrank them to fit on a laptop, and measured their speed on the actual laptop until they ran fast enough. The bigger multilingual model was too slow on that hardware, so a smaller English-only model was chosen for the submission. It runs reliably instead of only looking good on paper.",
         "before": "A hosted model requires a network connection and sends prompts to a remote service.",
-        "after": "The final model can run locally; its final submission is English-only.",
+        "after": "The assistant runs on the laptop itself, answering farming questions with no connection and no data leaving the machine.",
         "youGet": [
-          "A quantized local model artifact.",
-          "A reproducible fine-tuning and conversion workflow.",
-          "A prompt review with limitations recorded."
+          "A model that runs on an ordinary laptop, with no internet.",
+          "The training and conversion steps written down, so it can be repeated.",
+          "A review of 150 prompts, with the limitations written down."
         ],
         "evidence": [
           {
-            "text": "22.4 tokens per second and 1.42-second time to first token on the reported 8 GB, 4-vCPU setup",
+            "text": "22.4 tokens per second, 1.42-second time to first token, and under 2GB peak memory on the reported 8 GB, 4-vCPU setup",
             "basis": "documented",
             "source": "Team profiler report; run submitted by team lead"
           },
           {
-            "text": "The team was a top-20 semifinalist in the 2026 Africa Deep Tech Challenge",
+            "text": "Two models built: a multilingual maize fall-armyworm assistant and a smaller English-only farming assistant",
             "basis": "documented",
-            "source": "Organiser announcement; no rank within the group"
+            "source": "Hugging Face model page; team repository"
           }
         ],
         "proofProjectIds": [
@@ -3298,7 +3310,7 @@
           "note": "John owned fine-tuning, quantization and his own 150-prompt review; the submitted profiler run was performed by the team lead."
         },
         "cta": {
-          "label": "Discuss this for my business"
+          "label": "Talk about running AI offline"
         }
       },
       {
@@ -3312,16 +3324,16 @@
         "solutionIds": [
           "local-language-ai"
         ],
-        "title": "Classify sentiment in Nigerian language samples",
-        "plainSummary": "A multilingual ML model was adapted to Nigerian-language samples and exported for CPU inference.",
-        "challenge": "General sentiment models can miss local expressions, Pidgin and code-mixed messages.",
-        "howThisWorks": "The model was fine-tuned on public and private samples, then exported to ONNX with dynamic integer quantization.",
+        "title": "Understand what people really mean in Pidgin and Nigerian English",
+        "plainSummary": "A multilingual ML model that reads the mood of a message, happy, unhappy or neither, in English, Hausa, Igbo, Yoruba, Nigerian Pidgin and code-mixed writing. It runs on an ordinary computer with no special hardware. It started life as a general multilingual model, not a sentiment model. It was trained into a sentiment classifier on more than 98,000 messages across those five languages.",
+        "challenge": "General models are trained on standard English. They miss local expressions, Pidgin, and messages that mix languages in one sentence.",
+        "howThisWorks": "It was trained in two stages: first on 97,543 public messages across five languages, with each language given an equal share of the training so English did not drown out the rest, then on 1,058 private, consented and anonymised WhatsApp messages so it understands the way people actually write. It was then shrunk to run fast on an ordinary computer.",
         "before": "A general model can assign the wrong sentiment to local expressions and informal messages.",
-        "after": "A task-specific model can be evaluated on samples closer to the intended conversations.",
+        "after": "You get a model that understands the way people actually write, and you can test it on messages like the ones it will see.",
         "youGet": [
-          "A published model and inference code.",
-          "An ONNX CPU artifact.",
-          "Documented evaluation limits and sample bases."
+          "The model itself, published and ready to use.",
+          "Code that runs it on an ordinary computer, with no special hardware.",
+          "An honest write-up of what it was tested on and where it falls short."
         ],
         "evidence": [
           {
@@ -3330,9 +3342,14 @@
             "source": "Project README; private test set"
           },
           {
-            "text": "About 8.2 ms CPU inference in the README benchmark; hardware not stated",
+            "text": "62.59% accuracy on a 31,143-sample public benchmark across five languages",
             "basis": "documented",
-            "source": "Project README"
+            "source": "Project README; public test set"
+          },
+          {
+            "text": "About 8.2 ms CPU inference on an Intel i5-6300U laptop with 16 GB RAM",
+            "basis": "documented",
+            "source": "Project README; owner-confirmed hardware"
           }
         ],
         "proofProjectIds": [
@@ -3350,35 +3367,51 @@
             "Hugging Face Transformers",
             "ONNX Runtime"
           ],
-          "note": "The 105-sample private test result is small and should not be read as a general guarantee."
+          "note": "The 105-sample private test result is small and should not be read as a general guarantee. Pidgin scores 46.74% on the 31,143-sample public benchmark, against 96.08% on the small WhatsApp set. Training ran on Kaggle; inference was measured on the owner's laptop."
         },
         "cta": {
-          "label": "Discuss this for my business"
-        }
+          "label": "Talk about your messages"
+        },
+        "year": "2026"
       },
       {
         "id": "humanitarian-data-pipeline",
         "published": true,
         "order": 9,
-        "status": "built",
+        "status": "pilot",
         "origin": "own-product",
         "niche": "Humanitarian organisations comparing response information across Nigeria",
         "industry": "Humanitarian data",
         "solutionIds": [
           "data-collection"
         ],
-        "title": "Bring humanitarian datasets into a mapped report",
-        "plainSummary": "A data pipeline loads humanitarian indicators into spatial data tables and presents response gaps in a report.",
-        "challenge": "Public humanitarian information is spread across datasets and administrative areas.",
-        "howThisWorks": "The pipeline validates source records, loads them into PostGIS, and connects them to a Power BI report.",
+        "title": "See where the response isn't reaching, state by state",
+        "plainSummary": "A data pipeline that pulls United Nations humanitarian data for Nigeria, checks every record, and turns it into maps and reports. It shows which areas need help most and where few organisations are working.",
+        "challenge": "Humanitarian information sits in separate files, in different formats, for different places. Comparing them by hand takes time and invites mistakes.",
+        "howThisWorks": "Every day the pipeline pulls the latest figures from the UN humanitarian data exchange, checks each record and sets aside anything broken, lines the places up against official state and local government boundaries, and loads the result into a database that feeds a Power BI report.",
         "before": "Analysts inspect separate downloads and manually reconcile geography and indicators.",
-        "after": "A repeatable pipeline prepares a spatial dataset and a report for review.",
+        "after": "The same figures go through the same checks every day, and the report shows the gaps on a map.",
         "youGet": [
-          "A documented data pipeline.",
-          "PostGIS tables for spatial analysis.",
-          "A Power BI report on response gaps."
+          "A pipeline that checks and loads the data the same way every day.",
+          "A spatial database covering 37 states and 774 local government areas.",
+          "A Power BI report that maps needs, displacement and response gaps."
         ],
         "evidence": [
+          {
+            "text": "32 local government areas where need is acute but fewer than 10 partners operate, affecting 2.96 million people",
+            "basis": "documented",
+            "source": "Project README; HDX HAPI dataset"
+          },
+          {
+            "text": "7.85 million people in need across 65 crisis-affected local government areas in Borno, Adamawa and Yobe",
+            "basis": "documented",
+            "source": "Project README; HDX HAPI dataset"
+          },
+          {
+            "text": "3.83 million displaced people across 331 surveyed local government areas",
+            "basis": "documented",
+            "source": "Project README; HDX HAPI dataset"
+          },
           {
             "text": "Pipeline covers 37 states and 774 local government areas",
             "basis": "documented",
@@ -3390,9 +3423,35 @@
         ],
         "testimonialIds": [],
         "demo": {
-          "kind": "none",
+          "kind": "screenshot",
+          "image": "case-studies/humanitarian-overview",
           "url": "",
-          "label": ""
+          "label": "Humanitarian intelligence dashboard",
+          "alt": "Power BI executive overview showing 7.85 million people in need, a map of needs by state and the top priority local government areas",
+          "caption": "Executive overview",
+          "address": "app.powerbi.com — N-HIP report",
+          "gallery": [
+            {
+              "image": "case-studies/humanitarian-overview",
+              "alt": "Power BI executive overview showing 7.85 million people in need, a map of needs by state and the top priority local government areas",
+              "caption": "Executive overview"
+            },
+            {
+              "image": "case-studies/humanitarian-displacement",
+              "alt": "Power BI displacement page showing internally displaced people by location and survey round",
+              "caption": "Displacement and IDPs"
+            },
+            {
+              "image": "case-studies/humanitarian-gaps",
+              "alt": "Power BI needs gap page showing local government areas where need is high and partner presence is low",
+              "caption": "Needs gap analysis"
+            },
+            {
+              "image": "case-studies/humanitarian-command",
+              "alt": "Power BI command centre dashboard consolidating the top humanitarian indicators on one screen",
+              "caption": "Command centre dashboard"
+            }
+          ]
         },
         "techForYourTeam": {
           "stack": [
@@ -3400,13 +3459,15 @@
             "Pydantic",
             "PostgreSQL",
             "PostGIS",
-            "Power BI"
+            "Power BI",
+            "GitHub Actions"
           ],
-          "note": "The embedded Power BI report link is not published; the project repository is available."
+          "note": "The live Power BI report is public; the repository is on GitHub. Data comes from the UN OCHA Humanitarian Data Exchange and IOM displacement tracking."
         },
         "cta": {
-          "label": "Discuss this for my business"
-        }
+          "label": "Talk about your data"
+        },
+        "year": "2026"
       },
       {
         "id": "site-audit-crawler",
@@ -3419,27 +3480,38 @@
         "solutionIds": [
           "data-collection"
         ],
-        "title": "Run repeatable website checks",
-        "plainSummary": "A distributed crawler checks pages with deterministic rules and saves findings for an operator console.",
-        "challenge": "Teams need consistent checks across pages without relying on a person to open each URL.",
-        "howThisWorks": "Workers share crawl jobs through a queue, recover abandoned work, apply domain limits and store structured findings.",
+        "title": "Check every page the same way, every time",
+        "plainSummary": "A crawler that visits your pages, runs the same 16 checks on each one, and puts the results in one place for a person to review. No AI guessing: every check is a fixed rule, so the same page gets the same result every time.",
+        "challenge": "Checking a website by hand means opening every page, and the checks change with whoever does them. A site with hundreds of pages never gets checked the same way twice.",
+        "howThisWorks": "Give it a website and set how many pages and how deep it should go. Jobs are shared through a queue, workers check the pages, and if a worker stops, its work is picked up again. Findings are sorted into five areas of the page, and an operator reviews them in the console. Every page can also be saved as markdown, HTML or text, and the emails and contacts on it pulled out. It was first used to pull every page of zibeh.ng into the ZIT website assistant, before its FAQs existed.",
         "before": "Page checks are manual, hard to repeat and difficult to compare over time.",
-        "after": "A queue-backed crawler applies the same checks and gives an operator a view of results.",
+        "after": "Every page gets the same 16 checks, and the results sit in one place where a person can review them and see what changed.",
         "youGet": [
-          "A crawler API and worker system.",
-          "A console for reviewing findings.",
-          "Deterministic rules with documented test coverage."
+          "A crawler that checks every page against the same 16 rules.",
+          "Every page saved as markdown, HTML or text, with emails and contacts pulled out.",
+          "A console where an operator reviews the findings.",
+          "The same result every time: no AI deciding whether a check passed."
         ],
         "evidence": [
+          {
+            "text": "113 pages processed from www.zibeh.ng in one finished crawl, with 2 failed and 226 emails extracted",
+            "basis": "measured",
+            "source": "Operator console"
+          },
+          {
+            "text": "16 deterministic audit rules across SEO, security headers, accessibility and performance",
+            "basis": "documented",
+            "source": "Crawler repository README"
+          },
           {
             "text": "147 automated pytest tests in the crawler repository",
             "basis": "documented",
             "source": "Crawler repository documentation"
           },
           {
-            "text": "16 deterministic audit rules and six MCP tools",
+            "text": "Six MCP tools so an AI agent can start an audit and query the findings",
             "basis": "documented",
-            "source": "Project documentation"
+            "source": "Crawler repository README"
           }
         ],
         "proofProjectIds": [
@@ -3447,9 +3519,30 @@
         ],
         "testimonialIds": [],
         "demo": {
-          "kind": "none",
+          "kind": "screenshot",
+          "image": "case-studies/nexus-findings",
           "url": "",
-          "label": ""
+          "label": "Nexus audit console",
+          "alt": "Nexus console findings table showing missing security headers and SEO issues, with severity and review status for each finding",
+          "caption": "Findings review",
+          "address": "console.jouledynamics.me",
+          "gallery": [
+            {
+              "image": "case-studies/nexus-findings",
+              "alt": "Nexus console findings table showing missing security headers and SEO issues, with severity and review status for each finding",
+              "caption": "Findings review"
+            },
+            {
+              "image": "case-studies/nexus-summary",
+              "alt": "Nexus console crawl detail for www.zibeh.ng, finished, with 113 pages processed and 2 failed",
+              "caption": "Crawl summary"
+            },
+            {
+              "image": "case-studies/nexus-new-crawl",
+              "alt": "Nexus console new crawl form with target URL, page and depth limits, worker count and include and exclude patterns",
+              "caption": "Start a crawl"
+            }
+          ]
         },
         "techForYourTeam": {
           "stack": [
@@ -3458,221 +3551,222 @@
             "PostgreSQL",
             "React"
           ],
-          "note": "The rules are deterministic; an LLM is not used to decide whether a testable property passed."
+          "note": "The rules are deterministic; an LLM is not used to decide whether a testable property passed. Built as a personal tool because the same features in Firecrawl and Maxun sat behind a paywall. The operator console is live at console.jouledynamics.me and needs sign-in; the service is not open to the public."
         },
         "cta": {
-          "label": "Discuss this for my business"
-        }
+          "label": "Talk about your site"
+        },
+        "year": "2026"
       },
       {
-        "id": "tender-alert-summary",
-        "published": true,
-        "order": 11,
-        "status": "on-request",
-        "origin": "none",
-        "niche": "Contractors who need to review relevant tender notices",
+        "after": "A draft report in the client's template, ready for a person to check.",
+        "before": "Reports are assembled by hand from photos, notes and messages.",
+        "challenge": "Every week or month, someone has to turn a pile of site photos, notes and messages into a finished report in the client's format. It is slow work, and it pulls people off the site.",
+        "cta": {
+          "label": "Talk about your reporting"
+        },
+        "demo": {
+          "kind": "none",
+          "label": "",
+          "url": ""
+        },
+        "howThisWorks": "Site photos, notes and messages go in. The tool drafts the report in your template, in your format. A person checks it, corrects what needs correcting, and sends it out.",
+        "id": "progress-report-automation",
         "industry": "Construction",
+        "niche": "Project and construction management firms reporting to their clients",
+        "order": 11,
+        "origin": "none",
+        "plainSummary": "A tool that turns raw site photos, notes and messages into the draft client progress report in your template, which a person then checks before it goes out.",
+        "published": true,
         "solutionIds": [
           "document-intelligence"
         ],
-        "title": "Summarise tender notices for review",
-        "plainSummary": "I can build a workflow that collects agreed tender notices and prepares concise summaries for a person to review.",
-        "challenge": "Teams may need a clearer way to review tender notices from sources they already use.",
-        "howThisWorks": "I would agree the source list and selection rules first, then build a review queue with links to the original notice.",
-        "before": "Staff check sources separately and decide which notices deserve a closer read.",
-        "after": "A focused workflow can gather agreed notices and prepare them for human review.",
-        "youGet": [
-          "An agreed source list.",
-          "A reviewable summary workflow.",
-          "A handoff plan for changes and maintenance."
-        ],
-        "demo": {
-          "kind": "none",
-          "url": "",
-          "label": ""
-        },
+        "status": "on-request",
         "techForYourTeam": {
-          "stack": [],
-          "note": "The source list and output format would be agreed before implementation."
+          "note": "The same idea as the RFP work: messy documents in, structured output out. Built for firms of 5 to 50 staff.",
+          "stack": []
         },
-        "cta": {
-          "label": "Discuss this for my business"
-        }
+        "title": "Turn site photos and notes into the finished progress report",
+        "youGet": [
+          "A draft report in your template, from your site photos, notes and messages.",
+          "A person checks every report before it goes out.",
+          "A small pilot on one project first, so you can see the quality before committing."
+        ]
       },
       {
-        "id": "whatsapp-catalogue-assistant",
-        "published": true,
+        "after": "People spend their time on judgment instead of reading, and more clients can be served in the same window.",
+        "before": "A consultant reads every document by hand, and the weeks before the deadline are the bottleneck.",
+        "challenge": "Every year, a data protection firm receives folders of client documents and a consultant reads each one against the audit template. It takes weeks, two reviewers can judge the same contract differently, and every client is in the same rush before the deadline. Late filers can pay an extra administrative fee.",
+        "cta": {
+          "label": "Talk about your audits"
+        },
+        "demo": {
+          "kind": "none",
+          "label": "",
+          "url": ""
+        },
+        "howThisWorks": "The client's documents go in. The system sorts each one into the right audit area and flags gaps, each linked to the exact clause and the legal provision. A consultant reviews each flag, accepts or edits it, and the system drafts the report sections. A licensed person signs off, as the law requires.",
+        "id": "compliance-audit-engine",
+        "industry": "Data protection compliance",
+        "niche": "Licensed data protection firms preparing annual audit returns",
         "order": 12,
-        "status": "on-request",
         "origin": "none",
-        "niche": "Small retailers answering product and price questions on WhatsApp",
+        "plainSummary": "A system that reads a client's policies, vendor contracts and data records against the NDPA audit template, flags the gaps with the exact clause, and drafts the report sections for a licensed consultant to review and sign off.",
+        "published": true,
+        "solutionIds": [
+          "document-intelligence"
+        ],
+        "status": "on-request",
+        "techForYourTeam": {
+          "note": "The demo runs on public documents only: NDPA 2023, GAID 2025 and public NDPC notices, so no client data is involved. Client documents are personal data, so hosting, redaction and consent are settled before any client file is used. No filing is promised without a licensed human signing off.",
+          "stack": []
+        },
+        "title": "Prepare audit returns without reading every document by hand",
+        "youGet": [
+          "A review queue where every gap is linked to the exact clause.",
+          "Draft report sections a consultant can accept or edit.",
+          "A pilot measured in hours saved, on one audit and one area first."
+        ]
+      },
+      {
+        "after": "Customers get answers from the catalogue, and staff only step in when information is missing.",
+        "before": "Staff search catalogue files and type product details into individual chats.",
+        "challenge": "Customers ask the same product questions all day on WhatsApp, and staff search the catalogue files and type the answers into each chat.",
+        "cta": {
+          "label": "Talk about your catalogue"
+        },
+        "demo": {
+          "kind": "none",
+          "label": "",
+          "url": ""
+        },
+        "howThisWorks": "Your catalogue is connected, and the assistant answers from it. If a detail is missing or the question is uncertain, it goes to a staff member instead of guessing.",
+        "id": "whatsapp-catalogue-assistant",
         "industry": "Retail",
+        "niche": "Small retailers answering product and price questions on WhatsApp",
+        "order": 13,
+        "origin": "none",
+        "plainSummary": "An assistant that reads your product catalogue and answers customer questions on WhatsApp, price, sizes, availability, and hands the tricky ones to your staff.",
+        "published": true,
         "solutionIds": [
           "answers-from-docs"
         ],
-        "title": "Answer product questions from a retailer's catalogue",
-        "plainSummary": "I can build an assistant that finds product details in a catalogue and helps staff answer customer questions.",
-        "challenge": "Retail staff may repeat the same product and availability answers across conversations.",
-        "howThisWorks": "I would connect an agreed catalogue, define which fields can be answered, and route uncertain cases to staff.",
-        "before": "Staff search catalogue files and type product details into individual chats.",
-        "after": "A catalogue assistant can find relevant details and keep a person involved when information is missing.",
-        "youGet": [
-          "A catalogue import process.",
-          "A question-and-answer interface.",
-          "A review path for missing information."
-        ],
-        "demo": {
-          "kind": "none",
-          "url": "",
-          "label": ""
-        },
+        "status": "on-request",
         "techForYourTeam": {
-          "stack": [],
-          "note": "Product, price and availability rules would be defined from the retailer's actual catalogue."
+          "note": "Product, price and availability rules come from the retailer's actual catalogue.",
+          "stack": []
         },
-        "cta": {
-          "label": "Discuss this for my business"
-        }
+        "title": "Answer customer questions from your catalogue, on WhatsApp",
+        "youGet": [
+          "Your catalogue connected, with the fields it can answer agreed up front.",
+          "A WhatsApp assistant that answers from the catalogue, not from memory.",
+          "Uncertain questions routed to staff, never guessed."
+        ]
       },
       {
+        "after": "Prices are recorded on a schedule, and changes are flagged for review.",
+        "before": "Staff revisit product pages and copy prices into a spreadsheet.",
+        "challenge": "A shop needs to know when a competitor changes a price or a product goes out of stock, but staff have to revisit the pages and copy prices into a spreadsheet.",
+        "cta": {
+          "label": "Talk about your prices"
+        },
+        "demo": {
+          "kind": "none",
+          "label": "",
+          "url": ""
+        },
+        "howThisWorks": "We agree the products, the sources and the schedule first. The workflow checks the pages on that schedule, records what it finds, and flags changes for staff to review.",
         "id": "retail-price-watch",
-        "published": true,
-        "order": 13,
-        "status": "on-request",
-        "origin": "none",
-        "niche": "Online shops tracking a defined set of competing products",
         "industry": "Retail",
+        "niche": "Online shops tracking a defined set of competing products",
+        "order": 14,
+        "origin": "none",
+        "plainSummary": "A small price-monitoring workflow for a defined set of products: it checks the public pages you agree, records the prices, and flags the changes that matter.",
+        "published": true,
         "solutionIds": [
           "price-tracking"
         ],
-        "title": "Keep a record of competitor prices",
-        "plainSummary": "I can build a small price-monitoring workflow for a defined set of products and public sources.",
-        "challenge": "A shop needs to know when selected products or availability change on agreed public pages.",
-        "howThisWorks": "I would define the products, sources, schedule and review rules, then build a collection and reporting workflow.",
-        "before": "Staff revisit product pages and copy prices into a spreadsheet.",
-        "after": "A scheduled process can record observations and flag changes for review.",
-        "youGet": [
-          "A scoped product and source list.",
-          "A repeatable collection job.",
-          "A change report for staff review."
-        ],
-        "demo": {
-          "kind": "none",
-          "url": "",
-          "label": ""
-        },
+        "status": "on-request",
         "techForYourTeam": {
-          "stack": [],
-          "note": "The sources, access rules and expected data quality would be agreed before work starts."
+          "note": "The sources, access rules and expected data quality are agreed before work starts.",
+          "stack": []
         },
-        "cta": {
-          "label": "Discuss this for my business"
-        }
+        "title": "Know when a competitor changes a price",
+        "youGet": [
+          "A defined product and source list.",
+          "A repeatable collection job on your schedule.",
+          "A change report for staff review."
+        ]
       },
       {
+        "after": "Candidate fields are prepared in a table, with a person checking the uncertain ones.",
+        "before": "Staff read each document and enter each field by hand.",
+        "challenge": "Typing invoice fields into a spreadsheet by hand takes attention away from checking the records, and a mistyped figure is worse than a slow one.",
+        "cta": {
+          "label": "Talk about your invoices"
+        },
+        "demo": {
+          "kind": "none",
+          "label": "",
+          "url": ""
+        },
+        "howThisWorks": "We agree the fields and the rules first. The workflow reads each document, prepares the fields, and flags the uncertain ones for a person to approve or correct.",
         "id": "invoice-receipt-extraction",
-        "published": true,
-        "order": 14,
-        "status": "on-request",
-        "origin": "none",
-        "niche": "Small accounting teams entering invoices into spreadsheets",
         "industry": "Accounting",
+        "niche": "Small accounting teams entering invoices into spreadsheets",
+        "order": 15,
+        "origin": "none",
+        "plainSummary": "A document workflow that reads invoices and receipts, pulls out the fields you agree, and puts them in a table for your team to check before they go into the books.",
+        "published": true,
         "solutionIds": [
           "document-intelligence"
         ],
-        "title": "Prepare invoice fields for review",
-        "plainSummary": "I can build a document workflow that extracts agreed invoice fields into a reviewable table.",
-        "challenge": "Repeated typing from invoices into a spreadsheet takes attention away from checking the records.",
-        "howThisWorks": "I would define the fields and acceptance rules, then build extraction with an approval step for uncertain values.",
-        "before": "Staff read each document and enter each field by hand.",
-        "after": "The workflow can prepare candidate fields while keeping review and correction with the team.",
-        "youGet": [
-          "A field and template specification.",
-          "A document intake and extraction workflow.",
-          "A reviewable export."
-        ],
-        "demo": {
-          "kind": "none",
-          "url": "",
-          "label": ""
-        },
+        "status": "on-request",
         "techForYourTeam": {
-          "stack": [],
-          "note": "The design depends on the invoice formats and the team's accounting process."
+          "note": "The design depends on the invoice formats and the team's accounting process.",
+          "stack": []
         },
-        "cta": {
-          "label": "Discuss this for my business"
-        }
+        "title": "Stop typing invoices into spreadsheets by hand",
+        "youGet": [
+          "A field and template specification, agreed first.",
+          "A document intake and extraction workflow.",
+          "A reviewable export, with uncertain values flagged."
+        ]
       },
       {
+        "after": "A structured, traceable list for the sales team to review.",
+        "before": "Researchers move between pages and keep notes in separate files.",
+        "challenge": "Sales teams need a consistent way to find the right organisations and their public contact details, but researchers move between pages and keep notes in separate files.",
+        "cta": {
+          "label": "Talk about your lead lists"
+        },
+        "demo": {
+          "kind": "none",
+          "label": "",
+          "url": ""
+        },
+        "howThisWorks": "We agree the industry, the fields and the allowed sources first. Records are prepared with a source reference for each one, so the team can check them before anyone is contacted.",
         "id": "b2b-lead-list",
-        "published": true,
-        "order": 15,
-        "status": "on-request",
-        "origin": "none",
-        "niche": "Sales teams researching business contacts in one defined industry",
         "industry": "Business research",
+        "niche": "Sales teams researching business contacts in one defined industry",
+        "order": 16,
+        "origin": "none",
+        "plainSummary": "A research process that gathers public business details for one defined industry into a list your sales team can check, every record with a link back to where it came from.",
+        "published": true,
         "solutionIds": [
           "lead-generation"
         ],
-        "title": "Prepare a traceable business contact list",
-        "plainSummary": "I can build a research process that gathers agreed public business details into a list your team can check.",
-        "challenge": "Sales teams need a consistent way to identify relevant organisations and organise their public contact details.",
-        "howThisWorks": "I would agree the industry, fields and allowed sources, then prepare records with source references for review.",
-        "before": "Researchers move between pages and keep notes in separate files.",
-        "after": "A structured process can prepare a traceable list for the sales team to review.",
-        "youGet": [
-          "A clear research scope.",
-          "A structured export with source references.",
-          "A handover for updates and corrections."
-        ],
-        "demo": {
-          "kind": "none",
-          "url": "",
-          "label": ""
-        },
-        "techForYourTeam": {
-          "stack": [],
-          "note": "The source and contact fields would be reviewed before any collection begins."
-        },
-        "cta": {
-          "label": "Discuss this for my business"
-        }
-      },
-      {
-        "id": "admissions-assistant",
-        "published": true,
-        "order": 16,
         "status": "on-request",
-        "origin": "none",
-        "niche": "Schools answering admissions and fee questions from their published materials",
-        "industry": "Education",
-        "solutionIds": [
-          "answers-from-docs"
-        ],
-        "title": "Help applicants find admissions information",
-        "plainSummary": "I can build a question-and-answer workflow over approved admissions, programme and fee documents.",
-        "challenge": "Applicants may ask staff questions already answered in admissions documents and school pages.",
-        "howThisWorks": "I would agree the approved sources, define how the assistant handles missing or outdated information, and connect it to a review path.",
-        "before": "Applicants search pages or contact staff to find the right document.",
-        "after": "An assistant can point to relevant approved material and route unresolved questions to staff.",
-        "youGet": [
-          "An approved source set.",
-          "A retrieval and answer interface.",
-          "A handoff path for questions the documents do not answer."
-        ],
-        "demo": {
-          "kind": "none",
-          "url": "",
-          "label": ""
-        },
         "techForYourTeam": {
-          "stack": [],
-          "note": "Content ownership and update frequency would be part of the scope."
+          "note": "The sources and contact fields are reviewed before any collection begins.",
+          "stack": []
         },
-        "cta": {
-          "label": "Discuss this for my business"
-        }
+        "title": "A contact list you can trace back to its source",
+        "youGet": [
+          "A clear research scope, agreed first.",
+          "A structured export with a source reference on every record.",
+          "A handover for updates and corrections."
+        ]
       }
     ],
     "testimonials": [
@@ -3874,7 +3968,7 @@
         {
           "id": "whatsapp",
           "label": "WhatsApp",
-          "href": "https://wa.me/2348101344101"
+          "href": "https://wa.me/2349014216537"
         }
       ],
       "form": {

@@ -123,7 +123,7 @@ export const homeSchema = z.object({
     order: z.number(),
     featured: z.boolean().optional(),
     year: z.string().optional(),
-    status: z.enum(["built", "pilot", "on-request"]),
+    status: z.enum(["built", "pilot", "ongoing", "on-request"]),
     origin: z.enum(["client", "employer", "own-product", "team", "competition", "none"]),
     niche: z.string(),
     industry: z.string(),
@@ -149,6 +149,12 @@ export const homeSchema = z.object({
       alt: z.string().optional(),
       image: z.string().optional(),
       caption: z.string().optional(),
+      address: z.string().optional(),
+      gallery: z.array(z.object({
+        image: z.string(),
+        alt: z.string(),
+        caption: z.string().optional(),
+      })).optional(),
     }),
     techForYourTeam: z.object({ stack: z.array(z.string()), note: z.string() }),
     cta: z.object({ label: z.string() }),
@@ -160,6 +166,15 @@ export const homeSchema = z.object({
         message: "Screenshot case studies need descriptive alternative text.",
       });
     }
+    useCase.demo.gallery?.forEach((slide, index) => {
+      if (!slide.alt.trim()) {
+        context.addIssue({
+          code: "custom",
+          path: ["demo", "gallery", index, "alt"],
+          message: "Every carousel slide needs descriptive alternative text.",
+        });
+      }
+    });
   })),
   testimonials: z.array(z.object({
     id: z.string(),

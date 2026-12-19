@@ -598,7 +598,7 @@ export default function RealEstatePage() {
             Real Estate Rate Monitor
           </h1>
           <p className="mt-3 sm:mt-4 text-sm sm:text-lg text-muted-foreground leading-relaxed">
-            Live nightly rate intelligence across short-term rental markets worldwide. Tracking competitor pricing, detecting rate volatility, and surfacing booking availability in real time by checking each listing up to 4 times daily. Originally built to monitor NYC and Miami pricing during the 2026 World Cup, the platform now monitors global markets including Lagos and Abuja, proving that expanding to new regions requires only a configuration change rather than an infrastructure rebuild.
+            Live rate intelligence for short-term rentals. It watches your listings and your competitors' prices across four markets, flags the moves that matter, and answers market questions in plain language. Ask Pulse, or get an email when a price passes a limit you set.
           </p>
         </div>
 

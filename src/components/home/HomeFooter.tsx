@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { LogoIcon } from "@/components/ui/Logo";
 import type { HomeData } from "@/data/home.schema";
 
 type Props = { data: HomeData };
@@ -12,8 +13,8 @@ export function HomeFooter({ data }: Props) {
     <footer className="home-footer">
       <div className="home-footer-inner">
         <div>
-          <a href="#top" className="home-wordmark font-heading text-xl font-bold text-foreground">
-            <span aria-hidden="true" className="mr-2 font-mono text-primary">//</span>
+          <a href="#top" className="home-wordmark inline-flex items-center gap-2 font-heading text-xl font-bold text-foreground">
+            <LogoIcon className="h-5 w-5 shrink-0" />
             {data.footer.brand}
           </a>
           <p>{data.footer.note}</p>

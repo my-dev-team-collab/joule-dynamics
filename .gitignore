@@ -31,7 +31,7 @@ __pycache__
 *.pyc
 
 misc
-images
+/images
 .agents
 wheelchair_project
 !docs/

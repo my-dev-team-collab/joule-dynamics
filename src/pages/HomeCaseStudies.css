@@ -242,6 +242,77 @@
   font-size: 0.62rem;
 }
 
+.home-carousel-scroller {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.home-carousel-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.home-carousel-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.home-carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-top: 1px solid var(--home-rule);
+  padding: 0.5rem 0.7rem;
+}
+
+.home-carousel-button {
+  display: grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  place-items: center;
+  border: 1px solid var(--home-rule);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--foreground);
+  cursor: pointer;
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.home-carousel-button:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.home-carousel-count {
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+}
+
+.home-carousel-dots {
+  display: flex;
+  margin-left: auto;
+  gap: 0.35rem;
+}
+
+.home-carousel-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border: 1px solid var(--muted-foreground);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+.home-carousel-dot[aria-current="true"] {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
 .home-artifact-type {
   display: flex;
   min-height: 14rem;

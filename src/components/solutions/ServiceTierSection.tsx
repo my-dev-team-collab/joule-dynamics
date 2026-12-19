@@ -154,7 +154,7 @@ export default function ServiceTierSection() {
 
         <div className="flex flex-wrap items-center gap-3 mt-2">
           <a
-            href="https://wa.me/2348101344101?text=Hi%20John%2C%20I%27d%20like%20to%20discuss%20a%20custom%20build%20for%20Real%20Estate%20Intelligence."
+            href="https://wa.me/2349014216537?text=Hi%20John%2C%20I%27d%20like%20to%20discuss%20a%20custom%20build%20for%20Real%20Estate%20Intelligence."
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-4 py-2 text-xs font-medium text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors"

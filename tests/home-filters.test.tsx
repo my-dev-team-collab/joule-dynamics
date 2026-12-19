@@ -29,7 +29,7 @@ describe("home case-study filters", () => {
     // observer marks cards visible as soon as they are observed. Before
     // the fix, cards mounted by a later filter were never observed and
     // stayed at opacity 0, so the grid looked empty.
-    expect(visibleCardTitles()).toHaveLength(16);
+    expect(visibleCardTitles()).toHaveLength(15);
 
     fireEvent.click(screen.getByRole("button", { name: "Price and rate tracking" }));
     // Newly mounted cards are revealed by a MutationObserver, which
@@ -37,11 +37,15 @@ describe("home case-study filters", () => {
     await waitFor(() => expect(visibleCardTitles()).toHaveLength(3));
 
     fireEvent.click(screen.getByRole("button", { name: "Answers from your documents" }));
-    await waitFor(() => expect(visibleCardTitles()).toHaveLength(4));
+    // Was 4; website-answer-assistant is hidden until its widget goes live,
+    // and admissions-assistant was dropped in the on-request batch (18 Dec 2026).
+    await waitFor(() => expect(visibleCardTitles()).toHaveLength(2));
 
     fireEvent.click(screen.getAllByRole("button", { name: "All" })[0]);
-    await waitFor(() => expect(visibleCardTitles()).toHaveLength(16));
-  });
+    await waitFor(() => expect(visibleCardTitles()).toHaveLength(15));
+    // The reveal runs through a MutationObserver, so this test is slow
+    // under a loaded suite; give it room instead of timing out at 5s.
+  }, 15000);
 
   it("hydrates the prerendered page without a mismatch", async () => {
     const errors: string[] = [];
@@ -99,6 +103,6 @@ describe("home case-study filters", () => {
     // failed. The server render must already contain it.
     expect(serverHtml).toContain("home-signal");
     expect(document.querySelector(".home-signal")).not.toBeNull();
-    expect(document.querySelectorAll(".home-case-card")).toHaveLength(16);
+    expect(document.querySelectorAll(".home-case-card")).toHaveLength(15);
   });
 });

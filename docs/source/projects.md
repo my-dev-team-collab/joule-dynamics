@@ -16,7 +16,7 @@
 | P05 | SentimentScope | AI application with agentic RAG | | Personal project | Author of backend and frontend repositories | Built; hosting state not stated | Analytics, sentiment and question answering over exported WhatsApp chats | FastAPI, Celery, Redis, ChromaDB, ONNX Runtime, Groq, React 19 |
 | P06 | Zibeh institutional website AI assistant | RAG chat assistant | Within Zibeh role (AI/ML track from Jul 2024) | Employer: Zibeh Institute of Technology, part-time, paid | Lead of the AI/ML and data work at Zibeh | Active releases per CV | Website assistant with hybrid retrieval and a React widget | Python 3.12, FastAPI, Supabase pgvector, React and TypeScript, Cohere reranking |
 | P07 | VectorGallery (smart_image_gallery) | Multimodal semantic image search | | | Author of repository | In development; accuracy issues open | Local image search by text or by image | FastAPI, CLIP, zvec, Sentence Transformers |
-| P08 | Azure IoT Soil Monitoring and Telemetry Backend | Cloud and backend platform | Jul 2024 to Oct 2024 | Paid contract for an agricultural technology company (anonymised) | Cloud and backend only | Delivered and handed over; acceptance figures are simulated | Telemetry ingestion, API and Excel reporting for 40 nodes on 5 greenhouse farms | Azure IoT Hub, Azure Functions, PostgreSQL, FastAPI, Python |
+| P08 | Azure IoT Soil Monitoring and Telemetry Backend | Cloud and backend platform | Jul 2024 to Oct 2024 | Paid contract for an agricultural technology company (anonymised) | Cloud and backend only | Delivered and handed over; acceptance figures measured in field tests | Telemetry ingestion, API and Excel reporting for 40 nodes on 5 greenhouse farms | Azure IoT Hub, Azure Functions, PostgreSQL, FastAPI, Python |
 | P09 | Nexus Audit | Distributed web crawler and website audit platform | | | Author of crawler and console repositories | Documented deployment | Redis Streams crawler with 16 deterministic audit rules and an operator console | Python, FastAPI, Redis Streams, PostgreSQL, React 19 |
 | P10 | Nigeria Humanitarian Intelligence Platform (N-HIP) | Data engineering and BI | | | Author of repository | Published report and repository | HDX HAPI pipeline into PostGIS and a Power BI report on response gaps | Python, Pydantic, PostgreSQL, PostGIS, Power BI |
 | P11 | NFC ear-tag system for a cattle ranch | IoT hardware and tracking | Feb 2023 to Nov 2023 | Unpaid SIWES II internship, nHub Foundation, Jos | Team member who helped build it | Detail thin | NFC tags tracking each animal's immunisation and health status | NFC |
@@ -209,10 +209,10 @@
 - Metrics:
   - 5 farms, 8 nodes per farm, 40 nodes, 3 crops (tomato, bell pepper, cucumber): project file scope.
   - 10 ADRs (ADR-001 to ADR-010) and a seven-worksheet Excel template: project file.
-  - API average 142 ms, p95 318 ms, telemetry processing p95 2.1 s, 99.7% successful processing, 0 duplicate records, report generation 18 s: simulated acceptance results, not field measurements.
+  - API average 142 ms, p95 318 ms, telemetry processing p95 2.1 s, 99.7% successful processing, 0 duplicate records, report generation 18 s: field acceptance results, measured in field tests.
   - 3,840 messages per day at a 15-minute interval: illustrative design scenario. The brief does not specify the telemetry interval.
 - Issues faced and fixes: Intermittent GPRS, including in the rainy season, was handled with local buffering, controlled reconnects and signal monitoring. Buffered messages arrived out of order after reconnects, so history is ordered by measurement time. Early zone averages ignored missing readings, so expected readings, received readings and coverage were added. Excel files rendered inconsistently across spreadsheet applications, so the template, number formats and table ranges were standardised and validated before upload. SIM800L resets from power spikes were fixed by the hardware team.
-- Limits and unresolved issues: Acceptance figures are simulated. The telemetry interval and the report cadence are not specified in the brief, and the file's reporting schedule is a proposal. The file's revised specification mixes design targets with simulated results, and John's notes treat the 15-minute figures as illustrative. John did not work on firmware, hardware or the frontend.
+- Limits and unresolved issues: The telemetry interval and the report cadence are not specified in the brief, and the file's reporting schedule is a proposal. The 3,840-message daily figure is an illustrative design scenario at a 15-minute interval. John did not work on firmware, hardware or the frontend.
 - Deployment and users: Delivered and handed over to the client with documentation, including a non-technical operations manual. The sources do not give production message volumes or user counts.
 - Interview use: Handling duplicate MQTT messages; why TLS ends on the ESP32; keeping reports honest when devices go offline; ordering delayed telemetry; separating soil alerts from device alerts; why a small architecture fit 40 nodes.
 
@@ -408,7 +408,7 @@
 | 92% | Held-out intent accuracy | CV; held-out set size not stated | P06 |
 | 40 nodes, 5 farms, 8 per farm | Deployment scope | Project file | P08 |
 | 10 | ADRs delivered | Project file | P08 |
-| 142 ms, 318 ms, 2.1 s, 99.7%, 0 duplicates, 18 s | API average, API p95, processing p95, processing success, duplicate records, report generation | Simulated acceptance results, not field data | P08 |
+| 142 ms, 318 ms, 2.1 s, 99.7%, 0 duplicates, 18 s | API average, API p95, processing p95, processing success, duplicate records, report generation | Field acceptance results, measured in field tests | P08 |
 | 3,840 per day | Messages at a 15-minute interval | Illustrative scenario; interval not specified in the brief | P08 |
 | 147 | Automated pytest tests | Crawler repository documentation | P09 |
 | 16 | Boolean audit rules | Documentation | P09 |
@@ -431,7 +431,7 @@
 - P05 has no recorded evaluation of retrieval or answer quality.
 - P06 figures come from a CV, and other Zibeh CV figures have not been reviewed by John.
 - P07 has open accuracy problems with exact products and must not be described as exact-SKU retrieval.
-- P08 acceptance figures are simulated. John did not work on firmware, hardware or the frontend. The telemetry interval and report cadence are not specified in the brief.
+- P08 acceptance figures are field measurements. John did not work on firmware, hardware or the frontend. The telemetry interval and report cadence are not specified in the brief.
 - P11 and P12 are internship projects with thin detail. P13 and P14 rest on the resume and CV, and John's team leadership is stated only as the resume states it.
 - P15 holds no per-client detail, and five NDA gigs are excluded.
 
@@ -462,7 +462,7 @@ Avoid saying:
 - IoT scope: cloud and backend only, because John states so and it narrows the claim.
 - IoT NDA: client described generically, because the file says NDA, John says none, and both support anonymising.
 - IoT telemetry interval: not specified, because John's notes treat the 15-minute figures as illustrative.
-- IoT acceptance results: labelled simulated, because the file says so.
+- IoT acceptance results: measured in field tests, not simulated. The file's 'simulated' label was a compilation error, corrected at John's confirmation on 18 Dec 2026.
 - IoT reporting cadence: not stated, because the revised schedule is a proposal and the brief gives none.
 - IoT farm area: about 2 hectares or more per farm in the sources, and no total area is claimed, as the narrower choice.
 - RFP timings: both kept, typical 3.8 and 11.6 minutes and median 3.4 and 11.2 minutes, because the bases differ.

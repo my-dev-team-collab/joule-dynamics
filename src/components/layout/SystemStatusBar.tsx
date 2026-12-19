@@ -61,7 +61,9 @@ export function SystemStatusBar() {
             <a href="/" className="hover:opacity-80 transition-opacity flex items-center">
               {/* Icon-only on mobile, full lockup on sm+ */}
               <LogoIcon className="h-5 w-auto sm:hidden" />
-              <LogoLockup className="h-5 w-auto hidden sm:block text-foreground" />
+              <span className="hidden sm:block">
+                <LogoLockup />
+              </span>
             </a>
           </span>
 

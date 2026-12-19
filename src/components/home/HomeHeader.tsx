@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { LogoIcon } from "@/components/ui/Logo";
 import type { HomeData } from "@/data/home.schema";
 
 type Props = {
@@ -72,10 +73,10 @@ export function HomeHeader({ data, nav, activeSection }: Props) {
       <div className="mx-auto flex h-14 max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-6">
         <a
           href="#top"
-          className="home-wordmark shrink-0 font-heading text-xl font-bold tracking-tight text-foreground"
+          className="home-wordmark inline-flex shrink-0 items-center gap-2 font-heading text-xl font-bold tracking-tight text-foreground"
           aria-label={`${data.footer.brand} home`}
         >
-          <span aria-hidden="true" className="mr-2 font-mono text-primary">//</span>
+          <LogoIcon className="h-5 w-5 shrink-0" />
           {data.footer.brand}
         </a>
 
