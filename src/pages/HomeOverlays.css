@@ -1,5 +1,8 @@
 .home-case-dialog {
   padding: 0;
+  /* The dialog is portalled outside .home-page, so it needs the same
+     system sans stack for its body copy. */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 .home-case-dialog-header {

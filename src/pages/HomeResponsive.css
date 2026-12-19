@@ -141,7 +141,6 @@
     height: auto;
     min-height: 0;
     max-height: 20rem;
-    aspect-ratio: 4 / 3;
   }
 
   .home-title-block {

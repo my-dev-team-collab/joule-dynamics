@@ -59,10 +59,12 @@ Each case needs a unique `id`, `order`, `status`, `origin`, buyer `niche`, `indu
 
 The case title block always shows status and buyer; evidence and year appear only when present. Set `year` if the project period cannot supply one. For `built` and `pilot`, year can otherwise be derived from the last year in the first linked project's `period`. On-request cases omit the year. Five cases have no source date at all (`rental-rate-monitoring`, `chat-sentiment-analytics`, `nigerian-language-sentiment`, `humanitarian-data-pipeline`, `site-audit-crawler`); their Year cell is omitted and no date is invented.
 
+Set `featured: true` on five or six cases (the validator enforces the range). First load with no filter shows only the featured cards, with a "Show all work" button revealing the rest; once a filter is active, every matching card shows.
+
 ### Case-study demo images
 
 A case `demo` is either `{ "kind": "none", "url": "", "label": "" }` or the
-screenshot shape `{ "kind": "screenshot", "image": "case-studies/<name>", "url": "", "label": "", "alt": "", "caption": "" }`. `image` is the path under `public/images/` without the width suffix or extension. Width variants are generated with `npm run images:make -- <input-file> <name>` (see [`docs/CASE_STUDY_IMAGES.md`](CASE_STUDY_IMAGES.md)). The component renders the image only when the build-time asset manifest (`virtual:config/asset-manifest`) lists the width-variant files; otherwise it renders a typographic placeholder and requests nothing.
+screenshot shape `{ "kind": "screenshot", "image": "case-studies/<name>", "url": "", "label": "", "alt": "", "caption": "" }`. `image` is the path under `public/images/` without the width suffix or extension. Width variants are generated with `npm run images:make -- <input-file> <name>` (see [`docs/CASE_STUDY_IMAGES.md`](CASE_STUDY_IMAGES.md)). The component renders the image only when the build-time asset manifest (`virtual:config/asset-manifest`) lists the width-variant files; otherwise it renders a typographic placeholder and requests nothing. Screenshots are always shown whole, never cropped: the image keeps its natural ratio with `object-fit: contain`. Tapping a screenshot opens a full-screen lightbox (Escape or the close button dismisses it) with prev/next through the gallery.
 
 ### Case-study pages
 

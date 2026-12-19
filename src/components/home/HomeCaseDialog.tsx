@@ -1,4 +1,5 @@
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { HomeCountUp } from "@/components/home/HomeCountUp";
 import type { HomeData, HomeTestimonial, HomeUseCase } from "@/data/home.schema";
 
 type Props = {
@@ -18,7 +19,7 @@ function EvidenceList({ data, useCase }: { data: HomeData; useCase: HomeUseCase 
       <ul className="home-dialog-evidence">
         {useCase.evidence.map((item) => (
           <li key={item.text}>
-            <p>{item.text}</p>
+            <p><HomeCountUp text={item.text} /></p>
             <div className="home-evidence-meta">
               <span className="home-basis-chip">{data.ui.basisLabels[item.basis]}</span>
               <span className="home-source-chip">{`${data.ui.sourceLabel}: ${item.source}`}</span>

@@ -227,10 +227,12 @@
 .home-browser-frame img {
   display: block;
   width: 100%;
-  height: 100%;
-  min-height: 15rem;
+  height: auto;
   max-height: 25rem;
-  object-fit: cover;
+  /* Never crop a screenshot: fit the whole image, letterboxed if the
+     frame is shorter than the image's natural height. The old cover rule
+     cut KPI tiles off the right edge on mobile. */
+  object-fit: contain;
   object-position: top;
 }
 
@@ -313,6 +315,109 @@
   background: var(--primary);
 }
 
+/* Screenshot lightbox: the trigger wraps the image so a tap or click
+   opens the full image. The lightbox itself is portalled to the body,
+   so it is never clipped by a card or carousel ancestor. */
+.home-lightbox-trigger {
+  display: block;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: zoom-in;
+  text-align: left;
+}
+
+.home-lightbox-trigger:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.home-lightbox {
+  position: fixed;
+  z-index: 90;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: rgb(9 9 11 / 0.96);
+  color: #fafafa;
+}
+
+.home-lightbox-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 1rem;
+}
+
+.home-lightbox-count {
+  color: #a1a1aa;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+.home-lightbox-close {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid #52525b;
+  border-radius: 50%;
+  background: transparent;
+  color: #fafafa;
+  cursor: pointer;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.home-lightbox-stage {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  align-items: center;
+  justify-content: center;
+  /* Scrollable so a zoomed image can be panned; pinch zoom is left to
+     the browser (the page viewport allows scaling). */
+  overflow: auto;
+  padding: 0 1rem;
+}
+
+.home-lightbox-stage img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.home-lightbox-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+}
+
+.home-lightbox-button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid #52525b;
+  border-radius: 50%;
+  background: transparent;
+  color: #fafafa;
+  cursor: pointer;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.home-lightbox-button:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.home-lightbox-caption {
+  color: #a1a1aa;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-align: center;
+}
+
 .home-artifact-type {
   display: flex;
   min-height: 14rem;
@@ -348,6 +453,22 @@
   border: 1px solid var(--home-rule);
   padding: 1.5rem;
   color: var(--muted-foreground);
+}
+
+.home-case-show-all {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+/* Small lift on card hover, desktop pointers only. The transform is
+   animated by the existing .home-reveal transition, and the global
+   prefers-reduced-motion rule makes it instant. Touch devices get no
+   hover state, so they see no lift. */
+@media (hover: hover) and (pointer: fine) {
+  .home-case-card:hover {
+    transform: translateY(-3px);
+  }
 }
 
 .home-testimonials {

@@ -1,4 +1,5 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 import { home as homeJson } from "../../src/data/config.json";
@@ -45,7 +46,7 @@ describe("homepage images with files present in the manifest", () => {
   it("renders a case-study screenshot with srcSet from the manifest", () => {
     const useCase = data.useCases.find((item) => item.id === "rental-rate-monitoring");
     if (!useCase) throw new Error("Expected the rental-rate-monitoring case study.");
-    const { container } = render(<HomeArtifactFrame useCase={useCase} />);
+    const { container } = render(<HomeArtifactFrame useCase={useCase} ui={data.ui} />);
     const image = container.querySelector("img");
     if (!image) throw new Error("Expected a screenshot image when the manifest lists it.");
     expect(image.getAttribute("src")).toBe("/images/case-studies/real-estate-dashboard-1280.webp");
@@ -56,7 +57,7 @@ describe("homepage images with files present in the manifest", () => {
   it("shows the typographic placeholder when a screenshot has no files", () => {
     const useCase = data.useCases.find((item) => item.id === "rfp-bid-intelligence");
     if (!useCase) throw new Error("Expected the rfp-bid-intelligence case study.");
-    const { container } = render(<HomeArtifactFrame useCase={useCase} />);
+    const { container } = render(<HomeArtifactFrame useCase={useCase} ui={data.ui} />);
     expect(container.querySelector("img")).toBeNull();
     expect(container.textContent).toContain(useCase.title);
   });
@@ -64,7 +65,7 @@ describe("homepage images with files present in the manifest", () => {
   it("renders a swipeable carousel when a case study has a screenshot gallery", () => {
     const useCase = data.useCases.find((item) => item.id === "humanitarian-data-pipeline");
     if (!useCase) throw new Error("Expected the humanitarian-data-pipeline case study.");
-    const { container } = render(<HomeArtifactFrame useCase={useCase} />);
+    const { container } = render(<HomeArtifactFrame useCase={useCase} ui={data.ui} />);
     const images = container.querySelectorAll(".home-carousel-slide img");
     expect(images).toHaveLength(4);
     expect(images[0].getAttribute("src")).toBe("/images/case-studies/humanitarian-overview-1280.webp");
@@ -82,7 +83,7 @@ describe("homepage images with files present in the manifest", () => {
   it("renders a swipeable carousel for the Nexus console screenshots", () => {
     const useCase = data.useCases.find((item) => item.id === "site-audit-crawler");
     if (!useCase) throw new Error("Expected the site-audit-crawler case study.");
-    const { container } = render(<HomeArtifactFrame useCase={useCase} />);
+    const { container } = render(<HomeArtifactFrame useCase={useCase} ui={data.ui} />);
     const images = container.querySelectorAll(".home-carousel-slide img");
     expect(images).toHaveLength(3);
     expect(images[0].getAttribute("src")).toBe("/images/case-studies/nexus-findings-1280.webp");
@@ -90,5 +91,62 @@ describe("homepage images with files present in the manifest", () => {
     expect(images[2].getAttribute("src")).toBe("/images/case-studies/nexus-new-crawl-1280.webp");
     expect(screen.getByText("1 of 3").textContent).toBe("1 of 3");
     expect(container.querySelector("figcaption")?.textContent).toBe("Findings review");
+  });
+
+  it("never forces a screenshot into a fixed-ratio box", () => {
+    const useCase = data.useCases.find((item) => item.id === "humanitarian-data-pipeline");
+    if (!useCase) throw new Error("Expected the humanitarian-data-pipeline case study.");
+    const { container } = render(<HomeArtifactFrame useCase={useCase} ui={data.ui} />);
+    // The old width/height attributes forced a 4:3 box, and object-fit:
+    // cover cropped the image to fill it — KPI tiles were cut off on
+    // mobile. The image now keeps its natural ratio with object-fit:
+    // contain, so nothing is cropped at any viewport.
+    for (const image of container.querySelectorAll(".home-carousel-slide img")) {
+      expect(image.getAttribute("width")).toBeNull();
+      expect(image.getAttribute("height")).toBeNull();
+    }
+  });
+
+  it("renders no lightbox on the server and opens one on tap", () => {
+    const useCase = data.useCases.find((item) => item.id === "humanitarian-data-pipeline");
+    if (!useCase) throw new Error("Expected the humanitarian-data-pipeline case study.");
+    const serverHtml = renderToString(<HomeArtifactFrame useCase={useCase} ui={data.ui} />);
+    // The overlay itself must be absent; the trigger buttons
+    // (home-lightbox-trigger) are meant to be in the server HTML.
+    expect(serverHtml).not.toContain('class="home-lightbox"');
+
+    render(<HomeArtifactFrame useCase={useCase} ui={data.ui} />);
+    expect(document.querySelector(".home-lightbox")).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: "Enlarge screenshot: Executive overview" }));
+    const lightbox = document.querySelector(".home-lightbox");
+    if (!lightbox) throw new Error("Expected the lightbox after tapping a screenshot.");
+    // getByRole scoped to the lightbox cannot match the lightbox
+    // element itself, so the dialog role is queried from the screen.
+    expect(screen.getByRole("dialog")).toBeTruthy();
+    expect((within(lightbox).getByRole("img") as HTMLImageElement).getAttribute("src"))
+      .toBe("/images/case-studies/humanitarian-overview-1280.webp");
+    expect(within(lightbox).getByText("1 of 4").textContent).toBe("1 of 4");
+
+    fireEvent.click(within(lightbox).getByRole("button", { name: "Next screenshot" }));
+    expect((within(lightbox).getByRole("img") as HTMLImageElement).getAttribute("src"))
+      .toBe("/images/case-studies/humanitarian-displacement-1280.webp");
+    expect(within(lightbox).getByText("2 of 4").textContent).toBe("2 of 4");
+
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(document.querySelector(".home-lightbox")).toBeNull();
+  });
+
+  it("opens the lightbox from a single screenshot and closes it", () => {
+    const useCase = data.useCases.find((item) => item.id === "rental-rate-monitoring");
+    if (!useCase) throw new Error("Expected the rental-rate-monitoring case study.");
+    render(<HomeArtifactFrame useCase={useCase} ui={data.ui} />);
+    fireEvent.click(screen.getByRole("button", { name: /Enlarge screenshot/ }));
+    const lightbox = document.querySelector(".home-lightbox");
+    if (!lightbox) throw new Error("Expected the lightbox after tapping a screenshot.");
+    expect((within(lightbox).getByRole("img") as HTMLImageElement).getAttribute("src"))
+      .toBe("/images/case-studies/real-estate-dashboard-1280.webp");
+    fireEvent.click(within(lightbox).getByRole("button", { name: "Close screenshot viewer" }));
+    expect(document.querySelector(".home-lightbox")).toBeNull();
   });
 });

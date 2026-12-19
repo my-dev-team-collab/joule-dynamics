@@ -1,4 +1,5 @@
 import { HomeArtifactFrame } from "@/components/home/HomeArtifactFrame";
+import { HomeCountUp } from "@/components/home/HomeCountUp";
 import type { HomeData, HomeUseCase } from "@/data/home.schema";
 
 type Props = {
@@ -28,7 +29,7 @@ export function HomeCaseCard({ data, useCase, year, onOpen }: Props) {
             <ul className="home-evidence-preview" aria-label={ui.evidenceDetailsHeading}>
               {evidence.slice(0, 2).map((item) => (
                 <li key={item.text}>
-                  <span>{item.text}</span>
+                  <span><HomeCountUp text={item.text} /></span>
                   <span className="home-basis-chip">{ui.basisLabels[item.basis]}</span>
                 </li>
               ))}
@@ -46,7 +47,7 @@ export function HomeCaseCard({ data, useCase, year, onOpen }: Props) {
             <span aria-hidden="true"> ↗</span>
           </a>
         </div>
-        <HomeArtifactFrame useCase={useCase} />
+        <HomeArtifactFrame useCase={useCase} ui={data.ui} />
       </div>
 
       <dl className="home-title-block">

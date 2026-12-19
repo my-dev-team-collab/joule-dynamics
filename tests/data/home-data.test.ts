@@ -21,6 +21,22 @@ describe("homepage data contract", () => {
     expect(home.testimonials).toHaveLength(3);
   });
 
+  it("features exactly six case studies, the strongest proof first", () => {
+    const featured = home.useCases
+      .filter((item) => item.featured === true)
+      .map((item) => item.id);
+    expect([...featured].sort()).toEqual([
+      "humanitarian-data-pipeline",
+      "nigerian-language-sentiment",
+      "progress-report-automation",
+      "rental-rate-monitoring",
+      "rfp-bid-intelligence",
+      "site-audit-crawler",
+    ].sort());
+    // The hidden ZIT assistant is not featured yet; it joins when it goes live.
+    expect(featured).not.toContain("website-answer-assistant");
+  });
+
   it("keeps all case-study references resolvable and on-request claims evidence-free", () => {
     const solutionIds = new Set(home.solutions.map((item) => item.id));
     const projectIds = new Set(portfolioProjects.map((item) => item.id));

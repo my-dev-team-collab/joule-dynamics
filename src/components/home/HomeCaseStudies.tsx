@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { HomeCaseCard } from "@/components/home/HomeCaseCard";
 import { HomeSectionHeading } from "@/components/home/HomeSectionHeading";
 import type { HomeData, HomeSolution, HomeUseCase } from "@/data/home.schema";
@@ -29,12 +30,20 @@ export function HomeCaseStudies({
   onOpen,
 }: Props) {
   const section = data.sections.caseStudies;
+  const [showAll, setShowAll] = useState(false);
   const solutionIds = [...new Set(cases.flatMap((item) => item.solutionIds))];
   const statuses = [...new Set(cases.map((item) => item.status))];
+  const filtersActive = Boolean(filters.solutionId || filters.status);
   const visibleCases = cases.filter((item) =>
     (!filters.solutionId || item.solutionIds.includes(filters.solutionId))
     && (!filters.status || item.status === filters.status),
   );
+  // With no filter active, first load shows only the featured cards so the
+  // grid is not daunting; "Show all work" reveals the rest. A filter is a
+  // deliberate choice, so it always shows every matching card.
+  const displayedCases = filtersActive || showAll
+    ? visibleCases
+    : visibleCases.filter((item) => item.featured === true);
 
   function setSolution(solutionId: string) {
     onFiltersChange({ ...filters, solutionId });
@@ -105,7 +114,7 @@ export function HomeCaseStudies({
       </div>
 
       <div className="home-case-grid" aria-live="polite">
-        {visibleCases.length > 0 ? visibleCases.map((useCase) => (
+        {displayedCases.length > 0 ? displayedCases.map((useCase) => (
           <HomeCaseCard
             key={useCase.id}
             data={data}
@@ -117,6 +126,30 @@ export function HomeCaseStudies({
           <p className="home-empty-state">{data.ui.emptyCases}</p>
         )}
       </div>
+      {!filtersActive && cases.length > displayedCases.length && (
+        <div className="home-case-show-all">
+          <button
+            type="button"
+            className="home-button home-button-quiet"
+            onClick={() => setShowAll(true)}
+            aria-expanded={showAll}
+          >
+            {`${data.ui.showAllCases} (${cases.length})`}
+          </button>
+        </div>
+      )}
+      {!filtersActive && showAll && (
+        <div className="home-case-show-all">
+          <button
+            type="button"
+            className="home-button home-button-quiet"
+            onClick={() => setShowAll(false)}
+            aria-expanded={showAll}
+          >
+            {data.ui.showFeaturedCases}
+          </button>
+        </div>
+      )}
     </section>
   );
 }

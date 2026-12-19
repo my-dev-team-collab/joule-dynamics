@@ -1,8 +1,38 @@
 .home-page {
   --home-measure: 68ch;
   --home-rule: color-mix(in srgb, var(--border) 82%, transparent);
+  /* Body copy on the home page uses the system sans stack, not the
+     bundled IBM Plex Sans. Monospace stays for labels, numbers and
+     eyebrows, and Barlow Condensed for headings; the rest of the site
+     keeps its own stacks. The dialog is portalled outside .home-page,
+     so it gets the same stack in HomeOverlays.css. */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-sans);
   background: var(--background);
   color: var(--foreground);
+}
+
+/* Soft fade-up on the hero when the page loads. Pure CSS, so the server
+   render and the first client render are identical; the existing
+   prefers-reduced-motion rule cuts the animation to ~0ms. */
+@keyframes home-hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.home-hero-copy {
+  animation: home-hero-rise 600ms ease both;
+}
+
+.home-problem-picker {
+  animation: home-hero-rise 600ms ease 120ms both;
 }
 
 .home-page * {

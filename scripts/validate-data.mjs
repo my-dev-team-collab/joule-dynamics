@@ -145,6 +145,10 @@ if (eligibleHomeCases.filter((item) => item.status !== "on-request").length < 9)
 if (eligibleHomeCases.filter((item) => item.status === "on-request").length < 6) {
   failures.push("Expected at least 6 eligible on-request homepage use cases");
 }
+const featuredHomeCases = eligibleHomeCases.filter((item) => item.featured === true);
+if (featuredHomeCases.length < 5 || featuredHomeCases.length > 6) {
+  failures.push(`Expected between 5 and 6 featured homepage use cases; found ${featuredHomeCases.length}`);
+}
 
 for (const [index, useCase] of (home.useCases ?? []).entries()) {
   const path = `home.useCases[${index}]`;

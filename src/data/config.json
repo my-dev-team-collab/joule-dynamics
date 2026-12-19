@@ -2665,7 +2665,13 @@
       "profileImageFallback": "JI",
       "profileImageLabel": "Portrait",
       "noTestimonialLabel": "No recommendations are published yet.",
-      "sourceNotesLabel": "source notes"
+      "sourceNotesLabel": "source notes",
+      "showAllCases": "Show all work",
+      "showFeaturedCases": "Show featured work",
+      "lightboxOpen": "Enlarge screenshot",
+      "lightboxClose": "Close screenshot viewer",
+      "lightboxPrevious": "Previous screenshot",
+      "lightboxNext": "Next screenshot"
     },
     "sections": {
       "solutions": {
@@ -3317,6 +3323,7 @@
         "id": "nigerian-language-sentiment",
         "published": true,
         "order": 8,
+        "featured": true,
         "status": "built",
         "origin": "own-product",
         "niche": "Teams reviewing informal feedback in Nigerian English and Pidgin",
@@ -3378,6 +3385,7 @@
         "id": "humanitarian-data-pipeline",
         "published": true,
         "order": 9,
+        "featured": true,
         "status": "pilot",
         "origin": "own-product",
         "niche": "Humanitarian organisations comparing response information across Nigeria",
@@ -3473,6 +3481,7 @@
         "id": "site-audit-crawler",
         "published": true,
         "order": 10,
+        "featured": true,
         "status": "built",
         "origin": "own-product",
         "niche": "Web teams that need repeatable checks across a large set of pages",
@@ -3481,16 +3490,17 @@
           "data-collection"
         ],
         "title": "Check every page the same way, every time",
-        "plainSummary": "A crawler that visits your pages, runs the same 16 checks on each one, and puts the results in one place for a person to review. No AI guessing: every check is a fixed rule, so the same page gets the same result every time.",
+        "plainSummary": "A crawler that visits your pages, runs the same 16 checks on each one, and puts the results in one place for a person to review. No AI guessing: every check is a fixed rule, so the same page gets the same result every time. And the whole backend is exposed through MCP, so you can plug it into an AI chat assistant and ask questions about your site — the assistant fetches the answers from the crawl data, back and forth.",
         "challenge": "Checking a website by hand means opening every page, and the checks change with whoever does them. A site with hundreds of pages never gets checked the same way twice.",
-        "howThisWorks": "Give it a website and set how many pages and how deep it should go. Jobs are shared through a queue, workers check the pages, and if a worker stops, its work is picked up again. Findings are sorted into five areas of the page, and an operator reviews them in the console. Every page can also be saved as markdown, HTML or text, and the emails and contacts on it pulled out. It was first used to pull every page of zibeh.ng into the ZIT website assistant, before its FAQs existed.",
+        "howThisWorks": "Give it a website and set how many pages and how deep it should go. Jobs are shared through a queue, workers check the pages, and if a worker stops, its work is picked up again. Findings are sorted into five areas of the page, and an operator reviews them in the console. Every page can also be saved as markdown, HTML or text, and the emails and contacts on it pulled out. It was first used to pull every page of zibeh.ng into the ZIT website assistant, before its FAQs existed. The backend is also exposed through MCP, so an AI assistant can start a crawl and query the findings: ask it which pages are missing titles, and it answers from the crawl data instead of guessing.",
         "before": "Page checks are manual, hard to repeat and difficult to compare over time.",
         "after": "Every page gets the same 16 checks, and the results sit in one place where a person can review them and see what changed.",
         "youGet": [
           "A crawler that checks every page against the same 16 rules.",
           "Every page saved as markdown, HTML or text, with emails and contacts pulled out.",
           "A console where an operator reviews the findings.",
-          "The same result every time: no AI deciding whether a check passed."
+          "The same result every time: no AI deciding whether a check passed.",
+          "A way to ask an AI assistant about your site: plug the crawler into any assistant that supports MCP, such as ChatGPT, and question the crawl data in plain language."
         ],
         "evidence": [
           {
@@ -3551,7 +3561,7 @@
             "PostgreSQL",
             "React"
           ],
-          "note": "The rules are deterministic; an LLM is not used to decide whether a testable property passed. Built as a personal tool because the same features in Firecrawl and Maxun sat behind a paywall. The operator console is live at console.jouledynamics.me and needs sign-in; the service is not open to the public."
+          "note": "The rules are deterministic; an LLM is not used to decide whether a testable property passed. Built as a personal tool because the same features in Firecrawl and Maxun sat behind a paywall. The operator console is live at console.jouledynamics.me and needs sign-in; the service is not open to the public. The MCP connection is a proof of concept: the crawler itself uses no AI, but any MCP-compatible assistant can query its data."
         },
         "cta": {
           "label": "Talk about your site"
@@ -3575,6 +3585,7 @@
         "industry": "Construction",
         "niche": "Project and construction management firms reporting to their clients",
         "order": 11,
+        "featured": true,
         "origin": "none",
         "plainSummary": "A tool that turns raw site photos, notes and messages into the draft client progress report in your template, which a person then checks before it goes out.",
         "published": true,
