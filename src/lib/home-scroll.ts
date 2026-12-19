@@ -16,5 +16,9 @@ export function scrollHomeHash(
 }
 
 export function isCaseHash(hash: string): boolean {
-  return /^#case-[a-z0-9-]+$/i.test(hash);
+  // The "#case-studies" section anchor is not a case detail hash,
+  // even though it matches the "#case-<slug>" shape. Treating it as
+  // one would rewrite "/#case-studies" to the bogus route
+  // "/case-studies/studies" and skip the section scroll.
+  return hash.toLowerCase() !== "#case-studies" && /^#case-[a-z0-9-]+$/i.test(hash);
 }

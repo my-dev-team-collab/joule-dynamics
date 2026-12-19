@@ -7,6 +7,10 @@ describe("homepage hash navigation", () => {
     expect(isCaseHash("#case-unknown")).toBe(true);
     expect(isCaseHash("#case_legacy")).toBe(false);
     expect(isCaseHash("#contact")).toBe(false);
+    // The Work orders section anchor shares the "#case-<slug>" shape
+    // but is a section link, not a case detail link.
+    expect(isCaseHash("#case-studies")).toBe(false);
+    expect(isCaseHash("#CASE-STUDIES")).toBe(false);
   });
 
   it("resolves section anchors with the sticky-header offset and reduced motion", () => {

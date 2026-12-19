@@ -81,10 +81,15 @@ export function HomePage({ sourceData = realHomeData }: Props) {
   const updateContactVisibility = useCallback((visible: boolean) => setContactVisible(visible), []);
 
   useEffect(() => {
-    if (isCaseHash(location.hash)) {
-      navigate(`/case-studies/${getCaseId(location.hash)}`, { replace: true });
+    if (!isCaseHash(location.hash)) return;
+    // Only a hash naming a real case is a legacy case link. Anything
+    // else matching "#case-<slug>" must not rewrite the URL to a
+    // /case-studies/<id> route with no case behind it.
+    const id = getCaseId(location.hash);
+    if (content.cases.some((item) => item.id === id)) {
+      navigate(`/case-studies/${id}`, { replace: true });
     }
-  }, [location.hash, navigate]);
+  }, [location.hash, navigate, content.cases]);
 
   useEffect(() => {
     if (!activeCase) return;

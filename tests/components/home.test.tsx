@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import { MemoryRouter, Route, Routes, useNavigate } from "react-router-dom";
+import { MemoryRouter, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 import { home as homeJson } from "../../src/data/config.json";
 import { HomeAbout } from "../../src/components/home/HomeAbout";
@@ -39,6 +39,11 @@ function renderWithRouter(element: ReactNode) {
 function BrowserBackButton() {
   const navigate = useNavigate();
   return <button aria-label="browser-back" onClick={() => navigate(-1)}>Back</button>;
+}
+
+function LocationProbe() {
+  const location = useLocation();
+  return <span data-testid="location">{`${location.pathname}${location.hash}`}</span>;
 }
 
 describe("homepage components", () => {
@@ -223,6 +228,36 @@ describe("homepage components", () => {
     expect(await screen.findByRole("dialog")).toBeTruthy();
     fireEvent.keyDown(document, { key: "Escape" });
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
+
+  it("filters the grid and scrolls to it without rewriting the section hash", async () => {
+    const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => undefined);
+    const fixture = homeFixture("rental-rate-monitoring");
+    render(
+      <ThemeProvider defaultTheme="dark">
+        <MemoryRouter initialEntries={["/"]}>
+          <HomePage sourceData={fixture} />
+          <LocationProbe />
+        </MemoryRouter>
+      </ThemeProvider>,
+    );
+
+    // The fixture case is featured and belongs to price tracking.
+    expect(document.querySelectorAll(".home-case-card")).toHaveLength(1);
+    const relatedWork = screen.getAllByRole("button", { name: /see related work/i });
+    if (relatedWork.length < 2) throw new Error("Expected several related-work buttons.");
+    scrollTo.mockClear();
+    // Answers from your documents: the fixture case belongs to another
+    // problem, so the grid empties and the filter is visible.
+    fireEvent.click(relatedWork[1]);
+    await waitFor(() => expect(screen.getByTestId("location").textContent).toBe("/#case-studies"));
+    expect(document.querySelectorAll(".home-case-card")).toHaveLength(0);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(document.getElementById("case-studies")).not.toBeNull();
+    // The test environment reports reduced motion, so the section scroll
+    // runs with behavior "auto" there; the smooth path is covered by
+    // the scrollHomeHash unit tests.
+    await waitFor(() => expect(scrollTo).toHaveBeenCalled());
   });
 
   it("closes a case detail and restores focus when browser history goes back", async () => {
