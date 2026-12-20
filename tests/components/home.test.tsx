@@ -17,6 +17,8 @@ import { HomePage } from "../../src/pages/HomePage";
 import { createHomeSelectors } from "../../src/data/home-selectors";
 import { homeSchema } from "../../src/data/home.schema";
 import { ThemeProvider } from "../../src/components/theme-provider";
+import { ThemeToggle } from "../../src/components/ui/ThemeToggle";
+import { Drawer, DrawerContent } from "../../src/components/ui/drawer";
 import { auditFormSchema } from "../../src/lib/validations/audit";
 import { submitEnquiry } from "../../src/lib/submit-enquiry";
 
@@ -194,6 +196,69 @@ describe("homepage components", () => {
     expect(screen.getByPlaceholderText(data.ui.contactWhatsAppPlaceholder)).toBeTruthy();
   });
 
+  it("hides the call booking button until a booking URL is set", () => {
+    const selectors = createHomeSelectors(data);
+    const { unmount } = renderWithRouter(
+      <HomeContact
+        data={data}
+        solutions={selectors.getSolutions()}
+        number={1}
+        onContactVisible={() => undefined}
+      />,
+    );
+    expect(screen.queryByRole("link", { name: data.contact.bookingLabel })).toBeNull();
+    unmount();
+
+    const booked = structuredClone(data);
+    booked.contact.bookingUrl = "https://calendar.google.com/calendar/u/0/appointments/schedules/test";
+    renderWithRouter(
+      <HomeContact
+        data={booked}
+        solutions={selectors.getSolutions()}
+        number={1}
+        onContactVisible={() => undefined}
+      />,
+    );
+    const link = screen.getByRole("link", { name: data.contact.bookingLabel });
+    expect(link.getAttribute("href")).toBe(booked.contact.bookingUrl);
+    expect(link.getAttribute("target")).toBe("_blank");
+  });
+
+  it("toggles between dark and light only, defaulting to dark", () => {
+    localStorage.clear();
+    const { unmount } = render(
+      <ThemeProvider defaultTheme="dark" storageKey="joule-ui-theme">
+        <ThemeToggle />
+      </ThemeProvider>,
+    );
+    expect(document.documentElement.classList.contains("dark")).toBe(true);
+    const button = screen.getByRole("button", { name: "Toggle theme" });
+    expect(screen.queryByText("LIGHT_MODE")).toBeNull();
+    expect(screen.queryByText("DARK_MODE")).toBeNull();
+    expect(screen.queryByText("SYSTEM_DEFAULT")).toBeNull();
+    fireEvent.click(button);
+    expect(document.documentElement.classList.contains("light")).toBe(true);
+    expect(localStorage.getItem("joule-ui-theme")).toBe("light");
+    fireEvent.click(button);
+    expect(document.documentElement.classList.contains("dark")).toBe(true);
+    expect(localStorage.getItem("joule-ui-theme")).toBe("dark");
+    unmount();
+    document.documentElement.classList.remove("dark", "light");
+  });
+
+  it("keeps a rounded top on the bottom sheet", () => {
+    render(
+      <Drawer open>
+        <DrawerContent>Sheet</DrawerContent>
+      </Drawer>,
+    );
+    const content = screen.getByText("Sheet").closest("[data-slot='drawer-content']");
+    expect(content?.className).toContain("rounded-t-[0.5rem]");
+    expect(content?.className).not.toContain(
+      "data-[vaul-drawer-direction=bottom]:rounded-none",
+    );
+  });
+
   it("heads the case studies with the outcomes line", () => {
     const selectors = createHomeSelectors(data);
     renderWithRouter(
@@ -247,10 +312,10 @@ describe("homepage components", () => {
     expect(storyLink.getAttribute("href")).toBe("#contact");
   });
 
-  it("shows the verified proof strip and the stack marquee under the hero", () => {
+  it("shows the verified proof strip and the curated stack marquee under the hero", () => {
     const selectors = createHomeSelectors(data);
     const { container } = renderWithRouter(
-      <HomeHero data={data} solutions={selectors.getSolutions()} cases={selectors.getUseCases()} />,
+      <HomeHero data={data} solutions={selectors.getSolutions()} />,
     );
     for (const item of data.hero.proofStrip) {
       expect(screen.getByText(item.label)).toBeTruthy();
@@ -258,8 +323,30 @@ describe("homepage components", () => {
     expect(screen.getByText("15")).toBeTruthy();
     expect(screen.getByText("4")).toBeTruthy();
     expect(container.querySelectorAll(".home-stack-track ul")).toHaveLength(2);
-    expect(screen.getAllByText("Python").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("FastAPI").length).toBeGreaterThan(0);
+    const firstList = container.querySelector(".home-stack-track ul");
+    const items = firstList
+      ? Array.from(firstList.querySelectorAll("li")).map((item) => item.textContent)
+      : [];
+    expect(items).toEqual(data.hero.stackStrip);
+    expect(items).toEqual([
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Supabase",
+      "Redis",
+      "Claude",
+      "OpenAI",
+      "MCP",
+      "Agent Tools",
+      "Agent Orchestration",
+      "n8n",
+      "Docker",
+      "Azure",
+      "GCP",
+      "RAG",
+      "Embeddings",
+    ]);
+    expect(container.textContent).not.toContain("Gemini 2.5 Flash");
   });
 
   it("shows a linked, consented testimonial in the case-study detail", () => {

@@ -1302,7 +1302,7 @@
         "TRL",
         "LoRA",
         "AfriqueGemma-4B",
-        "Qwen2.5-1.5B-Instruct",
+        "Qwen",
         "GGUF",
         "llama.cpp",
         "Ollama"
@@ -2039,7 +2039,7 @@
         "Pub/Sub",
         "Cloud SQL",
         "pgvector",
-        "Gemini 2.5 Flash"
+        "Gemini"
       ],
       "challenge": "Bid teams needed product matches grounded in RFP pages, missing details flagged, and outputs they could review before preparing a bid.",
       "solutionLabel": "HOW THIS WORKS",
@@ -2778,6 +2778,24 @@
           "value": "4+",
           "label": "years building since 2022"
         }
+      ],
+      "stackStrip": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "Supabase",
+        "Redis",
+        "Claude",
+        "OpenAI",
+        "MCP",
+        "Agent Tools",
+        "Agent Orchestration",
+        "n8n",
+        "Docker",
+        "Azure",
+        "GCP",
+        "RAG",
+        "Embeddings"
       ]
     },
     "solutions": [
@@ -2943,7 +2961,7 @@
             "Cloud Run",
             "Pub/Sub",
             "Cloud SQL PostgreSQL with pgvector",
-            "Gemini 2.5 Flash"
+            "Gemini"
           ],
           "note": "The model returns validated data; Python creates the files, and a person approves product matches."
         },
@@ -4021,7 +4039,8 @@
         "A concrete first build, and what it would take",
         "An honest read on whether software is even the right fit."
       ],
-      "coverNote": "No pitch, just a straight conversation about what you want to fix."
+      "coverNote": "No pitch, just a straight conversation about what you want to fix.",
+      "bookingLabel": "Book a free 30-minute call"
     },
     "footer": {
       "brand": "Joule Dynamics",

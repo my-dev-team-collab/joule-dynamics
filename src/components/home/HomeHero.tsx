@@ -1,33 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import { HomeCountUp } from "@/components/home/HomeCountUp";
-import type { HomeData, HomeSolution, HomeUseCase } from "@/data/home.schema";
+import type { HomeData, HomeSolution } from "@/data/home.schema";
 
 type Props = {
   data: HomeData;
   solutions: HomeSolution[];
-  cases: HomeUseCase[];
 };
 
 function isCredentialCurrent(expires?: string): boolean {
   return !expires || new Date(`${expires}T23:59:59`) >= new Date();
 }
 
-// The stack strip is the union of the tech stacks already listed on
-// the case studies, in first-seen order. No client names, no logos,
-// nothing that is not already in the config.
-function stackNames(cases: HomeUseCase[]): string[] {
-  const names: string[] = [];
-  for (const useCase of cases) {
-    for (const name of useCase.techForYourTeam.stack) {
-      if (!names.includes(name)) names.push(name);
-    }
-  }
-  return names;
-}
-
-export function HomeHero({ data, solutions, cases }: Props) {
+export function HomeHero({ data, solutions }: Props) {
   const trustItems = data.hero.trustItems.filter((item) => isCredentialCurrent(item.expires));
-  const stack = stackNames(cases);
+  const stack = data.hero.stackStrip;
   const marqueeRef = useRef<HTMLDivElement>(null);
   const [marqueeVisible, setMarqueeVisible] = useState(true);
 

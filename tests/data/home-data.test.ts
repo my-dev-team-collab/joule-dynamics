@@ -37,6 +37,16 @@ describe("homepage data contract", () => {
     expect(featured).not.toContain("website-answer-assistant");
   });
 
+  it("names no versioned model in a displayed tech label", () => {
+    const labels = [
+      ...home.useCases.flatMap((item) => item.techForYourTeam.stack),
+      ...portfolioProjects.flatMap((project) => project.techStack ?? []),
+    ];
+    expect(labels).not.toContain("Gemini 2.5 Flash");
+    expect(labels).not.toContain("Qwen2.5-1.5B-Instruct");
+    expect(labels.every((label) => !/\b(Gemini|GPT|Claude|Qwen|Llama|Mistral)\s*\d/.test(label))).toBe(true);
+  });
+
   it("keeps all case-study references resolvable and on-request claims evidence-free", () => {
     const solutionIds = new Set(home.solutions.map((item) => item.id));
     const projectIds = new Set(portfolioProjects.map((item) => item.id));

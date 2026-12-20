@@ -12,28 +12,21 @@ type ThemeProviderProps = {
 
 export function ThemeProvider({
   children,
-  defaultTheme = "system",
+  defaultTheme = "dark",
   storageKey = "joule-ui-theme",
   ...props
 }: ThemeProviderProps) {
-  const [theme, setTheme] = useState<Theme>(
-    () => (typeof localStorage === "undefined"
-      ? defaultTheme
-      : (localStorage.getItem(storageKey) as Theme) || defaultTheme)
-  );
+  // A stored "system" value from the old three-way toggle falls back
+  // to the dark default; only "dark" and "light" are honoured now.
+  const [theme, setTheme] = useState<Theme>(() => {
+    if (typeof localStorage === "undefined") return defaultTheme;
+    const stored = localStorage.getItem(storageKey);
+    return stored === "light" || stored === "dark" ? stored : defaultTheme;
+  });
 
   useEffect(() => {
     const root = window.document.documentElement;
     root.classList.remove("light", "dark");
-
-    if (theme === "system") {
-      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light";
-      root.classList.add(systemTheme);
-      return;
-    }
-
     root.classList.add(theme);
   }, [theme]);
 

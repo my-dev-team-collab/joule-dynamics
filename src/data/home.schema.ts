@@ -113,6 +113,7 @@ export const homeSchema = z.object({
     trustItems: z.array(z.object({ label: z.string(), expires: z.string().optional() })),
     problemChipLabel: z.string(),
     proofStrip: z.array(z.object({ value: z.string(), label: z.string() })),
+    stackStrip: z.array(z.string()),
   }),
   solutions: z.array(z.object({
     id: z.string(),
@@ -250,6 +251,8 @@ export const homeSchema = z.object({
     coverHeading: z.string(),
     coverItems: z.array(z.string()),
     coverNote: z.string(),
+    bookingUrl: z.string().url().optional(),
+    bookingLabel: z.string(),
     channels: z.array(z.object({ id: z.string(), label: z.string(), href: z.string() })),
     form: z.object({
       fields: z.array(z.string()),

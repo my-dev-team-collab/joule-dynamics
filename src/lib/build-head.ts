@@ -191,7 +191,7 @@ export function buildHead(pathname: string, input: HeadInput): HeadResult {
   }
 
   const jsonLd = { "@context": "https://schema.org", "@graph": graph };
-  const themeScript = `<script>(function(){try{var t=localStorage.getItem("joule-ui-theme")||"dark";if(t==="system"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.classList.add(t);}catch(e){document.documentElement.classList.add("dark");}})();</script>`;
+  const themeScript = `<script>(function(){try{var t=localStorage.getItem("joule-ui-theme");document.documentElement.classList.add(t==="light"?"light":"dark");}catch(e){document.documentElement.classList.add("dark");}})();</script>`;
 
   const headHtml = [
     `<meta charset="UTF-8" />`,

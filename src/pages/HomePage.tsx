@@ -299,7 +299,7 @@ export function HomePage({ sourceData = realHomeData }: Props) {
       <HomeHeader data={sourceData} nav={content.nav} activeSection={activeSection} />
       <HomeSignal sectionIds={sectionIds} onActiveChange={updateActiveSection} />
       <main id="main-content">
-        <HomeHero data={sourceData} solutions={content.solutions} cases={content.cases} />
+        <HomeHero data={sourceData} solutions={content.solutions} />
         {content.selectors.getSectionAvailability().solutions && (
           <HomeSolutions
             data={sourceData}

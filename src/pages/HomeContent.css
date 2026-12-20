@@ -328,6 +328,10 @@
   color: var(--primary);
 }
 
+.home-contact-booking {
+  margin-top: 1.25rem;
+}
+
 .home-contact-trust {
   margin-top: 1.25rem;
   font-weight: 600;

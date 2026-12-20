@@ -117,6 +117,16 @@ export function HomeContact({ data, solutions, number, prefill, onContactVisible
             <p>{data.contact.coverNote}</p>
           </div>
           <div className="home-contact-channels">{channelLinks}</div>
+          {data.contact.bookingUrl ? (
+            <a
+              className="home-button home-button-primary home-contact-booking"
+              href={data.contact.bookingUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {data.contact.bookingLabel}
+            </a>
+          ) : null}
           <p className="home-contact-trust">{data.contact.form.trustLine}</p>
           <p className="home-contact-privacy">{data.contact.form.privacyLine}</p>
         </div>
