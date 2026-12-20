@@ -42,6 +42,96 @@ function EvidenceList({ data, useCase }: { data: HomeData; useCase: HomeUseCase 
   );
 }
 
+function ProposalSections({ data, useCase }: { data: HomeData; useCase: HomeUseCase }) {
+  const proposal = useCase.proposal;
+  if (!proposal) return null;
+
+  return (
+    <>
+      <section className="home-case-dialog-section">
+        <h3>{data.ui.deliveryScopeHeading}</h3>
+        <dl className="home-proposal-scope">
+          <div>
+            <dt>{data.ui.scopeIndustryLabel}</dt>
+            <dd>{useCase.industry}</dd>
+          </div>
+          <div>
+            <dt>{data.ui.deliveryScopeHeading}</dt>
+            <dd>{proposal.deliveryScope}</dd>
+          </div>
+          <div>
+            <dt>{data.ui.timelineHeading}</dt>
+            <dd>{proposal.timeline}</dd>
+          </div>
+        </dl>
+      </section>
+      <section className="home-case-dialog-section">
+        <h3>{data.ui.challengeSolutionHeading}</h3>
+        <ol className="home-proposal-pairs">
+          {proposal.challengeSolution.map((pair) => (
+            <li key={pair.challenge}>
+              <p><strong>{pair.challenge}</strong></p>
+              <p>{pair.solution}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section className="home-case-dialog-section">
+        <h3>{data.ui.architectureHeading}</h3>
+        <ol className="home-proposal-flow">
+          {proposal.architecture.map((step) => <li key={step}>{step}</li>)}
+        </ol>
+      </section>
+      <section className="home-case-dialog-section">
+        <h3>{data.ui.guardrailsHeading}</h3>
+        <ul className="home-proposal-list">
+          {proposal.guardrails.map((item) => (
+            <li key={item.title}>
+              <p><strong>{item.title}</strong></p>
+              <p>{item.body}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="home-case-dialog-section">
+        <h3>{data.ui.capabilitiesHeading}</h3>
+        <ul className="home-proposal-list">
+          {proposal.capabilities.map((item) => (
+            <li key={item.title}>
+              <p><strong>{item.title}</strong></p>
+              <p>{item.body}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="home-case-dialog-section">
+        <h3>{data.ui.phasesHeading}</h3>
+        <ol className="home-proposal-phases">
+          {proposal.phases.map((phase) => (
+            <li key={phase.title}>
+              <p><strong>{phase.title}</strong></p>
+              <p>{phase.body}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section className="home-case-dialog-section">
+        <h3>{data.ui.impactHeading}</h3>
+        <ul className="home-proposal-impact">
+          {proposal.impact.map((item) => (
+            <li key={item.metric}>
+              <p><strong>{item.value}</strong></p>
+              <p>{item.metric}</p>
+              <span className="home-illustrative-chip">{data.ui.illustrativeTargetLabel}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="home-impact-note">{data.ui.impactNote}</p>
+      </section>
+    </>
+  );
+}
+
 // Desktop (>= 768px) keeps the centred dialog. Narrower screens get a
 // bottom sheet instead: same content, sliding up from the bottom with a
 // drag handle, a close button and a backdrop tap to dismiss.
@@ -89,6 +179,9 @@ function CaseDetail({
         <Title className="home-case-dialog-title">{useCase.title}</Title>
         <Description className="home-case-dialog-niche">{useCase.niche}</Description>
       </div>
+      {useCase.proposal && (
+        <p className="home-proposal-note">{data.ui.proposalNote}</p>
+      )}
       <div className="home-case-dialog-body">
         <section className="home-case-dialog-section">
           <h3>{data.ui.challengeHeading}</h3>
@@ -114,6 +207,7 @@ function CaseDetail({
             {useCase.youGet.map((item) => <li key={item}>{item}</li>)}
           </ul>
         </section>
+        <ProposalSections data={data} useCase={useCase} />
         <EvidenceList data={data} useCase={useCase} />
         {eligibleTestimonial && (
           <blockquote className="home-case-quote">

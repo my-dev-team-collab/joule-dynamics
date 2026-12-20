@@ -282,5 +282,9 @@
   {
     "text": "Design",
     "reason": "Single-word process step title in config; the same letters appear in code words such as 'Design value' evidence labels."
+  },
+  {
+    "text": "Industry",
+    "reason": "Single-word proposal scope label in config; the same letters appear in code identifiers such as scopeIndustryLabel and the 'Industry Benchmark' label in ROIMetricsRow. The industry value itself still comes from config."
   }
 ]

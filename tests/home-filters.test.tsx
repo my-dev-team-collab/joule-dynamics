@@ -31,7 +31,7 @@ describe("home case-study filters", () => {
     // stayed at opacity 0, so the grid looked empty.
     // First load with no filter shows only the 6 featured cards.
     expect(visibleCardTitles()).toHaveLength(6);
-    expect(screen.getByRole("button", { name: "Show all work (15)" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Show all work (18)" })).toBeTruthy();
 
     fireEvent.click(screen.getByRole("button", { name: "Price and rate tracking" }));
     // Newly mounted cards are revealed by a MutationObserver, which
@@ -44,11 +44,15 @@ describe("home case-study filters", () => {
     // and admissions-assistant was dropped in the on-request batch (18 Dec 2026).
     await waitFor(() => expect(visibleCardTitles()).toHaveLength(2));
 
+    fireEvent.click(screen.getByRole("button", { name: "Document reading and extraction" }));
+    // Was 4; the three new proposal cases all read documents.
+    await waitFor(() => expect(visibleCardTitles()).toHaveLength(7));
+
     fireEvent.click(screen.getAllByRole("button", { name: "All" })[0]);
     await waitFor(() => expect(visibleCardTitles()).toHaveLength(6));
 
-    fireEvent.click(screen.getByRole("button", { name: "Show all work (15)" }));
-    await waitFor(() => expect(visibleCardTitles()).toHaveLength(15));
+    fireEvent.click(screen.getByRole("button", { name: "Show all work (18)" }));
+    await waitFor(() => expect(visibleCardTitles()).toHaveLength(18));
 
     fireEvent.click(screen.getByRole("button", { name: "Show featured work" }));
     await waitFor(() => expect(visibleCardTitles()).toHaveLength(6));

@@ -15,9 +15,10 @@ function collectStrings(value: unknown): string[] {
 describe("homepage data contract", () => {
   it("validates the homepage schema and required seed counts", () => {
     expect(home.solutions.length).toBeGreaterThanOrEqual(6);
-    expect(home.useCases.length).toBeGreaterThanOrEqual(16);
+    expect(home.useCases.length).toBe(19);
+    expect(createHomeSelectors(home).getUseCases()).toHaveLength(18);
     expect(home.useCases.filter((item) => item.status !== "on-request").length).toBeGreaterThanOrEqual(10);
-    expect(home.useCases.filter((item) => item.status === "on-request").length).toBeGreaterThanOrEqual(6);
+    expect(home.useCases.filter((item) => item.status === "on-request").length).toBe(9);
     expect(home.testimonials).toHaveLength(3);
   });
 
@@ -26,15 +27,35 @@ describe("homepage data contract", () => {
       .filter((item) => item.featured === true)
       .map((item) => item.id);
     expect([...featured].sort()).toEqual([
+      "accountants-records-chaser",
       "humanitarian-data-pipeline",
       "nigerian-language-sentiment",
-      "progress-report-automation",
       "rental-rate-monitoring",
       "rfp-bid-intelligence",
       "site-audit-crawler",
     ].sort());
     // The hidden ZIT assistant is not featured yet; it joins when it goes live.
     expect(featured).not.toContain("website-answer-assistant");
+  });
+
+  it("gives every proposal case the full skeleton with illustrative impact", () => {
+    const proposals = home.useCases.filter((item) => item.status === "on-request");
+    expect(proposals).toHaveLength(9);
+    for (const useCase of proposals) {
+      const proposal = useCase.proposal;
+      expect(proposal, `${useCase.id} must carry a proposal`).toBeDefined();
+      expect(proposal?.deliveryScope.length).toBeGreaterThan(0);
+      expect(proposal?.timeline.length).toBeGreaterThan(0);
+      expect(proposal?.challengeSolution.length).toBeGreaterThan(0);
+      expect(proposal?.architecture.length).toBeGreaterThan(0);
+      expect(proposal?.guardrails.length).toBeGreaterThan(0);
+      expect(proposal?.capabilities.length).toBeGreaterThan(0);
+      expect(proposal?.phases.length).toBeGreaterThan(0);
+      expect(proposal?.impact.length).toBeGreaterThan(0);
+      for (const item of proposal?.impact ?? []) {
+        expect(item.note).toBe("Illustrative target");
+      }
+    }
   });
 
   it("names no versioned model in a displayed tech label", () => {

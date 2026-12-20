@@ -2577,7 +2577,7 @@
       "statusLabels": {
         "built": "Delivered",
         "pilot": "Live pilot",
-        "on-request": "On request",
+        "on-request": "Proposal",
         "ongoing": "Ongoing"
       },
       "basisLabels": {
@@ -2653,7 +2653,19 @@
       "stepperNext": "Next step",
       "yourStoryNextHeading": "Your story next?",
       "yourStoryNextBody": "If we have worked together, your recommendation belongs here. If we have not yet, start with one workflow.",
-      "yourStoryNextCta": "Get a free 10-minute audit"
+      "yourStoryNextCta": "Get a free 10-minute audit",
+      "proposalNote": "Proposal — this system is not built yet. It is a design for this kind of business, with figures that are illustrative targets, not measured results.",
+      "scopeIndustryLabel": "Industry",
+      "deliveryScopeHeading": "Delivery scope",
+      "timelineHeading": "Timeline",
+      "challengeSolutionHeading": "Challenge and solution",
+      "architectureHeading": "System architecture",
+      "guardrailsHeading": "Guardrails",
+      "capabilitiesHeading": "Inside the product",
+      "phasesHeading": "Delivery timeline",
+      "impactHeading": "Impact and results",
+      "impactNote": "All figures are illustrative targets, not measured results.",
+      "illustrativeTargetLabel": "Illustrative target"
     },
     "sections": {
       "solutions": {
@@ -2666,7 +2678,7 @@
         "id": "case-studies",
         "label": "Work orders",
         "heading": "Real systems. Real outcomes.",
-        "intro": "Fifteen systems, built and documented. Open one to see how it works and what it proved."
+        "intro": "Eighteen systems, built and documented. Open one to see how it works and what it proved."
       },
       "testimonials": {
         "id": "testimonials",
@@ -2763,7 +2775,7 @@
       "problemChipLabel": "Find your problem",
       "proofStrip": [
         {
-          "value": "15",
+          "value": "18",
           "label": "systems documented"
         },
         {
@@ -3590,7 +3602,7 @@
       {
         "after": "A draft report in the client's template, ready for a person to check.",
         "before": "Reports are assembled by hand from photos, notes and messages.",
-        "challenge": "Every week or month, someone has to turn a pile of site photos, notes and messages into a finished report in the client's format. It is slow work, and it pulls people off the site.",
+        "challenge": "Every week, someone has to turn a pile of site photos, notes and voice messages into a finished report in the client's format. It is slow work, it eats the project manager's Friday, and it pulls people off the site. The client, meanwhile, is waiting for news of their own project.",
         "cta": {
           "label": "Talk about your reporting"
         },
@@ -3602,61 +3614,308 @@
         "howThisWorks": "Site photos, notes and messages go in. The tool drafts the report in your template, in your format. A person checks it, corrects what needs correcting, and sends it out.",
         "id": "progress-report-automation",
         "industry": "Construction",
-        "niche": "Project and construction management firms reporting to their clients",
+        "niche": "Builders running three or more live projects, reporting to their clients",
         "order": 11,
-        "featured": true,
+        "featured": false,
         "origin": "none",
-        "plainSummary": "A tool that turns raw site photos, notes and messages into the draft client progress report in your template, which a person then checks before it goes out.",
+        "plainSummary": "A tool that drafts the weekly client progress report for builders running three or more live projects, from site photos, notes and voice messages, in your template, for the project manager to check before it goes out.",
         "published": true,
         "solutionIds": [
           "document-intelligence"
         ],
         "status": "on-request",
         "techForYourTeam": {
-          "note": "The same idea as the RFP work: messy documents in, structured output out. Built for firms of 5 to 50 staff.",
-          "stack": []
+          "note": "The same idea as the RFP work: messy documents in, structured output out. Built for firms of five to fifty staff.",
+          "stack": [
+            "Python",
+            "FastAPI",
+            "Claude",
+            "PostgreSQL",
+            "n8n",
+            "WhatsApp Business"
+          ]
         },
         "title": "Turn site photos and notes into the finished progress report",
         "youGet": [
           "A draft report in your template, from your site photos, notes and messages.",
           "A person checks every report before it goes out.",
           "A small pilot on one project first, so you can see the quality before committing."
-        ]
+        ],
+        "proposal": {
+          "deliveryScope": "Discovery, build and integrations, testing, handover",
+          "timeline": "Four weeks, from discovery to a live pilot on one project",
+          "challengeSolution": [
+            {
+              "challenge": "Friday disappears into report writing",
+              "solution": "The draft is ready from the week's photos, notes and voice messages, in the client's own layout, for the project manager to check."
+            },
+            {
+              "challenge": "Photos and notes are scattered",
+              "solution": "Everything from the week is gathered in one place, in order, with the date and the site attached to each item."
+            },
+            {
+              "challenge": "The client hears nothing between reports",
+              "solution": "The report goes out on the same day each week, in the same format, so the client always knows where their project stands."
+            },
+            {
+              "challenge": "Delays are argued from memory",
+              "solution": "The report keeps a dated record of weather and delays, so the file supports a claim or a final account."
+            }
+          ],
+          "architecture": [
+            "Site photos, notes and voice messages in",
+            "Photos sorted by site and date",
+            "Draft written in the client's template",
+            "Project manager checks and corrects",
+            "Report sent to the client",
+            "Dated record kept for claims"
+          ],
+          "guardrails": [
+            {
+              "title": "Human checks every report",
+              "body": "Nothing goes to a client until the project manager has read it and corrected it."
+            },
+            {
+              "title": "No guessing",
+              "body": "If a photo or a note is unclear, the draft says so. The system never invents progress."
+            },
+            {
+              "title": "Client's own layout",
+              "body": "The report follows the client's template and wording, not a generic format."
+            },
+            {
+              "title": "Dated record",
+              "body": "Every report is kept with its date, so the file shows what was said and when."
+            }
+          ],
+          "capabilities": [
+            {
+              "title": "Weekly draft report",
+              "body": "Turns the week's photos, notes and voice messages into a draft in the client's template."
+            },
+            {
+              "title": "Photo sorting",
+              "body": "Sorts site photos by project, site and date, so the draft shows the week in order."
+            },
+            {
+              "title": "Voice note handling",
+              "body": "Turns spoken site notes into written lines in the draft."
+            },
+            {
+              "title": "Delay and weather record",
+              "body": "Keeps a dated note of delays and weather, for claims and the final account."
+            },
+            {
+              "title": "One-project pilot",
+              "body": "Starts on a single project, so the firm sees the quality before committing."
+            }
+          ],
+          "phases": [
+            {
+              "title": "Discovery and report template",
+              "body": "Map the reporting routine and the client's template, wording and layout."
+            },
+            {
+              "title": "Build and connect",
+              "body": "Connect the photo, note and message sources, and build the drafting logic."
+            },
+            {
+              "title": "Draft logic and wording",
+              "body": "Set the draft structure and agree the wording with the firm."
+            },
+            {
+              "title": "Test on one project",
+              "body": "Run the draft on one live project and check every report before it goes out."
+            },
+            {
+              "title": "Launch and handover",
+              "body": "Go live on the agreed projects, with notes on how the routine is maintained."
+            }
+          ],
+          "impact": [
+            {
+              "metric": "Hours spent compiling reports",
+              "value": "75% less",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Reports sent on time",
+              "value": "Every week, on the same day",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Client questions about progress",
+              "value": "50% fewer",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Friday hours returned to the site",
+              "value": "A full day a week",
+              "note": "Illustrative target"
+            }
+          ]
+        }
       },
       {
-        "after": "People spend their time on judgment instead of reading, and more clients can be served in the same window.",
-        "before": "A consultant reads every document by hand, and the weeks before the deadline are the bottleneck.",
-        "challenge": "Every year, a data protection firm receives folders of client documents and a consultant reads each one against the audit template. It takes weeks, two reviewers can judge the same contract differently, and every client is in the same rush before the deadline. Late filers can pay an extra administrative fee.",
+        "after": "The file opens with the checks done and the evidence in place, and fee earners start on the legal work.",
+        "before": "Fee earners chase documents and run checks by hand, and the file opens late.",
+        "challenge": "Every new conveyancing matter starts the same way: chase the client's ID, proof of address and source of funds, run the sanctions checks, and assemble the file before the work can open. It is the same admin for every matter, and it is done by the same fee earners whose time the client is paying for.",
         "cta": {
-          "label": "Talk about your audits"
+          "label": "Talk about your onboarding"
         },
         "demo": {
           "kind": "none",
           "label": "",
           "url": ""
         },
-        "howThisWorks": "The client's documents go in. The system sorts each one into the right audit area and flags gaps, each linked to the exact clause and the legal provision. A consultant reviews each flag, accepts or edits it, and the system drafts the report sections. A licensed person signs off, as the law requires.",
+        "howThisWorks": "The client's details go in. The system chases the missing documents, runs sanctions and PEP screening, and assembles the audit-ready file, each item linked to its source. A fee earner reviews the file before the matter opens, and a licensed person signs off where the rules require it.",
         "id": "compliance-audit-engine",
-        "industry": "Data protection compliance",
-        "niche": "Licensed data protection firms preparing annual audit returns",
+        "industry": "Conveyancing and legal compliance",
+        "niche": "Conveyancing firms onboarding new clients",
         "order": 12,
         "origin": "none",
-        "plainSummary": "A system that reads a client's policies, vendor contracts and data records against the NDPA audit template, flags the gaps with the exact clause, and drafts the report sections for a licensed consultant to review and sign off.",
+        "plainSummary": "A system that chases ID, proof of address and source of funds for a new conveyancing matter, runs sanctions and PEP screening, and assembles the audit-ready file before the matter opens, for the fee earner to review.",
         "published": true,
         "solutionIds": [
           "document-intelligence"
         ],
         "status": "on-request",
         "techForYourTeam": {
-          "note": "The demo runs on public documents only: NDPA 2023, GAID 2025 and public NDPC notices, so no client data is involved. Client documents are personal data, so hosting, redaction and consent are settled before any client file is used. No filing is promised without a licensed human signing off.",
-          "stack": []
+          "note": "The pilot runs on sample files only, so no live client data is involved. Client documents are personal data, so hosting, redaction and consent are settled before any client file is used. No filing is promised without a licensed human signing off.",
+          "stack": [
+            "Python",
+            "FastAPI",
+            "Claude",
+            "PostgreSQL",
+            "n8n",
+            "Gmail",
+            "Outlook"
+          ]
         },
-        "title": "Prepare audit returns without reading every document by hand",
+        "title": "Open a conveyancing file with the AML checks already done",
         "youGet": [
-          "A review queue where every gap is linked to the exact clause.",
-          "Draft report sections a consultant can accept or edit.",
-          "A pilot measured in hours saved, on one audit and one area first."
-        ]
+          "A chase that stops when each document arrives.",
+          "Sanctions and PEP screening on every new matter.",
+          "An audit-ready file, reviewed by a fee earner before the matter opens."
+        ],
+        "proposal": {
+          "deliveryScope": "Discovery, build and integrations, testing, handover",
+          "timeline": "Six weeks, from discovery to a live pilot on sample files",
+          "challengeSolution": [
+            {
+              "challenge": "The same documents are chased for every matter",
+              "solution": "The system asks each client for exactly what is missing for their matter, and stops asking once it arrives."
+            },
+            {
+              "challenge": "Checks are run by hand, one at a time",
+              "solution": "Sanctions and PEP screening run on every new matter, with the result filed against the client."
+            },
+            {
+              "challenge": "The file is assembled at the end",
+              "solution": "The file is assembled as the documents arrive, each item linked to its source, so it is ready before the matter opens."
+            },
+            {
+              "challenge": "Two reviewers judge the same file differently",
+              "solution": "Every item follows the same checklist, so the file looks the same whoever reviews it."
+            }
+          ],
+          "architecture": [
+            "Client details in",
+            "Missing documents chased",
+            "Sanctions and PEP screening run",
+            "File assembled, each item linked to its source",
+            "Fee earner reviews before the matter opens",
+            "Licensed sign-off where required"
+          ],
+          "guardrails": [
+            {
+              "title": "No live client data in the pilot",
+              "body": "The pilot runs on sample files. Live client data only enters once hosting, redaction and consent are settled."
+            },
+            {
+              "title": "Human review",
+              "body": "A fee earner reviews every file before the matter opens. The system assembles; a person decides."
+            },
+            {
+              "title": "Licensed sign-off",
+              "body": "Nothing is filed without a licensed human signing off, as the rules require."
+            },
+            {
+              "title": "Audit trail",
+              "body": "Every check, document and decision is logged against the matter."
+            }
+          ],
+          "capabilities": [
+            {
+              "title": "Document chase",
+              "body": "Asks each client for ID, proof of address and source of funds, and stops when each one arrives."
+            },
+            {
+              "title": "Sanctions and PEP screening",
+              "body": "Runs the screening on every new matter and files the result against the client."
+            },
+            {
+              "title": "Audit-ready file",
+              "body": "Assembles the file as documents arrive, each item linked to its source."
+            },
+            {
+              "title": "Consistent checklist",
+              "body": "Applies the same checklist to every matter, so files are judged the same way."
+            },
+            {
+              "title": "Matter-opening review",
+              "body": "Presents the complete file to the fee earner before the matter opens."
+            },
+            {
+              "title": "Deadline watch",
+              "body": "Flags matters where documents are outstanding as the opening date approaches."
+            }
+          ],
+          "phases": [
+            {
+              "title": "Discovery and checklist",
+              "body": "Map the onboarding routine, the documents each matter needs, and the screening rules."
+            },
+            {
+              "title": "Build and connect",
+              "body": "Connect the matter list and the inbox, and build the chase and screening logic."
+            },
+            {
+              "title": "Screening and wording",
+              "body": "Set the screening rules and agree the message wording with the firm."
+            },
+            {
+              "title": "Test on sample files",
+              "body": "Run the file assembly on sample files and check every item before it is relied on."
+            },
+            {
+              "title": "Launch and handover",
+              "body": "Go live on new matters, with notes on how the checklist is maintained."
+            }
+          ],
+          "impact": [
+            {
+              "metric": "Minutes spent on checks per matter",
+              "value": "50% less",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Matters opened late for missing documents",
+              "value": "50% fewer",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Files ready before the matter opens",
+              "value": "Every file reviewed first",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Hours returned to fee earners",
+              "value": "A day a week per fee earner",
+              "note": "Illustrative target"
+            }
+          ]
+        }
       },
       {
         "after": "Customers get answers from the catalogue, and staff only step in when information is missing.",
@@ -3684,14 +3943,135 @@
         "status": "on-request",
         "techForYourTeam": {
           "note": "Product, price and availability rules come from the retailer's actual catalogue.",
-          "stack": []
+          "stack": [
+            "Python",
+            "FastAPI",
+            "Claude",
+            "PostgreSQL",
+            "n8n",
+            "WhatsApp Business"
+          ]
         },
         "title": "Answer customer questions from your catalogue, on WhatsApp",
         "youGet": [
           "Your catalogue connected, with the fields it can answer agreed up front.",
           "A WhatsApp assistant that answers from the catalogue, not from memory.",
           "Uncertain questions routed to staff, never guessed."
-        ]
+        ],
+        "proposal": {
+          "deliveryScope": "Discovery, build and integrations, testing, handover",
+          "timeline": "Four weeks, from discovery to a live pilot on one catalogue",
+          "challengeSolution": [
+            {
+              "challenge": "The same product questions, all day",
+              "solution": "The assistant answers from the catalogue, so staff only handle the questions that need a person."
+            },
+            {
+              "challenge": "Answers are typed by hand, one chat at a time",
+              "solution": "Price, sizes and availability come straight from the catalogue, in seconds."
+            },
+            {
+              "challenge": "Staff guess when the catalogue is silent",
+              "solution": "If a detail is missing or the question is uncertain, it goes to a staff member instead of a guess."
+            },
+            {
+              "challenge": "Customers wait for an answer",
+              "solution": "Routine questions are answered at once, at any hour, even when the shop is closed."
+            }
+          ],
+          "architecture": [
+            "Catalogue connected",
+            "Customer asks on WhatsApp",
+            "Answer found in the catalogue",
+            "Uncertain questions routed to staff",
+            "Staff reply with the catalogue open",
+            "Conversation logged against the product"
+          ],
+          "guardrails": [
+            {
+              "title": "Answers from the catalogue only",
+              "body": "The assistant answers only from the retailer's own catalogue. It never invents a price, a size or a stock level."
+            },
+            {
+              "title": "No guessing",
+              "body": "If a detail is missing, the question goes to staff. A wrong answer costs more than a slow one."
+            },
+            {
+              "title": "Human in the loop",
+              "body": "Staff see every conversation and can step in at any point."
+            },
+            {
+              "title": "Price rules agreed up front",
+              "body": "Which prices and offers the assistant may quote are agreed before it goes live."
+            }
+          ],
+          "capabilities": [
+            {
+              "title": "Catalogue answers",
+              "body": "Answers price, size and availability questions from the catalogue, not from memory."
+            },
+            {
+              "title": "WhatsApp replies",
+              "body": "Replies in the chat the customer already uses, at any hour."
+            },
+            {
+              "title": "Uncertain-question routing",
+              "body": "Sends the tricky questions to staff, with the conversation attached."
+            },
+            {
+              "title": "Availability checks",
+              "body": "Confirms whether an item is in stock before the customer travels."
+            },
+            {
+              "title": "Conversation log",
+              "body": "Keeps a record of every question and answer, so staff can see what customers keep asking."
+            }
+          ],
+          "phases": [
+            {
+              "title": "Discovery and catalogue",
+              "body": "Map the catalogue, the questions customers ask, and the answers staff give."
+            },
+            {
+              "title": "Build and connect",
+              "body": "Connect the catalogue and WhatsApp, and build the answering logic."
+            },
+            {
+              "title": "Answers and wording",
+              "body": "Set the answer rules and agree the wording with the shop."
+            },
+            {
+              "title": "Test with real questions",
+              "body": "Run the assistant on real customer questions and check every answer."
+            },
+            {
+              "title": "Launch and handover",
+              "body": "Go live on the catalogue, with notes on how it is kept current."
+            }
+          ],
+          "impact": [
+            {
+              "metric": "Routine questions answered without staff",
+              "value": "80% of questions",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Time staff spend typing answers",
+              "value": "50% less",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Customers waiting for an answer",
+              "value": "Answered in under a minute",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Questions answered after hours",
+              "value": "Every question, any hour",
+              "note": "Illustrative target"
+            }
+          ]
+        }
       },
       {
         "after": "Prices are recorded on a schedule, and changes are flagged for review.",
@@ -3719,14 +4099,130 @@
         "status": "on-request",
         "techForYourTeam": {
           "note": "The sources, access rules and expected data quality are agreed before work starts.",
-          "stack": []
+          "stack": [
+            "Python",
+            "FastAPI",
+            "Playwright",
+            "PostgreSQL",
+            "n8n"
+          ]
         },
         "title": "Know when a competitor changes a price",
         "youGet": [
           "A defined product and source list.",
           "A repeatable collection job on your schedule.",
           "A change report for staff review."
-        ]
+        ],
+        "proposal": {
+          "deliveryScope": "Discovery, build and schedule, testing, handover",
+          "timeline": "Three weeks, from discovery to a live watch on one product list",
+          "challengeSolution": [
+            {
+              "challenge": "Prices are checked by hand, page by page",
+              "solution": "The workflow checks the agreed pages on a schedule and records what it finds."
+            },
+            {
+              "challenge": "Changes are noticed late",
+              "solution": "A change is flagged the day it appears, with the old price and the new price side by side."
+            },
+            {
+              "challenge": "Out-of-stock is found by a customer",
+              "solution": "Stock changes are flagged in the same report, so the shop hears it first."
+            },
+            {
+              "challenge": "The spreadsheet is always out of date",
+              "solution": "Every check is recorded, so the price history is always current."
+            }
+          ],
+          "architecture": [
+            "Product and source list agreed",
+            "Pages checked on schedule",
+            "Prices recorded",
+            "Changes flagged for review",
+            "Report sent to staff",
+            "History kept for every product"
+          ],
+          "guardrails": [
+            {
+              "title": "Agreed sources only",
+              "body": "Only the pages the shop agrees are checked, under the access rules agreed before work starts."
+            },
+            {
+              "title": "Human review",
+              "body": "Changes are flagged for staff to review. No price is ever changed automatically."
+            },
+            {
+              "title": "No guessing",
+              "body": "If a page cannot be read, it is reported as unread, not filled in with a guess."
+            },
+            {
+              "title": "Data quality agreed up front",
+              "body": "The sources, the schedule and the expected data quality are settled before the build starts."
+            }
+          ],
+          "capabilities": [
+            {
+              "title": "Scheduled checks",
+              "body": "Checks the agreed product pages on the shop's own schedule."
+            },
+            {
+              "title": "Change flags",
+              "body": "Flags price and stock changes the day they appear, with old and new side by side."
+            },
+            {
+              "title": "Price history",
+              "body": "Keeps a dated record for every product, so trends are visible."
+            },
+            {
+              "title": "Review report",
+              "body": "Sends staff a short report of what changed, for review."
+            },
+            {
+              "title": "Defined product list",
+              "body": "Watches only the products the shop names, so the report stays short."
+            }
+          ],
+          "phases": [
+            {
+              "title": "Discovery and product list",
+              "body": "Agree the products, the sources and the schedule with the shop."
+            },
+            {
+              "title": "Build and schedule",
+              "body": "Build the collection job and set it running on the agreed schedule."
+            },
+            {
+              "title": "Test on one list",
+              "body": "Run the watch on one product list and check every flagged change."
+            },
+            {
+              "title": "Launch and handover",
+              "body": "Go live on the full list, with notes on how it is maintained."
+            }
+          ],
+          "impact": [
+            {
+              "metric": "Time spent checking pages",
+              "value": "80% less",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Price changes noticed",
+              "value": "Within a day",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Out-of-stock found by customers",
+              "value": "50% fewer",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Products watched",
+              "value": "Every product on the list, on schedule",
+              "note": "Illustrative target"
+            }
+          ]
+        }
       },
       {
         "after": "Candidate fields are prepared in a table, with a person checking the uncertain ones.",
@@ -3754,14 +4250,134 @@
         "status": "on-request",
         "techForYourTeam": {
           "note": "The design depends on the invoice formats and the team's accounting process.",
-          "stack": []
+          "stack": [
+            "Python",
+            "FastAPI",
+            "Claude",
+            "PostgreSQL",
+            "n8n"
+          ]
         },
         "title": "Stop typing invoices into spreadsheets by hand",
         "youGet": [
           "A field and template specification, agreed first.",
           "A document intake and extraction workflow.",
           "A reviewable export, with uncertain values flagged."
-        ]
+        ],
+        "proposal": {
+          "deliveryScope": "Discovery, build and integrations, testing, handover",
+          "timeline": "Four weeks, from discovery to a live pilot on one invoice format",
+          "challengeSolution": [
+            {
+              "challenge": "Every field is typed by hand",
+              "solution": "The workflow reads each document and prepares the agreed fields, so staff check instead of type."
+            },
+            {
+              "challenge": "A mistyped figure is worse than a slow one",
+              "solution": "Uncertain values are flagged for a person to approve or correct, and nothing enters the books unreviewed."
+            },
+            {
+              "challenge": "Formats change from supplier to supplier",
+              "solution": "Fields and rules are agreed per format before the build, so each supplier's invoices are read the same way."
+            },
+            {
+              "challenge": "The pile grows at month end",
+              "solution": "Documents are read as they arrive, so the pile never forms."
+            }
+          ],
+          "architecture": [
+            "Documents in, by email or upload",
+            "Fields read from each document",
+            "Uncertain values flagged",
+            "Person approves or corrects",
+            "Clean table exported to the books",
+            "Originals kept with the record"
+          ],
+          "guardrails": [
+            {
+              "title": "Human approval",
+              "body": "Nothing enters the books until a person has approved it."
+            },
+            {
+              "title": "Uncertain values flagged",
+              "body": "Any value the system is unsure about is marked, never silently accepted."
+            },
+            {
+              "title": "Originals kept",
+              "body": "Every extracted field links back to the original document."
+            },
+            {
+              "title": "Formats agreed first",
+              "body": "Fields and rules are settled per format before the build starts."
+            }
+          ],
+          "capabilities": [
+            {
+              "title": "Field extraction",
+              "body": "Reads the agreed fields from invoices and receipts into a table."
+            },
+            {
+              "title": "Uncertain-value flags",
+              "body": "Marks any value it is unsure about for a person to check."
+            },
+            {
+              "title": "Reviewable export",
+              "body": "Produces a clean export for the books, with the flags attached."
+            },
+            {
+              "title": "Supplier formats",
+              "body": "Handles each supplier's format under its own agreed rules."
+            },
+            {
+              "title": "Document archive",
+              "body": "Keeps every original linked to its extracted record."
+            }
+          ],
+          "phases": [
+            {
+              "title": "Discovery and field rules",
+              "body": "Agree the fields, the formats and the rules with the team."
+            },
+            {
+              "title": "Build and connect",
+              "body": "Connect the document intake and build the extraction logic."
+            },
+            {
+              "title": "Extraction and review",
+              "body": "Set the review step and agree how uncertain values are handled."
+            },
+            {
+              "title": "Test on one format",
+              "body": "Run the workflow on one supplier's invoices and check every field."
+            },
+            {
+              "title": "Launch and handover",
+              "body": "Go live on the agreed formats, with notes on how new formats are added."
+            }
+          ],
+          "impact": [
+            {
+              "metric": "Time spent typing fields",
+              "value": "70% less",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Fields needing correction",
+              "value": "Flagged before they enter the books",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Documents processed per day",
+              "value": "Twice as many",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Mistyped figures reaching the books",
+              "value": "50% fewer",
+              "note": "Illustrative target"
+            }
+          ]
+        }
       },
       {
         "after": "A structured, traceable list for the sales team to review.",
@@ -3789,13 +4405,616 @@
         "status": "on-request",
         "techForYourTeam": {
           "note": "The sources and contact fields are reviewed before any collection begins.",
-          "stack": []
+          "stack": [
+            "Python",
+            "FastAPI",
+            "Playwright",
+            "PostgreSQL",
+            "n8n"
+          ]
         },
         "title": "A contact list you can trace back to its source",
         "youGet": [
           "A clear research scope, agreed first.",
           "A structured export with a source reference on every record.",
           "A handover for updates and corrections."
+        ],
+        "proposal": {
+          "deliveryScope": "Discovery, build and process, testing, handover",
+          "timeline": "Three weeks, from discovery to a first list for one industry",
+          "challengeSolution": [
+            {
+              "challenge": "Researchers keep notes in separate files",
+              "solution": "One structured list, built the same way for every record, with a source link on each one."
+            },
+            {
+              "challenge": "Nobody can check where a contact came from",
+              "solution": "Every record carries a link back to where it was found, so the team can verify it before anyone is contacted."
+            },
+            {
+              "challenge": "Lists go stale",
+              "solution": "The list is rebuilt on a schedule, and corrections are handed over with it."
+            },
+            {
+              "challenge": "The wrong organisations make the list",
+              "solution": "The industry, the fields and the allowed sources are agreed first, so only the right organisations qualify."
+            }
+          ],
+          "architecture": [
+            "Industry and fields agreed",
+            "Public sources searched",
+            "Records prepared with source links",
+            "Team reviews the list",
+            "Structured export handed over",
+            "Updates and corrections on schedule"
+          ],
+          "guardrails": [
+            {
+              "title": "Public sources only",
+              "body": "Only public business details are gathered, from sources agreed before any collection begins."
+            },
+            {
+              "title": "Source on every record",
+              "body": "No record enters the list without a link back to where it was found."
+            },
+            {
+              "title": "Human review",
+              "body": "The sales team reviews the list before anyone is contacted."
+            },
+            {
+              "title": "Corrections handed over",
+              "body": "Updates and corrections come with the list, so it stays usable."
+            }
+          ],
+          "capabilities": [
+            {
+              "title": "Defined research scope",
+              "body": "Agrees the industry, the fields and the allowed sources before any collection starts."
+            },
+            {
+              "title": "Traceable records",
+              "body": "Every record carries a source reference the team can check."
+            },
+            {
+              "title": "Structured export",
+              "body": "Hands over a clean list the sales team can use at once."
+            },
+            {
+              "title": "Scheduled refresh",
+              "body": "Rebuilds the list on a schedule, so it does not go stale."
+            },
+            {
+              "title": "Correction handover",
+              "body": "Passes on updates and corrections with the list."
+            }
+          ],
+          "phases": [
+            {
+              "title": "Discovery and scope",
+              "body": "Agree the industry, the fields and the allowed sources with the team."
+            },
+            {
+              "title": "Build and process",
+              "body": "Build the collection and checking process for the agreed scope."
+            },
+            {
+              "title": "Test on one industry",
+              "body": "Run the process on one industry and check every record."
+            },
+            {
+              "title": "Launch and handover",
+              "body": "Hand over the first list, with notes on how updates are run."
+            }
+          ],
+          "impact": [
+            {
+              "metric": "Time spent researching each list",
+              "value": "50% less",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Records with a source link",
+              "value": "Every record",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Lists checked before use",
+              "value": "Every list reviewed first",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Outreach-ready contacts per week",
+              "value": "Twice as many",
+              "note": "Illustrative target"
+            }
+          ]
+        }
+      },
+      {
+        "after": "Every client with missing items is chased on schedule, with the exact list, and the practice sees at a glance who still owes what.",
+        "before": "The missing-records list is rebuilt from the inbox every morning, and the same clients are chased by hand.",
+        "challenge": "Getting records out of clients is the slowest part of a small practice. Someone rebuilds the missing-records list from the inbox every morning, writes the same polite nudge for the fourth time, and the work piles into the last days before a filing date, when mistakes slip through. A late return costs the client an automatic penalty, and the practice carries the apology.",
+        "cta": {
+          "label": "Talk about your records chase"
+        },
+        "demo": {
+          "kind": "none",
+          "label": "",
+          "url": ""
+        },
+        "featured": true,
+        "howThisWorks": "The client list and the per-client checklist go in. The system works out what is still missing for each client, sends a dated request naming exactly those items, and follows a fixed chasing schedule that stops the moment the records arrive. A live list shows who owes what, and for how long.",
+        "id": "accountants-records-chaser",
+        "industry": "Accountancy",
+        "niche": "UK accountancy and bookkeeping practices chasing client records for tax deadlines",
+        "order": 17,
+        "origin": "none",
+        "plainSummary": "A records chaser for accountancy practices: it works out, for every client, exactly which records are still missing for the January return and the quarterly Making Tax Digital update, then chases just those clients with the exact list, until the records arrive.",
+        "proposal": {
+          "deliveryScope": "Discovery, build and integrations, testing, handover",
+          "timeline": "Four weeks, from discovery to a live pilot ahead of the 31 January Self Assessment deadline",
+          "challengeSolution": [
+            {
+              "challenge": "Records are chased from memory and the inbox",
+              "solution": "The system keeps one per-client missing-items list, rebuilt from the checklist and the records already received, so nobody has to reconstruct it each morning."
+            },
+            {
+              "challenge": "The same polite nudge, written for the fourth time",
+              "solution": "Each chase names exactly what is still missing, with the date it is needed, and follows a fixed schedule that stops when the records arrive."
+            },
+            {
+              "challenge": "The work piles into the last days before a filing date",
+              "solution": "Chasing starts the day after the quarter ends, with reminders a week later, two days before the internal deadline, and the day after, so the pile never forms."
+            },
+            {
+              "challenge": "A late return costs the client an automatic penalty",
+              "solution": "The dashboard shows who owes what and for how long, so the practice can see the risk weeks ahead instead of finding it on deadline day."
+            }
+          ],
+          "architecture": [
+            "Client list and checklist in, from Xero, QuickBooks or a spreadsheet",
+            "Missing items worked out per client",
+            "Dated chase drafted, naming exactly what is missing",
+            "Chase sent by email, stopped the moment records arrive",
+            "Receipts and invoices extracted into the books",
+            "Live dashboard shows who owes what, and for how long"
+          ],
+          "guardrails": [
+            {
+              "title": "Human approval",
+              "body": "Nothing is sent to a client until a member of the practice has approved the wording and the list."
+            },
+            {
+              "title": "No guessing",
+              "body": "The chase names only items from the practice's own checklist. If a record is unclear, it goes to a person, not into a message."
+            },
+            {
+              "title": "Client data stays put",
+              "body": "Tax records are read inside the practice's own systems under a data-processing agreement, under UK data protection rules."
+            },
+            {
+              "title": "Audit trail",
+              "body": "Every chase, reply and receipt is logged, so the practice can show what was asked, when, and what came back."
+            }
+          ],
+          "capabilities": [
+            {
+              "title": "Per-client missing-items list",
+              "body": "Works out, for every client, exactly which records are still missing for the January return and the quarterly update."
+            },
+            {
+              "title": "Dated chase messages",
+              "body": "Sends a request naming the exact items and the date they are needed, in the practice's own tone."
+            },
+            {
+              "title": "Fixed chasing schedule",
+              "body": "Follows the agreed cadence and stops automatically when the records arrive."
+            },
+            {
+              "title": "Live who-owes-what list",
+              "body": "One view of every client, what is missing, and how long it has been outstanding."
+            },
+            {
+              "title": "Receipt and invoice extraction",
+              "body": "Reads receipts and invoices into the bookkeeping software, with uncertain values flagged for review."
+            },
+            {
+              "title": "Deadline calendar",
+              "body": "Tracks the Self Assessment and Making Tax Digital dates, so chasing starts before the rush, not during it."
+            }
+          ],
+          "phases": [
+            {
+              "title": "Discovery and checklist",
+              "body": "Map the client list, the per-client checklist, and the 31 January and 7 February deadlines."
+            },
+            {
+              "title": "Build and connect",
+              "body": "Connect the client list and the bookkeeping software, and build the missing-items logic."
+            },
+            {
+              "title": "Chase logic and wording",
+              "body": "Set the schedule and agree the message wording with the practice."
+            },
+            {
+              "title": "Test with real clients",
+              "body": "Run the chase on a small group and check every message before it goes out."
+            },
+            {
+              "title": "Launch and handover",
+              "body": "Go live before the January rush, with notes on how the list is maintained."
+            }
+          ],
+          "impact": [
+            {
+              "metric": "Hours spent chasing records",
+              "value": "60–70% less",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Clients chased on schedule",
+              "value": "Every client with missing items",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Late returns caused by missing records",
+              "value": "50% fewer",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Records received before the internal deadline",
+              "value": "80% on time",
+              "note": "Illustrative target"
+            }
+          ]
+        },
+        "published": true,
+        "solutionIds": [
+          "document-intelligence"
+        ],
+        "status": "on-request",
+        "techForYourTeam": {
+          "note": "Client tax records stay inside the practice's own systems, and chasing only starts once the data agreement is signed.",
+          "stack": [
+            "Python",
+            "FastAPI",
+            "Claude",
+            "PostgreSQL",
+            "Supabase",
+            "n8n",
+            "Xero",
+            "QuickBooks"
+          ]
+        },
+        "title": "Chase only the records each client still owes",
+        "youGet": [
+          "A dated, client-specific request naming exactly what is missing.",
+          "A fixed chasing schedule that stops when the records arrive.",
+          "A live list of who owes what, and for how long."
+        ]
+      },
+      {
+        "after": "Every renewal has a schedule, a named next step, and a record of what was said.",
+        "before": "Renewals are chased from spreadsheets and memory, and the quiet ones slip through.",
+        "challenge": "Renewal season is the most predictable rush in a brokerage. Each renewal needs a review, a call or a message, and a follow-up, spread over weeks. The work lives in spreadsheets and inboxes, and the renewal that nobody chases is the client that quietly leaves.",
+        "cta": {
+          "label": "Talk about your renewals"
+        },
+        "demo": {
+          "kind": "none",
+          "label": "",
+          "url": ""
+        },
+        "featured": false,
+        "howThisWorks": "The policy list and expiry dates go in. The system reads each renewal document, works out the premium change against the expiring policy, flags the accounts where the change is worth re-shopping, and chases non-responders on a fixed schedule, logging everything back to the broker's own system.",
+        "id": "insurance-renewal-chasing",
+        "industry": "Insurance",
+        "niche": "Independent insurance brokers chasing renewals across a book of policies",
+        "order": 18,
+        "origin": "none",
+        "plainSummary": "A renewal chaser for independent brokers: it reads each renewal, works out the premium change, flags the accounts worth re-shopping, and chases the clients who have not replied, on a fixed schedule, until the renewal is done.",
+        "proposal": {
+          "deliveryScope": "Discovery, build and integrations, testing, handover",
+          "timeline": "Six weeks, from discovery to a live pilot on one renewal book",
+          "challengeSolution": [
+            {
+              "challenge": "Renewals pile up in spreadsheets",
+              "solution": "One list, ordered by expiry date, with the premium change and the next chase dated for each policy."
+            },
+            {
+              "challenge": "Nobody notices the premium jump",
+              "solution": "The renewal document is read and the premium change is worked out against the expiring policy, so the broker sees the jump before the client does."
+            },
+            {
+              "challenge": "Non-responders are chased late or not at all",
+              "solution": "A fixed cadence chases each client, then escalates to a person before the renewal date passes."
+            },
+            {
+              "challenge": "Nothing is logged",
+              "solution": "Every message, reply and decision is written back to the broker's own system, so the file is complete."
+            }
+          ],
+          "architecture": [
+            "Policy list and expiry dates in",
+            "Renewal document read and premium change worked out",
+            "Re-shopping flag where the change justifies it",
+            "Personalised outreach drafted for approval",
+            "Chase sent on schedule, stopped on reply",
+            "Everything logged to the broker's system"
+          ],
+          "guardrails": [
+            {
+              "title": "Human approval",
+              "body": "No message goes to a client until a broker has approved it. The system drafts; a person sends."
+            },
+            {
+              "title": "Regulated wording",
+              "body": "Messages follow the broker's approved wording, and nothing that counts as advice is generated without a person."
+            },
+            {
+              "title": "Client money untouched",
+              "body": "The build never moves money or changes a policy. It chases, drafts and logs."
+            },
+            {
+              "title": "Audit trail",
+              "body": "Every renewal has a dated record of what was asked, what was sent, and what came back."
+            }
+          ],
+          "capabilities": [
+            {
+              "title": "Renewal schedule",
+              "body": "A dated plan for every policy, working backwards from its expiry date."
+            },
+            {
+              "title": "Premium change review",
+              "body": "Reads each renewal and works out the change against the expiring policy."
+            },
+            {
+              "title": "Re-shopping flags",
+              "body": "Marks the accounts where the change is large enough to justify shopping the market."
+            },
+            {
+              "title": "Non-responder chase",
+              "body": "Follows up on a fixed cadence and escalates before the renewal date passes."
+            },
+            {
+              "title": "Personalised outreach",
+              "body": "Drafts each message with the client's name, policy and renewal date, for a broker to approve."
+            },
+            {
+              "title": "Complete renewal log",
+              "body": "Writes every step back to the broker's own system, so the file tells the whole story."
+            }
+          ],
+          "phases": [
+            {
+              "title": "Discovery and renewal book",
+              "body": "Map the policy list, the renewal documents, and the current chasing routine."
+            },
+            {
+              "title": "Build and connect",
+              "body": "Connect the policy list and the broker's system, and build the renewal reading."
+            },
+            {
+              "title": "Chase logic and wording",
+              "body": "Set the cadence and agree the message wording with the brokerage."
+            },
+            {
+              "title": "Test on one book",
+              "body": "Run the chase on one renewal book and check every draft before it goes out."
+            },
+            {
+              "title": "Launch and handover",
+              "body": "Go live on the full book, with notes on how the schedule is maintained."
+            }
+          ],
+          "impact": [
+            {
+              "metric": "Time spent per renewal",
+              "value": "50% less",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Renewals missed",
+              "value": "Zero missed renewals",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Clients re-shopped where the premium jumped",
+              "value": "Every flagged account reviewed",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Renewals completed on time",
+              "value": "90% on time",
+              "note": "Illustrative target"
+            }
+          ]
+        },
+        "published": true,
+        "solutionIds": [
+          "document-intelligence"
+        ],
+        "status": "on-request",
+        "techForYourTeam": {
+          "note": "The build reads renewal documents and the policy list from the broker's own system, and drafts are approved by a person before anything is sent.",
+          "stack": [
+            "Python",
+            "FastAPI",
+            "Claude",
+            "PostgreSQL",
+            "n8n",
+            "Gmail",
+            "Outlook"
+          ]
+        },
+        "title": "No renewal slips through because nobody chased it",
+        "youGet": [
+          "A renewal schedule for every policy, with the next chase dated.",
+          "Premium changes worked out and re-shopping flags where they matter.",
+          "A complete log in your own system, for every renewal."
+        ]
+      },
+      {
+        "after": "Every case has a live missing-documents list, and the client always knows where their offer stands.",
+        "before": "Documents are chased by hand, and the case file is always a few days behind.",
+        "challenge": "A mortgage case moves at the speed of its slowest document. The broker chases payslips and bank statements, updates the case file, writes to the lender, and fields calls from clients who only want to know where their offer is. The chasing is the job, and it never stops.",
+        "cta": {
+          "label": "Talk about your case files"
+        },
+        "demo": {
+          "kind": "none",
+          "label": "",
+          "url": ""
+        },
+        "featured": false,
+        "howThisWorks": "The case list goes in. The system keeps a per-case list of missing documents, chases the client by email or message until each one arrives, reads the documents into the case file, and sends the client a plain summary of where their case stands.",
+        "id": "mortgage-document-chasing",
+        "industry": "Mortgages",
+        "niche": "Mortgage brokerages chasing documents and keeping cases moving",
+        "order": 19,
+        "origin": "none",
+        "plainSummary": "A document chaser for mortgage brokerages: it keeps a per-case list of what is still missing, chases the client until it arrives, reads payslips, bank statements and ID into the case file, and tells the client where their offer stands.",
+        "proposal": {
+          "deliveryScope": "Discovery, build and integrations, testing, handover",
+          "timeline": "Six weeks, from discovery to a live pilot on one desk",
+          "challengeSolution": [
+            {
+              "challenge": "Documents are chased from memory",
+              "solution": "One live list per case, naming exactly what is still missing and when it is needed."
+            },
+            {
+              "challenge": "The same client is asked twice",
+              "solution": "Chasing stops the moment a document arrives, and the list updates for everyone to see."
+            },
+            {
+              "challenge": "The case file lags behind the inbox",
+              "solution": "Payslips, bank statements and ID are read into the case file as they arrive, with uncertain values flagged."
+            },
+            {
+              "challenge": "Clients call to ask where their offer is",
+              "solution": "Each client gets a plain summary of where their case stands, so the phone stays quiet."
+            }
+          ],
+          "architecture": [
+            "Case list in, from the broker's case system",
+            "Missing documents worked out per case",
+            "Chase sent, stopped on receipt",
+            "Documents read into the case file",
+            "Case summary sent to the client",
+            "Rate-expiry dates watched in the background"
+          ],
+          "guardrails": [
+            {
+              "title": "Advice stays human",
+              "body": "The system chases, reads and drafts. Suitability letters and advice are always written by a person."
+            },
+            {
+              "title": "Human approval",
+              "body": "No message goes to a client until the broker has approved it."
+            },
+            {
+              "title": "No guessing",
+              "body": "If a document is unclear, it goes to a person. The system never fills a gap with a guess."
+            },
+            {
+              "title": "Audit trail",
+              "body": "Every document, chase and update is logged against the case, so the file shows its own history."
+            }
+          ],
+          "capabilities": [
+            {
+              "title": "Per-case missing-documents list",
+              "body": "Names exactly what is still missing for each case, and when it is needed."
+            },
+            {
+              "title": "Automated chase",
+              "body": "Follows up by email or message on a fixed schedule, and stops on receipt."
+            },
+            {
+              "title": "Document reading",
+              "body": "Reads payslips, bank statements and ID into the case file, with uncertain values flagged."
+            },
+            {
+              "title": "Case summary for the client",
+              "body": "Sends a plain update on where the offer stands, so the client does not have to call."
+            },
+            {
+              "title": "Rate-expiry diary",
+              "body": "Watches product end dates and prompts the broker months ahead, so no remortgage lapses unnoticed."
+            },
+            {
+              "title": "Protection prompt",
+              "body": "Flags the protection conversation once the mortgage completes, so it is not forgotten."
+            }
+          ],
+          "phases": [
+            {
+              "title": "Discovery and case flow",
+              "body": "Map the case list, the documents each case needs, and the current chasing routine."
+            },
+            {
+              "title": "Build and connect",
+              "body": "Connect the case system and the inbox, and build the missing-documents logic."
+            },
+            {
+              "title": "Chase logic and wording",
+              "body": "Set the cadence and agree the message wording with the brokerage."
+            },
+            {
+              "title": "Test on one desk",
+              "body": "Run the chase on one desk and check every draft before it goes out."
+            },
+            {
+              "title": "Launch and handover",
+              "body": "Go live across the desks, with notes on how the lists are maintained."
+            }
+          ],
+          "impact": [
+            {
+              "metric": "Hours spent chasing documents",
+              "value": "60% less",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Cases waiting on documents",
+              "value": "50% fewer",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Clients calling for updates",
+              "value": "50% fewer calls",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Remortgages lapsing unnoticed",
+              "value": "Zero missed end dates",
+              "note": "Illustrative target"
+            }
+          ]
+        },
+        "published": true,
+        "solutionIds": [
+          "document-intelligence"
+        ],
+        "status": "on-request",
+        "techForYourTeam": {
+          "note": "The build reads documents from the broker's own inbox and case file, and nothing that counts as advice is generated. A person stays in charge of the case.",
+          "stack": [
+            "Python",
+            "FastAPI",
+            "Claude",
+            "PostgreSQL",
+            "n8n",
+            "Gmail",
+            "WhatsApp Business"
+          ]
+        },
+        "title": "Every case file complete before the lender asks",
+        "youGet": [
+          "A per-case missing-documents list, kept live.",
+          "Chasing that stops the moment a document arrives.",
+          "A plain case update the client can read without calling."
         ]
       }
     ],

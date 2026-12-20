@@ -67,6 +67,10 @@ export function HomePage({ sourceData = realHomeData }: Props) {
   const wasCaseOpen = useRef(false);
   const suppressModalRestore = useRef(false);
   const focusContactAfterNavigation = useRef(false);
+  // The exact scroll position the page was at when the current case
+  // opened, so closing returns to that spot instead of the top of the
+  // section the hash points at.
+  const caseOpenScrollY = useRef<number | null>(null);
 
   const pathCaseId = location.pathname.startsWith("/case-studies/")
     ? (location.pathname.split("/")[2] ?? "")
@@ -102,6 +106,17 @@ export function HomePage({ sourceData = realHomeData }: Props) {
     const cameFromCase = previousPathname.current.startsWith("/case-studies/");
     previousPathname.current = location.pathname;
     if (isCaseHash(location.hash)) return;
+    if (cameFromCase && caseOpenScrollY.current !== null && !suppressModalRestore.current) {
+      // Closing a case returns to the exact spot it was opened from,
+      // instead of the top of the section the hash points at. A case
+      // opened from the top of the grid still lands at the grid top,
+      // because that is where the open position was. The discuss flow
+      // is exempt: it suppresses the restore so the contact scroll runs.
+      const restoreY = caseOpenScrollY.current;
+      caseOpenScrollY.current = null;
+      window.scrollTo({ top: restoreY, behavior: "auto" });
+      return;
+    }
     if (!location.hash) {
       // Returning from a case overlay must not move the page: the
       // background never moved while the case was open.
@@ -116,6 +131,11 @@ export function HomePage({ sourceData = realHomeData }: Props) {
   }, [location.hash, location.pathname]);
 
   useEffect(() => {
+    if (activeCase && !wasCaseOpen.current) {
+      // Record where the page was when the case opened, including a
+      // deep link opened on a fresh load.
+      caseOpenScrollY.current = window.scrollY;
+    }
     if (!activeCase && wasCaseOpen.current) {
       // The page behind the case never moved while it was open, so
       // closing returns to the exact same spot: no scroll restore, only

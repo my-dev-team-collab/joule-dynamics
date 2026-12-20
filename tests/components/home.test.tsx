@@ -82,7 +82,7 @@ describe("homepage components", () => {
     }
 
     const { container } = render(<CaseStudiesHarness />);
-    fireEvent.click(screen.getByRole("button", { name: "On request" }));
+    fireEvent.click(screen.getByRole("button", { name: "Proposal" }));
     expect(container.querySelectorAll(".home-case-card")).toHaveLength(1);
     expect(container.querySelectorAll(".home-title-block dt")).toHaveLength(2);
     expect(container.textContent).not.toContain("source notes");
@@ -98,7 +98,7 @@ describe("homepage components", () => {
     expect(container.querySelectorAll(".home-case-card")).toHaveLength(1);
     fireEvent.click(solutionFilters.getByRole("button", { name: secondSolution.title }));
     expect(container.querySelectorAll(".home-case-card")).toHaveLength(0);
-    fireEvent.click(screen.getByRole("button", { name: "On request" }));
+    fireEvent.click(screen.getByRole("button", { name: "Proposal" }));
     expect(container.querySelectorAll(".home-case-card")).toHaveLength(1);
   });
 
@@ -320,7 +320,7 @@ describe("homepage components", () => {
     for (const item of data.hero.proofStrip) {
       expect(screen.getByText(item.label)).toBeTruthy();
     }
-    expect(screen.getByText("15")).toBeTruthy();
+    expect(screen.getByText("18")).toBeTruthy();
     expect(screen.getByText("4")).toBeTruthy();
     expect(container.querySelectorAll(".home-stack-track ul")).toHaveLength(2);
     const firstList = container.querySelector(".home-stack-track ul");
@@ -373,6 +373,40 @@ describe("homepage components", () => {
     expect(screen.getByText(/The handover was clear/)).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: data.ui.discussCase }));
     expect(onDiscuss).toHaveBeenCalledWith(useCase);
+  });
+
+  it("shows a proposal case with its full design and illustrative impact only", () => {
+    const useCase = data.useCases.find((item) => item.id === "accountants-records-chaser");
+    if (!useCase || !useCase.proposal) throw new Error("Expected the accountants proposal case.");
+    const onDiscuss = vi.fn();
+
+    render(
+      <HomeCaseDialog
+        data={data}
+        useCase={useCase}
+        testimonial={() => undefined}
+        onOpenChange={vi.fn()}
+        onDiscuss={onDiscuss}
+      />,
+    );
+
+    expect(screen.getByText("Proposal")).toBeTruthy();
+    expect(screen.getByText(data.ui.proposalNote)).toBeTruthy();
+    expect(screen.getByRole("heading", { name: data.ui.deliveryScopeHeading })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: data.ui.challengeSolutionHeading })).toBeTruthy();
+    expect(screen.getByText(useCase.proposal.challengeSolution[0].challenge)).toBeTruthy();
+    expect(screen.getByRole("heading", { name: data.ui.architectureHeading })).toBeTruthy();
+    expect(screen.getByText(useCase.proposal.architecture[0])).toBeTruthy();
+    expect(screen.getByRole("heading", { name: data.ui.guardrailsHeading })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: data.ui.capabilitiesHeading })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: data.ui.phasesHeading })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: data.ui.impactHeading })).toBeTruthy();
+    // Every impact figure carries the illustrative label, and the note
+    // says the figures are targets, not measured results.
+    expect(screen.getAllByText(data.ui.illustrativeTargetLabel))
+      .toHaveLength(useCase.proposal.impact.length);
+    expect(screen.getByText(data.ui.impactNote)).toBeTruthy();
+    expect(screen.getByText(useCase.proposal.impact[0].value)).toBeTruthy();
   });
 
   it("shows the monogram without requesting the portrait when no portrait file exists", () => {
@@ -480,6 +514,70 @@ describe("homepage components", () => {
     fireEvent.click(backButton);
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     await waitFor(() => expect(document.activeElement).toBe(trigger));
+  });
+
+  it("returns to the exact scroll position after closing a case opened from a scrolled page", async () => {
+    const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => undefined);
+    const fixture = homeFixture("rental-rate-monitoring");
+    const { container } = render(
+      <ThemeProvider defaultTheme="dark">
+        <MemoryRouter initialEntries={["/"]}>
+          <HomePage sourceData={fixture} />
+          <LocationProbe />
+        </MemoryRouter>
+      </ThemeProvider>,
+    );
+    scrollTo.mockClear();
+    try {
+      Object.defineProperty(window, "scrollY", { value: 1234, configurable: true });
+      const trigger = container.querySelector(".home-case-card a");
+      if (!trigger) throw new Error("Expected a case-study trigger.");
+      trigger.focus();
+      fireEvent.click(trigger);
+      expect(await screen.findByRole("dialog")).toBeTruthy();
+      fireEvent.keyDown(document, { key: "Escape" });
+      await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+      expect(screen.getByTestId("location").textContent).toBe("/");
+      expect(scrollTo).toHaveBeenCalledWith({ top: 1234, behavior: "auto" });
+    } finally {
+      Reflect.deleteProperty(window, "scrollY");
+    }
+  });
+
+  it("returns to the deep grid position after closing a case opened from the Work orders grid", async () => {
+    const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => undefined);
+    const fixture = homeFixture("rental-rate-monitoring");
+    const { container } = render(
+      <ThemeProvider defaultTheme="dark">
+        <MemoryRouter initialEntries={["/"]}>
+          <HomePage sourceData={fixture} />
+          <LocationProbe />
+        </MemoryRouter>
+      </ThemeProvider>,
+    );
+
+    // The fixture case belongs to price tracking, the first problem.
+    const relatedWork = screen.getAllByRole("button", { name: /see related work/i });
+    fireEvent.click(relatedWork[0]);
+    await waitFor(() => expect(screen.getByTestId("location").textContent).toBe("/#case-studies"));
+    expect(document.querySelectorAll(".home-case-card")).toHaveLength(1);
+    await waitFor(() => expect(scrollTo).toHaveBeenCalled());
+    scrollTo.mockClear();
+    try {
+      Object.defineProperty(window, "scrollY", { value: 2345, configurable: true });
+      const trigger = container.querySelector(".home-case-card a");
+      if (!trigger) throw new Error("Expected a case-study trigger.");
+      trigger.focus();
+      fireEvent.click(trigger);
+      expect(await screen.findByRole("dialog")).toBeTruthy();
+      fireEvent.keyDown(document, { key: "Escape" });
+      await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+      expect(screen.getByTestId("location").textContent).toBe("/#case-studies");
+      // The close restores the exact spot, not the top of the grid.
+      expect(scrollTo).toHaveBeenCalledWith({ top: 2345, behavior: "auto" });
+    } finally {
+      Reflect.deleteProperty(window, "scrollY");
+    }
   });
 
   it("scrolls to a homepage anchor when navigating from another route", async () => {

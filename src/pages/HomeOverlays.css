@@ -128,6 +128,120 @@
   line-height: 1.6;
 }
 
+.home-proposal-note {
+  margin: 0;
+  border-bottom: 1px solid var(--home-rule);
+  padding: 0.9rem clamp(1.25rem, 4vw, 2.25rem);
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+.home-proposal-scope {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+}
+
+.home-proposal-scope > div {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.home-proposal-scope dt {
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.home-proposal-scope dd {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.home-proposal-pairs,
+.home-proposal-flow,
+.home-proposal-phases {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.home-proposal-pairs li::marker,
+.home-proposal-flow li::marker,
+.home-proposal-phases li::marker {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.home-proposal-pairs li p + p,
+.home-proposal-list li p + p,
+.home-proposal-phases li p + p {
+  margin-top: 0.25rem;
+}
+
+.home-proposal-list {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-proposal-list li {
+  border-top: 1px solid var(--home-rule);
+  padding-top: 0.75rem;
+}
+
+.home-proposal-list li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.home-proposal-impact {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-proposal-impact li {
+  border-top: 1px solid var(--home-rule);
+  padding-top: 0.75rem;
+}
+
+.home-proposal-impact li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.home-proposal-impact li p:first-child {
+  color: var(--foreground);
+  font-size: 1.05rem;
+}
+
+.home-illustrative-chip {
+  display: inline-block;
+  margin-top: 0.4rem;
+  border: 1px solid var(--home-rule);
+  padding: 0.2rem 0.45rem;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+}
+
+.home-impact-note {
+  margin-top: 0.9rem;
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
 .home-case-dialog-footer {
   position: sticky;
   bottom: 0;
