@@ -941,7 +941,7 @@ export function PortfolioIsoFigure({
               className="absolute bottom-2 left-3 right-3 z-20 pointer-events-none rounded-sm border border-border bg-card/95 backdrop-blur-sm px-3 py-1.5 shadow-sm text-xs font-mono flex items-center justify-between gap-3 animate-in fade-in duration-150"
             >
               <div className="flex items-center gap-2 truncate">
-                <span className="size-2 rounded-full bg-accent shrink-0 animate-pulse" />
+                <span className="size-2 rounded-none bg-accent shrink-0 animate-pulse" />
                 <span className="text-foreground font-semibold truncate">
                   {hoveredProject.title}
                 </span>
@@ -983,7 +983,7 @@ export function PortfolioIsoFigure({
           )}
 
           <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground shrink-0">
-            <span className="size-1.5 rounded-full bg-primary" />
+            <span className="size-1.5 rounded-none bg-primary" />
             <span>            {projects.length} {projects.length === 1 ? "PROJECT" : "PROJECTS"}</span>
           </div>
         </div>

@@ -38,7 +38,11 @@ export function createHomeSelectors(
     sortByOrder(data.useCases.filter(isHomeEligible));
 
   const getTestimonials = (): HomeTestimonial[] =>
-    data.testimonials.filter((item) => isHomeEligible(item) && item.consent === true);
+    // Placeholder layout samples never render: only recommendations
+    // with real, consented words appear on the home page.
+    data.testimonials.filter(
+      (item) => item._placeholder !== true && isHomeEligible(item) && item.consent === true,
+    );
 
   const getFaq = () => sortByOrder(data.faq.filter(isHomeEligible));
 

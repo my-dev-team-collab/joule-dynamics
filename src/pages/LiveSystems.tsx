@@ -137,7 +137,7 @@ export default function LiveSystems() {
 
           {/* Stub card — full dashboard lives at /real-estate */}
           <div className="border border-border rounded-lg bg-card/30 p-8 flex flex-col items-center justify-center text-center gap-5 min-h-[200px]">
-            <div className="p-3 bg-primary/10 rounded-full">
+            <div className="p-3 bg-primary/10 rounded-none">
               <Building2 className="size-8 text-primary" />
             </div>
             <div className="flex flex-col gap-2">

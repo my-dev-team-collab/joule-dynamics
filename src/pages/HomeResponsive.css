@@ -155,15 +155,17 @@
     border-right: 1px solid var(--home-rule);
   }
 
-  .home-process-grid,
   .home-engagement > div {
     grid-template-columns: 1fr;
   }
 
-  .home-process-step,
-  .home-process-step:first-child {
-    border-left: 1px solid var(--home-rule);
-    border-right: 1px solid var(--home-rule);
+  .home-stepper {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .home-proof-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .home-about-grid,

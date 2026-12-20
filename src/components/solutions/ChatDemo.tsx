@@ -98,7 +98,7 @@ export default function ChatDemo() {
           <p className="text-sm font-semibold text-foreground">Amara Home & Kitchen Support</p>
           <p className="text-xs text-muted-foreground">Ask product, shipping, returns, or warranty questions.</p>
         </div>
-        <span className="rounded-full bg-primary/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.24em] text-primary">
+        <span className="rounded-none bg-primary/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.24em] text-primary">
           Live demo
         </span>
       </div>

@@ -1,40 +1,82 @@
-.home-process-grid {
+/* Process stepper: the step list beside the detail card on desktop,
+   the list above the card on small screens. Step buttons only change
+   the card, they never navigate, so the page never jumps. */
+.home-stepper {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
   border-top: 1px solid var(--home-rule);
 }
 
-.home-process-step {
-  min-width: 0;
-  border-right: 1px solid var(--home-rule);
+.home-stepper-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-stepper-step {
+  display: flex;
+  width: 100%;
+  min-height: 56px;
+  align-items: baseline;
+  gap: 0.75rem;
+  border: 0;
   border-bottom: 1px solid var(--home-rule);
-  padding: 1.5rem;
+  padding: 0.9rem 0.25rem;
+  background: transparent;
+  color: var(--foreground);
+  cursor: pointer;
+  font-size: 1rem;
+  text-align: left;
 }
 
-.home-process-step:first-child {
-  border-left: 1px solid var(--home-rule);
+.home-stepper-step:hover {
+  color: var(--primary);
 }
 
-.home-process-step h3,
+.home-stepper-step.is-active {
+  color: var(--primary);
+  box-shadow: inset 2px 0 0 var(--primary);
+}
+
+.home-stepper-title {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.home-stepper-detail {
+  min-width: 0;
+  border: 1px solid var(--home-rule);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: color-mix(in srgb, var(--card) 62%, transparent);
+  backdrop-filter: blur(14px) saturate(1.25);
+  -webkit-backdrop-filter: blur(14px) saturate(1.25);
+}
+
+.home-stepper-number {
+  margin: 0;
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: clamp(2.5rem, 5vw, 3.75rem);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.home-stepper-detail h3,
 .home-engagement h3 {
   margin: 1rem 0 0.5rem;
   font-size: 1.5rem;
 }
 
-.home-process-body,
-.home-engagement p {
-  color: var(--muted-foreground);
-  font-size: 0.88rem;
-  line-height: 1.6;
-}
-
-.home-process-step dl {
+.home-stepper-detail dl {
   display: grid;
   gap: 1rem;
   margin: 1.5rem 0 0;
 }
 
-.home-process-step dt {
+.home-stepper-detail dt {
   margin-bottom: 0.35rem;
   color: var(--muted-foreground);
   font-family: var(--font-mono);
@@ -42,10 +84,47 @@
   text-transform: uppercase;
 }
 
-.home-process-step dd {
+.home-stepper-detail dd {
   margin: 0;
   font-size: 0.82rem;
   line-height: 1.55;
+}
+
+.home-stepper-nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.home-stepper-nav button {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid var(--home-rule);
+  background: transparent;
+  color: var(--foreground);
+  cursor: pointer;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.home-stepper-nav button:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.home-stepper-nav button:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.home-process-body,
+.home-engagement p {
+  color: var(--muted-foreground);
+  font-size: 0.88rem;
+  line-height: 1.6;
 }
 
 .home-engagement {
@@ -286,7 +365,7 @@
   width: 100%;
   min-height: 48px;
   border: 1px solid var(--input);
-  border-radius: 2px;
+  border-radius: 0;
   padding: 0.7rem 0.8rem;
   background: var(--background);
   color: var(--foreground);
@@ -393,5 +472,58 @@
 
 .home-mobile-action-bar {
   display: none;
+}
+
+/* Problem tag chips: the tools and inputs behind a problem, taken
+   from the linked case studies. They sit between the examples and
+   the "see related work" link. */
+.home-solution-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.home-solution-tags li {
+  border: 1px solid var(--home-rule);
+  padding: 0.3rem 0.5rem;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+}
+
+/* Contact checklist: what the free audit covers, and the no-pitch
+   line, in the copy column beside the form. */
+.home-contact-cover {
+  margin-bottom: 1.75rem;
+}
+
+.home-contact-cover h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.35rem;
+}
+
+.home-contact-cover ul {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.home-contact-cover li::before {
+  content: "— ";
+  color: var(--primary);
+}
+
+.home-contact-cover p {
+  margin: 1rem 0 0;
+  color: var(--muted-foreground);
+  font-size: 0.85rem;
+  line-height: 1.6;
 }
 

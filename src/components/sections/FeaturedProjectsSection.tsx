@@ -24,7 +24,7 @@ export default function FeaturedProjectsSection() {
 
     return (
       <span className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground">
-        <span className={`size-1.5 rounded-full ${dotColor} shrink-0`} />
+        <span className={`size-1.5 rounded-none ${dotColor} shrink-0`} />
         <span>{status}</span>
       </span>
     );

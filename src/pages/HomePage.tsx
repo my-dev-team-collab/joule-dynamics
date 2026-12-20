@@ -299,11 +299,12 @@ export function HomePage({ sourceData = realHomeData }: Props) {
       <HomeHeader data={sourceData} nav={content.nav} activeSection={activeSection} />
       <HomeSignal sectionIds={sectionIds} onActiveChange={updateActiveSection} />
       <main id="main-content">
-        <HomeHero data={sourceData} solutions={content.solutions} />
+        <HomeHero data={sourceData} solutions={content.solutions} cases={content.cases} />
         {content.selectors.getSectionAvailability().solutions && (
           <HomeSolutions
             data={sourceData}
             solutions={content.solutions}
+            cases={content.cases}
             number={sectionNumber(sourceData.sections.solutions.id)}
             onChoose={showCasesForSolution}
           />
@@ -320,15 +321,16 @@ export function HomePage({ sourceData = realHomeData }: Props) {
             onOpen={openCase}
           />
         )}
-        {content.testimonials.length > 0 && (
-          <Suspense fallback={null}>
-            <HomeTestimonials
-              data={sourceData}
-              testimonials={content.testimonials}
-              number={sectionNumber(sourceData.sections.testimonials.id)}
-            />
-          </Suspense>
-        )}
+        {/* The testimonials section always renders: with no real,
+            consented recommendations yet it shows only the
+            "Your story next?" card, never placeholder quotes. */}
+        <Suspense fallback={null}>
+          <HomeTestimonials
+            data={sourceData}
+            testimonials={content.testimonials}
+            number={sectionNumber(sourceData.sections.testimonials.id)}
+          />
+        </Suspense>
         {sourceData.howItWorks.steps.length > 0 && (
           <HomeProcess
             data={sourceData}

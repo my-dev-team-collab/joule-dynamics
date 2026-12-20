@@ -95,7 +95,7 @@ export default function PortfolioPage() {
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 xl:gap-12 items-center">
           <div className="lg:col-span-5 space-y-4">
             <div className="inline-flex max-w-full items-center gap-2 rounded-sm border border-border bg-muted px-2.5 py-1 text-xs font-mono text-foreground">
-              <span className="size-1.5 rounded-full bg-primary" />
+              <span className="size-1.5 rounded-none bg-primary" />
               <span className="break-words [overflow-wrap:anywhere]">
                 {(profile?.title || "Applied AI Engineer").toUpperCase()} · JOULE DYNAMICS
               </span>
@@ -355,7 +355,7 @@ export default function PortfolioPage() {
             {profile?.availability && (
               <div className="pt-1">
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-primary/10 text-primary border border-primary/20 text-xs font-mono font-medium">
-                  <span className="size-1.5 rounded-full bg-primary" />
+                  <span className="size-1.5 rounded-none bg-primary" />
                   <span>{profile.availability}</span>
                 </span>
               </div>

@@ -131,8 +131,8 @@ export function SystemStatusBar() {
 
               <div className="flex items-center gap-2">
                 <span className="relative flex h-1.5 w-1.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 bg-primary" />
-                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-primary" />
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-none opacity-75 bg-primary" />
+                  <span className="relative inline-flex rounded-none h-1.5 w-1.5 bg-primary" />
                 </span>
                 <span className="font-mono text-xs font-bold text-primary">
                   {telemetry.status}

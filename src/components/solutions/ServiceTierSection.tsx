@@ -25,13 +25,13 @@ export default function ServiceTierSection() {
   const getStatusBadge = (status: string) => {
     if (status === "In Development") {
       return (
-        <span className="inline-flex items-center rounded-full bg-yellow-500/10 px-2 py-0.5 text-[10px] font-medium tracking-wide text-yellow-500 ring-1 ring-inset ring-yellow-500/20">
+        <span className="inline-flex items-center rounded-none bg-yellow-500/10 px-2 py-0.5 text-[10px] font-medium tracking-wide text-yellow-500 ring-1 ring-inset ring-yellow-500/20">
           In Development
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center rounded-full bg-blue-500/10 px-2 py-0.5 text-[10px] font-medium tracking-wide text-blue-500 ring-1 ring-inset ring-blue-500/20">
+      <span className="inline-flex items-center rounded-none bg-blue-500/10 px-2 py-0.5 text-[10px] font-medium tracking-wide text-blue-500 ring-1 ring-inset ring-blue-500/20">
         On Request
       </span>
     );
@@ -54,7 +54,7 @@ export default function ServiceTierSection() {
           <div className="rounded-lg border border-primary/50 bg-primary/5 p-5 flex flex-col gap-4 ring-1 ring-primary/20">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="inline-block w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+                <span className="inline-block w-2 h-2 rounded-none bg-green-500 animate-pulse" />
                 <span className="text-[10px] font-mono uppercase tracking-widest text-primary font-semibold">
                   Available Now
                 </span>
@@ -72,7 +72,7 @@ export default function ServiceTierSection() {
             <div className="flex items-center gap-4 mt-2">
               <button
                 onClick={handleOpenPulse}
-                className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-none bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
               >
                 Try it now
               </button>
@@ -92,7 +92,7 @@ export default function ServiceTierSection() {
           {/* Competitor Rate Watch Card */}
           <div className="rounded-lg border border-primary/30 bg-card p-5 flex flex-col gap-4">
             <div className="flex items-center gap-2">
-              <span className="inline-block w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+              <span className="inline-block w-2 h-2 rounded-none bg-green-500 animate-pulse" />
               <span className="text-[10px] font-mono uppercase tracking-widest text-primary font-semibold">
                 Available Now
               </span>
@@ -157,7 +157,7 @@ export default function ServiceTierSection() {
             href="https://wa.me/2349014216537?text=Hi%20John%2C%20I%27d%20like%20to%20discuss%20a%20custom%20build%20for%20Real%20Estate%20Intelligence."
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-4 py-2 text-xs font-medium text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-none border border-border bg-background px-4 py-2 text-xs font-medium text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors"
           >
             <MessageCircle className="size-3.5" />
             Chat on WhatsApp
@@ -168,7 +168,7 @@ export default function ServiceTierSection() {
             trigger={(open) => (
               <button
                 onClick={open}
-                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-4 py-2 text-xs font-medium text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-none border border-border bg-background px-4 py-2 text-xs font-medium text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors"
               >
                 <Mail className="size-3.5" />
                 Email Us

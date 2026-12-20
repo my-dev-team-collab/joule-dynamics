@@ -1,15 +1,39 @@
+import { useMemo } from "react";
 import { HomeSectionHeading } from "@/components/home/HomeSectionHeading";
-import type { HomeData, HomeSolution } from "@/data/home.schema";
+import type { HomeData, HomeSolution, HomeUseCase } from "@/data/home.schema";
 
 type Props = {
   data: HomeData;
   solutions: HomeSolution[];
+  cases: HomeUseCase[];
   number: number;
   onChoose: (solutionId: string) => void;
 };
 
-export function HomeSolutions({ data, solutions, number, onChoose }: Props) {
+const MAX_TAGS = 4;
+
+// Tag chips name the tools and inputs behind a problem, taken only
+// from the tech stacks already listed on the linked case studies.
+function tagsForSolution(solutionId: string, cases: HomeUseCase[]): string[] {
+  const tags: string[] = [];
+  for (const useCase of cases) {
+    if (!useCase.solutionIds.includes(solutionId)) continue;
+    for (const name of useCase.techForYourTeam.stack) {
+      if (!tags.includes(name)) tags.push(name);
+    }
+  }
+  return tags.slice(0, MAX_TAGS);
+}
+
+export function HomeSolutions({ data, solutions, cases, number, onChoose }: Props) {
   const section = data.sections.solutions;
+  const tagsBySolution = useMemo(() => {
+    const map = new Map<string, string[]>();
+    for (const solution of solutions) {
+      map.set(solution.id, tagsForSolution(solution.id, cases));
+    }
+    return map;
+  }, [solutions, cases]);
 
   return (
     <section id={section.id} className="home-section home-solutions">
@@ -36,6 +60,13 @@ export function HomeSolutions({ data, solutions, number, onChoose }: Props) {
             <ul className="home-example-list">
               {solution.examples.map((example) => <li key={example}>{example}</li>)}
             </ul>
+            {(tagsBySolution.get(solution.id) ?? []).length > 0 && (
+              <ul className="home-solution-tags" aria-label={data.ui.techDisclosure}>
+                {(tagsBySolution.get(solution.id) ?? []).map((tag) => (
+                  <li key={tag}>{tag}</li>
+                ))}
+              </ul>
+            )}
             <button type="button" className="home-text-link" onClick={() => onChoose(solution.id)}>
               {solution.cta.label}
               <span aria-hidden="true"> ↘</span>

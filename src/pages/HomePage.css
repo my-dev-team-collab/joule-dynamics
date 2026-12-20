@@ -156,7 +156,7 @@
   align-items: center;
   justify-content: center;
   border: 1px solid var(--primary);
-  border-radius: 2px;
+  border-radius: 0;
   padding: 0.75rem 1rem;
   font-family: var(--font-mono);
   font-size: 0.78rem;
@@ -400,4 +400,99 @@
 .home-page > footer {
   position: relative;
   z-index: 1;
+}
+
+/* Hero proof strip: four verified figures that count up when they
+   scroll into view. The numbers use the existing HomeCountUp, so the
+   server render and the reduced-motion path show the final values. */
+.home-proof-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 2.5rem 0 0;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid var(--home-rule);
+}
+
+.home-proof-item dt {
+  font-family: var(--font-mono);
+  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.home-proof-item dd {
+  margin: 0.35rem 0 0;
+  color: var(--muted-foreground);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+/* Stack marquee: one slow horizontal loop of the tech already listed
+   on the case studies. The track holds the list twice so the loop is
+   seamless. It pauses on hover and when it scrolls off screen (the
+   is-paused class from HomeHero), and never animates under
+   prefers-reduced-motion, where the names wrap as a static list. */
+.home-stack-marquee {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  overflow: hidden;
+  border-top: 1px solid var(--home-rule);
+  border-bottom: 1px solid var(--home-rule);
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.home-stack-track {
+  display: flex;
+  width: max-content;
+  animation: home-stack-scroll 90s linear infinite;
+}
+
+@keyframes home-stack-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.home-stack-marquee:hover .home-stack-track,
+.home-stack-marquee.is-paused .home-stack-track {
+  animation-play-state: paused;
+}
+
+.home-stack-track ul {
+  display: flex;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-stack-track li {
+  padding: 0.8rem 1.25rem;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.home-stack-track li:not(:last-child)::after {
+  content: "·";
+  margin-left: 2.5rem;
+  color: var(--primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-stack-track {
+    width: 100%;
+    flex-wrap: wrap;
+    animation: none;
+  }
+
+  .home-stack-track ul {
+    flex-wrap: wrap;
+  }
+
+  .home-stack-track ul:last-child {
+    display: none;
+  }
 }

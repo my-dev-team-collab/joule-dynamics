@@ -135,7 +135,7 @@ export function PortfolioNav() {
                   }`}
                 >
                   <span>{item.label}</span>
-                  {isActive && <span className="size-1.5 rounded-full bg-primary" />}
+                  {isActive && <span className="size-1.5 rounded-none bg-primary" />}
                 </button>
               );
             })}

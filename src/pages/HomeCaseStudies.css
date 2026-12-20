@@ -41,7 +41,7 @@
   min-height: 44px;
   flex: 0 0 auto;
   border: 1px solid var(--home-rule);
-  border-radius: 2px;
+  border-radius: 0;
   padding: 0.55rem 0.75rem;
   background: transparent;
   color: var(--muted-foreground);
@@ -218,7 +218,7 @@
   width: 0.4rem;
   height: 0.4rem;
   border: 1px solid var(--muted-foreground);
-  border-radius: 50%;
+  border-radius: 0;
 }
 
 .home-browser-address {
@@ -279,7 +279,7 @@
   height: 1.5rem;
   place-items: center;
   border: 1px solid var(--home-rule);
-  border-radius: 50%;
+  border-radius: 0;
   background: transparent;
   color: var(--foreground);
   cursor: pointer;
@@ -308,7 +308,7 @@
   width: 0.45rem;
   height: 0.45rem;
   border: 1px solid var(--muted-foreground);
-  border-radius: 50%;
+  border-radius: 0;
   background: transparent;
   cursor: pointer;
   padding: 0;
@@ -364,7 +364,7 @@
   min-width: 44px;
   min-height: 44px;
   border: 1px solid #52525b;
-  border-radius: 50%;
+  border-radius: 0;
   background: transparent;
   color: #fafafa;
   cursor: pointer;
@@ -402,7 +402,7 @@
   min-width: 44px;
   min-height: 44px;
   border: 1px solid #52525b;
-  border-radius: 50%;
+  border-radius: 0;
   background: transparent;
   color: #fafafa;
   cursor: pointer;
@@ -574,11 +574,53 @@
   min-height: 1.5rem;
   width: 1.5rem;
   height: 1.5rem;
-  border-radius: 50%;
+  border-radius: 0;
 }
 
 .home-carousel-dots button[aria-current="true"] {
   border-color: var(--primary);
   background: var(--primary);
+}
+
+/* Rating summary and "Your story next?" cards share the testimonial
+   card shape. The rating card only renders when real recommendations
+   carry ratings; the story card always renders, even before the first
+   real recommendation arrives. */
+.home-rating-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.home-rating-value {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.home-rating-label {
+  margin: 0.5rem 0 0;
+  color: var(--muted-foreground);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.home-your-story-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.35rem;
+}
+
+.home-your-story-card p {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.home-no-testimonials {
+  margin-top: 1.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.85rem;
 }
 

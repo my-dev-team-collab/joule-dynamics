@@ -295,15 +295,15 @@ export default function PropertyMap({ data, loading, totalProperties, activeMark
       {/* Legend */}
       <div className="flex items-center gap-4 text-[10px] text-muted-foreground">
         <span className="flex items-center gap-1">
-          <span className="inline-block w-2.5 h-2.5 rounded-full bg-primary/80 border border-primary" />
+          <span className="inline-block w-2.5 h-2.5 rounded-none bg-primary/80 border border-primary" />
           Active
         </span>
         <span className="flex items-center gap-1">
-          <span className="inline-block w-2.5 h-2.5 rounded-full bg-amber-500/30 border border-amber-500" />
+          <span className="inline-block w-2.5 h-2.5 rounded-none bg-amber-500/30 border border-amber-500" />
           Rate spike ≥ 25%
         </span>
         <span className="flex items-center gap-1">
-          <span className="inline-block w-2.5 h-2.5 rounded-full bg-muted/40 border border-muted-foreground/40" />
+          <span className="inline-block w-2.5 h-2.5 rounded-none bg-muted/40 border border-muted-foreground/40" />
           Unavailable
         </span>
       </div>

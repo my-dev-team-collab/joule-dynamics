@@ -2648,7 +2648,12 @@
       "lightboxOpen": "Enlarge screenshot",
       "lightboxClose": "Close screenshot viewer",
       "lightboxPrevious": "Previous screenshot",
-      "lightboxNext": "Next screenshot"
+      "lightboxNext": "Next screenshot",
+      "stepperPrevious": "Previous step",
+      "stepperNext": "Next step",
+      "yourStoryNextHeading": "Your story next?",
+      "yourStoryNextBody": "If we have worked together, your recommendation belongs here. If we have not yet, start with one workflow.",
+      "yourStoryNextCta": "Get a free 10-minute audit"
     },
     "sections": {
       "solutions": {
@@ -2660,8 +2665,8 @@
       "caseStudies": {
         "id": "case-studies",
         "label": "Work orders",
-        "heading": "Work with a clear record.",
-        "intro": "Each card names who the work served, what was delivered, and where the evidence comes from."
+        "heading": "Real systems. Real outcomes.",
+        "intro": "Fifteen systems, built and documented. Open one to see how it works and what it proved."
       },
       "testimonials": {
         "id": "testimonials",
@@ -2755,7 +2760,25 @@
           "label": "Freelance software and data work since 2022"
         }
       ],
-      "problemChipLabel": "Find your problem"
+      "problemChipLabel": "Find your problem",
+      "proofStrip": [
+        {
+          "value": "15",
+          "label": "systems documented"
+        },
+        {
+          "value": "6",
+          "label": "problem areas"
+        },
+        {
+          "value": "5",
+          "label": "languages in one RAG system"
+        },
+        {
+          "value": "4+",
+          "label": "years building since 2022"
+        }
+      ]
     },
     "solutions": [
       {
@@ -3798,23 +3821,44 @@
       "steps": [
         {
           "n": "01",
-          "title": "Free 10-minute audit",
+          "title": "Discover",
           "body": "We look at one workflow, the information it uses and where time is being spent.",
           "youProvide": "A short description and one example, if available.",
           "youGet": "A clear view of whether software could help and what needs checking."
         },
         {
           "n": "02",
-          "title": "Fixed-scope pilot",
-          "body": "If there is a fit, I write down the smallest useful first version and its boundaries.",
-          "youProvide": "An agreed scope, sample data and a person who can review the output.",
-          "youGet": "A working pilot, documented assumptions and a handover."
+          "title": "Map",
+          "body": "I map the workflow end to end and mark the exact steps where AI and automation save the most time.",
+          "youProvide": "Access to the people who do the work and the tools they use.",
+          "youGet": "A map of the workflow with the highest-value steps marked."
         },
         {
           "n": "03",
-          "title": "Scale and support",
-          "body": "After the pilot is reviewed, decide whether to extend it or keep it small.",
-          "youProvide": "Feedback on the pilot and a decision about the next step.",
+          "title": "Design",
+          "body": "I design the solution: which models, agents and integrations are needed, and what it will cost to build.",
+          "youProvide": "A decision on scope and the data the system will use.",
+          "youGet": "A written plan with a fixed scope before any building starts."
+        },
+        {
+          "n": "04",
+          "title": "Build",
+          "body": "I build the system and connect it to the tools you already use, so work moves between them on its own.",
+          "youProvide": "Sample data and a person who can review the output.",
+          "youGet": "A working pilot, documented assumptions and a handover."
+        },
+        {
+          "n": "05",
+          "title": "Test",
+          "body": "I test with real examples and a person checking the output, so the system is reliable before it touches live work.",
+          "youProvide": "Real examples and feedback on the pilot.",
+          "youGet": "A tested pilot with known limits, not surprises."
+        },
+        {
+          "n": "06",
+          "title": "Launch and support",
+          "body": "After the pilot is reviewed, we decide whether to extend it or keep it small.",
+          "youProvide": "Feedback and a decision about the next step.",
           "youGet": "An agreed change plan and support arrangement if needed."
         }
       ],
@@ -3969,7 +4013,15 @@
         "errorMessage": "I could not send that request. Try again or contact me directly.",
         "trustLine": "Direct response within 24 hours.",
         "privacyLine": "Do not include private documents or sensitive customer information."
-      }
+      },
+      "coverHeading": "Here's what we'll cover",
+      "coverItems": [
+        "Where the work gets stuck and how much time it costs",
+        "Which of your existing tools can talk to each other",
+        "A concrete first build, and what it would take",
+        "An honest read on whether software is even the right fit."
+      ],
+      "coverNote": "No pitch, just a straight conversation about what you want to fix."
     },
     "footer": {
       "brand": "Joule Dynamics",

@@ -270,5 +270,17 @@
   {
     "text": "you@company.com",
     "reason": "Generic example email placeholder. The home contact value lives in config (home.ui.contactEmailPlaceholder); the same example is hardcoded in the older AuditPortal and ContactModal forms."
+  },
+  {
+    "text": "Test",
+    "reason": "Single-word process step title in config; the same letters appear in code words such as Testimonials and test utilities."
+  },
+  {
+    "text": "Build",
+    "reason": "Single-word process step title in config; the same letters appear in code words such as buildHead and build tooling."
+  },
+  {
+    "text": "Design",
+    "reason": "Single-word process step title in config; the same letters appear in code words such as 'Design value' evidence labels."
   }
 ]

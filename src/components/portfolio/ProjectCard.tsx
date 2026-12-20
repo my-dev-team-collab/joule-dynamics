@@ -39,7 +39,7 @@ export function ProjectCard({
       <div className="space-y-4">
         <div className="flex items-center justify-between gap-3">
           <span className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground">
-            <span className={`size-1.5 shrink-0 rounded-full ${projectStatusColor}`} />
+            <span className={`size-1.5 shrink-0 rounded-none ${projectStatusColor}`} />
             {project.status}
           </span>
           <span className="text-right text-[10px] font-mono uppercase tracking-wide text-muted-foreground">

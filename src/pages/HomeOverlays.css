@@ -177,7 +177,7 @@
   width: 0.45rem;
   height: 0.45rem;
   border: 1px solid var(--muted-foreground);
-  border-radius: 50%;
+  border-radius: 0;
   background: var(--background);
 }
 
@@ -209,7 +209,7 @@
 
 /* Mobile bottom sheet for a case study. The sheet is portalled outside
    .home-page like the dialog, so it needs the same system sans stack.
-   Vaul's DrawerContent already supplies the drag handle, the rounded
+   Vaul's DrawerContent already supplies the drag handle, the square
    top corners and the backdrop; the sheet itself scrolls up to 90dvh
    and the page behind it stays locked. */
 .home-case-sheet {
@@ -233,7 +233,7 @@
   align-items: center;
   justify-content: center;
   border: 0;
-  border-radius: 2px;
+  border-radius: 0;
   background: transparent;
   color: var(--foreground);
   cursor: pointer;

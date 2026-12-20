@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { HomeSectionHeading } from "@/components/home/HomeSectionHeading";
 import type { HomeData, HomeTestimonial } from "@/data/home.schema";
 
@@ -8,6 +8,10 @@ type Props = {
   number: number;
 };
 
+// Only real, consented recommendations reach this component: the
+// selectors filter placeholder layout samples out. With none yet, the
+// section shows the "Your story next?" card on its own, and no rating
+// card, because no average exists in the data to show.
 export function HomeTestimonials({ data, testimonials, number }: Props) {
   const [showAll, setShowAll] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -16,6 +20,15 @@ export function HomeTestimonials({ data, testimonials, number }: Props) {
   const max = data.testimonialsMaxToShow;
   const visible = showAll ? testimonials : testimonials.slice(0, max);
   const isCarousel = visible.length >= 4;
+
+  const ratingSummary = useMemo(() => {
+    const ratings = testimonials
+      .map((item) => item.rating)
+      .filter((rating): rating is number => typeof rating === "number");
+    if (ratings.length === 0) return null;
+    const average = ratings.reduce((sum, rating) => sum + rating, 0) / ratings.length;
+    return { average: Math.round(average * 10) / 10, count: ratings.length };
+  }, [testimonials]);
 
   function scrollTo(index: number) {
     const cards = trackRef.current?.querySelectorAll<HTMLElement>("[data-testimonial-card]");
@@ -74,6 +87,22 @@ export function HomeTestimonials({ data, testimonials, number }: Props) {
             )}
           </figure>
         ))}
+        {ratingSummary && (
+          <aside className="home-testimonial-card home-rating-card" aria-label="Average rating">
+            <p className="home-rating-value">{ratingSummary.average.toFixed(1)}</p>
+            <p className="home-rating-label">
+              {`Average rating from ${ratingSummary.count} recommendation${ratingSummary.count === 1 ? "" : "s"}`}
+            </p>
+          </aside>
+        )}
+        <article className="home-testimonial-card home-your-story-card">
+          <h3>{data.ui.yourStoryNextHeading}</h3>
+          <p>{data.ui.yourStoryNextBody}</p>
+          <a className="home-text-link" href={data.hero.primaryCta.target}>
+            {data.ui.yourStoryNextCta}
+            <span aria-hidden="true"> ↘</span>
+          </a>
+        </article>
       </div>
       {isCarousel && (
         <div className="home-carousel-dots" aria-label={data.ui.testimonialMaxLabel}>
@@ -92,6 +121,9 @@ export function HomeTestimonials({ data, testimonials, number }: Props) {
         <button type="button" className="home-text-link" onClick={() => setShowAll((value) => !value)}>
           {showAll ? data.ui.showLess : data.ui.showMore}
         </button>
+      )}
+      {testimonials.length === 0 && (
+        <p className="home-no-testimonials">{data.ui.noTestimonialLabel}</p>
       )}
     </section>
   );

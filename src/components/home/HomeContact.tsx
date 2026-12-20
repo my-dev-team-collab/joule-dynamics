@@ -109,6 +109,13 @@ export function HomeContact({ data, solutions, number, prefill, onContactVisible
       />
       <div className="home-contact-grid">
         <div className="home-contact-copy">
+          <div className="home-contact-cover home-reveal">
+            <h3>{data.contact.coverHeading}</h3>
+            <ul>
+              {data.contact.coverItems.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+            <p>{data.contact.coverNote}</p>
+          </div>
           <div className="home-contact-channels">{channelLinks}</div>
           <p className="home-contact-trust">{data.contact.form.trustLine}</p>
           <p className="home-contact-privacy">{data.contact.form.privacyLine}</p>

@@ -130,9 +130,9 @@ export default function InteractiveLabs() {
                 {/* Terminal title bar */}
                 <div className="bg-zinc-900 border-b border-zinc-800 px-4 py-2.5 flex items-center gap-2">
                   {/* macOS-style window controls */}
-                  <div className="h-3 w-3 rounded-full bg-red-500/80" />
-                  <div className="h-3 w-3 rounded-full bg-yellow-500/80" />
-                  <div className="h-3 w-3 rounded-full bg-green-500/80" />
+                  <div className="h-3 w-3 rounded-none bg-red-500/80" />
+                  <div className="h-3 w-3 rounded-none bg-yellow-500/80" />
+                  <div className="h-3 w-3 rounded-none bg-green-500/80" />
 
                   {/* Fake path */}
                   <div className="ml-3 flex items-center gap-1.5 text-muted-foreground">

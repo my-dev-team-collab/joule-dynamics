@@ -8,7 +8,10 @@ import { HomeCaseDialog } from "../../src/components/home/HomeCaseDialog";
 import { HomeCaseStudies } from "../../src/components/home/HomeCaseStudies";
 import { HomeContact } from "../../src/components/home/HomeContact";
 import { HomeFaq } from "../../src/components/home/HomeFaq";
+import { HomeHero } from "../../src/components/home/HomeHero";
 import { HomeMobileActionBar } from "../../src/components/home/HomeMobileActionBar";
+import { HomeProcess } from "../../src/components/home/HomeProcess";
+import { HomeSolutions } from "../../src/components/home/HomeSolutions";
 import { HomeTestimonials } from "../../src/components/home/HomeTestimonials";
 import { HomePage } from "../../src/pages/HomePage";
 import { createHomeSelectors } from "../../src/data/home-selectors";
@@ -149,6 +152,114 @@ describe("homepage components", () => {
       <HomeTestimonials data={fixture} testimonials={[]} number={1} />,
     );
     expect(container.querySelectorAll("figure")).toHaveLength(0);
+  });
+
+  it("steps through the six-step process without navigating", () => {
+    const { container } = render(
+      <MemoryRouter>
+        <HomeProcess data={data} number={1} />
+        <LocationProbe />
+      </MemoryRouter>,
+    );
+    expect(data.howItWorks.steps).toHaveLength(6);
+    expect(screen.getByRole("heading", { name: "Discover" })).toBeTruthy();
+    expect(container.textContent).toContain("We look at one workflow");
+    fireEvent.click(screen.getByRole("button", { name: /Design/ }));
+    expect(screen.getByRole("heading", { name: "Design" })).toBeTruthy();
+    expect(container.textContent).toContain("I design the solution");
+    expect(container.textContent).toContain("03 / 06");
+    fireEvent.click(screen.getByRole("button", { name: data.ui.stepperNext }));
+    expect(screen.getByRole("heading", { name: "Build" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: data.ui.stepperPrevious }));
+    expect(screen.getByRole("heading", { name: "Design" })).toBeTruthy();
+    expect(screen.getByTestId("location").textContent).toBe("/");
+  });
+
+  it("shows the booking checklist beside the contact form without changing the fields", () => {
+    const selectors = createHomeSelectors(data);
+    renderWithRouter(
+      <HomeContact
+        data={data}
+        solutions={selectors.getSolutions()}
+        number={1}
+        onContactVisible={() => undefined}
+      />,
+    );
+    expect(screen.getByRole("heading", { name: data.contact.coverHeading })).toBeTruthy();
+    for (const item of data.contact.coverItems) {
+      expect(screen.getByText(item)).toBeTruthy();
+    }
+    expect(screen.getByText(data.contact.coverNote)).toBeTruthy();
+    expect(screen.getByPlaceholderText(data.ui.contactEmailPlaceholder)).toBeTruthy();
+    expect(screen.getByPlaceholderText(data.ui.contactWhatsAppPlaceholder)).toBeTruthy();
+  });
+
+  it("heads the case studies with the outcomes line", () => {
+    const selectors = createHomeSelectors(data);
+    renderWithRouter(
+      <HomeCaseStudies
+        data={data}
+        cases={selectors.getUseCases()}
+        solutions={selectors.getSolutions()}
+        number={1}
+        filters={{ solutionId: "", status: "" }}
+        onFiltersChange={() => undefined}
+        getYear={selectors.getYear}
+        onOpen={() => undefined}
+      />,
+    );
+    expect(screen.getByRole("heading", { name: "Real systems. Real outcomes." })).toBeTruthy();
+    expect(screen.getByText(data.sections.caseStudies.intro)).toBeTruthy();
+  });
+
+  it("tags each problem with the tech from its linked case studies", () => {
+    const selectors = createHomeSelectors(data);
+    const { container } = renderWithRouter(
+      <HomeSolutions
+        data={data}
+        solutions={selectors.getSolutions()}
+        cases={selectors.getUseCases()}
+        number={1}
+        onChoose={() => undefined}
+      />,
+    );
+    expect(container.querySelectorAll(".home-solution-tags")).toHaveLength(6);
+    expect(screen.getAllByText("Python").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("FastAPI").length).toBeGreaterThan(0);
+    expect(screen.getByText("Azure IoT Hub")).toBeTruthy();
+  });
+
+  it("never renders placeholder testimonials and always offers the next story", () => {
+    const selectors = createHomeSelectors(data);
+    // The config still holds three placeholder layout samples; none
+    // of them may reach the page.
+    expect(data.testimonials.filter((item) => item._placeholder)).toHaveLength(3);
+    expect(selectors.getTestimonials()).toHaveLength(0);
+    const { container } = render(
+      <HomeTestimonials data={data} testimonials={selectors.getTestimonials()} number={1} />,
+    );
+    expect(container.querySelectorAll("figure")).toHaveLength(0);
+    expect(container.textContent).not.toContain("Sample Client");
+    expect(container.textContent).not.toContain("5.0");
+    expect(screen.getByRole("heading", { name: data.ui.yourStoryNextHeading })).toBeTruthy();
+    expect(screen.getByText(data.ui.noTestimonialLabel)).toBeTruthy();
+    const storyLink = screen.getByRole("link", { name: new RegExp(data.ui.yourStoryNextCta) });
+    expect(storyLink.getAttribute("href")).toBe("#contact");
+  });
+
+  it("shows the verified proof strip and the stack marquee under the hero", () => {
+    const selectors = createHomeSelectors(data);
+    const { container } = renderWithRouter(
+      <HomeHero data={data} solutions={selectors.getSolutions()} cases={selectors.getUseCases()} />,
+    );
+    for (const item of data.hero.proofStrip) {
+      expect(screen.getByText(item.label)).toBeTruthy();
+    }
+    expect(screen.getByText("15")).toBeTruthy();
+    expect(screen.getByText("4")).toBeTruthy();
+    expect(container.querySelectorAll(".home-stack-track ul")).toHaveLength(2);
+    expect(screen.getAllByText("Python").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("FastAPI").length).toBeGreaterThan(0);
   });
 
   it("shows a linked, consented testimonial in the case-study detail", () => {

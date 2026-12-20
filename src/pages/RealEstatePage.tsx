@@ -583,7 +583,7 @@ export default function RealEstatePage() {
             </span>
           </div>
           <div className="hidden sm:flex items-center gap-1.5 text-[10px] font-mono text-muted-foreground bg-muted/40 px-2 py-0.5 rounded border border-border/50">
-            <span className="size-1.5 rounded-full bg-green-500 animate-pulse" />
+            <span className="size-1.5 rounded-none bg-green-500 animate-pulse" />
             <span>LIVE FEED</span>
           </div>
         </div>
@@ -783,8 +783,8 @@ export default function RealEstatePage() {
 
                   <div className="flex items-center gap-2 my-1">
                     <span className="relative flex size-2 shrink-0">
-                      <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${pulseColor}`} />
-                      <span className={`relative inline-flex rounded-full size-2 ${pulseColor}`} />
+                      <span className={`animate-ping absolute inline-flex h-full w-full rounded-none opacity-75 ${pulseColor}`} />
+                      <span className={`relative inline-flex rounded-none size-2 ${pulseColor}`} />
                     </span>
                     <span className={`text-lg sm:text-2xl font-bold ${statusColorText}`}>
                       {statusLabel}
@@ -855,7 +855,7 @@ export default function RealEstatePage() {
         ) : (
           <button
             onClick={loadChatWidget}
-            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 p-3 sm:p-4 bg-primary hover:bg-primary/90 text-primary-foreground font-medium rounded-full shadow-lg flex items-center gap-2 transition-all active:scale-95"
+            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 p-3 sm:p-4 bg-primary hover:bg-primary/90 text-primary-foreground font-medium rounded-none shadow-lg flex items-center gap-2 transition-all active:scale-95"
             aria-label="Toggle Intelligence Assistant"
           >
             <Bot className="w-5 h-5 sm:w-6 sm:h-6" />

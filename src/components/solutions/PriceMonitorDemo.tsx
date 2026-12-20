@@ -404,11 +404,11 @@ export default function PriceMonitorDemo() {
                             {row.retailers_tracked > 1 ? (
                               <div className="flex items-center gap-3">
                                 <span className="font-mono text-[10px]">${row.min_price.toFixed(2)}</span>
-                                <div className="flex-1 h-1.5 bg-muted rounded-full overflow-hidden relative">
+                                <div className="flex-1 h-1.5 bg-muted rounded-none overflow-hidden relative">
                                   {/* Just a visual indicator of the spread */}
-                                  <div className="absolute top-0 bottom-0 left-0 right-0 bg-primary/20 rounded-full" />
+                                  <div className="absolute top-0 bottom-0 left-0 right-0 bg-primary/20 rounded-none" />
                                   <div 
-                                    className="absolute top-0 bottom-0 bg-primary rounded-full w-1.5 h-1.5 -ml-[0.75rem]" 
+                                    className="absolute top-0 bottom-0 bg-primary rounded-none w-1.5 h-1.5 -ml-[0.75rem]" 
                                     style={{ left: `${((row.avg_price - row.min_price) / (row.max_price - row.min_price)) * 100}%` }}
                                   />
                                 </div>
@@ -500,7 +500,7 @@ function DrillDownChart({ sku, volatilityData }: { sku: string; volatilityData: 
     <div className="p-4 border-t border-border/50 bg-background/50 flex flex-col gap-3 shadow-inner">
       <div className="flex items-center justify-between px-2">
         <h5 className="font-medium text-xs text-foreground flex items-center gap-2">
-          <span className="w-1 h-3 rounded-full bg-primary" />
+          <span className="w-1 h-3 rounded-none bg-primary" />
           Retailer History
         </h5>
       </div>

@@ -77,6 +77,11 @@ export const homeSchema = z.object({
     testimonialPrevious: z.string(),
     testimonialNext: z.string(),
     testimonialPosition: z.string(),
+    stepperPrevious: z.string(),
+    stepperNext: z.string(),
+    yourStoryNextHeading: z.string(),
+    yourStoryNextBody: z.string(),
+    yourStoryNextCta: z.string(),
     youProvideHeading: z.string(),
     youGetProcessHeading: z.string(),
     engagementHeading: z.string(),
@@ -107,6 +112,7 @@ export const homeSchema = z.object({
     secondaryCta: z.object({ label: z.string(), target: z.string() }),
     trustItems: z.array(z.object({ label: z.string(), expires: z.string().optional() })),
     problemChipLabel: z.string(),
+    proofStrip: z.array(z.object({ value: z.string(), label: z.string() })),
   }),
   solutions: z.array(z.object({
     id: z.string(),
@@ -241,6 +247,9 @@ export const homeSchema = z.object({
   contact: z.object({
     headline: z.string(),
     sub: z.string(),
+    coverHeading: z.string(),
+    coverItems: z.array(z.string()),
+    coverNote: z.string(),
     channels: z.array(z.object({ id: z.string(), label: z.string(), href: z.string() })),
     form: z.object({
       fields: z.array(z.string()),

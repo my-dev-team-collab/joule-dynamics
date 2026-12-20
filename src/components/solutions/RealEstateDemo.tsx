@@ -470,7 +470,7 @@ export default function RealEstateDemo({ data, loading, startDate, endDate }: Re
       <div className="flex items-center justify-between">
         {temporalContext === "present" ? (
           <div className="flex items-center gap-2">
-            <span className={`inline-block w-2 h-2 rounded-full ${reportingIn24h === totalProperties ? "bg-green-500" : "bg-amber-400"}`} />
+            <span className={`inline-block w-2 h-2 rounded-none ${reportingIn24h === totalProperties ? "bg-green-500" : "bg-amber-400"}`} />
             <span className="text-xs text-muted-foreground">
               {reportingIn24h} / {totalProperties} properties reporting in last 24h
             </span>

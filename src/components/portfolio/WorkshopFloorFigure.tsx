@@ -703,7 +703,7 @@ export function WorkshopFloorFigure({
           </h2>
         </div>
         <div className="flex items-center gap-3 text-xs font-mono text-muted-foreground">
-          <span className="inline-block size-2 rounded-full bg-accent" />
+          <span className="inline-block size-2 rounded-none bg-accent" />
           <span>
             {filteredCartridges.length} {filteredCartridges.length === 1 ? "PROJECT" : "PROJECTS"} · {activeTiers.length} TIERS
           </span>
@@ -796,7 +796,7 @@ export function WorkshopFloorFigure({
                   }`}
                 >
                   <span
-                    className={`size-1.5 rounded-full ${
+                    className={`size-1.5 rounded-none ${
                       isSelected ? "bg-accent animate-pulse" : "bg-muted-foreground/40"
                     }`}
                   />

@@ -25,7 +25,7 @@ function LinkItem({ link }: { link: LinkNode }) {
         className="group inline-flex items-center gap-1.5 font-mono text-xs tracking-wider uppercase text-muted-foreground transition-colors duration-150 hover:text-accent"
       >
         <span
-          className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-muted-foreground transition-colors duration-150 group-hover:bg-accent"
+          className="inline-block h-1.5 w-1.5 shrink-0 rounded-none bg-muted-foreground transition-colors duration-150 group-hover:bg-accent"
           aria-hidden="true"
         />
         {link.label}
@@ -42,7 +42,7 @@ function LinkItem({ link }: { link: LinkNode }) {
       className="group inline-flex items-center gap-1.5 font-mono text-xs tracking-wider uppercase text-muted-foreground transition-colors duration-150 hover:text-accent"
     >
       <span
-        className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-muted-foreground transition-colors duration-150 group-hover:bg-accent"
+        className="inline-block h-1.5 w-1.5 shrink-0 rounded-none bg-muted-foreground transition-colors duration-150 group-hover:bg-accent"
         aria-hidden="true"
       />
       {link.label}

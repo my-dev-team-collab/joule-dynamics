@@ -53,7 +53,7 @@ function ContentBlock({ study, isLast, showTitle }: { study: CaseStudy, isLast: 
         <h3 className="font-bold text-lg text-foreground border-l-4 border-primary pl-3">{study.title}</h3>
       )}
       <div className="flex items-center gap-2">
-        <Badge variant="outline" className={`font-mono text-[10px] tracking-wider uppercase rounded-full ${getStatusColor(study.status)}`}>
+        <Badge variant="outline" className={`font-mono text-[10px] tracking-wider uppercase rounded-none ${getStatusColor(study.status)}`}>
           {study.status}
         </Badge>
       </div>

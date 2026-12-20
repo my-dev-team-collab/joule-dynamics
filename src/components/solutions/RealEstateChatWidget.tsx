@@ -128,7 +128,7 @@ const MessageBubble = ({
               key={actionIdx}
               onClick={() => handleSend(action)}
               disabled={loading}
-              className="inline-flex items-center max-w-full px-2.5 py-1 sm:px-3 sm:py-1.5 text-xs font-medium text-primary dark:text-primary bg-primary/10 hover:bg-primary/20 border border-primary/30 hover:border-primary/50 rounded-full shadow-sm transition-all duration-150 active:scale-95 disabled:opacity-50 text-left whitespace-normal break-words"
+              className="inline-flex items-center max-w-full px-2.5 py-1 sm:px-3 sm:py-1.5 text-xs font-medium text-primary dark:text-primary bg-primary/10 hover:bg-primary/20 border border-primary/30 hover:border-primary/50 rounded-none shadow-sm transition-all duration-150 active:scale-95 disabled:opacity-50 text-left whitespace-normal break-words"
             >
               <span className="break-words leading-tight">{action}</span>
             </button>
@@ -567,7 +567,7 @@ export default function RealEstateChatWidget({ defaultOpen = false }: { defaultO
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 p-3 sm:p-4 bg-primary hover:bg-primary/90 text-primary-foreground font-medium rounded-full shadow-lg flex items-center gap-2 transition-all active:scale-95"
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 p-3 sm:p-4 bg-primary hover:bg-primary/90 text-primary-foreground font-medium rounded-none shadow-lg flex items-center gap-2 transition-all active:scale-95"
           aria-label="Toggle Intelligence Assistant"
         >
           <Bot className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -613,7 +613,7 @@ export default function RealEstateChatWidget({ defaultOpen = false }: { defaultO
           <div className={`flex flex-col flex-1 overflow-hidden ${isMaximized ? 'max-w-4xl mx-auto w-full' : 'w-full'}`}>
             {/* Intelligence Grounding Notice */}
             <div className="px-3.5 sm:px-4 py-2 bg-primary/10 border-b border-primary/20 flex items-center gap-2 text-xs text-primary shrink-0">
-              <span className="size-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+              <span className="size-2 rounded-none bg-emerald-500 animate-pulse shrink-0" />
               <Database className="w-3.5 h-3.5 shrink-0 text-primary" />
               <span className="leading-snug text-xs">Answers grounded live from page data and methodology context.</span>
             </div>
@@ -726,7 +726,7 @@ export default function RealEstateChatWidget({ defaultOpen = false }: { defaultO
             })}
             {loading && loadingStatus && (
               <div className="flex justify-start">
-                <div className="flex items-center gap-2 bg-transparent text-primary py-1.5 px-3 border border-primary/20 bg-primary/5 rounded-full mt-2 animate-in fade-in zoom-in duration-300">
+                <div className="flex items-center gap-2 bg-transparent text-primary py-1.5 px-3 border border-primary/20 bg-primary/5 rounded-none mt-2 animate-in fade-in zoom-in duration-300">
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
                   <span className="text-xs font-medium tracking-wide">{loadingStatus}</span>
                 </div>
@@ -802,7 +802,7 @@ export default function RealEstateChatWidget({ defaultOpen = false }: { defaultO
                 <button
                   type="submit"
                   disabled={loading || !input.trim()}
-                  className={`p-1.5 rounded-full flex items-center justify-center w-8 h-8 transition-all shrink-0 ${
+                  className={`p-1.5 rounded-none flex items-center justify-center w-8 h-8 transition-all shrink-0 ${
                     loading || !input.trim() 
                       ? "bg-muted text-muted-foreground cursor-not-allowed" 
                       : "bg-primary text-primary-foreground hover:bg-primary/90"
