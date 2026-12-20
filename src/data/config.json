@@ -2751,7 +2751,7 @@
       "eyebrow": "// Applied AI Engineer · Nigeria",
       "headline": "Software that does the repetitive work in your business.",
       "plainGloss": "I build working AI and automation systems for real business processes, not demos.",
-      "subheadline": "I am John Albarka Ibrahim. I build systems that monitor competitor prices, answer questions from company documents, read tenders and collect data your team currently copies by hand.",
+      "subheadline": "I am John Albarka Ibrahim. I build AI agents and systems that answer questions from your own data, chase the documents and replies your team waits on, read long documents, and collect the data your team currently copies by hand.",
       "primaryCta": {
         "label": "Get a free 10-minute audit",
         "target": "#contact"
@@ -2812,28 +2812,12 @@
     },
     "solutions": [
       {
-        "id": "price-tracking",
-        "order": 1,
-        "published": true,
-        "visitorSays": "Competitors change prices before I notice.",
-        "title": "Price and rate tracking",
-        "plainSummary": "Collect public prices on a schedule, keep their history, and flag changes against a baseline you choose.",
-        "examples": [
-          "See price and availability changes in one place.",
-          "Review a listing against its own recent history.",
-          "Start with a small set of competitors."
-        ],
-        "cta": {
-          "label": "See related work"
-        }
-      },
-      {
         "id": "answers-from-docs",
-        "order": 2,
+        "order": 1,
         "published": true,
         "visitorSays": "My team answers the same questions all day.",
         "title": "Answers from your documents",
-        "plainSummary": "Help staff or customers find answers in your approved documents, with links back to the source material.",
+        "plainSummary": "An AI agent that answers from your approved documents, with links back to the source, and a person in control when an answer needs review.",
         "examples": [
           "Find an answer without searching a folder of files.",
           "Show which source supports the response.",
@@ -2845,11 +2829,11 @@
       },
       {
         "id": "document-intelligence",
-        "order": 3,
+        "order": 2,
         "published": true,
         "visitorSays": "We lose days reading long documents and tenders.",
         "title": "Document reading and extraction",
-        "plainSummary": "Turn long PDFs into structured findings your team can review, with the original page kept beside each match.",
+        "plainSummary": "An AI agent reads long PDFs and pulls out what matters, with the original page kept beside each finding, ready for a person to check.",
         "examples": [
           "Find product matches and missing information.",
           "Prepare a spreadsheet for human review.",
@@ -2861,16 +2845,16 @@
         }
       },
       {
-        "id": "data-collection",
-        "order": 4,
+        "id": "price-tracking",
+        "order": 3,
         "published": true,
-        "visitorSays": "My data is scattered across sites, sensors and spreadsheets.",
-        "title": "Data collection and reporting",
-        "plainSummary": "Bring recurring information into a consistent dataset, so people can check it and act on it.",
+        "visitorSays": "I need to know what the market is doing, not what it did last month.",
+        "title": "Market intelligence from live data",
+        "plainSummary": "Grounded answers from data collected on a schedule: your own market data, your competitors' pages, kept current and ready to ask questions of.",
         "examples": [
-          "Collect readings from connected devices.",
-          "Combine structured public data from multiple sources.",
-          "Prepare repeatable reports for an existing workflow."
+          "Ask what a listing should charge this weekend.",
+          "See which competitors moved, and by how much.",
+          "Keep a dated history you can trust."
         ],
         "cta": {
           "label": "See related work"
@@ -2878,15 +2862,31 @@
       },
       {
         "id": "lead-generation",
-        "order": 5,
+        "order": 4,
         "published": true,
         "visitorSays": "My sales team spends hours finding contacts.",
         "title": "Research for lead lists",
-        "plainSummary": "Set up a focused process for finding, checking and exporting business contacts for a defined market.",
+        "plainSummary": "Turn a website into grounded research, what the business does, who to contact, what is wrong with its site, then a list your team can check.",
         "examples": [
-          "Agree the fields and sources before collecting.",
+          "Research a prospect from its own website.",
           "Keep records traceable to their source.",
           "Export a list for your team's review."
+        ],
+        "cta": {
+          "label": "See related work"
+        }
+      },
+      {
+        "id": "data-collection",
+        "order": 5,
+        "published": true,
+        "visitorSays": "My data is scattered across sites, sensors and spreadsheets.",
+        "title": "Data collection and reporting",
+        "plainSummary": "Bring recurring information into one consistent dataset, so your team, and an AI agent, can question it and act on it.",
+        "examples": [
+          "Collect readings from connected devices.",
+          "Combine structured public data from multiple sources.",
+          "Prepare repeatable reports for an existing workflow."
         ],
         "cta": {
           "label": "See related work"
@@ -2898,7 +2898,7 @@
         "published": true,
         "visitorSays": "I need AI that works in Nigerian languages, or offline.",
         "title": "Local-language and offline AI",
-        "plainSummary": "Adapt language models for a specific task, including systems that can run without a network connection.",
+        "plainSummary": "AI that understands the way your customers actually write, and runs where you need it, even without a network connection.",
         "examples": [
           "Evaluate on language samples that match the intended use.",
           "Reduce a model for CPU or edge inference.",
@@ -2911,9 +2911,172 @@
     ],
     "useCases": [
       {
+        "after": "Every client with missing items is chased on schedule, with the exact list, and the practice sees at a glance who still owes what.",
+        "before": "The missing-records list is rebuilt from the inbox every morning, and the same clients are chased by hand.",
+        "challenge": "Getting records out of clients is the slowest part of a small practice. Someone rebuilds the missing-records list from the inbox every morning, writes the same polite nudge for the fourth time, and the work piles into the last days before a filing date, when mistakes slip through. A late return costs the client an automatic penalty, and the practice carries the apology.",
+        "cta": {
+          "label": "Talk about your records chase"
+        },
+        "demo": {
+          "kind": "none",
+          "label": "",
+          "url": ""
+        },
+        "featured": true,
+        "howThisWorks": "The client list and the per-client checklist go in. The system works out what is still missing for each client, sends a dated request naming exactly those items, and follows a fixed chasing schedule that stops the moment the records arrive. A live list shows who owes what, and for how long.",
+        "id": "accountants-records-chaser",
+        "industry": "Accountancy",
+        "niche": "UK accountancy and bookkeeping practices chasing client records for tax deadlines",
+        "order": 1,
+        "origin": "none",
+        "plainSummary": "A records chaser for accountancy practices: it works out, for every client, exactly which records are still missing for the January return and the quarterly Making Tax Digital update, then chases just those clients with the exact list, until the records arrive.",
+        "proposal": {
+          "deliveryScope": "Discovery, build and integrations, testing, handover",
+          "timeline": "Four weeks, from discovery to a live pilot ahead of the 31 January Self Assessment deadline",
+          "challengeSolution": [
+            {
+              "challenge": "Records are chased from memory and the inbox",
+              "solution": "The system keeps one per-client missing-items list, rebuilt from the checklist and the records already received, so nobody has to reconstruct it each morning."
+            },
+            {
+              "challenge": "The same polite nudge, written for the fourth time",
+              "solution": "Each chase names exactly what is still missing, with the date it is needed, and follows a fixed schedule that stops when the records arrive."
+            },
+            {
+              "challenge": "The work piles into the last days before a filing date",
+              "solution": "Chasing starts the day after the quarter ends, with reminders a week later, two days before the internal deadline, and the day after, so the pile never forms."
+            },
+            {
+              "challenge": "A late return costs the client an automatic penalty",
+              "solution": "The dashboard shows who owes what and for how long, so the practice can see the risk weeks ahead instead of finding it on deadline day."
+            }
+          ],
+          "architecture": [
+            "Client list and checklist in, from Xero, QuickBooks or a spreadsheet",
+            "Missing items worked out per client",
+            "Dated chase drafted, naming exactly what is missing",
+            "Chase sent by email, stopped the moment records arrive",
+            "Receipts and invoices extracted into the books",
+            "Live dashboard shows who owes what, and for how long"
+          ],
+          "guardrails": [
+            {
+              "title": "Human approval",
+              "body": "Nothing is sent to a client until a member of the practice has approved the wording and the list."
+            },
+            {
+              "title": "No guessing",
+              "body": "The chase names only items from the practice's own checklist. If a record is unclear, it goes to a person, not into a message."
+            },
+            {
+              "title": "Client data stays put",
+              "body": "Tax records are read inside the practice's own systems under a data-processing agreement, under UK data protection rules."
+            },
+            {
+              "title": "Audit trail",
+              "body": "Every chase, reply and receipt is logged, so the practice can show what was asked, when, and what came back."
+            }
+          ],
+          "capabilities": [
+            {
+              "title": "Per-client missing-items list",
+              "body": "Works out, for every client, exactly which records are still missing for the January return and the quarterly update."
+            },
+            {
+              "title": "Dated chase messages",
+              "body": "Sends a request naming the exact items and the date they are needed, in the practice's own tone."
+            },
+            {
+              "title": "Fixed chasing schedule",
+              "body": "Follows the agreed cadence and stops automatically when the records arrive."
+            },
+            {
+              "title": "Live who-owes-what list",
+              "body": "One view of every client, what is missing, and how long it has been outstanding."
+            },
+            {
+              "title": "Receipt and invoice extraction",
+              "body": "Reads receipts and invoices into the bookkeeping software, with uncertain values flagged for review."
+            },
+            {
+              "title": "Deadline calendar",
+              "body": "Tracks the Self Assessment and Making Tax Digital dates, so chasing starts before the rush, not during it."
+            }
+          ],
+          "phases": [
+            {
+              "title": "Discovery and checklist",
+              "body": "Map the client list, the per-client checklist, and the 31 January and 7 February deadlines."
+            },
+            {
+              "title": "Build and connect",
+              "body": "Connect the client list and the bookkeeping software, and build the missing-items logic."
+            },
+            {
+              "title": "Chase logic and wording",
+              "body": "Set the schedule and agree the message wording with the practice."
+            },
+            {
+              "title": "Test with real clients",
+              "body": "Run the chase on a small group and check every message before it goes out."
+            },
+            {
+              "title": "Launch and handover",
+              "body": "Go live before the January rush, with notes on how the list is maintained."
+            }
+          ],
+          "impact": [
+            {
+              "metric": "Hours spent chasing records",
+              "value": "60–70% less",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Clients chased on schedule",
+              "value": "Every client with missing items",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Late returns caused by missing records",
+              "value": "50% fewer",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Records received before the internal deadline",
+              "value": "80% on time",
+              "note": "Illustrative target"
+            }
+          ]
+        },
+        "published": true,
+        "solutionIds": [
+          "document-intelligence"
+        ],
+        "status": "on-request",
+        "techForYourTeam": {
+          "note": "Client tax records stay inside the practice's own systems, and chasing only starts once the data agreement is signed.",
+          "stack": [
+            "Python",
+            "FastAPI",
+            "Claude",
+            "PostgreSQL",
+            "Supabase",
+            "n8n",
+            "Xero",
+            "QuickBooks"
+          ]
+        },
+        "title": "Chase only the records each client still owes",
+        "youGet": [
+          "A dated, client-specific request naming exactly what is missing.",
+          "A fixed chasing schedule that stops when the records arrive.",
+          "A live list of who owes what, and for how long."
+        ]
+      },
+      {
         "id": "rfp-bid-intelligence",
         "published": true,
-        "order": 1,
+        "order": 2,
         "featured": true,
         "year": "2024 to 2025",
         "status": "built",
@@ -2924,8 +3087,8 @@
           "document-intelligence"
         ],
         "title": "Stop missing products buried in long tenders",
-        "plainSummary": "Upload a tender PDF and get back a spreadsheet of the products in it, each one showing the page it came from, ready for a person to check.",
-        "challenge": "Bid teams needed to find relevant products in long water-sector tenders without losing the page evidence or silently filling gaps.",
+        "plainSummary": "An AI agent reads your tender PDFs, matches the products against your catalogue, and hands back a spreadsheet where every match shows the page it came from, ready for a person to check.",
+        "challenge": "A bid team that misses one product in a 1,000-page tender loses the bid, or prices it wrong. Reading every page by hand is slow, and the page evidence gets lost when the details are copied into a spreadsheet.",
         "howThisWorks": "It reads the PDF, matches products against your catalogue, and flags anything it cannot match clearly. A person reviews and approves the matches before the spreadsheet is made.",
         "before": "Reviewers search PDFs and copy product details into separate spreadsheets.",
         "after": "Reviewers get a spreadsheet where every match shows the page it came from, and anything unclear is marked for review instead of guessed.",
@@ -2982,556 +3145,30 @@
         }
       },
       {
-        "id": "rental-rate-monitoring",
-        "published": true,
-        "order": 2,
-        "featured": true,
-        "year": "2026",
-        "status": "pilot",
-        "origin": "own-product",
-        "niche": "Short-term rental managers tracking listings across several markets",
-        "industry": "Real estate",
-        "solutionIds": [
-          "price-tracking"
-        ],
-        "title": "Know when rental prices move, before you lose a booking",
-        "plainSummary": "A proof-of-concept pilot that watches short-term rental prices across four markets, answers questions about them in plain language, and emails you when a price moves past a limit you set.",
-        "challenge": "A manager with listings in several markets cannot check every price by hand, every day. A price that drifts unnoticed is a booking lost or money left on the table.",
-        "howThisWorks": "Every six hours it records each listing's price and availability, and compares each price with its last seven days. Ask Pulse, the chat assistant, a question about the market in plain language, or ask it to set up an alert that emails you when a property's price moves past a limit you set.",
-        "before": "Rates and availability are checked across separate listing pages.",
-        "after": "One dashboard shows every listing, its price history, and any price that has moved. You can also ask Pulse about the market instead of digging through the dashboard.",
-        "youGet": [
-          "Prices and availability checked up to four times a day, without anyone opening a listing page.",
-          "Price and availability history for every listing.",
-          "A dashboard with market and property views.",
-          "Ask Pulse questions about the market in plain language, and set up email alerts when a price moves past a limit you set."
-        ],
-        "evidence": [
-          {
-            "text": "65 active properties across 4 markets: Abuja, Lagos, NYC/NJ Metro and Miami",
-            "basis": "documented",
-            "source": "Supabase database; owner-confirmed pilot"
-          },
-          {
-            "text": "1,598 rate changes recorded since August 2026, with 60 over 25% across 12 properties",
-            "basis": "documented",
-            "source": "Supabase database"
-          },
-          {
-            "text": "462 of 466 property scrape runs succeeded since August 2026",
-            "basis": "documented",
-            "source": "Supabase database"
-          }
-        ],
-        "proofProjectIds": [
-          "joule-dynamics"
-        ],
-        "testimonialIds": [],
-        "demo": {
-          "kind": "screenshot",
-          "image": "case-studies/real-estate-dashboard",
-          "url": "",
-          "label": "Real-estate dashboard capture",
-          "alt": "Joule Dynamics real-estate dashboard showing listing price history and market averages",
-          "caption": "Real-estate dashboard capture"
-        },
-        "techForYourTeam": {
-          "stack": [
-            "Python",
-            "FastAPI",
-            "Supabase PostgreSQL",
-            "Groq",
-            "React"
-          ],
-          "note": "Collection, analytics and the chat assistant run as separate services, so one can change without touching the others."
-        },
-        "cta": {
-          "label": "Talk about your listings"
-        }
-      },
-      {
-        "id": "website-answer-assistant",
-        "published": true,
-        "hidden": true,
-        "order": 3,
-        "year": "2026",
-        "status": "ongoing",
-        "origin": "employer",
-        "niche": "Schools and institutions answering questions from their own web content",
-        "industry": "Education",
-        "solutionIds": [
-          "answers-from-docs"
-        ],
-        "title": "Let your website answer the questions your staff keep repeating",
-        "plainSummary": "A chat box on the Zibeh Institute of Technology website that answers visitors' questions using only the information already published on the site, and shows where each answer came from.",
-        "challenge": "Visitors ask the same questions again and again, and staff spend their time answering instead of doing their actual work.",
-        "howThisWorks": "It searches the site's pages two ways, picks the best matches, and writes an answer with links to the pages it used.",
-        "before": "Visitors search pages or contact the institution for information already published.",
-        "after": "Visitors get an answer in seconds, with links to the pages it came from, instead of waiting for a member of staff.",
-        "youGet": [
-          "The assistant, set up on your website and your content.",
-          "A chat box on your site.",
-          "Tested retrieval and intent evaluation."
-        ],
-        "evidence": [
-          {
-            "text": "92% held-out intent accuracy; test-set size not stated",
-            "basis": "documented",
-            "source": "Software/AI/Data Generalist CV"
-          },
-          {
-            "text": "215 retrieval cases and 130 FAQ-tuner cases",
-            "basis": "documented",
-            "source": "Software/AI/Data Generalist CV"
-          },
-          {
-            "text": "263 backend tests and 69 widget tests",
-            "basis": "documented",
-            "source": "Software/AI/Data Generalist CV"
-          }
-        ],
-        "proofProjectIds": [
-          "zibeh-website-assistant"
-        ],
-        "testimonialIds": [],
-        "demo": {
-          "kind": "none",
-          "url": "",
-          "label": ""
-        },
-        "techForYourTeam": {
-          "stack": [
-            "Python",
-            "FastAPI",
-            "Supabase PostgreSQL with pgvector",
-            "React",
-            "TypeScript"
-          ],
-          "note": "Retrieval combines BM25, vector search, reciprocal rank fusion and Cohere reranking."
-        },
-        "cta": {
-          "label": "Talk about your website"
-        }
-      },
-      {
-        "id": "chat-sentiment-analytics",
-        "published": true,
-        "order": 4,
-        "status": "pilot",
-        "origin": "own-product",
-        "niche": "People and small businesses who keep their records in WhatsApp",
-        "industry": "Customer communication",
-        "solutionIds": [
-          "answers-from-docs",
-          "local-language-ai"
-        ],
-        "title": "Ask your own WhatsApp anything",
-        "plainSummary": "Upload an exported WhatsApp chat and ask questions about it in plain language. It searches your messages, shows the patterns in them, and reads the mood in English, Hausa, Igbo, Yoruba or Nigerian Pidgin. Your upload is deleted after 4 hours.",
-        "challenge": "A chat with thousands of messages holds everything. Scholarship updates, job links, notes, orders, all mixed together, and WhatsApp search cannot find what you need when you need it.",
-        "howThisWorks": "It turns your exported chat into searchable records, then answers your questions by pointing at the messages the answer came from. Dashboards show the patterns in your messages and how the mood changes over time. Your upload is deleted after 4 hours.",
-        "before": "Finding one message means scrolling and searching through thousands by hand.",
-        "after": "Ask a question and get the answer with the messages behind it, or open a dashboard and see the patterns at a glance.",
-        "youGet": [
-          "Ask questions about your exported chats in plain language, with answers that point back to the actual messages.",
-          "Dashboards showing patterns in your messages and how the mood changes.",
-          "Sentiment analysis fine-tuned on chat data in English, Hausa, Igbo, Yoruba and Nigerian Pidgin.",
-          "Your upload deleted after 4 hours. Nothing is kept."
-        ],
-        "evidence": [],
-        "proofProjectIds": [
-          "sentimentscope"
-        ],
-        "testimonialIds": [],
-        "demo": {
-          "kind": "none",
-          "url": "",
-          "label": ""
-        },
-        "techForYourTeam": {
-          "stack": [
-            "FastAPI",
-            "Celery",
-            "Redis",
-            "PostgreSQL",
-            "ChromaDB",
-            "ONNX Runtime"
-          ],
-          "note": "Agentic RAG: simple questions are answered straight from the data, without waiting for the model."
-        },
-        "cta": {
-          "label": "Talk about your chats"
-        },
-        "year": "2025"
-      },
-      {
-        "id": "sensor-data-backend",
-        "published": true,
-        "order": 5,
-        "year": "2024",
-        "status": "built",
-        "origin": "client",
-        "niche": "Agricultural operators connecting greenhouse sensors to an existing dashboard",
-        "industry": "Agriculture",
-        "solutionIds": [
-          "data-collection"
-        ],
-        "title": "Never lose a greenhouse reading when the connection drops",
-        "plainSummary": "A backend that takes readings from greenhouse sensors, cleans them up, stores them, and turns them into the reports the farm already uses.",
-        "challenge": "A greenhouse monitoring setup needed a dependable data path from field devices into a dashboard built by another team.",
-        "howThisWorks": "Sensors send their readings to the cloud, where each one is checked, duplicates are thrown out, and the dashboard reads the clean data through an API.",
-        "before": "Intermittent connections can delay readings, and repeated delivery can duplicate records.",
-        "after": "Every reading is stored once, in order, with the time it was taken. You can see at a glance which sensors are reporting and which have gone quiet.",
-        "youGet": [
-          "Sensor readings collected, cleaned and stored, even when connections drop.",
-          "An API the dashboard reads from.",
-          "Scheduled Excel reports and documentation for the team that runs it."
-        ],
-        "evidence": [
-          {
-            "text": "40 sensor nodes across five greenhouse farms",
-            "basis": "documented",
-            "source": "Project file"
-          },
-          {
-            "text": "Three crops covered: tomato, bell pepper and cucumber",
-            "basis": "documented",
-            "source": "Project file"
-          },
-          {
-            "text": "99.7% successful processing, with no duplicate records, in field acceptance tests",
-            "basis": "measured",
-            "source": "Project file"
-          }
-        ],
-        "proofProjectIds": [
-          "azure-iot-soil-monitoring"
-        ],
-        "testimonialIds": [],
-        "demo": {
-          "kind": "none",
-          "url": "",
-          "label": ""
-        },
-        "techForYourTeam": {
-          "stack": [
-            "Azure IoT Hub",
-            "Azure Functions",
-            "PostgreSQL",
-            "FastAPI",
-            "Python"
-          ],
-          "note": "Hardware and the dashboard were built by separate teams; John's work covered cloud and backend."
-        },
-        "cta": {
-          "label": "Talk about your sensors"
-        }
-      },
-      {
-        "id": "recurring-data-extraction",
-        "published": true,
-        "order": 6,
-        "year": "2022 to 2025",
-        "status": "built",
-        "origin": "client",
-        "niche": "Real-estate and transport teams copying public platform data into spreadsheets",
-        "industry": "Data operations",
-        "solutionIds": [
-          "data-collection",
-          "price-tracking",
-          "lead-generation"
-        ],
-        "title": "Stop copying platform data into spreadsheets by hand",
-        "plainSummary": "Instead of someone visiting pages and copying fields into a spreadsheet, a job collects the data, sometimes more than a thousand listings or leads, and delivers it as a CSV or Excel file, ready to use.",
-        "challenge": "Teams needed the same information from the same platforms, again and again, in a spreadsheet they could actually use.",
-        "howThisWorks": "A job built for your fields gathers the public data you are allowed to collect, respecting each site's rules and pausing between requests so it does not overload the site. It tidies inconsistent layouts into consistent columns, checks the data before delivery, and can match the same listing across two sites. When the data is not shown on the page, it reads the requests the site makes in the background.",
-        "before": "A person revisits pages and copies fields into a spreadsheet for each delivery.",
-        "after": "The file arrives ready to check and use, instead of being copied together by hand.",
-        "youGet": [
-          "A job built for exactly the fields you need, at the scale the job needs.",
-          "CSV or Excel files, delivered on a schedule.",
-          "Your data, in the same format every time, so your spreadsheet keeps working."
-        ],
-        "evidence": [
-          {
-            "text": "Work delivered for 20+ distinct Fiverr buyers",
-            "basis": "documented",
-            "source": "Owner-confirmed experience record"
-          },
-          {
-            "text": "Every client came back for more work, at least twice each",
-            "basis": "documented",
-            "source": "Owner-confirmed experience record"
-          },
-          {
-            "text": "One scraper ran for almost 48 hours in the cloud, extracting across multiple sites",
-            "basis": "documented",
-            "source": "Owner-confirmed experience record"
-          }
-        ],
-        "proofProjectIds": [
-          "freelance-data-pipelines"
-        ],
-        "testimonialIds": [],
-        "demo": {
-          "kind": "none",
-          "url": "",
-          "label": ""
-        },
-        "techForYourTeam": {
-          "stack": [
-            "Python",
-            "Flask",
-            "Playwright",
-            "Google Maps",
-            "Azure Maps"
-          ],
-          "note": "Client and platform names stay private where the work was covered by confidentiality terms."
-        },
-        "cta": {
-          "label": "Talk about your data"
-        }
-      },
-      {
-        "id": "offline-farming-assistant",
-        "published": true,
-        "order": 7,
-        "year": "2026",
-        "status": "built",
-        "origin": "team",
-        "niche": "Agricultural teams that need an assistant on a modest laptop without network access",
-        "industry": "Agriculture",
-        "solutionIds": [
-          "local-language-ai"
-        ],
-        "title": "An AI assistant that works where there is no internet",
-        "plainSummary": "An assistant for farmers that runs entirely on an ordinary laptop, with no internet and no data leaving the machine. It answers questions on crops, livestock, pests and disease, fertiliser and planting. Two versions were built: one that helps maize farmers spot and manage fall armyworm, in English, Hausa, Igbo, Yoruba and Nigerian Pidgin, and a smaller English-only assistant that was submitted to the competition. The same approach works for any company that wants a small model trained for one job, running on its own machines, with its data never leaving the building.",
-        "challenge": "On a farm, the internet is often slow or absent, and sending farm data to a remote service is not always acceptable. The assistant had to run on an ordinary laptop, within its memory and processor limits.",
-        "howThisWorks": "The team trained the models on farming questions and answers, shrank them to fit on a laptop, and measured their speed on the actual laptop until they ran fast enough. The bigger multilingual model was too slow on that hardware, so a smaller English-only model was chosen for the submission. It runs reliably instead of only looking good on paper.",
-        "before": "A hosted model requires a network connection and sends prompts to a remote service.",
-        "after": "The assistant runs on the laptop itself, answering farming questions with no connection and no data leaving the machine.",
-        "youGet": [
-          "A model that runs on an ordinary laptop, with no internet.",
-          "The training and conversion steps written down, so it can be repeated.",
-          "A review of 150 prompts, with the limitations written down."
-        ],
-        "evidence": [
-          {
-            "text": "22.4 tokens per second, 1.42-second time to first token, and under 2GB peak memory on the reported 8 GB, 4-vCPU setup",
-            "basis": "documented",
-            "source": "Team profiler report; run submitted by team lead"
-          },
-          {
-            "text": "Two models built: a multilingual maize fall-armyworm assistant and a smaller English-only farming assistant",
-            "basis": "documented",
-            "source": "Hugging Face model page; team repository"
-          }
-        ],
-        "proofProjectIds": [
-          "homa-afrique-gemma"
-        ],
-        "testimonialIds": [],
-        "demo": {
-          "kind": "none",
-          "url": "",
-          "label": ""
-        },
-        "techForYourTeam": {
-          "stack": [
-            "PyTorch",
-            "PEFT",
-            "TRL",
-            "GGUF",
-            "llama.cpp",
-            "Ollama"
-          ],
-          "note": "John owned fine-tuning, quantization and his own 150-prompt review; the submitted profiler run was performed by the team lead."
-        },
-        "cta": {
-          "label": "Talk about running AI offline"
-        }
-      },
-      {
-        "id": "nigerian-language-sentiment",
-        "published": true,
-        "order": 8,
-        "featured": true,
-        "status": "built",
-        "origin": "own-product",
-        "niche": "Teams reviewing informal feedback in Nigerian English and Pidgin",
-        "industry": "Natural language processing",
-        "solutionIds": [
-          "local-language-ai"
-        ],
-        "title": "Understand what people really mean in Pidgin and Nigerian English",
-        "plainSummary": "A multilingual ML model that reads the mood of a message, happy, unhappy or neither, in English, Hausa, Igbo, Yoruba, Nigerian Pidgin and code-mixed writing. It runs on an ordinary computer with no special hardware. It started life as a general multilingual model, not a sentiment model. It was trained into a sentiment classifier on more than 98,000 messages across those five languages.",
-        "challenge": "General models are trained on standard English. They miss local expressions, Pidgin, and messages that mix languages in one sentence.",
-        "howThisWorks": "It was trained in two stages: first on 97,543 public messages across five languages, with each language given an equal share of the training so English did not drown out the rest, then on 1,058 private, consented and anonymised WhatsApp messages so it understands the way people actually write. It was then shrunk to run fast on an ordinary computer.",
-        "before": "A general model can assign the wrong sentiment to local expressions and informal messages.",
-        "after": "You get a model that understands the way people actually write, and you can test it on messages like the ones it will see.",
-        "youGet": [
-          "The model itself, published and ready to use.",
-          "Code that runs it on an ordinary computer, with no special hardware.",
-          "An honest write-up of what it was tested on and where it falls short."
-        ],
-        "evidence": [
-          {
-            "text": "94.29% accuracy and 94.13% Macro F1 on 105 held-out WhatsApp samples",
-            "basis": "documented",
-            "source": "Project README; private test set"
-          },
-          {
-            "text": "62.59% accuracy on a 31,143-sample public benchmark across five languages",
-            "basis": "documented",
-            "source": "Project README; public test set"
-          },
-          {
-            "text": "About 8.2 ms CPU inference on an Intel i5-6300U laptop with 16 GB RAM",
-            "basis": "documented",
-            "source": "Project README; owner-confirmed hardware"
-          }
-        ],
-        "proofProjectIds": [
-          "afroxlmr-mini"
-        ],
-        "testimonialIds": [],
-        "demo": {
-          "kind": "none",
-          "url": "",
-          "label": ""
-        },
-        "techForYourTeam": {
-          "stack": [
-            "PyTorch",
-            "Hugging Face Transformers",
-            "ONNX Runtime"
-          ],
-          "note": "The 105-sample private test result is small and should not be read as a general guarantee. Pidgin scores 46.74% on the 31,143-sample public benchmark, against 96.08% on the small WhatsApp set. Training ran on Kaggle; inference was measured on the owner's laptop."
-        },
-        "cta": {
-          "label": "Talk about your messages"
-        },
-        "year": "2026"
-      },
-      {
-        "id": "humanitarian-data-pipeline",
-        "published": true,
-        "order": 9,
-        "featured": true,
-        "status": "pilot",
-        "origin": "own-product",
-        "niche": "Humanitarian organisations comparing response information across Nigeria",
-        "industry": "Humanitarian data",
-        "solutionIds": [
-          "data-collection"
-        ],
-        "title": "See where the response isn't reaching, state by state",
-        "plainSummary": "A data pipeline that pulls United Nations humanitarian data for Nigeria, checks every record, and turns it into maps and reports. It shows which areas need help most and where few organisations are working.",
-        "challenge": "Humanitarian information sits in separate files, in different formats, for different places. Comparing them by hand takes time and invites mistakes.",
-        "howThisWorks": "Every day the pipeline pulls the latest figures from the UN humanitarian data exchange, checks each record and sets aside anything broken, lines the places up against official state and local government boundaries, and loads the result into a database that feeds a Power BI report.",
-        "before": "Analysts inspect separate downloads and manually reconcile geography and indicators.",
-        "after": "The same figures go through the same checks every day, and the report shows the gaps on a map.",
-        "youGet": [
-          "A pipeline that checks and loads the data the same way every day.",
-          "A spatial database covering 37 states and 774 local government areas.",
-          "A Power BI report that maps needs, displacement and response gaps."
-        ],
-        "evidence": [
-          {
-            "text": "32 local government areas where need is acute but fewer than 10 partners operate, affecting 2.96 million people",
-            "basis": "documented",
-            "source": "Project README; HDX HAPI dataset"
-          },
-          {
-            "text": "7.85 million people in need across 65 crisis-affected local government areas in Borno, Adamawa and Yobe",
-            "basis": "documented",
-            "source": "Project README; HDX HAPI dataset"
-          },
-          {
-            "text": "3.83 million displaced people across 331 surveyed local government areas",
-            "basis": "documented",
-            "source": "Project README; HDX HAPI dataset"
-          },
-          {
-            "text": "Pipeline covers 37 states and 774 local government areas",
-            "basis": "documented",
-            "source": "Project repository and report"
-          }
-        ],
-        "proofProjectIds": [
-          "nigeria-humanitarian-platform"
-        ],
-        "testimonialIds": [],
-        "demo": {
-          "kind": "screenshot",
-          "image": "case-studies/humanitarian-overview",
-          "url": "",
-          "label": "Humanitarian intelligence dashboard",
-          "alt": "Power BI executive overview showing 7.85 million people in need, a map of needs by state and the top priority local government areas",
-          "caption": "Executive overview",
-          "address": "app.powerbi.com — N-HIP report",
-          "gallery": [
-            {
-              "image": "case-studies/humanitarian-overview",
-              "alt": "Power BI executive overview showing 7.85 million people in need, a map of needs by state and the top priority local government areas",
-              "caption": "Executive overview"
-            },
-            {
-              "image": "case-studies/humanitarian-displacement",
-              "alt": "Power BI displacement page showing internally displaced people by location and survey round",
-              "caption": "Displacement and IDPs"
-            },
-            {
-              "image": "case-studies/humanitarian-gaps",
-              "alt": "Power BI needs gap page showing local government areas where need is high and partner presence is low",
-              "caption": "Needs gap analysis"
-            },
-            {
-              "image": "case-studies/humanitarian-command",
-              "alt": "Power BI command centre dashboard consolidating the top humanitarian indicators on one screen",
-              "caption": "Command centre dashboard"
-            }
-          ]
-        },
-        "techForYourTeam": {
-          "stack": [
-            "Python",
-            "Pydantic",
-            "PostgreSQL",
-            "PostGIS",
-            "Power BI",
-            "GitHub Actions"
-          ],
-          "note": "The live Power BI report is public; the repository is on GitHub. Data comes from the UN OCHA Humanitarian Data Exchange and IOM displacement tracking."
-        },
-        "cta": {
-          "label": "Talk about your data"
-        },
-        "year": "2026"
-      },
-      {
         "id": "site-audit-crawler",
         "published": true,
-        "order": 10,
+        "order": 3,
         "featured": true,
         "status": "built",
         "origin": "own-product",
-        "niche": "Web teams that need repeatable checks across a large set of pages",
-        "industry": "Web operations",
+        "niche": "Sales and marketing teams researching a prospect's website, and web teams that need repeatable checks",
+        "industry": "Web research and lead generation",
         "solutionIds": [
-          "data-collection"
+          "data-collection",
+          "lead-generation"
         ],
-        "title": "Check every page the same way, every time",
-        "plainSummary": "A crawler that visits your pages, runs the same 16 checks on each one, and puts the results in one place for a person to review. No AI guessing: every check is a fixed rule, so the same page gets the same result every time. And the whole backend is exposed through MCP, so you can plug it into an AI chat assistant and ask questions about your site — the assistant fetches the answers from the crawl data.",
-        "challenge": "Checking a website by hand means opening every page, and the checks change with whoever does them. A site with hundreds of pages never gets checked the same way twice.",
-        "howThisWorks": "Give it a website and set how many pages and how deep it should go. Jobs are shared through a queue, workers check the pages, and if a worker stops, its work is picked up again. Findings are sorted into five areas of the page, and an operator reviews them in the console. Every page can also be saved as markdown, HTML or text, and the emails and contacts on it pulled out. It was first used to pull every page of zibeh.ng into the ZIT website assistant, before its FAQs existed. The backend is also exposed through MCP, so an AI assistant can start a crawl and query the findings: ask it which pages are missing titles, and it answers from the crawl data instead of guessing.",
-        "before": "Page checks are manual, hard to repeat and difficult to compare over time.",
-        "after": "Every page gets the same 16 checks, and the results sit in one place where a person can review them and see what changed.",
+        "title": "Turn any website into data your AI agent can question",
+        "plainSummary": "Give Nexus a website and it crawls every page, saves each one as text, and pulls out the emails and contacts. Then an AI agent, connected through MCP, answers your questions from that crawl data, never guessing. Research a prospect before a call, build a lead list from real pages, or audit a site the same way every time.",
+        "challenge": "Before you pitch a business you need to know what it does, what it sells, who to contact, and whether its site has problems you can fix. Doing that by hand means opening every page, and the answers change with whoever looks.",
+        "howThisWorks": "Give it a website and set how far it should go. Workers crawl the pages, run the same 16 checks on each one, and save every page as markdown, HTML or text, with the emails and contacts pulled out. An AI agent connected through MCP can then start a crawl and answer questions from the findings: which pages are missing titles, who the contacts are, what the site says about a service. The checks themselves are fixed rules, so the same page gets the same result every time, and a person reviews the findings in the console.",
+        "before": "Researching a prospect means opening every page by hand, and the notes depend on who took them.",
+        "after": "Every page is saved as text your AI agent can question, the contacts are listed, and every page has the same 16 checks, ready for a person to review.",
         "youGet": [
-          "A crawler that checks every page against the same 16 rules.",
-          "Every page saved as markdown, HTML or text, with emails and contacts pulled out.",
-          "A console where an operator reviews the findings.",
-          "The same result every time: no AI deciding whether a check passed.",
-          "A way to ask an AI assistant about your site: plug the crawler into any assistant that supports MCP, such as ChatGPT, and question the crawl data in plain language."
+          "A crawl of the whole site, every page saved as markdown, HTML or text, with emails and contacts pulled out.",
+          "The same 16 checks on every page: SEO, security headers, accessibility and performance.",
+          "A console where a person reviews the findings.",
+          "Six MCP tools, so an AI agent can start a crawl and question the findings in plain language.",
+          "The same result every time: no AI deciding whether a check passed."
         ],
         "evidence": [
           {
@@ -3553,6 +3190,11 @@
             "text": "Six MCP tools so an AI agent can start an audit and query the findings",
             "basis": "documented",
             "source": "Crawler repository README"
+          },
+          {
+            "text": "A 6-page crawl finishes in about 2 to 3 minutes end to end (121 to 178 seconds, mean 154 seconds, 4 crawls measured)",
+            "basis": "measured",
+            "source": "Nexus Phase 3 measurement, 20 Dec 2026"
           }
         ],
         "proofProjectIds": [
@@ -3590,14 +3232,107 @@
             "FastAPI",
             "Redis Streams",
             "PostgreSQL",
-            "React"
+            "React",
+            "Appwrite",
+            "GitHub Actions"
           ],
-          "note": "The rules are deterministic; an LLM is not used to decide whether a testable property passed. Built as a personal tool because the same features in Firecrawl and Maxun sat behind a paywall. The operator console is live at console.jouledynamics.me and needs sign-in; the service is not open to the public. The MCP connection is a proof of concept: the crawler itself uses no AI, but any MCP-compatible assistant can query its data."
+          "note": "The rules are deterministic; an LLM is not used to decide whether a testable property passed. Built as a personal tool because the same features in Firecrawl and Maxun sat behind a paywall. The operator console is live at console.jouledynamics.me and needs sign-in; the service is not open to the public. The MCP connection is a proof of concept: the tools run over stdio, there is no live HTTP endpoint yet, and no tested ChatGPT install flow exists. The crawler itself uses no AI."
         },
         "cta": {
-          "label": "Talk about your site"
+          "label": "Talk about researching a website"
         },
         "year": "2026"
+      },
+      {
+        "id": "real-estate-market-intelligence",
+        "published": true,
+        "order": 4,
+        "featured": true,
+        "year": "2026",
+        "status": "pilot",
+        "origin": "own-product",
+        "niche": "Short-term rental managers and property investors across several markets",
+        "industry": "Real estate",
+        "solutionIds": [
+          "lead-generation",
+          "data-collection"
+        ],
+        "title": "Ask your market anything, grounded in live listing data",
+        "plainSummary": "A market-data agent over live short-term rental listings across four markets. Ask it what a flat should charge next weekend, which of your listings are priced below their area, or which dates are still empty, and it answers from the data, not from memory. Email alerts are live: ask Pulse to set one up and it emails you when a price moves past a limit you set.",
+        "challenge": "A manager with listings in several markets cannot tell, from memory, which flat is priced below its area, which dates are still empty, or what the market did this week. The answers are in the data, but nobody has time to dig them out.",
+        "howThisWorks": "Every six hours it records each listing's price and availability, and compares each price with its last seven days. Ask Pulse, the chat assistant, a question about the market in plain language, or ask it to set up an alert that emails you when a price moves past a limit you set. A dashboard shows every listing, its price history, and the moves that matter, on a map. The email alert flow is live and was tested end to end on 20 Dec 2026: Pulse created an availability-change alert for Nirvana Apartment Lagos, the confirmation email arrived, and the active-alert email arrived after confirmation. Alerts are checked after each scrape, up to four times a day, with at most one alert per 24 hours.",
+        "before": "Rates, availability and market questions are spread across separate listing pages, and the answers depend on who looked last.",
+        "after": "One agent answers market questions from live data, flags the listings priced below their area and the dates still empty, and emails you when a price moves past your limit.",
+        "youGet": [
+          "Live market data for your listings and their areas, checked up to four times a day.",
+          "Pulse, a chat assistant that answers market questions in plain language, grounded in your data.",
+          "Email alerts, live and tested end to end, when a price moves past a limit you set.",
+          "A dashboard with market and property views, and a map of your listings."
+        ],
+        "evidence": [
+          {
+            "text": "65 active properties across 4 markets: Abuja, Lagos, NYC/NJ Metro and Miami",
+            "basis": "documented",
+            "source": "Supabase database; owner-confirmed pilot"
+          },
+          {
+            "text": "1,598 rate changes recorded since August 2026, with 60 over 25% across 12 properties",
+            "basis": "documented",
+            "source": "Supabase database"
+          },
+          {
+            "text": "462 of 466 property scrape runs succeeded since August 2026",
+            "basis": "documented",
+            "source": "Supabase database"
+          },
+          {
+            "text": "Email alert flow tested end to end on 20 Dec 2026: Pulse created an availability-change alert for Nirvana Apartment Lagos, the confirmation email arrived, and the active-alert email arrived after confirmation",
+            "basis": "documented",
+            "source": "Owner test, 20 Dec 2026"
+          }
+        ],
+        "proofProjectIds": [
+          "joule-dynamics"
+        ],
+        "testimonialIds": [],
+        "demo": {
+          "kind": "screenshot",
+          "image": "case-studies/real-estate-dashboard",
+          "url": "",
+          "label": "Real-estate dashboard capture",
+          "alt": "Joule Dynamics real-estate dashboard showing listing price history and market averages",
+          "caption": "Real-estate dashboard capture",
+          "gallery": [
+            {
+              "image": "case-studies/real-estate-dashboard",
+              "alt": "Joule Dynamics real-estate dashboard showing listing price history and market averages",
+              "caption": "Real-estate dashboard capture"
+            },
+            {
+              "image": "case-studies/real-estate-pulse-chat",
+              "alt": "Pulse chat showing an availability-change alert subscription created for Nirvana Apartment Lagos, with the email address confirmed",
+              "caption": "Alert set up in Pulse chat"
+            },
+            {
+              "image": "case-studies/real-estate-alert-email",
+              "alt": "Email from Pulse AI confirming the Nirvana Apartment Lagos availability alert is now active, checked four times daily with at most one alert per 24 hours",
+              "caption": "Alert confirmation email"
+            }
+          ]
+        },
+        "techForYourTeam": {
+          "stack": [
+            "Python",
+            "FastAPI",
+            "Supabase PostgreSQL",
+            "Groq",
+            "React"
+          ],
+          "note": "Collection, analytics and the chat assistant run as separate services, so one can change without touching the others."
+        },
+        "cta": {
+          "label": "Talk about your market"
+        }
       },
       {
         "after": "A draft report in the client's template, ready for a person to check.",
@@ -3615,8 +3350,8 @@
         "id": "progress-report-automation",
         "industry": "Construction",
         "niche": "Builders running three or more live projects, reporting to their clients",
-        "order": 11,
-        "featured": false,
+        "order": 5,
+        "featured": true,
         "origin": "none",
         "plainSummary": "A tool that drafts the weekly client progress report for builders running three or more live projects, from site photos, notes and voice messages, in your template, for the project manager to check before it goes out.",
         "published": true,
@@ -3772,7 +3507,7 @@
         "id": "compliance-audit-engine",
         "industry": "Conveyancing and legal compliance",
         "niche": "Conveyancing firms onboarding new clients",
-        "order": 12,
+        "order": 6,
         "origin": "none",
         "plainSummary": "A system that chases ID, proof of address and source of funds for a new conveyancing matter, runs sanctions and PEP screening, and assembles the audit-ready file before the matter opens, for the fee earner to review.",
         "published": true,
@@ -3915,783 +3650,8 @@
               "note": "Illustrative target"
             }
           ]
-        }
-      },
-      {
-        "after": "Customers get answers from the catalogue, and staff only step in when information is missing.",
-        "before": "Staff search catalogue files and type product details into individual chats.",
-        "challenge": "Customers ask the same product questions all day on WhatsApp, and staff search the catalogue files and type the answers into each chat.",
-        "cta": {
-          "label": "Talk about your catalogue"
         },
-        "demo": {
-          "kind": "none",
-          "label": "",
-          "url": ""
-        },
-        "howThisWorks": "Your catalogue is connected, and the assistant answers from it. If a detail is missing or the question is uncertain, it goes to a staff member instead of guessing.",
-        "id": "whatsapp-catalogue-assistant",
-        "industry": "Retail",
-        "niche": "Small retailers answering product and price questions on WhatsApp",
-        "order": 13,
-        "origin": "none",
-        "plainSummary": "An assistant that reads your product catalogue and answers customer questions on WhatsApp, price, sizes, availability, and hands the tricky ones to your staff.",
-        "published": true,
-        "solutionIds": [
-          "answers-from-docs"
-        ],
-        "status": "on-request",
-        "techForYourTeam": {
-          "note": "Product, price and availability rules come from the retailer's actual catalogue.",
-          "stack": [
-            "Python",
-            "FastAPI",
-            "Claude",
-            "PostgreSQL",
-            "n8n",
-            "WhatsApp Business"
-          ]
-        },
-        "title": "Answer customer questions from your catalogue, on WhatsApp",
-        "youGet": [
-          "Your catalogue connected, with the fields it can answer agreed up front.",
-          "A WhatsApp assistant that answers from the catalogue, not from memory.",
-          "Uncertain questions routed to staff, never guessed."
-        ],
-        "proposal": {
-          "deliveryScope": "Discovery, build and integrations, testing, handover",
-          "timeline": "Four weeks, from discovery to a live pilot on one catalogue",
-          "challengeSolution": [
-            {
-              "challenge": "The same product questions, all day",
-              "solution": "The assistant answers from the catalogue, so staff only handle the questions that need a person."
-            },
-            {
-              "challenge": "Answers are typed by hand, one chat at a time",
-              "solution": "Price, sizes and availability come straight from the catalogue, in seconds."
-            },
-            {
-              "challenge": "Staff guess when the catalogue is silent",
-              "solution": "If a detail is missing or the question is uncertain, it goes to a staff member instead of a guess."
-            },
-            {
-              "challenge": "Customers wait for an answer",
-              "solution": "Routine questions are answered at once, at any hour, even when the shop is closed."
-            }
-          ],
-          "architecture": [
-            "Catalogue connected",
-            "Customer asks on WhatsApp",
-            "Answer found in the catalogue",
-            "Uncertain questions routed to staff",
-            "Staff reply with the catalogue open",
-            "Conversation logged against the product"
-          ],
-          "guardrails": [
-            {
-              "title": "Answers from the catalogue only",
-              "body": "The assistant answers only from the retailer's own catalogue. It never invents a price, a size or a stock level."
-            },
-            {
-              "title": "No guessing",
-              "body": "If a detail is missing, the question goes to staff. A wrong answer costs more than a slow one."
-            },
-            {
-              "title": "Human in the loop",
-              "body": "Staff see every conversation and can step in at any point."
-            },
-            {
-              "title": "Price rules agreed up front",
-              "body": "Which prices and offers the assistant may quote are agreed before it goes live."
-            }
-          ],
-          "capabilities": [
-            {
-              "title": "Catalogue answers",
-              "body": "Answers price, size and availability questions from the catalogue, not from memory."
-            },
-            {
-              "title": "WhatsApp replies",
-              "body": "Replies in the chat the customer already uses, at any hour."
-            },
-            {
-              "title": "Uncertain-question routing",
-              "body": "Sends the tricky questions to staff, with the conversation attached."
-            },
-            {
-              "title": "Availability checks",
-              "body": "Confirms whether an item is in stock before the customer travels."
-            },
-            {
-              "title": "Conversation log",
-              "body": "Keeps a record of every question and answer, so staff can see what customers keep asking."
-            }
-          ],
-          "phases": [
-            {
-              "title": "Discovery and catalogue",
-              "body": "Map the catalogue, the questions customers ask, and the answers staff give."
-            },
-            {
-              "title": "Build and connect",
-              "body": "Connect the catalogue and WhatsApp, and build the answering logic."
-            },
-            {
-              "title": "Answers and wording",
-              "body": "Set the answer rules and agree the wording with the shop."
-            },
-            {
-              "title": "Test with real questions",
-              "body": "Run the assistant on real customer questions and check every answer."
-            },
-            {
-              "title": "Launch and handover",
-              "body": "Go live on the catalogue, with notes on how it is kept current."
-            }
-          ],
-          "impact": [
-            {
-              "metric": "Routine questions answered without staff",
-              "value": "80% of questions",
-              "note": "Illustrative target"
-            },
-            {
-              "metric": "Time staff spend typing answers",
-              "value": "50% less",
-              "note": "Illustrative target"
-            },
-            {
-              "metric": "Customers waiting for an answer",
-              "value": "Answered in under a minute",
-              "note": "Illustrative target"
-            },
-            {
-              "metric": "Questions answered after hours",
-              "value": "Every question, any hour",
-              "note": "Illustrative target"
-            }
-          ]
-        }
-      },
-      {
-        "after": "Prices are recorded on a schedule, and changes are flagged for review.",
-        "before": "Staff revisit product pages and copy prices into a spreadsheet.",
-        "challenge": "A shop needs to know when a competitor changes a price or a product goes out of stock, but staff have to revisit the pages and copy prices into a spreadsheet.",
-        "cta": {
-          "label": "Talk about your prices"
-        },
-        "demo": {
-          "kind": "none",
-          "label": "",
-          "url": ""
-        },
-        "howThisWorks": "We agree the products, the sources and the schedule first. The workflow checks the pages on that schedule, records what it finds, and flags changes for staff to review.",
-        "id": "retail-price-watch",
-        "industry": "Retail",
-        "niche": "Online shops tracking a defined set of competing products",
-        "order": 14,
-        "origin": "none",
-        "plainSummary": "A small price-monitoring workflow for a defined set of products: it checks the public pages you agree, records the prices, and flags the changes that matter.",
-        "published": true,
-        "solutionIds": [
-          "price-tracking"
-        ],
-        "status": "on-request",
-        "techForYourTeam": {
-          "note": "The sources, access rules and expected data quality are agreed before work starts.",
-          "stack": [
-            "Python",
-            "FastAPI",
-            "Playwright",
-            "PostgreSQL",
-            "n8n"
-          ]
-        },
-        "title": "Know when a competitor changes a price",
-        "youGet": [
-          "A defined product and source list.",
-          "A repeatable collection job on your schedule.",
-          "A change report for staff review."
-        ],
-        "proposal": {
-          "deliveryScope": "Discovery, build and schedule, testing, handover",
-          "timeline": "Three weeks, from discovery to a live watch on one product list",
-          "challengeSolution": [
-            {
-              "challenge": "Prices are checked by hand, page by page",
-              "solution": "The workflow checks the agreed pages on a schedule and records what it finds."
-            },
-            {
-              "challenge": "Changes are noticed late",
-              "solution": "A change is flagged the day it appears, with the old price and the new price side by side."
-            },
-            {
-              "challenge": "Out-of-stock is found by a customer",
-              "solution": "Stock changes are flagged in the same report, so the shop hears it first."
-            },
-            {
-              "challenge": "The spreadsheet is always out of date",
-              "solution": "Every check is recorded, so the price history is always current."
-            }
-          ],
-          "architecture": [
-            "Product and source list agreed",
-            "Pages checked on schedule",
-            "Prices recorded",
-            "Changes flagged for review",
-            "Report sent to staff",
-            "History kept for every product"
-          ],
-          "guardrails": [
-            {
-              "title": "Agreed sources only",
-              "body": "Only the pages the shop agrees are checked, under the access rules agreed before work starts."
-            },
-            {
-              "title": "Human review",
-              "body": "Changes are flagged for staff to review. No price is ever changed automatically."
-            },
-            {
-              "title": "No guessing",
-              "body": "If a page cannot be read, it is reported as unread, not filled in with a guess."
-            },
-            {
-              "title": "Data quality agreed up front",
-              "body": "The sources, the schedule and the expected data quality are settled before the build starts."
-            }
-          ],
-          "capabilities": [
-            {
-              "title": "Scheduled checks",
-              "body": "Checks the agreed product pages on the shop's own schedule."
-            },
-            {
-              "title": "Change flags",
-              "body": "Flags price and stock changes the day they appear, with old and new side by side."
-            },
-            {
-              "title": "Price history",
-              "body": "Keeps a dated record for every product, so trends are visible."
-            },
-            {
-              "title": "Review report",
-              "body": "Sends staff a short report of what changed, for review."
-            },
-            {
-              "title": "Defined product list",
-              "body": "Watches only the products the shop names, so the report stays short."
-            }
-          ],
-          "phases": [
-            {
-              "title": "Discovery and product list",
-              "body": "Agree the products, the sources and the schedule with the shop."
-            },
-            {
-              "title": "Build and schedule",
-              "body": "Build the collection job and set it running on the agreed schedule."
-            },
-            {
-              "title": "Test on one list",
-              "body": "Run the watch on one product list and check every flagged change."
-            },
-            {
-              "title": "Launch and handover",
-              "body": "Go live on the full list, with notes on how it is maintained."
-            }
-          ],
-          "impact": [
-            {
-              "metric": "Time spent checking pages",
-              "value": "80% less",
-              "note": "Illustrative target"
-            },
-            {
-              "metric": "Price changes noticed",
-              "value": "Within a day",
-              "note": "Illustrative target"
-            },
-            {
-              "metric": "Out-of-stock found by customers",
-              "value": "50% fewer",
-              "note": "Illustrative target"
-            },
-            {
-              "metric": "Products watched",
-              "value": "Every product on the list, on schedule",
-              "note": "Illustrative target"
-            }
-          ]
-        }
-      },
-      {
-        "after": "Candidate fields are prepared in a table, with a person checking the uncertain ones.",
-        "before": "Staff read each document and enter each field by hand.",
-        "challenge": "Typing invoice fields into a spreadsheet by hand takes attention away from checking the records, and a mistyped figure is worse than a slow one.",
-        "cta": {
-          "label": "Talk about your invoices"
-        },
-        "demo": {
-          "kind": "none",
-          "label": "",
-          "url": ""
-        },
-        "howThisWorks": "We agree the fields and the rules first. The workflow reads each document, prepares the fields, and flags the uncertain ones for a person to approve or correct.",
-        "id": "invoice-receipt-extraction",
-        "industry": "Accounting",
-        "niche": "Small accounting teams entering invoices into spreadsheets",
-        "order": 15,
-        "origin": "none",
-        "plainSummary": "A document workflow that reads invoices and receipts, pulls out the fields you agree, and puts them in a table for your team to check before they go into the books.",
-        "published": true,
-        "solutionIds": [
-          "document-intelligence"
-        ],
-        "status": "on-request",
-        "techForYourTeam": {
-          "note": "The design depends on the invoice formats and the team's accounting process.",
-          "stack": [
-            "Python",
-            "FastAPI",
-            "Claude",
-            "PostgreSQL",
-            "n8n"
-          ]
-        },
-        "title": "Stop typing invoices into spreadsheets by hand",
-        "youGet": [
-          "A field and template specification, agreed first.",
-          "A document intake and extraction workflow.",
-          "A reviewable export, with uncertain values flagged."
-        ],
-        "proposal": {
-          "deliveryScope": "Discovery, build and integrations, testing, handover",
-          "timeline": "Four weeks, from discovery to a live pilot on one invoice format",
-          "challengeSolution": [
-            {
-              "challenge": "Every field is typed by hand",
-              "solution": "The workflow reads each document and prepares the agreed fields, so staff check instead of type."
-            },
-            {
-              "challenge": "A mistyped figure is worse than a slow one",
-              "solution": "Uncertain values are flagged for a person to approve or correct, and nothing enters the books unreviewed."
-            },
-            {
-              "challenge": "Formats change from supplier to supplier",
-              "solution": "Fields and rules are agreed per format before the build, so each supplier's invoices are read the same way."
-            },
-            {
-              "challenge": "The pile grows at month end",
-              "solution": "Documents are read as they arrive, so the pile never forms."
-            }
-          ],
-          "architecture": [
-            "Documents in, by email or upload",
-            "Fields read from each document",
-            "Uncertain values flagged",
-            "Person approves or corrects",
-            "Clean table exported to the books",
-            "Originals kept with the record"
-          ],
-          "guardrails": [
-            {
-              "title": "Human approval",
-              "body": "Nothing enters the books until a person has approved it."
-            },
-            {
-              "title": "Uncertain values flagged",
-              "body": "Any value the system is unsure about is marked, never silently accepted."
-            },
-            {
-              "title": "Originals kept",
-              "body": "Every extracted field links back to the original document."
-            },
-            {
-              "title": "Formats agreed first",
-              "body": "Fields and rules are settled per format before the build starts."
-            }
-          ],
-          "capabilities": [
-            {
-              "title": "Field extraction",
-              "body": "Reads the agreed fields from invoices and receipts into a table."
-            },
-            {
-              "title": "Uncertain-value flags",
-              "body": "Marks any value it is unsure about for a person to check."
-            },
-            {
-              "title": "Reviewable export",
-              "body": "Produces a clean export for the books, with the flags attached."
-            },
-            {
-              "title": "Supplier formats",
-              "body": "Handles each supplier's format under its own agreed rules."
-            },
-            {
-              "title": "Document archive",
-              "body": "Keeps every original linked to its extracted record."
-            }
-          ],
-          "phases": [
-            {
-              "title": "Discovery and field rules",
-              "body": "Agree the fields, the formats and the rules with the team."
-            },
-            {
-              "title": "Build and connect",
-              "body": "Connect the document intake and build the extraction logic."
-            },
-            {
-              "title": "Extraction and review",
-              "body": "Set the review step and agree how uncertain values are handled."
-            },
-            {
-              "title": "Test on one format",
-              "body": "Run the workflow on one supplier's invoices and check every field."
-            },
-            {
-              "title": "Launch and handover",
-              "body": "Go live on the agreed formats, with notes on how new formats are added."
-            }
-          ],
-          "impact": [
-            {
-              "metric": "Time spent typing fields",
-              "value": "70% less",
-              "note": "Illustrative target"
-            },
-            {
-              "metric": "Fields needing correction",
-              "value": "Flagged before they enter the books",
-              "note": "Illustrative target"
-            },
-            {
-              "metric": "Documents processed per day",
-              "value": "Twice as many",
-              "note": "Illustrative target"
-            },
-            {
-              "metric": "Mistyped figures reaching the books",
-              "value": "50% fewer",
-              "note": "Illustrative target"
-            }
-          ]
-        }
-      },
-      {
-        "after": "A structured, traceable list for the sales team to review.",
-        "before": "Researchers move between pages and keep notes in separate files.",
-        "challenge": "Sales teams need a consistent way to find the right organisations and their public contact details, but researchers move between pages and keep notes in separate files.",
-        "cta": {
-          "label": "Talk about your lead lists"
-        },
-        "demo": {
-          "kind": "none",
-          "label": "",
-          "url": ""
-        },
-        "howThisWorks": "We agree the industry, the fields and the allowed sources first. Records are prepared with a source reference for each one, so the team can check them before anyone is contacted.",
-        "id": "b2b-lead-list",
-        "industry": "Business research",
-        "niche": "Sales teams researching business contacts in one defined industry",
-        "order": 16,
-        "origin": "none",
-        "plainSummary": "A research process that gathers public business details for one defined industry into a list your sales team can check, every record with a link back to where it came from.",
-        "published": true,
-        "solutionIds": [
-          "lead-generation"
-        ],
-        "status": "on-request",
-        "techForYourTeam": {
-          "note": "The sources and contact fields are reviewed before any collection begins.",
-          "stack": [
-            "Python",
-            "FastAPI",
-            "Playwright",
-            "PostgreSQL",
-            "n8n"
-          ]
-        },
-        "title": "A contact list you can trace back to its source",
-        "youGet": [
-          "A clear research scope, agreed first.",
-          "A structured export with a source reference on every record.",
-          "A handover for updates and corrections."
-        ],
-        "proposal": {
-          "deliveryScope": "Discovery, build and process, testing, handover",
-          "timeline": "Three weeks, from discovery to a first list for one industry",
-          "challengeSolution": [
-            {
-              "challenge": "Researchers keep notes in separate files",
-              "solution": "One structured list, built the same way for every record, with a source link on each one."
-            },
-            {
-              "challenge": "Nobody can check where a contact came from",
-              "solution": "Every record carries a link back to where it was found, so the team can verify it before anyone is contacted."
-            },
-            {
-              "challenge": "Lists go stale",
-              "solution": "The list is rebuilt on a schedule, and corrections are handed over with it."
-            },
-            {
-              "challenge": "The wrong organisations make the list",
-              "solution": "The industry, the fields and the allowed sources are agreed first, so only the right organisations qualify."
-            }
-          ],
-          "architecture": [
-            "Industry and fields agreed",
-            "Public sources searched",
-            "Records prepared with source links",
-            "Team reviews the list",
-            "Structured export handed over",
-            "Updates and corrections on schedule"
-          ],
-          "guardrails": [
-            {
-              "title": "Public sources only",
-              "body": "Only public business details are gathered, from sources agreed before any collection begins."
-            },
-            {
-              "title": "Source on every record",
-              "body": "No record enters the list without a link back to where it was found."
-            },
-            {
-              "title": "Human review",
-              "body": "The sales team reviews the list before anyone is contacted."
-            },
-            {
-              "title": "Corrections handed over",
-              "body": "Updates and corrections come with the list, so it stays usable."
-            }
-          ],
-          "capabilities": [
-            {
-              "title": "Defined research scope",
-              "body": "Agrees the industry, the fields and the allowed sources before any collection starts."
-            },
-            {
-              "title": "Traceable records",
-              "body": "Every record carries a source reference the team can check."
-            },
-            {
-              "title": "Structured export",
-              "body": "Hands over a clean list the sales team can use at once."
-            },
-            {
-              "title": "Scheduled refresh",
-              "body": "Rebuilds the list on a schedule, so it does not go stale."
-            },
-            {
-              "title": "Correction handover",
-              "body": "Passes on updates and corrections with the list."
-            }
-          ],
-          "phases": [
-            {
-              "title": "Discovery and scope",
-              "body": "Agree the industry, the fields and the allowed sources with the team."
-            },
-            {
-              "title": "Build and process",
-              "body": "Build the collection and checking process for the agreed scope."
-            },
-            {
-              "title": "Test on one industry",
-              "body": "Run the process on one industry and check every record."
-            },
-            {
-              "title": "Launch and handover",
-              "body": "Hand over the first list, with notes on how updates are run."
-            }
-          ],
-          "impact": [
-            {
-              "metric": "Time spent researching each list",
-              "value": "50% less",
-              "note": "Illustrative target"
-            },
-            {
-              "metric": "Records with a source link",
-              "value": "Every record",
-              "note": "Illustrative target"
-            },
-            {
-              "metric": "Lists checked before use",
-              "value": "Every list reviewed first",
-              "note": "Illustrative target"
-            },
-            {
-              "metric": "Outreach-ready contacts per week",
-              "value": "Twice as many",
-              "note": "Illustrative target"
-            }
-          ]
-        }
-      },
-      {
-        "after": "Every client with missing items is chased on schedule, with the exact list, and the practice sees at a glance who still owes what.",
-        "before": "The missing-records list is rebuilt from the inbox every morning, and the same clients are chased by hand.",
-        "challenge": "Getting records out of clients is the slowest part of a small practice. Someone rebuilds the missing-records list from the inbox every morning, writes the same polite nudge for the fourth time, and the work piles into the last days before a filing date, when mistakes slip through. A late return costs the client an automatic penalty, and the practice carries the apology.",
-        "cta": {
-          "label": "Talk about your records chase"
-        },
-        "demo": {
-          "kind": "none",
-          "label": "",
-          "url": ""
-        },
-        "featured": true,
-        "howThisWorks": "The client list and the per-client checklist go in. The system works out what is still missing for each client, sends a dated request naming exactly those items, and follows a fixed chasing schedule that stops the moment the records arrive. A live list shows who owes what, and for how long.",
-        "id": "accountants-records-chaser",
-        "industry": "Accountancy",
-        "niche": "UK accountancy and bookkeeping practices chasing client records for tax deadlines",
-        "order": 17,
-        "origin": "none",
-        "plainSummary": "A records chaser for accountancy practices: it works out, for every client, exactly which records are still missing for the January return and the quarterly Making Tax Digital update, then chases just those clients with the exact list, until the records arrive.",
-        "proposal": {
-          "deliveryScope": "Discovery, build and integrations, testing, handover",
-          "timeline": "Four weeks, from discovery to a live pilot ahead of the 31 January Self Assessment deadline",
-          "challengeSolution": [
-            {
-              "challenge": "Records are chased from memory and the inbox",
-              "solution": "The system keeps one per-client missing-items list, rebuilt from the checklist and the records already received, so nobody has to reconstruct it each morning."
-            },
-            {
-              "challenge": "The same polite nudge, written for the fourth time",
-              "solution": "Each chase names exactly what is still missing, with the date it is needed, and follows a fixed schedule that stops when the records arrive."
-            },
-            {
-              "challenge": "The work piles into the last days before a filing date",
-              "solution": "Chasing starts the day after the quarter ends, with reminders a week later, two days before the internal deadline, and the day after, so the pile never forms."
-            },
-            {
-              "challenge": "A late return costs the client an automatic penalty",
-              "solution": "The dashboard shows who owes what and for how long, so the practice can see the risk weeks ahead instead of finding it on deadline day."
-            }
-          ],
-          "architecture": [
-            "Client list and checklist in, from Xero, QuickBooks or a spreadsheet",
-            "Missing items worked out per client",
-            "Dated chase drafted, naming exactly what is missing",
-            "Chase sent by email, stopped the moment records arrive",
-            "Receipts and invoices extracted into the books",
-            "Live dashboard shows who owes what, and for how long"
-          ],
-          "guardrails": [
-            {
-              "title": "Human approval",
-              "body": "Nothing is sent to a client until a member of the practice has approved the wording and the list."
-            },
-            {
-              "title": "No guessing",
-              "body": "The chase names only items from the practice's own checklist. If a record is unclear, it goes to a person, not into a message."
-            },
-            {
-              "title": "Client data stays put",
-              "body": "Tax records are read inside the practice's own systems under a data-processing agreement, under UK data protection rules."
-            },
-            {
-              "title": "Audit trail",
-              "body": "Every chase, reply and receipt is logged, so the practice can show what was asked, when, and what came back."
-            }
-          ],
-          "capabilities": [
-            {
-              "title": "Per-client missing-items list",
-              "body": "Works out, for every client, exactly which records are still missing for the January return and the quarterly update."
-            },
-            {
-              "title": "Dated chase messages",
-              "body": "Sends a request naming the exact items and the date they are needed, in the practice's own tone."
-            },
-            {
-              "title": "Fixed chasing schedule",
-              "body": "Follows the agreed cadence and stops automatically when the records arrive."
-            },
-            {
-              "title": "Live who-owes-what list",
-              "body": "One view of every client, what is missing, and how long it has been outstanding."
-            },
-            {
-              "title": "Receipt and invoice extraction",
-              "body": "Reads receipts and invoices into the bookkeeping software, with uncertain values flagged for review."
-            },
-            {
-              "title": "Deadline calendar",
-              "body": "Tracks the Self Assessment and Making Tax Digital dates, so chasing starts before the rush, not during it."
-            }
-          ],
-          "phases": [
-            {
-              "title": "Discovery and checklist",
-              "body": "Map the client list, the per-client checklist, and the 31 January and 7 February deadlines."
-            },
-            {
-              "title": "Build and connect",
-              "body": "Connect the client list and the bookkeeping software, and build the missing-items logic."
-            },
-            {
-              "title": "Chase logic and wording",
-              "body": "Set the schedule and agree the message wording with the practice."
-            },
-            {
-              "title": "Test with real clients",
-              "body": "Run the chase on a small group and check every message before it goes out."
-            },
-            {
-              "title": "Launch and handover",
-              "body": "Go live before the January rush, with notes on how the list is maintained."
-            }
-          ],
-          "impact": [
-            {
-              "metric": "Hours spent chasing records",
-              "value": "60–70% less",
-              "note": "Illustrative target"
-            },
-            {
-              "metric": "Clients chased on schedule",
-              "value": "Every client with missing items",
-              "note": "Illustrative target"
-            },
-            {
-              "metric": "Late returns caused by missing records",
-              "value": "50% fewer",
-              "note": "Illustrative target"
-            },
-            {
-              "metric": "Records received before the internal deadline",
-              "value": "80% on time",
-              "note": "Illustrative target"
-            }
-          ]
-        },
-        "published": true,
-        "solutionIds": [
-          "document-intelligence"
-        ],
-        "status": "on-request",
-        "techForYourTeam": {
-          "note": "Client tax records stay inside the practice's own systems, and chasing only starts once the data agreement is signed.",
-          "stack": [
-            "Python",
-            "FastAPI",
-            "Claude",
-            "PostgreSQL",
-            "Supabase",
-            "n8n",
-            "Xero",
-            "QuickBooks"
-          ]
-        },
-        "title": "Chase only the records each client still owes",
-        "youGet": [
-          "A dated, client-specific request naming exactly what is missing.",
-          "A fixed chasing schedule that stops when the records arrive.",
-          "A live list of who owes what, and for how long."
-        ]
+        "featured": true
       },
       {
         "after": "Every renewal has a schedule, a named next step, and a record of what was said.",
@@ -4705,12 +3665,11 @@
           "label": "",
           "url": ""
         },
-        "featured": false,
         "howThisWorks": "The policy list and expiry dates go in. The system reads each renewal document, works out the premium change against the expiring policy, flags the accounts where the change is worth re-shopping, and chases non-responders on a fixed schedule, logging everything back to the broker's own system.",
         "id": "insurance-renewal-chasing",
         "industry": "Insurance",
         "niche": "Independent insurance brokers chasing renewals across a book of policies",
-        "order": 18,
+        "order": 7,
         "origin": "none",
         "plainSummary": "A renewal chaser for independent brokers: it reads each renewal, works out the premium change, flags the accounts worth re-shopping, and chases the clients who have not replied, on a fixed schedule, until the renewal is done.",
         "proposal": {
@@ -4853,7 +3812,8 @@
           "A renewal schedule for every policy, with the next chase dated.",
           "Premium changes worked out and re-shopping flags where they matter.",
           "A complete log in your own system, for every renewal."
-        ]
+        ],
+        "featured": false
       },
       {
         "after": "Every case has a live missing-documents list, and the client always knows where their offer stands.",
@@ -4867,12 +3827,11 @@
           "label": "",
           "url": ""
         },
-        "featured": false,
         "howThisWorks": "The case list goes in. The system keeps a per-case list of missing documents, chases the client by email or message until each one arrives, reads the documents into the case file, and sends the client a plain summary of where their case stands.",
         "id": "mortgage-document-chasing",
         "industry": "Mortgages",
         "niche": "Mortgage brokerages chasing documents and keeping cases moving",
-        "order": 19,
+        "order": 8,
         "origin": "none",
         "plainSummary": "A document chaser for mortgage brokerages: it keeps a per-case list of what is still missing, chases the client until it arrives, reads payslips, bank statements and ID into the case file, and tells the client where their offer stands.",
         "proposal": {
@@ -5015,7 +3974,1099 @@
           "A per-case missing-documents list, kept live.",
           "Chasing that stops the moment a document arrives.",
           "A plain case update the client can read without calling."
-        ]
+        ],
+        "featured": false
+      },
+      {
+        "after": "Customers get answers from the catalogue, and staff only step in when information is missing.",
+        "before": "Staff search catalogue files and type product details into individual chats.",
+        "challenge": "Customers ask the same product questions all day on WhatsApp, and staff search the catalogue files and type the answers into each chat.",
+        "cta": {
+          "label": "Talk about your catalogue"
+        },
+        "demo": {
+          "kind": "none",
+          "label": "",
+          "url": ""
+        },
+        "howThisWorks": "Your catalogue is connected, and the assistant answers from it. If a detail is missing or the question is uncertain, it goes to a staff member instead of guessing.",
+        "id": "whatsapp-catalogue-assistant",
+        "industry": "Retail",
+        "niche": "Small retailers answering product and price questions on WhatsApp",
+        "order": 9,
+        "origin": "none",
+        "plainSummary": "An assistant that reads your product catalogue and answers customer questions on WhatsApp, price, sizes, availability, and hands the tricky ones to your staff.",
+        "published": true,
+        "solutionIds": [
+          "answers-from-docs"
+        ],
+        "status": "on-request",
+        "techForYourTeam": {
+          "note": "Product, price and availability rules come from the retailer's actual catalogue.",
+          "stack": [
+            "Python",
+            "FastAPI",
+            "Claude",
+            "PostgreSQL",
+            "n8n",
+            "WhatsApp Business"
+          ]
+        },
+        "title": "Answer customer questions from your catalogue, on WhatsApp",
+        "youGet": [
+          "Your catalogue connected, with the fields it can answer agreed up front.",
+          "A WhatsApp assistant that answers from the catalogue, not from memory.",
+          "Uncertain questions routed to staff, never guessed."
+        ],
+        "proposal": {
+          "deliveryScope": "Discovery, build and integrations, testing, handover",
+          "timeline": "Four weeks, from discovery to a live pilot on one catalogue",
+          "challengeSolution": [
+            {
+              "challenge": "The same product questions, all day",
+              "solution": "The assistant answers from the catalogue, so staff only handle the questions that need a person."
+            },
+            {
+              "challenge": "Answers are typed by hand, one chat at a time",
+              "solution": "Price, sizes and availability come straight from the catalogue, in seconds."
+            },
+            {
+              "challenge": "Staff guess when the catalogue is silent",
+              "solution": "If a detail is missing or the question is uncertain, it goes to a staff member instead of a guess."
+            },
+            {
+              "challenge": "Customers wait for an answer",
+              "solution": "Routine questions are answered at once, at any hour, even when the shop is closed."
+            }
+          ],
+          "architecture": [
+            "Catalogue connected",
+            "Customer asks on WhatsApp",
+            "Answer found in the catalogue",
+            "Uncertain questions routed to staff",
+            "Staff reply with the catalogue open",
+            "Conversation logged against the product"
+          ],
+          "guardrails": [
+            {
+              "title": "Answers from the catalogue only",
+              "body": "The assistant answers only from the retailer's own catalogue. It never invents a price, a size or a stock level."
+            },
+            {
+              "title": "No guessing",
+              "body": "If a detail is missing, the question goes to staff. A wrong answer costs more than a slow one."
+            },
+            {
+              "title": "Human in the loop",
+              "body": "Staff see every conversation and can step in at any point."
+            },
+            {
+              "title": "Price rules agreed up front",
+              "body": "Which prices and offers the assistant may quote are agreed before it goes live."
+            }
+          ],
+          "capabilities": [
+            {
+              "title": "Catalogue answers",
+              "body": "Answers price, size and availability questions from the catalogue, not from memory."
+            },
+            {
+              "title": "WhatsApp replies",
+              "body": "Replies in the chat the customer already uses, at any hour."
+            },
+            {
+              "title": "Uncertain-question routing",
+              "body": "Sends the tricky questions to staff, with the conversation attached."
+            },
+            {
+              "title": "Availability checks",
+              "body": "Confirms whether an item is in stock before the customer travels."
+            },
+            {
+              "title": "Conversation log",
+              "body": "Keeps a record of every question and answer, so staff can see what customers keep asking."
+            }
+          ],
+          "phases": [
+            {
+              "title": "Discovery and catalogue",
+              "body": "Map the catalogue, the questions customers ask, and the answers staff give."
+            },
+            {
+              "title": "Build and connect",
+              "body": "Connect the catalogue and WhatsApp, and build the answering logic."
+            },
+            {
+              "title": "Answers and wording",
+              "body": "Set the answer rules and agree the wording with the shop."
+            },
+            {
+              "title": "Test with real questions",
+              "body": "Run the assistant on real customer questions and check every answer."
+            },
+            {
+              "title": "Launch and handover",
+              "body": "Go live on the catalogue, with notes on how it is kept current."
+            }
+          ],
+          "impact": [
+            {
+              "metric": "Routine questions answered without staff",
+              "value": "80% of questions",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Time staff spend typing answers",
+              "value": "50% less",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Customers waiting for an answer",
+              "value": "Answered in under a minute",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Questions answered after hours",
+              "value": "Every question, any hour",
+              "note": "Illustrative target"
+            }
+          ]
+        },
+        "featured": false
+      },
+      {
+        "id": "lettings-agent-chaser",
+        "published": true,
+        "order": 10,
+        "status": "on-request",
+        "origin": "none",
+        "niche": "Independent lettings agents managing hundreds of properties",
+        "industry": "Property management",
+        "solutionIds": [
+          "document-intelligence"
+        ],
+        "title": "Your lettings inbox, triaged and chased, every day",
+        "plainSummary": "A chaser for lettings agents: it triages maintenance requests, chases arrears on a fixed cadence, follows up references, and watches certificate expiry, so no tenant, landlord or deadline slips through.",
+        "challenge": "A lettings agent's day is the inbox: maintenance requests, rent that is late, references that have not come back, and certificates that expire. Each one needs a reply, a chase or a decision, and the work is spread across the property-management system, the inbox and the phone. The tenant whose boiler is broken and the landlord whose rent is late both wait, and the agent who spends the day chasing is the agent who leaves.",
+        "howThisWorks": "The property list and the maintenance inbox go in. The system sorts each maintenance request into emergency, urgent or routine, drafts the landlord approval, chases arrears on a fixed schedule, follows up references, and watches certificate dates, logging everything against the property.",
+        "before": "Maintenance, arrears and references are chased from the inbox and memory, and the urgent ones wait behind the routine ones.",
+        "after": "Every request is triaged, every arrears case has a dated chase, every reference is followed up, and every certificate date is watched, with the record against the property.",
+        "youGet": [
+          "Maintenance requests triaged into emergency, urgent and routine, with landlord approval drafted.",
+          "An arrears chase on a fixed schedule, with escalation before it becomes a problem.",
+          "References followed up with applicants, guarantors and employers.",
+          "Certificate expiry watched weeks ahead, so nothing lapses unnoticed."
+        ],
+        "demo": {
+          "kind": "none",
+          "label": "",
+          "url": ""
+        },
+        "techForYourTeam": {
+          "note": "Property-management system access is gated and paid, so the pilot starts on the inbox and the spreadsheet, and the PMS connection is agreed with the agency before any build. The build never moves money, only chases and drafts.",
+          "stack": [
+            "Python",
+            "FastAPI",
+            "Claude",
+            "PostgreSQL",
+            "n8n",
+            "Gmail"
+          ]
+        },
+        "cta": {
+          "label": "Talk about your lettings inbox"
+        },
+        "proposal": {
+          "deliveryScope": "Discovery, build and integrations, testing, handover",
+          "timeline": "Six weeks, from discovery to a live pilot on one portfolio",
+          "challengeSolution": [
+            {
+              "challenge": "Maintenance requests arrive in no order",
+              "solution": "Each request is sorted into emergency, urgent or routine, with the landlord approval drafted for the urgent ones."
+            },
+            {
+              "challenge": "Arrears are chased late, or not at all",
+              "solution": "A fixed cadence chases each arrears case on day 1, 7, 14 and 21, and escalates before it becomes a possession problem."
+            },
+            {
+              "challenge": "References stall the move-in",
+              "solution": "Applicants, guarantors and employers are followed up on a schedule, so the tenancy does not wait on one reply."
+            },
+            {
+              "challenge": "Certificates expire unnoticed",
+              "solution": "Gas safety, EPC and deposit dates are watched 60, 30 and 14 days out, so no deadline passes quietly."
+            }
+          ],
+          "architecture": [
+            "Property list and maintenance inbox in",
+            "Maintenance requests triaged into emergency, urgent and routine",
+            "Landlord approval drafted for the urgent ones",
+            "Arrears chased on a fixed cadence, references followed up",
+            "Certificate dates watched in the background",
+            "Everything logged against the property"
+          ],
+          "guardrails": [
+            {
+              "title": "Human approval",
+              "body": "No message goes to a tenant or a landlord until an agent has approved it. The system drafts; a person sends."
+            },
+            {
+              "title": "No money moves",
+              "body": "The build chases and drafts. It never moves client money or changes a tenancy."
+            },
+            {
+              "title": "No guessing",
+              "body": "If a request is unclear, it goes to a person. An emergency is never downplayed by the system."
+            },
+            {
+              "title": "Audit trail",
+              "body": "Every request, chase and decision is logged against the property, so the file shows its own history."
+            }
+          ],
+          "capabilities": [
+            {
+              "title": "Maintenance triage",
+              "body": "Sorts each request into emergency, urgent or routine, with the landlord approval drafted."
+            },
+            {
+              "title": "Arrears chase",
+              "body": "Follows up late rent on a fixed cadence, and escalates before it becomes a problem."
+            },
+            {
+              "title": "Reference follow-up",
+              "body": "Chases applicants, guarantors and employers until the reference is complete."
+            },
+            {
+              "title": "Certificate watch",
+              "body": "Watches gas safety, EPC and deposit dates 60, 30 and 14 days out."
+            },
+            {
+              "title": "Landlord report draft",
+              "body": "Drafts the monthly landlord report from the month's requests, rent and repairs."
+            },
+            {
+              "title": "Complete property log",
+              "body": "Writes every step back against the property, so any agent can pick the file up."
+            }
+          ],
+          "phases": [
+            {
+              "title": "Discovery and inbox",
+              "body": "Map the property list, the maintenance inbox, and the current chasing routine."
+            },
+            {
+              "title": "Build and connect",
+              "body": "Connect the inbox and the property list, and build the triage and chase logic."
+            },
+            {
+              "title": "Chase logic and wording",
+              "body": "Set the cadence and agree the message wording with the agency."
+            },
+            {
+              "title": "Test on one portfolio",
+              "body": "Run the chase on one portfolio and check every draft before it goes out."
+            },
+            {
+              "title": "Launch and handover",
+              "body": "Go live across the portfolios, with notes on how the lists are maintained."
+            }
+          ],
+          "impact": [
+            {
+              "metric": "Maintenance requests triaged the same day",
+              "value": "Every request",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Arrears cases chased on schedule",
+              "value": "Every case",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Tenancies stalled on references",
+              "value": "50% fewer",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Certificates expiring unnoticed",
+              "value": "Zero missed dates",
+              "note": "Illustrative target"
+            }
+          ]
+        },
+        "featured": false
+      },
+      {
+        "after": "Candidate fields are prepared in a table, with a person checking the uncertain ones.",
+        "before": "Staff read each document and enter each field by hand.",
+        "challenge": "Typing invoice fields into a spreadsheet by hand takes attention away from checking the records, and a mistyped figure is worse than a slow one.",
+        "cta": {
+          "label": "Talk about your invoices"
+        },
+        "demo": {
+          "kind": "none",
+          "label": "",
+          "url": ""
+        },
+        "howThisWorks": "We agree the fields and the rules first. The workflow reads each document, prepares the fields, and flags the uncertain ones for a person to approve or correct.",
+        "id": "invoice-receipt-extraction",
+        "industry": "Accounting",
+        "niche": "Small accounting teams entering invoices into spreadsheets",
+        "order": 11,
+        "origin": "none",
+        "plainSummary": "A document workflow that reads invoices and receipts, pulls out the fields you agree, and puts them in a table for your team to check before they go into the books.",
+        "published": true,
+        "solutionIds": [
+          "document-intelligence"
+        ],
+        "status": "on-request",
+        "techForYourTeam": {
+          "note": "The design depends on the invoice formats and the team's accounting process.",
+          "stack": [
+            "Python",
+            "FastAPI",
+            "Claude",
+            "PostgreSQL",
+            "n8n"
+          ]
+        },
+        "title": "Stop typing invoices into spreadsheets by hand",
+        "youGet": [
+          "A field and template specification, agreed first.",
+          "A document intake and extraction workflow.",
+          "A reviewable export, with uncertain values flagged."
+        ],
+        "proposal": {
+          "deliveryScope": "Discovery, build and integrations, testing, handover",
+          "timeline": "Four weeks, from discovery to a live pilot on one invoice format",
+          "challengeSolution": [
+            {
+              "challenge": "Every field is typed by hand",
+              "solution": "The workflow reads each document and prepares the agreed fields, so staff check instead of type."
+            },
+            {
+              "challenge": "A mistyped figure is worse than a slow one",
+              "solution": "Uncertain values are flagged for a person to approve or correct, and nothing enters the books unreviewed."
+            },
+            {
+              "challenge": "Formats change from supplier to supplier",
+              "solution": "Fields and rules are agreed per format before the build, so each supplier's invoices are read the same way."
+            },
+            {
+              "challenge": "The pile grows at month end",
+              "solution": "Documents are read as they arrive, so the pile never forms."
+            }
+          ],
+          "architecture": [
+            "Documents in, by email or upload",
+            "Fields read from each document",
+            "Uncertain values flagged",
+            "Person approves or corrects",
+            "Clean table exported to the books",
+            "Originals kept with the record"
+          ],
+          "guardrails": [
+            {
+              "title": "Human approval",
+              "body": "Nothing enters the books until a person has approved it."
+            },
+            {
+              "title": "Uncertain values flagged",
+              "body": "Any value the system is unsure about is marked, never silently accepted."
+            },
+            {
+              "title": "Originals kept",
+              "body": "Every extracted field links back to the original document."
+            },
+            {
+              "title": "Formats agreed first",
+              "body": "Fields and rules are settled per format before the build starts."
+            }
+          ],
+          "capabilities": [
+            {
+              "title": "Field extraction",
+              "body": "Reads the agreed fields from invoices and receipts into a table."
+            },
+            {
+              "title": "Uncertain-value flags",
+              "body": "Marks any value it is unsure about for a person to check."
+            },
+            {
+              "title": "Reviewable export",
+              "body": "Produces a clean export for the books, with the flags attached."
+            },
+            {
+              "title": "Supplier formats",
+              "body": "Handles each supplier's format under its own agreed rules."
+            },
+            {
+              "title": "Document archive",
+              "body": "Keeps every original linked to its extracted record."
+            }
+          ],
+          "phases": [
+            {
+              "title": "Discovery and field rules",
+              "body": "Agree the fields, the formats and the rules with the team."
+            },
+            {
+              "title": "Build and connect",
+              "body": "Connect the document intake and build the extraction logic."
+            },
+            {
+              "title": "Extraction and review",
+              "body": "Set the review step and agree how uncertain values are handled."
+            },
+            {
+              "title": "Test on one format",
+              "body": "Run the workflow on one supplier's invoices and check every field."
+            },
+            {
+              "title": "Launch and handover",
+              "body": "Go live on the agreed formats, with notes on how new formats are added."
+            }
+          ],
+          "impact": [
+            {
+              "metric": "Time spent typing fields",
+              "value": "70% less",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Fields needing correction",
+              "value": "Flagged before they enter the books",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Documents processed per day",
+              "value": "Twice as many",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Mistyped figures reaching the books",
+              "value": "50% fewer",
+              "note": "Illustrative target"
+            }
+          ]
+        },
+        "featured": false
+      },
+      {
+        "after": "A structured, traceable list for the sales team to review.",
+        "before": "Researchers move between pages and keep notes in separate files.",
+        "challenge": "Sales teams work from lists nobody can trust: nobody knows where a contact came from, whether the business still fits, or whether the list is a month out of date.",
+        "cta": {
+          "label": "Talk about your lead lists"
+        },
+        "demo": {
+          "kind": "none",
+          "label": "",
+          "url": ""
+        },
+        "howThisWorks": "We agree the industry, the fields and the allowed sources first. Records are prepared with a source reference for each one, so the team can check them before anyone is contacted.",
+        "id": "b2b-lead-list",
+        "industry": "Business research",
+        "niche": "Sales teams researching business contacts in one defined industry",
+        "order": 12,
+        "origin": "none",
+        "plainSummary": "An AI research process that gathers public business details for one defined industry into a list your sales team can check, every record with a link back to where it came from, and a short note on why each business qualifies.",
+        "published": true,
+        "solutionIds": [
+          "lead-generation"
+        ],
+        "status": "on-request",
+        "techForYourTeam": {
+          "note": "The sources and contact fields are reviewed before any collection begins.",
+          "stack": [
+            "Python",
+            "FastAPI",
+            "Playwright",
+            "PostgreSQL",
+            "n8n"
+          ]
+        },
+        "title": "A lead list your sales team can trust, every record traced to its source",
+        "youGet": [
+          "A clear research scope, agreed first.",
+          "A structured export with a source reference on every record.",
+          "A handover for updates and corrections."
+        ],
+        "proposal": {
+          "deliveryScope": "Discovery, build and process, testing, handover",
+          "timeline": "Three weeks, from discovery to a first list for one industry",
+          "challengeSolution": [
+            {
+              "challenge": "Researchers keep notes in separate files",
+              "solution": "One structured list, built the same way for every record, with a source link on each one."
+            },
+            {
+              "challenge": "Nobody can check where a contact came from",
+              "solution": "Every record carries a link back to where it was found, so the team can verify it before anyone is contacted."
+            },
+            {
+              "challenge": "Lists go stale",
+              "solution": "The list is rebuilt on a schedule, and corrections are handed over with it."
+            },
+            {
+              "challenge": "The wrong organisations make the list",
+              "solution": "The industry, the fields and the allowed sources are agreed first, so only the right organisations qualify."
+            }
+          ],
+          "architecture": [
+            "Industry and fields agreed",
+            "Public sources searched",
+            "Records prepared with source links",
+            "Team reviews the list",
+            "Structured export handed over",
+            "Updates and corrections on schedule"
+          ],
+          "guardrails": [
+            {
+              "title": "Public sources only",
+              "body": "Only public business details are gathered, from sources agreed before any collection begins."
+            },
+            {
+              "title": "Source on every record",
+              "body": "No record enters the list without a link back to where it was found."
+            },
+            {
+              "title": "Human review",
+              "body": "The sales team reviews the list before anyone is contacted."
+            },
+            {
+              "title": "Corrections handed over",
+              "body": "Updates and corrections come with the list, so it stays usable."
+            }
+          ],
+          "capabilities": [
+            {
+              "title": "Defined research scope",
+              "body": "Agrees the industry, the fields and the allowed sources before any collection starts."
+            },
+            {
+              "title": "Traceable records",
+              "body": "Every record carries a source reference the team can check."
+            },
+            {
+              "title": "Structured export",
+              "body": "Hands over a clean list the sales team can use at once."
+            },
+            {
+              "title": "Scheduled refresh",
+              "body": "Rebuilds the list on a schedule, so it does not go stale."
+            },
+            {
+              "title": "Correction handover",
+              "body": "Passes on updates and corrections with the list."
+            }
+          ],
+          "phases": [
+            {
+              "title": "Discovery and scope",
+              "body": "Agree the industry, the fields and the allowed sources with the team."
+            },
+            {
+              "title": "Build and process",
+              "body": "Build the collection and checking process for the agreed scope."
+            },
+            {
+              "title": "Test on one industry",
+              "body": "Run the process on one industry and check every record."
+            },
+            {
+              "title": "Launch and handover",
+              "body": "Hand over the first list, with notes on how updates are run."
+            }
+          ],
+          "impact": [
+            {
+              "metric": "Time spent researching each list",
+              "value": "50% less",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Records with a source link",
+              "value": "Every record",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Lists checked before use",
+              "value": "Every list reviewed first",
+              "note": "Illustrative target"
+            },
+            {
+              "metric": "Outreach-ready contacts per week",
+              "value": "Twice as many",
+              "note": "Illustrative target"
+            }
+          ]
+        },
+        "featured": false
+      },
+      {
+        "id": "website-answer-assistant",
+        "published": true,
+        "hidden": true,
+        "order": 13,
+        "year": "2026",
+        "status": "ongoing",
+        "origin": "employer",
+        "niche": "Schools and institutions answering questions from their own web content",
+        "industry": "Education",
+        "solutionIds": [
+          "answers-from-docs"
+        ],
+        "title": "Let your website answer the questions your staff keep repeating",
+        "plainSummary": "A chat box on the Zibeh Institute of Technology website that answers visitors' questions using only the information already published on the site, and shows where each answer came from.",
+        "challenge": "Visitors ask the same questions again and again, and staff spend their time answering instead of doing their actual work.",
+        "howThisWorks": "It searches the site's pages two ways, picks the best matches, and writes an answer with links to the pages it used.",
+        "before": "Visitors search pages or contact the institution for information already published.",
+        "after": "Visitors get an answer in seconds, with links to the pages it came from, instead of waiting for a member of staff.",
+        "youGet": [
+          "The assistant, set up on your website and your content.",
+          "A chat box on your site.",
+          "Tested retrieval and intent evaluation."
+        ],
+        "evidence": [
+          {
+            "text": "92% held-out intent accuracy; test-set size not stated",
+            "basis": "documented",
+            "source": "Software/AI/Data Generalist CV"
+          },
+          {
+            "text": "215 retrieval cases and 130 FAQ-tuner cases",
+            "basis": "documented",
+            "source": "Software/AI/Data Generalist CV"
+          },
+          {
+            "text": "263 backend tests and 69 widget tests",
+            "basis": "documented",
+            "source": "Software/AI/Data Generalist CV"
+          }
+        ],
+        "proofProjectIds": [
+          "zibeh-website-assistant"
+        ],
+        "testimonialIds": [],
+        "demo": {
+          "kind": "none",
+          "url": "",
+          "label": ""
+        },
+        "techForYourTeam": {
+          "stack": [
+            "Python",
+            "FastAPI",
+            "Supabase PostgreSQL with pgvector",
+            "React",
+            "TypeScript"
+          ],
+          "note": "Retrieval combines BM25, vector search, reciprocal rank fusion and Cohere reranking."
+        },
+        "cta": {
+          "label": "Talk about your website"
+        },
+        "featured": false
+      },
+      {
+        "id": "chat-sentiment-analytics",
+        "published": true,
+        "order": 14,
+        "status": "pilot",
+        "origin": "own-product",
+        "niche": "Small businesses whose orders, payments and customer messages live in WhatsApp",
+        "industry": "Customer communication",
+        "solutionIds": [
+          "answers-from-docs",
+          "local-language-ai"
+        ],
+        "title": "Ask your business archive anything, in the language your customers use",
+        "plainSummary": "Your orders, payments and customer promises live in WhatsApp, and finding one means scrolling through thousands of messages. Upload an exported chat and ask questions about it in plain language. It searches your messages, shows the patterns, and reads the mood in English, Hausa, Igbo, Yoruba or Nigerian Pidgin. Your upload is deleted after 4 hours.",
+        "challenge": "A small business keeps its records in WhatsApp: orders, payments, customer promises, supplier chats, all mixed together. When a customer asks about an order, or a payment is disputed, finding the message takes longer than the answer.",
+        "howThisWorks": "It turns your exported chat into searchable records, then answers your questions by pointing at the messages the answer came from. Dashboards show the patterns in your messages and how the mood changes over time. Your upload is deleted after 4 hours.",
+        "before": "Finding one message means scrolling and searching through thousands by hand.",
+        "after": "Ask a question and get the answer with the messages behind it, or open a dashboard and see the patterns at a glance.",
+        "youGet": [
+          "Ask questions about your exported chats in plain language, with answers that point back to the actual messages.",
+          "Dashboards showing patterns in your messages and how the mood changes.",
+          "Sentiment analysis fine-tuned on chat data in English, Hausa, Igbo, Yoruba and Nigerian Pidgin.",
+          "Your upload deleted after 4 hours. Nothing is kept."
+        ],
+        "evidence": [],
+        "proofProjectIds": [
+          "sentimentscope"
+        ],
+        "testimonialIds": [],
+        "demo": {
+          "kind": "none",
+          "url": "",
+          "label": ""
+        },
+        "techForYourTeam": {
+          "stack": [
+            "FastAPI",
+            "Celery",
+            "Redis",
+            "PostgreSQL",
+            "ChromaDB",
+            "ONNX Runtime"
+          ],
+          "note": "Agentic RAG: simple questions are answered straight from the data, without waiting for the model."
+        },
+        "cta": {
+          "label": "Talk about your chats"
+        },
+        "year": "2025",
+        "featured": false
+      },
+      {
+        "id": "recurring-data-extraction",
+        "published": true,
+        "order": 15,
+        "year": "2022 to 2025",
+        "status": "built",
+        "origin": "client",
+        "niche": "Real-estate, sales and operations teams who need the same public data again and again",
+        "industry": "Data operations",
+        "solutionIds": [
+          "data-collection",
+          "price-tracking",
+          "lead-generation"
+        ],
+        "title": "Your competitors' and suppliers' public data, collected and ready to question",
+        "plainSummary": "Instead of someone visiting pages and copying fields into a spreadsheet, a job collects the data, sometimes more than a thousand listings or leads, and delivers it as a CSV or Excel file, ready to use. The same data can then be questioned by an AI agent, grounded in what was actually collected.",
+        "challenge": "Teams need the same information from the same platforms, again and again, and the decisions are made from the last copy someone took, which is already out of date.",
+        "howThisWorks": "A job built for your fields gathers the public data you are allowed to collect, respecting each site's rules and pausing between requests so it does not overload the site. It tidies inconsistent layouts into consistent columns, checks the data before delivery, and can match the same listing across two sites. When the data is not shown on the page, it reads the requests the site makes in the background. Once collected, the data sits in one place, so an agent can answer questions from it instead of someone re-reading the spreadsheet.",
+        "before": "A person revisits pages and copies fields into a spreadsheet for each delivery.",
+        "after": "The file arrives ready to check and use, instead of being copied together by hand.",
+        "youGet": [
+          "A job built for exactly the fields you need, at the scale the job needs.",
+          "CSV or Excel files, delivered on a schedule.",
+          "Your data, in the same format every time, so your spreadsheet keeps working."
+        ],
+        "evidence": [
+          {
+            "text": "Work delivered for 20+ distinct Fiverr buyers",
+            "basis": "documented",
+            "source": "Owner-confirmed experience record"
+          },
+          {
+            "text": "Every client came back for more work, at least twice each",
+            "basis": "documented",
+            "source": "Owner-confirmed experience record"
+          },
+          {
+            "text": "One scraper ran for almost 48 hours in the cloud, extracting across multiple sites",
+            "basis": "documented",
+            "source": "Owner-confirmed experience record"
+          }
+        ],
+        "proofProjectIds": [
+          "freelance-data-pipelines"
+        ],
+        "testimonialIds": [],
+        "demo": {
+          "kind": "none",
+          "url": "",
+          "label": ""
+        },
+        "techForYourTeam": {
+          "stack": [
+            "Python",
+            "Flask",
+            "Playwright",
+            "Google Maps",
+            "Azure Maps"
+          ],
+          "note": "Client and platform names stay private where the work was covered by confidentiality terms."
+        },
+        "cta": {
+          "label": "Talk about your data"
+        },
+        "featured": false
+      },
+      {
+        "id": "humanitarian-data-pipeline",
+        "published": true,
+        "order": 16,
+        "status": "pilot",
+        "origin": "own-product",
+        "niche": "Humanitarian organisations comparing response information across Nigeria",
+        "industry": "Humanitarian data",
+        "solutionIds": [
+          "data-collection"
+        ],
+        "title": "See where the response isn't reaching, state by state",
+        "plainSummary": "A data pipeline that pulls United Nations humanitarian data for Nigeria, checks every record, and turns it into maps and reports. It shows which areas need help most and where few organisations are working.",
+        "challenge": "Decisions about where help goes are made from separate files that disagree about places and numbers. Comparing them by hand takes time and invites mistakes.",
+        "howThisWorks": "Every day the pipeline pulls the latest figures from the UN humanitarian data exchange, checks each record and sets aside anything broken, lines the places up against official state and local government boundaries, and loads the result into a database that feeds a Power BI report.",
+        "before": "Analysts inspect separate downloads and manually reconcile geography and indicators.",
+        "after": "The same figures go through the same checks every day, and the report shows the gaps on a map.",
+        "youGet": [
+          "A pipeline that checks and loads the data the same way every day.",
+          "A spatial database covering 37 states and 774 local government areas.",
+          "A Power BI report that maps needs, displacement and response gaps."
+        ],
+        "evidence": [
+          {
+            "text": "32 local government areas where need is acute but fewer than 10 partners operate, affecting 2.96 million people",
+            "basis": "documented",
+            "source": "Project README; HDX HAPI dataset"
+          },
+          {
+            "text": "7.85 million people in need across 65 crisis-affected local government areas in Borno, Adamawa and Yobe",
+            "basis": "documented",
+            "source": "Project README; HDX HAPI dataset"
+          },
+          {
+            "text": "3.83 million displaced people across 331 surveyed local government areas",
+            "basis": "documented",
+            "source": "Project README; HDX HAPI dataset"
+          },
+          {
+            "text": "Pipeline covers 37 states and 774 local government areas",
+            "basis": "documented",
+            "source": "Project repository and report"
+          }
+        ],
+        "proofProjectIds": [
+          "nigeria-humanitarian-platform"
+        ],
+        "testimonialIds": [],
+        "demo": {
+          "kind": "screenshot",
+          "image": "case-studies/humanitarian-overview",
+          "url": "",
+          "label": "Humanitarian intelligence dashboard",
+          "alt": "Power BI executive overview showing 7.85 million people in need, a map of needs by state and the top priority local government areas",
+          "caption": "Executive overview",
+          "address": "app.powerbi.com, N-HIP report",
+          "gallery": [
+            {
+              "image": "case-studies/humanitarian-overview",
+              "alt": "Power BI executive overview showing 7.85 million people in need, a map of needs by state and the top priority local government areas",
+              "caption": "Executive overview"
+            },
+            {
+              "image": "case-studies/humanitarian-displacement",
+              "alt": "Power BI displacement page showing internally displaced people by location and survey round",
+              "caption": "Displacement and IDPs"
+            },
+            {
+              "image": "case-studies/humanitarian-gaps",
+              "alt": "Power BI needs gap page showing local government areas where need is high and partner presence is low",
+              "caption": "Needs gap analysis"
+            },
+            {
+              "image": "case-studies/humanitarian-command",
+              "alt": "Power BI command centre dashboard consolidating the top humanitarian indicators on one screen",
+              "caption": "Command centre dashboard"
+            }
+          ]
+        },
+        "techForYourTeam": {
+          "stack": [
+            "Python",
+            "Pydantic",
+            "PostgreSQL",
+            "PostGIS",
+            "Power BI",
+            "GitHub Actions"
+          ],
+          "note": "The live Power BI report is public; the repository is on GitHub. Data comes from the UN OCHA Humanitarian Data Exchange and IOM displacement tracking."
+        },
+        "cta": {
+          "label": "Talk about your data"
+        },
+        "year": "2026",
+        "featured": false
+      },
+      {
+        "id": "sensor-data-backend",
+        "published": true,
+        "order": 17,
+        "year": "2024",
+        "status": "built",
+        "origin": "client",
+        "niche": "Agricultural operators connecting greenhouse sensors to an existing dashboard",
+        "industry": "Agriculture",
+        "solutionIds": [
+          "data-collection"
+        ],
+        "title": "Never lose a greenhouse reading when the connection drops",
+        "plainSummary": "A backend that takes readings from greenhouse sensors, cleans them up, stores them, and turns them into the reports the farm already uses. The value is trust: every reading stored once, in order, so the dashboard shows what actually happened.",
+        "challenge": "A dashboard that shows duplicates or gaps makes the team stop trusting it, and then the data is ignored. A greenhouse monitoring setup needed a dependable data path from field devices into a dashboard built by another team.",
+        "howThisWorks": "Sensors send their readings to the cloud, where each one is checked, duplicates are thrown out, and the dashboard reads the clean data through an API.",
+        "before": "Intermittent connections can delay readings, and repeated delivery can duplicate records.",
+        "after": "Every reading is stored once, in order, with the time it was taken. You can see at a glance which sensors are reporting and which have gone quiet.",
+        "youGet": [
+          "Sensor readings collected, cleaned and stored, even when connections drop.",
+          "An API the dashboard reads from.",
+          "Scheduled Excel reports and documentation for the team that runs it."
+        ],
+        "evidence": [
+          {
+            "text": "40 sensor nodes across five greenhouse farms",
+            "basis": "documented",
+            "source": "Project file"
+          },
+          {
+            "text": "Three crops covered: tomato, bell pepper and cucumber",
+            "basis": "documented",
+            "source": "Project file"
+          },
+          {
+            "text": "99.7% successful processing, with no duplicate records, in field acceptance tests",
+            "basis": "measured",
+            "source": "Project file"
+          }
+        ],
+        "proofProjectIds": [
+          "azure-iot-soil-monitoring"
+        ],
+        "testimonialIds": [],
+        "demo": {
+          "kind": "none",
+          "url": "",
+          "label": ""
+        },
+        "techForYourTeam": {
+          "stack": [
+            "Azure IoT Hub",
+            "Azure Functions",
+            "PostgreSQL",
+            "FastAPI",
+            "Python"
+          ],
+          "note": "Hardware and the dashboard were built by separate teams; John's work covered cloud and backend."
+        },
+        "cta": {
+          "label": "Talk about your sensors"
+        },
+        "featured": false
+      },
+      {
+        "id": "nigerian-language-sentiment",
+        "published": true,
+        "order": 18,
+        "status": "built",
+        "origin": "own-product",
+        "niche": "Businesses reading customer feedback and support messages in Nigerian languages",
+        "industry": "Natural language processing",
+        "solutionIds": [
+          "local-language-ai"
+        ],
+        "title": "Understand what your customers really mean, in Pidgin and Nigerian English",
+        "plainSummary": "Your customers write in Pidgin, Nigerian English, Hausa, Igbo and Yoruba, often mixed in one message. General models are trained on standard English and misread them, so feedback is missed and support tickets are answered wrong. This model reads the mood of a message in all five, and runs on an ordinary computer with no special hardware.",
+        "challenge": "General models are trained on standard English. They miss local expressions, Pidgin, and messages that mix languages in one sentence.",
+        "howThisWorks": "It was trained in two stages: first on 97,543 public messages across five languages, with each language given an equal share of the training so English did not drown out the rest, then on 1,058 private, consented and anonymised WhatsApp messages so it understands the way people actually write. It was then shrunk to run fast on an ordinary computer.",
+        "before": "A general model can assign the wrong sentiment to local expressions and informal messages.",
+        "after": "You get a model that understands the way people actually write, and you can test it on messages like the ones it will see.",
+        "youGet": [
+          "The model itself, published and ready to use.",
+          "Code that runs it on an ordinary computer, with no special hardware.",
+          "An honest write-up of what it was tested on and where it falls short."
+        ],
+        "evidence": [
+          {
+            "text": "94.29% accuracy and 94.13% Macro F1 on 105 held-out WhatsApp samples",
+            "basis": "documented",
+            "source": "Project README; private test set"
+          },
+          {
+            "text": "62.59% accuracy on a 31,143-sample public benchmark across five languages",
+            "basis": "documented",
+            "source": "Project README; public test set"
+          },
+          {
+            "text": "About 8.2 ms CPU inference on an Intel i5-6300U laptop with 16 GB RAM",
+            "basis": "documented",
+            "source": "Project README; owner-confirmed hardware"
+          }
+        ],
+        "proofProjectIds": [
+          "afroxlmr-mini"
+        ],
+        "testimonialIds": [],
+        "demo": {
+          "kind": "none",
+          "url": "",
+          "label": ""
+        },
+        "techForYourTeam": {
+          "stack": [
+            "PyTorch",
+            "Hugging Face Transformers",
+            "ONNX Runtime"
+          ],
+          "note": "The 105-sample private test result is small and should not be read as a general guarantee. Pidgin scores 46.74% on the 31,143-sample public benchmark, against 96.08% on the small WhatsApp set. Training ran on Kaggle; inference was measured on the owner's laptop."
+        },
+        "cta": {
+          "label": "Talk about your messages"
+        },
+        "year": "2026",
+        "featured": false
+      },
+      {
+        "id": "offline-farming-assistant",
+        "published": true,
+        "order": 19,
+        "year": "2026",
+        "status": "built",
+        "origin": "team",
+        "niche": "Companies that cannot send data to the cloud, and agricultural teams working without network access",
+        "industry": "Agriculture",
+        "solutionIds": [
+          "local-language-ai"
+        ],
+        "title": "AI that runs on your own machines, with your data never leaving the building",
+        "plainSummary": "An assistant that runs entirely on an ordinary laptop, with no internet and no data leaving the machine. It was built for Nigerian smallholder maize farmers, answering questions on crops, livestock, pests and disease, fertiliser and planting, in English, Hausa, Igbo, Yoruba and Nigerian Pidgin, grounded in FAO and CABI guidance. The same approach works for any company that wants a small model trained for one job, running on its own machines, with its data never leaving the building.",
+        "challenge": "Some companies cannot send their data to a remote service, and some places have no internet at all. Those teams are told AI is not for them. The assistant had to run on an ordinary laptop, within its memory and processor limits, with nothing leaving the machine.",
+        "howThisWorks": "The team trained the models on farming questions and answers, shrank them to fit on a laptop, and measured their speed on the actual laptop until they ran fast enough. The bigger multilingual model was too slow on that hardware, so a smaller English-only model was chosen for the submission. It runs reliably instead of only looking good on paper.",
+        "before": "A hosted model requires a network connection and sends prompts to a remote service.",
+        "after": "The assistant runs on the laptop itself, answering farming questions with no connection and no data leaving the machine.",
+        "youGet": [
+          "A model that runs on an ordinary laptop, with no internet.",
+          "The training and conversion steps written down, so it can be repeated.",
+          "A review of 150 prompts, with the limitations written down."
+        ],
+        "evidence": [
+          {
+            "text": "22.4 tokens per second, 1.42-second time to first token, and under 2GB peak memory on the reported 8 GB, 4-vCPU setup",
+            "basis": "documented",
+            "source": "Team profiler report; run submitted by team lead"
+          },
+          {
+            "text": "Two models built: a multilingual maize fall-armyworm assistant and a smaller English-only farming assistant",
+            "basis": "documented",
+            "source": "Hugging Face model page; team repository"
+          }
+        ],
+        "proofProjectIds": [
+          "homa-afrique-gemma"
+        ],
+        "testimonialIds": [],
+        "demo": {
+          "kind": "none",
+          "url": "",
+          "label": ""
+        },
+        "techForYourTeam": {
+          "stack": [
+            "PyTorch",
+            "PEFT",
+            "TRL",
+            "GGUF",
+            "llama.cpp",
+            "Ollama"
+          ],
+          "note": "John owned fine-tuning, quantization and his own 150-prompt review; the submitted profiler run was performed by the team lead."
+        },
+        "cta": {
+          "label": "Talk about running AI offline"
+        },
+        "featured": false
       }
     ],
     "testimonials": [

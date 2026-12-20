@@ -291,7 +291,7 @@ describe("homepage components", () => {
     expect(container.querySelectorAll(".home-solution-tags")).toHaveLength(6);
     expect(screen.getAllByText("Python").length).toBeGreaterThan(0);
     expect(screen.getAllByText("FastAPI").length).toBeGreaterThan(0);
-    expect(screen.getByText("Azure IoT Hub")).toBeTruthy();
+    expect(screen.getByText("Google Maps")).toBeTruthy();
   });
 
   it("never renders placeholder testimonials and always offers the next story", () => {
@@ -427,7 +427,7 @@ describe("homepage components", () => {
 
   it("renders one main heading, links to the portfolio, and opens FAQ answers", async () => {
     vi.spyOn(window, "scrollTo").mockImplementation(() => undefined);
-    const fixture = homeFixture("rental-rate-monitoring");
+    const fixture = homeFixture("real-estate-market-intelligence");
     render(
       <ThemeProvider defaultTheme="dark">
         <MemoryRouter initialEntries={["/"]}>
@@ -448,10 +448,10 @@ describe("homepage components", () => {
 
   it("opens a case detail from its deep link and closes it with Escape", async () => {
     vi.spyOn(window, "scrollTo").mockImplementation(() => undefined);
-    const fixture = homeFixture("rental-rate-monitoring");
+    const fixture = homeFixture("real-estate-market-intelligence");
     render(
       <ThemeProvider defaultTheme="dark">
-        <MemoryRouter initialEntries={["/#case-rental-rate-monitoring"]}>
+        <MemoryRouter initialEntries={["/#case-real-estate-market-intelligence"]}>
           <HomePage sourceData={fixture} />
         </MemoryRouter>
       </ThemeProvider>,
@@ -464,7 +464,7 @@ describe("homepage components", () => {
 
   it("filters the grid and scrolls to it without rewriting the section hash", async () => {
     const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => undefined);
-    const fixture = homeFixture("rental-rate-monitoring");
+    const fixture = homeFixture("real-estate-market-intelligence");
     render(
       <ThemeProvider defaultTheme="dark">
         <MemoryRouter initialEntries={["/"]}>
@@ -474,7 +474,8 @@ describe("homepage components", () => {
       </ThemeProvider>,
     );
 
-    // The fixture case is featured and belongs to price tracking.
+    // The fixture case is featured and belongs to lead generation and
+    // data collection.
     expect(document.querySelectorAll(".home-case-card")).toHaveLength(1);
     const relatedWork = screen.getAllByRole("button", { name: /see related work/i });
     if (relatedWork.length < 2) throw new Error("Expected several related-work buttons.");
@@ -494,7 +495,7 @@ describe("homepage components", () => {
 
   it("closes a case detail and restores focus when browser history goes back", async () => {
     vi.spyOn(window, "scrollTo").mockImplementation(() => undefined);
-    const fixture = homeFixture("rental-rate-monitoring");
+    const fixture = homeFixture("real-estate-market-intelligence");
     const { container } = render(
       <ThemeProvider defaultTheme="dark">
         <MemoryRouter initialEntries={["/"]}>
@@ -518,7 +519,7 @@ describe("homepage components", () => {
 
   it("returns to the exact scroll position after closing a case opened from a scrolled page", async () => {
     const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => undefined);
-    const fixture = homeFixture("rental-rate-monitoring");
+    const fixture = homeFixture("real-estate-market-intelligence");
     const { container } = render(
       <ThemeProvider defaultTheme="dark">
         <MemoryRouter initialEntries={["/"]}>
@@ -546,7 +547,7 @@ describe("homepage components", () => {
 
   it("returns to the deep grid position after closing a case opened from the Work orders grid", async () => {
     const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => undefined);
-    const fixture = homeFixture("rental-rate-monitoring");
+    const fixture = homeFixture("real-estate-market-intelligence");
     const { container } = render(
       <ThemeProvider defaultTheme="dark">
         <MemoryRouter initialEntries={["/"]}>
@@ -556,9 +557,9 @@ describe("homepage components", () => {
       </ThemeProvider>,
     );
 
-    // The fixture case belongs to price tracking, the first problem.
+    // The fixture case belongs to lead generation, the fourth problem.
     const relatedWork = screen.getAllByRole("button", { name: /see related work/i });
-    fireEvent.click(relatedWork[0]);
+    fireEvent.click(relatedWork[3]);
     await waitFor(() => expect(screen.getByTestId("location").textContent).toBe("/#case-studies"));
     expect(document.querySelectorAll(".home-case-card")).toHaveLength(1);
     await waitFor(() => expect(scrollTo).toHaveBeenCalled());
@@ -596,7 +597,7 @@ describe("homepage components", () => {
         <MemoryRouter initialEntries={["/portfolio"]}>
           <Routes>
             <Route path="/portfolio" element={<PortfolioPageHarness />} />
-            <Route path="/" element={<HomePage sourceData={homeFixture("rental-rate-monitoring")} />} />
+            <Route path="/" element={<HomePage sourceData={homeFixture("real-estate-market-intelligence")} />} />
           </Routes>
         </MemoryRouter>
       </ThemeProvider>,
@@ -608,7 +609,7 @@ describe("homepage components", () => {
 
   it("returns focus to the case card after closing with Escape", async () => {
     vi.spyOn(window, "scrollTo").mockImplementation(() => undefined);
-    const fixture = homeFixture("rental-rate-monitoring");
+    const fixture = homeFixture("real-estate-market-intelligence");
     const { container } = render(
       <ThemeProvider defaultTheme="dark">
         <MemoryRouter initialEntries={["/"]}>
@@ -629,10 +630,10 @@ describe("homepage components", () => {
   it("submits a prefilled case-study enquiry with the homepage payload", async () => {
     vi.mocked(submitEnquiry).mockResolvedValue(undefined);
     const prefill = {
-      problem: "price-tracking",
-      useCaseId: "rental-rate-monitoring",
-      caseTitle: "Rental rate monitoring",
-      message: "Rental rate monitoring",
+      problem: "lead-generation",
+      useCaseId: "real-estate-market-intelligence",
+      caseTitle: "Ask your market anything, grounded in live listing data",
+      message: "Ask your market anything, grounded in live listing data",
     };
     render(
       <HomeContact
@@ -665,7 +666,7 @@ describe("homepage components", () => {
         data={data}
         solutions={createHomeSelectors(data).getSolutions()}
         number={1}
-        prefill={{ problem: "price-tracking", caseTitle: "Rental rate monitoring" }}
+        prefill={{ problem: "lead-generation", caseTitle: "Ask your market anything, grounded in live listing data" }}
         onContactVisible={vi.fn()}
       />,
     );
@@ -682,7 +683,7 @@ describe("homepage components", () => {
     expect(payload).toMatchObject({
       whatsapp: "+2348101344101",
       contactPreference: "whatsapp",
-      useCaseTitle: "Rental rate monitoring",
+      useCaseTitle: "Ask your market anything, grounded in live listing data",
     });
   });
 

@@ -28,9 +28,9 @@ describe("homepage data contract", () => {
       .map((item) => item.id);
     expect([...featured].sort()).toEqual([
       "accountants-records-chaser",
-      "humanitarian-data-pipeline",
-      "nigerian-language-sentiment",
-      "rental-rate-monitoring",
+      "compliance-audit-engine",
+      "progress-report-automation",
+      "real-estate-market-intelligence",
       "rfp-bid-intelligence",
       "site-audit-crawler",
     ].sort());
@@ -103,7 +103,7 @@ describe("homepage data contract", () => {
     const text = collectStrings(home).join("\n");
     expect(text).toContain("John Albarka Ibrahim");
     expect(text).toMatch(/agentic RAG/i);
-    expect(text).toMatch(/multilingual ML/i);
+    expect(text).toMatch(/languages in one RAG system/i);
     expect(text).not.toMatch(
       /wheelchair|biogas|Arduino|Raspberry|NFC|students|teach|Datadome|PerimeterX|bypass rate|99\.8|\$250K|3\.4×/i,
     );

@@ -10,6 +10,10 @@ vi.mock("virtual:config/asset-manifest", () => ({
     "john.webp",
     "case-studies/real-estate-dashboard-640.webp",
     "case-studies/real-estate-dashboard-1280.webp",
+    "case-studies/real-estate-pulse-chat-640.webp",
+    "case-studies/real-estate-pulse-chat-1280.webp",
+    "case-studies/real-estate-alert-email-640.webp",
+    "case-studies/real-estate-alert-email-1280.webp",
     "case-studies/humanitarian-overview-640.webp",
     "case-studies/humanitarian-overview-1280.webp",
     "case-studies/humanitarian-displacement-640.webp",
@@ -44,8 +48,8 @@ describe("homepage images with files present in the manifest", () => {
   });
 
   it("renders a case-study screenshot with srcSet from the manifest", () => {
-    const useCase = data.useCases.find((item) => item.id === "rental-rate-monitoring");
-    if (!useCase) throw new Error("Expected the rental-rate-monitoring case study.");
+    const useCase = data.useCases.find((item) => item.id === "real-estate-market-intelligence");
+    if (!useCase) throw new Error("Expected the real-estate-market-intelligence case study.");
     const { container } = render(<HomeArtifactFrame useCase={useCase} ui={data.ui} />);
     const image = container.querySelector("img");
     if (!image) throw new Error("Expected a screenshot image when the manifest lists it.");
@@ -137,11 +141,11 @@ describe("homepage images with files present in the manifest", () => {
     expect(document.querySelector(".home-lightbox")).toBeNull();
   });
 
-  it("opens the lightbox from a single screenshot and closes it", () => {
-    const useCase = data.useCases.find((item) => item.id === "rental-rate-monitoring");
-    if (!useCase) throw new Error("Expected the rental-rate-monitoring case study.");
+  it("opens the lightbox from the first carousel screenshot and closes it", () => {
+    const useCase = data.useCases.find((item) => item.id === "real-estate-market-intelligence");
+    if (!useCase) throw new Error("Expected the real-estate-market-intelligence case study.");
     render(<HomeArtifactFrame useCase={useCase} ui={data.ui} />);
-    fireEvent.click(screen.getByRole("button", { name: /Enlarge screenshot/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Enlarge screenshot: Real-estate dashboard capture" }));
     const lightbox = document.querySelector(".home-lightbox");
     if (!lightbox) throw new Error("Expected the lightbox after tapping a screenshot.");
     expect((within(lightbox).getByRole("img") as HTMLImageElement).getAttribute("src"))

@@ -33,11 +33,13 @@ describe("home case-study filters", () => {
     expect(visibleCardTitles()).toHaveLength(6);
     expect(screen.getByRole("button", { name: "Show all work (18)" })).toBeTruthy();
 
-    fireEvent.click(screen.getByRole("button", { name: "Price and rate tracking" }));
+    fireEvent.click(screen.getByRole("button", { name: "Market intelligence from live data" }));
     // Newly mounted cards are revealed by a MutationObserver, which
     // runs asynchronously, so wait for them to become visible.
     // A filter always shows every matching card, not just featured ones.
-    await waitFor(() => expect(visibleCardTitles()).toHaveLength(3));
+    // Only the recurring extraction card still reads market data this way;
+    // the rental and retail price cards were replaced in the AI-first rewrite.
+    await waitFor(() => expect(visibleCardTitles()).toHaveLength(1));
 
     fireEvent.click(screen.getByRole("button", { name: "Answers from your documents" }));
     // Was 4; website-answer-assistant is hidden until its widget goes live,
@@ -45,8 +47,10 @@ describe("home case-study filters", () => {
     await waitFor(() => expect(visibleCardTitles()).toHaveLength(2));
 
     fireEvent.click(screen.getByRole("button", { name: "Document reading and extraction" }));
-    // Was 4; the three new proposal cases all read documents.
-    await waitFor(() => expect(visibleCardTitles()).toHaveLength(7));
+    // Was 4; the three proposal cases from the proposal build all read
+    // documents, and the lettings-agent chaser added in the AI-first rewrite
+    // reads them too.
+    await waitFor(() => expect(visibleCardTitles()).toHaveLength(8));
 
     fireEvent.click(screen.getAllByRole("button", { name: "All" })[0]);
     await waitFor(() => expect(visibleCardTitles()).toHaveLength(6));
