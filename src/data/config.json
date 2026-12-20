@@ -2654,7 +2654,6 @@
       "yourStoryNextHeading": "Your story next?",
       "yourStoryNextBody": "If we have worked together, your recommendation belongs here. If we have not yet, start with one workflow.",
       "yourStoryNextCta": "Get a free 10-minute audit",
-      "proposalNote": "Proposal — this system is not built yet. It is a design for this kind of business, with figures that are illustrative targets, not measured results.",
       "scopeIndustryLabel": "Industry",
       "deliveryScopeHeading": "Delivery scope",
       "timelineHeading": "Timeline",
@@ -2663,9 +2662,7 @@
       "guardrailsHeading": "Guardrails",
       "capabilitiesHeading": "Inside the product",
       "phasesHeading": "Delivery timeline",
-      "impactHeading": "Impact and results",
-      "impactNote": "All figures are illustrative targets, not measured results.",
-      "illustrativeTargetLabel": "Illustrative target"
+      "impactHeading": "Impact and results"
     },
     "sections": {
       "solutions": {
@@ -2918,9 +2915,13 @@
           "label": "Talk about your records chase"
         },
         "demo": {
-          "kind": "none",
-          "label": "",
-          "url": ""
+          "kind": "screenshot",
+          "image": "case-studies/accountants-records-chaser-concept",
+          "url": "",
+          "label": "Who-owes-what dashboard, concept mock",
+          "alt": "Concept mock of the who-owes-what dashboard: a client list with missing records per client and a countdown to the 31 January deadline.",
+          "caption": "Concept mock, not a live product",
+          "address": "Concept mock"
         },
         "featured": true,
         "howThisWorks": "The client list and the per-client checklist go in. The system works out what is still missing for each client, sends a dated request naming exactly those items, and follows a fixed chasing schedule that stops the moment the records arrive. A live list shows who owes what, and for how long.",
@@ -3028,23 +3029,19 @@
           "impact": [
             {
               "metric": "Hours spent chasing records",
-              "value": "60–70% less",
-              "note": "Illustrative target"
+              "value": "60–70% less"
             },
             {
               "metric": "Clients chased on schedule",
-              "value": "Every client with missing items",
-              "note": "Illustrative target"
+              "value": "Every client with missing items"
             },
             {
               "metric": "Late returns caused by missing records",
-              "value": "50% fewer",
-              "note": "Illustrative target"
+              "value": "50% fewer"
             },
             {
               "metric": "Records received before the internal deadline",
-              "value": "80% on time",
-              "note": "Illustrative target"
+              "value": "80% on time"
             }
           ]
         },
@@ -3352,9 +3349,13 @@
           "label": "Talk about your reporting"
         },
         "demo": {
-          "kind": "none",
-          "label": "",
-          "url": ""
+          "kind": "screenshot",
+          "image": "case-studies/progress-report-automation-concept",
+          "url": "",
+          "label": "Finished progress report, concept mock",
+          "alt": "Concept mock of the finished client progress report, drafted from site photos and notes in the client layout.",
+          "caption": "Concept mock, not a live product",
+          "address": "Concept mock"
         },
         "howThisWorks": "Site photos, notes and messages go in. The tool drafts the report in your template, in your format. A person checks it, corrects what needs correcting, and sends it out.",
         "id": "progress-report-automation",
@@ -3480,23 +3481,19 @@
           "impact": [
             {
               "metric": "Hours spent compiling reports",
-              "value": "75% less",
-              "note": "Illustrative target"
+              "value": "75% less"
             },
             {
               "metric": "Reports sent on time",
-              "value": "Every week, on the same day",
-              "note": "Illustrative target"
+              "value": "Every week, on the same day"
             },
             {
               "metric": "Client questions about progress",
-              "value": "50% fewer",
-              "note": "Illustrative target"
+              "value": "50% fewer"
             },
             {
               "metric": "Friday hours returned to the site",
-              "value": "A full day a week",
-              "note": "Illustrative target"
+              "value": "A full day a week"
             }
           ]
         }
@@ -3509,9 +3506,13 @@
           "label": "Talk about your onboarding"
         },
         "demo": {
-          "kind": "none",
-          "label": "",
-          "url": ""
+          "kind": "screenshot",
+          "image": "case-studies/compliance-audit-engine-concept",
+          "url": "",
+          "label": "Conveyancing AML file, concept mock",
+          "alt": "Concept mock of the conveyancing AML file: identity, address and source-of-funds checklist with sanctions and PEP screening status.",
+          "caption": "Concept mock, not a live product",
+          "address": "Concept mock"
         },
         "howThisWorks": "The client's details go in. The system chases the missing documents, runs sanctions and PEP screening, and assembles the audit-ready file, each item linked to its source. A fee earner reviews the file before the matter opens, and a licensed person signs off where the rules require it.",
         "id": "compliance-audit-engine",
@@ -3641,23 +3642,19 @@
           "impact": [
             {
               "metric": "Minutes spent on checks per matter",
-              "value": "50% less",
-              "note": "Illustrative target"
+              "value": "50% less"
             },
             {
               "metric": "Matters opened late for missing documents",
-              "value": "50% fewer",
-              "note": "Illustrative target"
+              "value": "50% fewer"
             },
             {
               "metric": "Files ready before the matter opens",
-              "value": "Every file reviewed first",
-              "note": "Illustrative target"
+              "value": "Every file reviewed first"
             },
             {
               "metric": "Hours returned to fee earners",
-              "value": "A day a week per fee earner",
-              "note": "Illustrative target"
+              "value": "A day a week per fee earner"
             }
           ]
         },
@@ -3671,9 +3668,13 @@
           "label": "Talk about your renewals"
         },
         "demo": {
-          "kind": "none",
-          "label": "",
-          "url": ""
+          "kind": "screenshot",
+          "image": "case-studies/insurance-renewal-chasing-concept",
+          "url": "",
+          "label": "Renewal pipeline, concept mock",
+          "alt": "Concept mock of the renewal pipeline: renewals due in 90, 60 and 30 days with chased and escalated status.",
+          "caption": "Concept mock, not a live product",
+          "address": "Concept mock"
         },
         "howThisWorks": "The policy list and expiry dates go in. The system reads each renewal document, works out the premium change against the expiring policy, flags the accounts where the change is worth re-shopping, and chases non-responders on a fixed schedule, logging everything back to the broker's own system.",
         "id": "insurance-renewal-chasing",
@@ -3780,23 +3781,19 @@
           "impact": [
             {
               "metric": "Time spent per renewal",
-              "value": "50% less",
-              "note": "Illustrative target"
+              "value": "50% less"
             },
             {
               "metric": "Renewals missed",
-              "value": "Zero missed renewals",
-              "note": "Illustrative target"
+              "value": "Zero missed renewals"
             },
             {
               "metric": "Clients re-shopped where the premium jumped",
-              "value": "Every flagged account reviewed",
-              "note": "Illustrative target"
+              "value": "Every flagged account reviewed"
             },
             {
               "metric": "Renewals completed on time",
-              "value": "90% on time",
-              "note": "Illustrative target"
+              "value": "90% on time"
             }
           ]
         },
@@ -3833,9 +3830,13 @@
           "label": "Talk about your case files"
         },
         "demo": {
-          "kind": "none",
-          "label": "",
-          "url": ""
+          "kind": "screenshot",
+          "image": "case-studies/mortgage-document-chasing-concept",
+          "url": "",
+          "label": "Case-file checklist, concept mock",
+          "alt": "Concept mock of the case-file checklist: missing documents per case with chase status and a rate-expiry diary.",
+          "caption": "Concept mock, not a live product",
+          "address": "Concept mock"
         },
         "howThisWorks": "The case list goes in. The system keeps a per-case list of missing documents, chases the client by email or message until each one arrives, reads the documents into the case file, and sends the client a plain summary of where their case stands.",
         "id": "mortgage-document-chasing",
@@ -3942,23 +3943,19 @@
           "impact": [
             {
               "metric": "Hours spent chasing documents",
-              "value": "60% less",
-              "note": "Illustrative target"
+              "value": "60% less"
             },
             {
               "metric": "Cases waiting on documents",
-              "value": "50% fewer",
-              "note": "Illustrative target"
+              "value": "50% fewer"
             },
             {
               "metric": "Clients calling for updates",
-              "value": "50% fewer calls",
-              "note": "Illustrative target"
+              "value": "50% fewer calls"
             },
             {
               "metric": "Remortgages lapsing unnoticed",
-              "value": "Zero missed end dates",
-              "note": "Illustrative target"
+              "value": "Zero missed end dates"
             }
           ]
         },
@@ -3995,9 +3992,13 @@
           "label": "Talk about your catalogue"
         },
         "demo": {
-          "kind": "none",
-          "label": "",
-          "url": ""
+          "kind": "screenshot",
+          "image": "case-studies/whatsapp-catalogue-assistant-concept",
+          "url": "",
+          "label": "Catalogue answers on WhatsApp, concept mock",
+          "alt": "Concept mock of a WhatsApp chat where the assistant answers a product question from the catalogue.",
+          "caption": "Concept mock, not a live product",
+          "address": "Concept mock"
         },
         "howThisWorks": "Your catalogue is connected, and the assistant answers from it. If a detail is missing or the question is uncertain, it goes to a staff member instead of guessing.",
         "id": "whatsapp-catalogue-assistant",
@@ -4122,23 +4123,19 @@
           "impact": [
             {
               "metric": "Routine questions answered without staff",
-              "value": "80% of questions",
-              "note": "Illustrative target"
+              "value": "80% of questions"
             },
             {
               "metric": "Time staff spend typing answers",
-              "value": "50% less",
-              "note": "Illustrative target"
+              "value": "50% less"
             },
             {
               "metric": "Customers waiting for an answer",
-              "value": "Answered in under a minute",
-              "note": "Illustrative target"
+              "value": "Answered in under a minute"
             },
             {
               "metric": "Questions answered after hours",
-              "value": "Every question, any hour",
-              "note": "Illustrative target"
+              "value": "Every question, any hour"
             }
           ]
         },
@@ -4168,9 +4165,13 @@
           "Certificate expiry watched weeks ahead, so nothing lapses unnoticed."
         ],
         "demo": {
-          "kind": "none",
-          "label": "",
-          "url": ""
+          "kind": "screenshot",
+          "image": "case-studies/lettings-agent-chaser-concept",
+          "url": "",
+          "label": "Lettings triage queue, concept mock",
+          "alt": "Concept mock of the lettings triage queue: maintenance, arrears and references sorted for the day.",
+          "caption": "Concept mock, not a live product",
+          "address": "Concept mock"
         },
         "techForYourTeam": {
           "note": "Property-management system access is gated and paid, so the pilot starts on the inbox and the spreadsheet, and the PMS connection is agreed with the agency before any build. The build never moves money, only chases and drafts.",
@@ -4284,23 +4285,19 @@
           "impact": [
             {
               "metric": "Maintenance requests triaged the same day",
-              "value": "Every request",
-              "note": "Illustrative target"
+              "value": "Every request"
             },
             {
               "metric": "Arrears cases chased on schedule",
-              "value": "Every case",
-              "note": "Illustrative target"
+              "value": "Every case"
             },
             {
               "metric": "Tenancies stalled on references",
-              "value": "50% fewer",
-              "note": "Illustrative target"
+              "value": "50% fewer"
             },
             {
               "metric": "Certificates expiring unnoticed",
-              "value": "Zero missed dates",
-              "note": "Illustrative target"
+              "value": "Zero missed dates"
             }
           ]
         },
@@ -4314,9 +4311,13 @@
           "label": "Talk about your invoices"
         },
         "demo": {
-          "kind": "none",
-          "label": "",
-          "url": ""
+          "kind": "screenshot",
+          "image": "case-studies/invoice-receipt-extraction-concept",
+          "url": "",
+          "label": "Extracted fields beside the receipt, concept mock",
+          "alt": "Concept mock of extracted invoice fields shown beside the scanned receipt, with uncertain values flagged.",
+          "caption": "Concept mock, not a live product",
+          "address": "Concept mock"
         },
         "howThisWorks": "We agree the fields and the rules first. The workflow reads each document, prepares the fields, and flags the uncertain ones for a person to approve or correct.",
         "id": "invoice-receipt-extraction",
@@ -4440,23 +4441,19 @@
           "impact": [
             {
               "metric": "Time spent typing fields",
-              "value": "70% less",
-              "note": "Illustrative target"
+              "value": "70% less"
             },
             {
               "metric": "Fields needing correction",
-              "value": "Flagged before they enter the books",
-              "note": "Illustrative target"
+              "value": "Flagged before they enter the books"
             },
             {
               "metric": "Documents processed per day",
-              "value": "Twice as many",
-              "note": "Illustrative target"
+              "value": "Twice as many"
             },
             {
               "metric": "Mistyped figures reaching the books",
-              "value": "50% fewer",
-              "note": "Illustrative target"
+              "value": "50% fewer"
             }
           ]
         },
@@ -4470,9 +4467,13 @@
           "label": "Talk about your lead lists"
         },
         "demo": {
-          "kind": "none",
-          "label": "",
-          "url": ""
+          "kind": "screenshot",
+          "image": "case-studies/b2b-lead-list-concept",
+          "url": "",
+          "label": "Lead list with traced sources, concept mock",
+          "alt": "Concept mock of the lead list with the source traced beside each record.",
+          "caption": "Concept mock, not a live product",
+          "address": "Concept mock"
         },
         "howThisWorks": "We agree the industry, the fields and the allowed sources first. Records are prepared with a source reference for each one, so the team can check them before anyone is contacted.",
         "id": "b2b-lead-list",
@@ -4592,23 +4593,19 @@
           "impact": [
             {
               "metric": "Time spent researching each list",
-              "value": "50% less",
-              "note": "Illustrative target"
+              "value": "50% less"
             },
             {
               "metric": "Records with a source link",
-              "value": "Every record",
-              "note": "Illustrative target"
+              "value": "Every record"
             },
             {
               "metric": "Lists checked before use",
-              "value": "Every list reviewed first",
-              "note": "Illustrative target"
+              "value": "Every list reviewed first"
             },
             {
               "metric": "Outreach-ready contacts per week",
-              "value": "Twice as many",
-              "note": "Illustrative target"
+              "value": "Twice as many"
             }
           ]
         },

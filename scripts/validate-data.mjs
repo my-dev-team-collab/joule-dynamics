@@ -165,8 +165,9 @@ for (const [index, useCase] of (home.useCases ?? []).entries()) {
     if (useCase.evidence?.length || useCase.proofProjectIds?.length || useCase.testimonialIds?.length) {
       failures.push(`${path} is on-request and must not include evidence or proof references`);
     }
-    // A proposal case carries the full design skeleton, and every impact
-    // figure is labelled an illustrative target, never a measured result.
+    // A proposal case carries the full design skeleton. The "Proposal"
+    // status badge is the only disclaimer; impact figures are targets
+    // inside a proposal, never measured results.
     const proposal = useCase.proposal;
     const proposalSections = [
       proposal?.deliveryScope, proposal?.timeline,
@@ -175,11 +176,6 @@ for (const [index, useCase] of (home.useCases ?? []).entries()) {
     ];
     if (proposalSections.some((section) => !section || (Array.isArray(section) && section.length === 0))) {
       failures.push(`${path} is on-request and must include the full proposal skeleton`);
-    }
-    for (const item of proposal?.impact ?? []) {
-      if (item.note !== "Illustrative target") {
-        failures.push(`${path}.proposal.impact must label every figure "Illustrative target"`);
-      }
     }
     const buyerFacingCopy = [
       useCase.niche, useCase.industry, useCase.title, useCase.plainSummary,

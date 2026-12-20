@@ -375,7 +375,7 @@ describe("homepage components", () => {
     expect(onDiscuss).toHaveBeenCalledWith(useCase);
   });
 
-  it("shows a proposal case with its full design and illustrative impact only", () => {
+  it("shows a proposal case with its full design and the Proposal badge only", () => {
     const useCase = data.useCases.find((item) => item.id === "accountants-records-chaser");
     if (!useCase || !useCase.proposal) throw new Error("Expected the accountants proposal case.");
     const onDiscuss = vi.fn();
@@ -391,7 +391,6 @@ describe("homepage components", () => {
     );
 
     expect(screen.getByText("Proposal")).toBeTruthy();
-    expect(screen.getByText(data.ui.proposalNote)).toBeTruthy();
     expect(screen.getByRole("heading", { name: data.ui.deliveryScopeHeading })).toBeTruthy();
     expect(screen.getByRole("heading", { name: data.ui.challengeSolutionHeading })).toBeTruthy();
     expect(screen.getByText(useCase.proposal.challengeSolution[0].challenge)).toBeTruthy();
@@ -401,11 +400,11 @@ describe("homepage components", () => {
     expect(screen.getByRole("heading", { name: data.ui.capabilitiesHeading })).toBeTruthy();
     expect(screen.getByRole("heading", { name: data.ui.phasesHeading })).toBeTruthy();
     expect(screen.getByRole("heading", { name: data.ui.impactHeading })).toBeTruthy();
-    // Every impact figure carries the illustrative label, and the note
-    // says the figures are targets, not measured results.
-    expect(screen.getAllByText(data.ui.illustrativeTargetLabel))
-      .toHaveLength(useCase.proposal.impact.length);
-    expect(screen.getByText(data.ui.impactNote)).toBeTruthy();
+    // The badge alone carries the proposal disclaimer: no proposal note,
+    // no per-item illustrative labels, and no all-figures note.
+    expect(screen.queryByText(/this system is not built yet/)).toBeNull();
+    expect(screen.queryByText("Illustrative target")).toBeNull();
+    expect(screen.queryByText(/illustrative targets, not measured results/)).toBeNull();
     expect(screen.getByText(useCase.proposal.impact[0].value)).toBeTruthy();
   });
 

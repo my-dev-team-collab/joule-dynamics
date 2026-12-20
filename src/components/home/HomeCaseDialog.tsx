@@ -122,11 +122,9 @@ function ProposalSections({ data, useCase }: { data: HomeData; useCase: HomeUseC
             <li key={item.metric}>
               <p><strong>{item.value}</strong></p>
               <p>{item.metric}</p>
-              <span className="home-illustrative-chip">{data.ui.illustrativeTargetLabel}</span>
             </li>
           ))}
         </ul>
-        <p className="home-impact-note">{data.ui.impactNote}</p>
       </section>
     </>
   );
@@ -179,9 +177,6 @@ function CaseDetail({
         <Title className="home-case-dialog-title">{useCase.title}</Title>
         <Description className="home-case-dialog-niche">{useCase.niche}</Description>
       </div>
-      {useCase.proposal && (
-        <p className="home-proposal-note">{data.ui.proposalNote}</p>
-      )}
       <div className="home-case-dialog-body">
         <section className="home-case-dialog-section">
           <h3>{data.ui.challengeHeading}</h3>

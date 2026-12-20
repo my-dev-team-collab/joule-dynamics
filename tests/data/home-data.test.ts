@@ -38,7 +38,7 @@ describe("homepage data contract", () => {
     expect(featured).not.toContain("website-answer-assistant");
   });
 
-  it("gives every proposal case the full skeleton with illustrative impact", () => {
+  it("gives every proposal case the full skeleton", () => {
     const proposals = home.useCases.filter((item) => item.status === "on-request");
     expect(proposals).toHaveLength(9);
     for (const useCase of proposals) {
@@ -52,9 +52,6 @@ describe("homepage data contract", () => {
       expect(proposal?.capabilities.length).toBeGreaterThan(0);
       expect(proposal?.phases.length).toBeGreaterThan(0);
       expect(proposal?.impact.length).toBeGreaterThan(0);
-      for (const item of proposal?.impact ?? []) {
-        expect(item.note).toBe("Illustrative target");
-      }
     }
   });
 

@@ -39,7 +39,6 @@ export const homeSchema = z.object({
     beforeHeading: z.string(),
     afterHeading: z.string(),
     youGetHeading: z.string(),
-    proposalNote: z.string(),
     scopeIndustryLabel: z.string(),
     deliveryScopeHeading: z.string(),
     timelineHeading: z.string(),
@@ -49,8 +48,6 @@ export const homeSchema = z.object({
     capabilitiesHeading: z.string(),
     phasesHeading: z.string(),
     impactHeading: z.string(),
-    impactNote: z.string(),
-    illustrativeTargetLabel: z.string(),
     evidenceDetailsHeading: z.string(),
     techDisclosure: z.string(),
     sourceLabel: z.string(),
@@ -162,8 +159,8 @@ export const homeSchema = z.object({
     after: z.string(),
     youGet: z.array(z.string()),
     // Proposal cases (status "on-request"): a designed system for a kind
-    // of business, never delivered work. Figures live only in `impact`,
-    // and every one is labelled an illustrative target.
+    // of business, never delivered work. The "Proposal" status badge is
+    // the only disclaimer; figures live only in `impact`.
     proposal: z.object({
       deliveryScope: z.string(),
       timeline: z.string(),
@@ -178,7 +175,6 @@ export const homeSchema = z.object({
       impact: z.array(z.object({
         metric: z.string(),
         value: z.string(),
-        note: z.string(),
       })),
     }).optional(),
     evidence: z.array(z.object({

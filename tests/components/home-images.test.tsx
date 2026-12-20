@@ -32,6 +32,24 @@ vi.mock("virtual:config/asset-manifest", () => ({
     "case-studies/nexus-summary-1280.webp",
     "case-studies/nexus-new-crawl-640.webp",
     "case-studies/nexus-new-crawl-1280.webp",
+    "case-studies/accountants-records-chaser-concept-640.webp",
+    "case-studies/accountants-records-chaser-concept-1280.webp",
+    "case-studies/insurance-renewal-chasing-concept-640.webp",
+    "case-studies/insurance-renewal-chasing-concept-1280.webp",
+    "case-studies/mortgage-document-chasing-concept-640.webp",
+    "case-studies/mortgage-document-chasing-concept-1280.webp",
+    "case-studies/progress-report-automation-concept-640.webp",
+    "case-studies/progress-report-automation-concept-1280.webp",
+    "case-studies/compliance-audit-engine-concept-640.webp",
+    "case-studies/compliance-audit-engine-concept-1280.webp",
+    "case-studies/whatsapp-catalogue-assistant-concept-640.webp",
+    "case-studies/whatsapp-catalogue-assistant-concept-1280.webp",
+    "case-studies/lettings-agent-chaser-concept-640.webp",
+    "case-studies/lettings-agent-chaser-concept-1280.webp",
+    "case-studies/invoice-receipt-extraction-concept-640.webp",
+    "case-studies/invoice-receipt-extraction-concept-1280.webp",
+    "case-studies/b2b-lead-list-concept-640.webp",
+    "case-studies/b2b-lead-list-concept-1280.webp",
   ],
 }));
 
@@ -143,6 +161,17 @@ describe("homepage images with files present in the manifest", () => {
 
     fireEvent.keyDown(document, { key: "Escape" });
     expect(document.querySelector(".home-lightbox")).toBeNull();
+  });
+
+  it("renders a proposal concept mock with its caption", () => {
+    const useCase = data.useCases.find((item) => item.id === "accountants-records-chaser");
+    if (!useCase) throw new Error("Expected the accountants-records-chaser case study.");
+    const { container } = render(<HomeArtifactFrame useCase={useCase} ui={data.ui} />);
+    const image = container.querySelector("img");
+    if (!image) throw new Error("Expected the concept mock image when the manifest lists it.");
+    expect(image.getAttribute("src")).toBe("/images/case-studies/accountants-records-chaser-concept-1280.webp");
+    expect(image.getAttribute("srcset")).toContain("accountants-records-chaser-concept-640.webp 640w");
+    expect(container.querySelector("figcaption")?.textContent).toBe("Concept mock, not a live product");
   });
 
   it("opens the lightbox from the first carousel screenshot and closes it", () => {
