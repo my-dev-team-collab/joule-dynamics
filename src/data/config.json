@@ -747,7 +747,7 @@
         "PostgreSQL"
       ],
       "ctaLabel": "See it tracking real prices →",
-      "ctaLink": "/live-systems#pricing"
+      "ctaLink": "/#contact"
     },
     {
       "id": "real-estate-monitor",
@@ -815,7 +815,7 @@
         "Docker"
       ],
       "ctaLabel": "See real leads coming in →",
-      "ctaLink": "/live-systems#leads"
+      "ctaLink": "/#contact"
     },
     {
       "id": "support-bot",
@@ -858,7 +858,7 @@
         "React"
       ],
       "ctaLabel": "Try the live assistant →",
-      "ctaLink": "/live-systems#assistant"
+      "ctaLink": "/#contact"
     }
   ],
   "howItWorks": [
@@ -1110,11 +1110,6 @@
       "id": "how-it-works",
       "label": "How It Works",
       "href": "/#how-it-works"
-    },
-    {
-      "id": "live-systems",
-      "label": "Live Systems",
-      "href": "/live-systems"
     },
     {
       "id": "about",
@@ -2675,7 +2670,7 @@
         "id": "case-studies",
         "label": "Work orders",
         "heading": "Real systems. Real outcomes.",
-        "intro": "Eighteen systems, built and documented. Open one to see how it works and what it proved."
+        "intro": "Nineteen systems, built and documented. Open one to see how it works and what it proved."
       },
       "testimonials": {
         "id": "testimonials",
@@ -2772,7 +2767,7 @@
       "problemChipLabel": "Find your problem",
       "proofStrip": [
         {
-          "value": "18",
+          "value": "19",
           "label": "systems documented"
         },
         {
@@ -2780,8 +2775,8 @@
           "label": "problem areas"
         },
         {
-          "value": "5",
-          "label": "languages in one RAG system"
+          "value": "1,000",
+          "label": "pages in the longest document read"
         },
         {
           "value": "4+",
@@ -3233,7 +3228,7 @@
             "Appwrite",
             "GitHub Actions"
           ],
-          "note": "The rules are deterministic; an LLM is not used to decide whether a testable property passed. Built as a personal tool because the same features in Firecrawl and Maxun sat behind a paywall. The operator console is live at console.jouledynamics.me and needs sign-in; the service is not open to the public. The MCP connection is a proof of concept: the tools run over stdio, there is no live HTTP endpoint yet, and no tested ChatGPT install flow exists. The crawler itself uses no AI."
+          "note": "The rules are deterministic; an LLM is not used to decide whether a testable property passed. Built as a personal tool because the same features in Firecrawl and Maxun sat behind a paywall. The operator console is live at console.jouledynamics.me and needs sign-in; the service is not open to the public. Six tools are exposed over MCP: start_audit, get_audit_status, get_audit_summary, get_audit_findings, get_finding, get_page_audit. The MCP connection is a proof of concept: the tools run over stdio, there is no live HTTP endpoint yet, and no tested ChatGPT install flow exists. The crawler itself uses no AI."
         },
         "cta": {
           "label": "Talk about researching a website"
@@ -4614,7 +4609,7 @@
       {
         "id": "website-answer-assistant",
         "published": true,
-        "hidden": true,
+        "hidden": false,
         "order": 13,
         "year": "2026",
         "status": "ongoing",
@@ -5116,7 +5111,7 @@
       "steps": [
         {
           "n": "01",
-          "title": "Discover",
+          "title": "Free 10-minute audit",
           "body": "We look at one workflow, the information it uses and where time is being spent.",
           "youProvide": "A short description and one example, if available.",
           "youGet": "A clear view of whether software could help and what needs checking."
@@ -5329,11 +5324,6 @@
           "href": "/portfolio"
         },
         {
-          "id": "live-systems",
-          "label": "Live systems",
-          "href": "/live-systems"
-        },
-        {
           "id": "real-estate",
           "label": "Real-estate monitor",
           "href": "/real-estate"
@@ -5371,13 +5361,6 @@
         "title": "John Albarka Ibrahim | AI Engineer Portfolio | Joule Dynamics",
         "description": "Explore John Albarka Ibrahim's production AI systems, multilingual models, agentic RAG backends, and data intelligence projects built through Joule Dynamics.",
         "type": "profile"
-      },
-      {
-        "path": "/live-systems",
-        "indexable": true,
-        "title": "Live AI & Data Systems | Joule Dynamics",
-        "description": "Explore live Joule Dynamics demonstrations for pricing intelligence, real-estate monitoring, customer support RAG, and B2B lead generation.",
-        "type": "website"
       },
       {
         "path": "/real-estate",

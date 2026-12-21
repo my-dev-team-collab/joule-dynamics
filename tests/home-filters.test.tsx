@@ -31,7 +31,7 @@ describe("home case-study filters", () => {
     // stayed at opacity 0, so the grid looked empty.
     // First load with no filter shows only the 6 featured cards.
     expect(visibleCardTitles()).toHaveLength(6);
-    expect(screen.getByRole("button", { name: "Show all work (18)" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Show all work (19)" })).toBeTruthy();
 
     fireEvent.click(screen.getByRole("button", { name: "Market intelligence from live data" }));
     // Newly mounted cards are revealed by a MutationObserver, which
@@ -42,9 +42,11 @@ describe("home case-study filters", () => {
     await waitFor(() => expect(visibleCardTitles()).toHaveLength(1));
 
     fireEvent.click(screen.getByRole("button", { name: "Answers from your documents" }));
-    // Was 4; website-answer-assistant is hidden until its widget goes live,
-    // and admissions-assistant was dropped in the on-request batch (18 Dec 2026).
-    await waitFor(() => expect(visibleCardTitles()).toHaveLength(2));
+    // Was 2 while website-answer-assistant was hidden until its widget went
+    // live; the widget is integrated at zibeh.ng now, so the card is visible
+    // and this filter shows three. Admissions-assistant was dropped in the
+    // on-request batch (18 Dec 2026).
+    await waitFor(() => expect(visibleCardTitles()).toHaveLength(3));
 
     fireEvent.click(screen.getByRole("button", { name: "Document reading and extraction" }));
     // Was 4; the three proposal cases from the proposal build all read
@@ -55,8 +57,8 @@ describe("home case-study filters", () => {
     fireEvent.click(screen.getAllByRole("button", { name: "All" })[0]);
     await waitFor(() => expect(visibleCardTitles()).toHaveLength(6));
 
-    fireEvent.click(screen.getByRole("button", { name: "Show all work (18)" }));
-    await waitFor(() => expect(visibleCardTitles()).toHaveLength(18));
+    fireEvent.click(screen.getByRole("button", { name: "Show all work (19)" }));
+    await waitFor(() => expect(visibleCardTitles()).toHaveLength(19));
 
     fireEvent.click(screen.getByRole("button", { name: "Show featured work" }));
     await waitFor(() => expect(visibleCardTitles()).toHaveLength(6));

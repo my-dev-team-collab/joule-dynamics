@@ -84,7 +84,7 @@ function ProposalSections({ data, useCase }: { data: HomeData; useCase: HomeUseC
       </section>
       <section className="home-case-dialog-section">
         <h3>{data.ui.guardrailsHeading}</h3>
-        <ul className="home-proposal-list">
+        <ul className="home-proposal-list home-proposal-guardrails">
           {proposal.guardrails.map((item) => (
             <li key={item.title}>
               <p><strong>{item.title}</strong></p>
@@ -264,7 +264,14 @@ export function HomeCaseDialog({ data, useCase, testimonial, onOpenChange, onDis
       {useCase && (
         <DrawerContent
           role="dialog"
-          className="home-case-sheet max-h-[90dvh] overflow-y-auto"
+          // The drawer content itself is not the scroller: vaul sets
+          // touch-action: none on [data-vaul-drawer], which kills native
+          // touch scrolling of the content element, so the sheet never
+          // scrolled on a phone. The scrollable area is the inner
+          // .home-case-sheet-scroll div, whose touch-action is pan-y, so
+          // a swipe scrolls the case while a drag from the handle or a
+          // swipe down from the top still dismisses the sheet.
+          className="home-case-sheet max-h-[90dvh] overflow-hidden"
         >
           <DrawerClose asChild>
             <button
@@ -275,14 +282,16 @@ export function HomeCaseDialog({ data, useCase, testimonial, onOpenChange, onDis
               <XIcon aria-hidden="true" />
             </button>
           </DrawerClose>
-          <CaseDetail
-            data={data}
-            useCase={useCase}
-            eligibleTestimonial={eligibleTestimonial}
-            onDiscuss={onDiscuss}
-            Title={DrawerTitle}
-            Description={DrawerDescription}
-          />
+          <div className="home-case-sheet-scroll min-h-0 flex-1 overflow-y-auto">
+            <CaseDetail
+              data={data}
+              useCase={useCase}
+              eligibleTestimonial={eligibleTestimonial}
+              onDiscuss={onDiscuss}
+              Title={DrawerTitle}
+              Description={DrawerDescription}
+            />
+          </div>
         </DrawerContent>
       )}
     </Drawer>

@@ -14,13 +14,6 @@
     "type": "profile"
   },
   {
-    "path": "/live-systems",
-    "indexable": true,
-    "title": "Live AI & Data Systems | Joule Dynamics",
-    "description": "Explore live Joule Dynamics demonstrations for pricing intelligence, real-estate monitoring, customer support RAG, and B2B lead generation.",
-    "type": "website"
-  },
-  {
     "path": "/real-estate",
     "indexable": true,
     "title": "Real Estate Rate Monitor | Joule Dynamics",

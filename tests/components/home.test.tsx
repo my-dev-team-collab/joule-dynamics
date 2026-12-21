@@ -164,7 +164,7 @@ describe("homepage components", () => {
       </MemoryRouter>,
     );
     expect(data.howItWorks.steps).toHaveLength(6);
-    expect(screen.getByRole("heading", { name: "Discover" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Free 10-minute audit" })).toBeTruthy();
     expect(container.textContent).toContain("We look at one workflow");
     fireEvent.click(screen.getByRole("button", { name: /Design/ }));
     expect(screen.getByRole("heading", { name: "Design" })).toBeTruthy();
@@ -259,6 +259,72 @@ describe("homepage components", () => {
     );
   });
 
+  it("scrolls the case inside the bottom sheet on a narrow screen", async () => {
+    const useCase = data.useCases.find((item) => item.id === "accountants-records-chaser");
+    if (!useCase) throw new Error("Expected the accountants proposal case.");
+    render(
+      <HomeCaseDialog
+        data={data}
+        useCase={useCase}
+        testimonial={() => undefined}
+        onOpenChange={vi.fn()}
+        onDiscuss={vi.fn()}
+      />,
+    );
+    // The sheet is the mobile branch: matchMedia reports a narrow viewport
+    // in tests, so the drawer mounts after the mount effect runs.
+    const scroller = await waitFor(() => {
+      const element = document.querySelector(".home-case-sheet-scroll");
+      if (!element) throw new Error("Expected the sheet scroll container.");
+      return element;
+    });
+    // Vaul sets touch-action: none on [data-vaul-drawer], which kills
+    // native touch scrolling of the drawer element itself, so the sheet
+    // never scrolled on a phone. The scrollable area must be this inner
+    // element: constrained height, overflow-y auto, and the drawer
+    // content itself must not be the scroller.
+    expect(scroller.className).toContain("overflow-y-auto");
+    expect(scroller.className).toContain("flex-1");
+    expect(scroller.className).toContain("min-h-0");
+    const drawerContent = scroller.closest("[data-slot='drawer-content']");
+    expect(drawerContent?.className).not.toContain("overflow-y-auto");
+    expect(drawerContent?.className).toContain("overflow-hidden");
+    // Drag handle, backdrop dismiss and close button are untouched.
+    expect(document.querySelector("[data-slot='drawer-content']")).not.toBeNull();
+    expect(screen.getByRole("button", { name: "Close" })).toBeTruthy();
+  });
+
+  it("scrolls the case inside the desktop dialog", async () => {
+    vi.spyOn(window, "matchMedia").mockImplementation((query: string) => ({
+      matches: true,
+      media: query,
+      onchange: null,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    }));
+    const useCase = data.useCases.find((item) => item.id === "accountants-records-chaser");
+    if (!useCase) throw new Error("Expected the accountants proposal case.");
+    render(
+      <HomeCaseDialog
+        data={data}
+        useCase={useCase}
+        testimonial={() => undefined}
+        onOpenChange={vi.fn()}
+        onDiscuss={vi.fn()}
+      />,
+    );
+    const content = await waitFor(() => {
+      const element = document.querySelector("[data-slot='dialog-content']");
+      if (!element) throw new Error("Expected the dialog content.");
+      return element;
+    });
+    expect(content.className).toContain("overflow-y-auto");
+    expect(content.className).toContain("max-h-[92dvh]");
+  });
+
   it("heads the case studies with the outcomes line", () => {
     const selectors = createHomeSelectors(data);
     renderWithRouter(
@@ -320,7 +386,8 @@ describe("homepage components", () => {
     for (const item of data.hero.proofStrip) {
       expect(screen.getByText(item.label)).toBeTruthy();
     }
-    expect(screen.getByText("18")).toBeTruthy();
+    expect(screen.getByText("19")).toBeTruthy();
+    expect(screen.getByText("1,000")).toBeTruthy();
     expect(screen.getByText("4")).toBeTruthy();
     expect(container.querySelectorAll(".home-stack-track ul")).toHaveLength(2);
     const firstList = container.querySelector(".home-stack-track ul");
@@ -408,11 +475,12 @@ describe("homepage components", () => {
     expect(screen.getByText(useCase.proposal.impact[0].value)).toBeTruthy();
   });
 
-  it("shows the monogram without requesting the portrait when no portrait file exists", () => {
+  it("shows the portrait now that the portrait file exists", () => {
     const { container } = renderWithRouter(<HomeAbout data={data} number={1} />);
-    expect(container.querySelector("img")).toBeNull();
-    expect(screen.getByRole("img", { name: data.ui.profileImageLabel }).textContent)
-      .toBe(data.ui.profileImageFallback);
+    const image = container.querySelector("img");
+    if (!image) throw new Error("Expected the profile image when the portrait file exists.");
+    expect(image.getAttribute("src")).toBe("/images/john.webp");
+    expect(image.getAttribute("alt")).toBe(data.about.photo.alt);
   });
 
   it("hides the mobile contact bar while the contact section is visible", () => {
@@ -439,7 +507,7 @@ describe("homepage components", () => {
     expect(screen.getAllByText(data.footer.brand).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/John Albarka Ibrahim/).length).toBeGreaterThan(0);
     expect(screen.getAllByRole("link", { name: /Engineering portfolio/i }).length).toBeGreaterThan(0);
-    expect(screen.getByRole("link", { name: "Live systems" }).getAttribute("href")).toBe("/live-systems");
+    expect(screen.queryByRole("link", { name: "Live systems" })).toBeNull();
     expect(screen.getByRole("link", { name: "Real-estate monitor" }).getAttribute("href")).toBe("/real-estate");
     await waitFor(() => expect(document.querySelector("#testimonials")).not.toBeNull());
     expect(document.getElementById(`faq-answer-${data.faq[0].id}`)?.hasAttribute("hidden")).toBe(true);

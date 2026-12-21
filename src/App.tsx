@@ -5,7 +5,6 @@ import SeoManager from "@/components/seo/SeoManager";
 import { ScrollToHash } from "@/components/portfolio/ScrollToHash";
 
 const HomePage = lazy(() => import("@/pages/HomePage"));
-const LiveSystems = lazy(() => import("@/pages/LiveSystems"));
 const RealEstatePage = lazy(() => import("@/pages/RealEstatePage"));
 const PortfolioPage = lazy(() => import("@/pages/PortfolioPage"));
 const WheelchairDemoPage = lazy(() => import("@/pages/WheelchairDemoPage"));
@@ -43,7 +42,6 @@ export default function App() {
               <Route path="/" element={<HomePage />} />
               <Route path="/case-studies/:id" element={<HomePage />} />
               <Route path="/real-estate" element={<RealEstatePage />} />
-              <Route path="/live-systems" element={<LiveSystems />} />
               <Route path="/portfolio" element={<PortfolioPage />} />
               <Route path="/wheelchair-demo" element={<WheelchairDemoPage />} />
               <Route path="/wheelchair" element={<Navigate to="/wheelchair-demo" replace />} />

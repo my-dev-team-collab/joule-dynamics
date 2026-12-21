@@ -29,7 +29,6 @@ await mkdir(outDir, { recursive: true });
 const pages = [
   { slug: "home", title: "Joule Dynamics", subtitle: "Production AI and data systems" },
   { slug: "portfolio", title: "John Albarka Ibrahim", subtitle: "AI Engineer Portfolio — Joule Dynamics" },
-  { slug: "live-systems", title: "Live AI and Data Systems", subtitle: "Joule Dynamics demonstrations" },
   { slug: "real-estate", title: "Real Estate Rate Monitor", subtitle: "Joule Dynamics" },
 ];
 for (const useCase of config.home.useCases ?? []) {

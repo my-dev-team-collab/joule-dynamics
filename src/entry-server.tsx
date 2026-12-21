@@ -6,7 +6,6 @@ import { home } from "virtual:config/home";
 import { buildHead } from "@/lib/build-head";
 import HomePage from "@/pages/HomePage";
 import PortfolioPage from "@/pages/PortfolioPage";
-import LiveSystems from "@/pages/LiveSystems";
 import RealEstatePage from "@/pages/RealEstatePage";
 
 export function render(route: string): string {
@@ -16,7 +15,6 @@ export function render(route: string): string {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/portfolio" element={<PortfolioPage />} />
-          <Route path="/live-systems" element={<LiveSystems />} />
           <Route path="/real-estate" element={<RealEstatePage />} />
           <Route path="/wheelchair-demo" element={<Navigate to="/" replace />} />
           <Route path="/case-studies/:id" element={<HomePage />} />

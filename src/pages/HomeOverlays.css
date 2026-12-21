@@ -28,11 +28,24 @@
   display: grid;
   gap: 1.5rem;
   padding: clamp(1.25rem, 4vw, 2.25rem);
+  counter-reset: home-case-section;
 }
 
 .home-case-dialog-section h3 {
-  margin: 0 0 0.4rem;
+  margin: 0 0 0.75rem;
+  border-bottom: 1px solid var(--home-rule);
+  padding-bottom: 0.5rem;
   font-size: 1.2rem;
+}
+
+.home-case-dialog-section h3::before {
+  counter-increment: home-case-section;
+  content: counter(home-case-section, decimal-leading-zero);
+  margin-right: 0.6rem;
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
 }
 
 .home-case-dialog-section p {
@@ -51,10 +64,40 @@
   padding-block: 1.25rem;
 }
 
-.home-deliverables,
-.home-dialog-evidence {
+.home-before-after section {
+  padding: 1rem;
+}
+
+.home-before-after section:first-child {
+  background: var(--muted);
+}
+
+.home-before-after section:last-child {
+  border: 1px solid var(--primary);
+}
+
+.home-deliverables {
   display: grid;
   gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-deliverables li,
+.home-proposal-guardrails li {
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.home-deliverables li::before,
+.home-proposal-guardrails li::before {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--primary);
+  content: "✓";
+  font-weight: 700;
 }
 
 .home-deliverables li {
@@ -63,9 +106,27 @@
   line-height: 1.5;
 }
 
+/* Evidence and impact read as big-number stat tiles, not a plain list. */
+.home-dialog-evidence {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .home-dialog-evidence li {
-  border-top: 1px solid var(--home-rule);
-  padding-top: 0.75rem;
+  border: 1px solid var(--home-rule);
+  padding: 0.9rem 1rem;
+}
+
+.home-dialog-evidence li p:first-child > span {
+  color: var(--foreground);
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.1;
 }
 
 .home-evidence-meta {
@@ -154,17 +215,71 @@
 }
 
 .home-proposal-pairs,
-.home-proposal-flow,
-.home-proposal-phases {
+.home-proposal-flow {
   display: grid;
   gap: 0.9rem;
   margin: 0;
   padding-left: 1.25rem;
 }
 
+/* Each pair reads as two contrasting panels, not two paragraphs in a
+   numbered list. */
+.home-proposal-pairs {
+  padding: 0;
+  list-style: none;
+}
+
+.home-proposal-pairs li {
+  display: grid;
+  gap: 0.75rem;
+  border: 1px solid var(--home-rule);
+  padding: 1rem;
+}
+
+@media (min-width: 640px) {
+  .home-proposal-pairs li {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.home-proposal-pairs li p:first-child {
+  background: var(--muted);
+  padding: 0.75rem 1rem;
+}
+
+.home-proposal-pairs li p:last-child {
+  border-left: 2px solid var(--primary);
+  background: var(--card);
+  padding: 0.75rem 1rem;
+}
+
+/* The delivery timeline is a vertical line with a dot per phase. */
+.home-proposal-phases {
+  display: grid;
+  gap: 1rem;
+  margin: 0 0 0 0.25rem;
+  border-left: 2px solid var(--home-rule);
+  padding-left: 1rem;
+  list-style: none;
+}
+
+.home-proposal-phases li {
+  position: relative;
+  padding-left: 0.5rem;
+}
+
+.home-proposal-phases li::before {
+  position: absolute;
+  left: -1.35rem;
+  top: 0.4rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  background: var(--primary);
+  content: "";
+}
+
 .home-proposal-pairs li::marker,
-.home-proposal-flow li::marker,
-.home-proposal-phases li::marker {
+.home-proposal-flow li::marker {
   color: var(--primary);
   font-weight: 700;
 }
@@ -193,27 +308,36 @@
   padding-top: 0;
 }
 
+/* Guardrails read as a checklist with tick marks, not a ruled list. */
+.home-proposal-guardrails li {
+  border-top: 0;
+  padding-top: 0;
+}
+
 .home-proposal-impact {
   display: grid;
-  gap: 0.9rem;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .home-proposal-impact li {
-  border-top: 1px solid var(--home-rule);
-  padding-top: 0.75rem;
-}
-
-.home-proposal-impact li:first-child {
-  border-top: 0;
-  padding-top: 0;
+  border: 1px solid var(--home-rule);
+  padding: 0.9rem 1rem;
 }
 
 .home-proposal-impact li p:first-child {
   color: var(--foreground);
   font-size: 1.05rem;
+}
+
+.home-proposal-impact li p:first-child strong {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.1;
 }
 
 .home-case-dialog-footer {
@@ -298,12 +422,23 @@
 /* Mobile bottom sheet for a case study. The sheet is portalled outside
    .home-page like the dialog, so it needs the same system sans stack.
    Vaul's DrawerContent already supplies the drag handle, the square
-   top corners and the backdrop; the sheet itself scrolls up to 90dvh
-   and the page behind it stays locked. */
+   top corners and the backdrop; the sheet itself is capped at 90dvh
+   and the page behind it stays locked. The sheet content scrolls
+   inside .home-case-sheet-scroll, not on the drawer element itself:
+   vaul sets touch-action: none on [data-vaul-drawer], which stops
+   native touch scrolling dead. */
 .home-case-sheet {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   background: var(--background);
   color: var(--foreground);
+}
+
+.home-case-sheet-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
 }
 
 .home-case-sheet .home-case-dialog-header {

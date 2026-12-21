@@ -45,7 +45,6 @@ export function SystemStatusBar() {
   const navLinks = [
     { label: "Solutions", href: "/#solutions" },
     { label: "Portfolio", href: "/portfolio" },
-    { label: "Live Systems", href: "/live-systems" },
     { label: "How It Works", href: "/#how-it-works" },
     { label: "About", href: "/#about" },
     { label: "Get Audit", href: "/#contact" },

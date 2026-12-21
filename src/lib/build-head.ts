@@ -93,7 +93,6 @@ export function buildHead(pathname: string, input: HeadInput): HeadResult {
     indexable = route?.indexable ?? (pathname === "/" || pathname === "/portfolio");
     ogType = route?.type ?? "website";
     ogImagePath = pathname === "/portfolio" ? "/og/portfolio.png"
-      : pathname === "/live-systems" ? "/og/live-systems.png"
       : pathname === "/real-estate" ? "/og/real-estate.png"
       : "/og/home.png";
   }

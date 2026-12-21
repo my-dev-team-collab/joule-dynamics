@@ -571,11 +571,11 @@ export default function RealEstatePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-xs font-mono">
             <a
-              href="/live-systems"
+              href="/"
               className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors font-medium"
             >
               <ArrowLeft className="size-3.5" />
-              <span>Live Systems</span>
+              <span>Home</span>
             </a>
             <span className="text-muted-foreground/40 font-sans">/</span>
             <span className="text-foreground font-semibold uppercase tracking-wider text-[11px] sm:text-xs truncate max-w-[200px] sm:max-w-none">

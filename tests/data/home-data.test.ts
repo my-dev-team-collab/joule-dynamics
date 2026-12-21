@@ -16,7 +16,7 @@ describe("homepage data contract", () => {
   it("validates the homepage schema and required seed counts", () => {
     expect(home.solutions.length).toBeGreaterThanOrEqual(6);
     expect(home.useCases.length).toBe(19);
-    expect(createHomeSelectors(home).getUseCases()).toHaveLength(18);
+    expect(createHomeSelectors(home).getUseCases()).toHaveLength(19);
     expect(home.useCases.filter((item) => item.status !== "on-request").length).toBeGreaterThanOrEqual(10);
     expect(home.useCases.filter((item) => item.status === "on-request").length).toBe(9);
     expect(home.testimonials).toHaveLength(3);
@@ -34,7 +34,7 @@ describe("homepage data contract", () => {
       "rfp-bid-intelligence",
       "site-audit-crawler",
     ].sort());
-    // The hidden ZIT assistant is not featured yet; it joins when it goes live.
+    // The ZIT assistant is live now but still not featured; the featured six stay unchanged.
     expect(featured).not.toContain("website-answer-assistant");
   });
 
@@ -100,7 +100,10 @@ describe("homepage data contract", () => {
     const text = collectStrings(home).join("\n");
     expect(text).toContain("John Albarka Ibrahim");
     expect(text).toMatch(/agentic RAG/i);
-    expect(text).toMatch(/languages in one RAG system/i);
+    // The proof strip used to carry "5 languages in one RAG system"; it was
+    // replaced by the 1,000-page item in Dec 2026. The multilingual claim is
+    // still on the page, in the Pidgin card's "five languages" wording.
+    expect(text).toMatch(/five languages/i);
     expect(text).not.toMatch(
       /wheelchair|biogas|Arduino|Raspberry|NFC|students|teach|Datadome|PerimeterX|bypass rate|99\.8|\$250K|3\.4×/i,
     );
