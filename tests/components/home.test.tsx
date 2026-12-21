@@ -196,11 +196,13 @@ describe("homepage components", () => {
     expect(screen.getByPlaceholderText(data.ui.contactWhatsAppPlaceholder)).toBeTruthy();
   });
 
-  it("hides the call booking button until a booking URL is set", () => {
+  it("shows the call booking button with the live booking URL, and hides it until a booking URL is set", () => {
     const selectors = createHomeSelectors(data);
+    const unbooked = structuredClone(data);
+    delete unbooked.contact.bookingUrl;
     const { unmount } = renderWithRouter(
       <HomeContact
-        data={data}
+        data={unbooked}
         solutions={selectors.getSolutions()}
         number={1}
         onContactVisible={() => undefined}
@@ -209,18 +211,16 @@ describe("homepage components", () => {
     expect(screen.queryByRole("link", { name: data.contact.bookingLabel })).toBeNull();
     unmount();
 
-    const booked = structuredClone(data);
-    booked.contact.bookingUrl = "https://calendar.google.com/calendar/u/0/appointments/schedules/test";
     renderWithRouter(
       <HomeContact
-        data={booked}
+        data={data}
         solutions={selectors.getSolutions()}
         number={1}
         onContactVisible={() => undefined}
       />,
     );
     const link = screen.getByRole("link", { name: data.contact.bookingLabel });
-    expect(link.getAttribute("href")).toBe(booked.contact.bookingUrl);
+    expect(link.getAttribute("href")).toBe("https://calendar.app.google/TnUuKsrS6d1ooN1k7");
     expect(link.getAttribute("target")).toBe("_blank");
   });
 

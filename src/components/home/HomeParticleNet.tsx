@@ -1,15 +1,20 @@
 import { useEffect, useRef } from "react";
 
 // Slow particle net behind the home page: a fixed canvas of drifting
-// dots with short connecting lines, in the brand blues with a little
-// orange, at low opacity. Pure canvas, no libraries and no CDN scripts.
-// It pauses when the tab is hidden, when it is off-screen, and when the
-// visitor prefers reduced motion (then only the static gradient behind
-// it shows). Dot count stays low on small screens and the pixel ratio
-// is capped, so it stays cheap on phones.
+// dots with short connecting lines. The "Soft" preset John picked:
+// dots radius 2 to 3 at fill alpha 0.6, lines up to alpha 0.25 fading
+// to 0 at a link distance of 100px. In dark mode the brand blues with
+// a little orange; in light mode a deeper blue (2, 132, 199) for dots
+// and lines so the net stays visible on white. Pure canvas, no
+// libraries and no CDN scripts. It pauses when the tab is hidden, when
+// it is off-screen, and when the visitor prefers reduced motion (then
+// only the static gradient behind it shows). Dot count stays low on
+// small screens and the pixel ratio is capped, so it stays cheap on
+// phones.
 
-const LINK_DISTANCE = 90;
+const LINK_DISTANCE = 100;
 const BLUE = "14, 165, 233";
+const DEEP_BLUE = "2, 132, 199";
 const ORANGE = "249, 115, 22";
 
 type Dot = {
@@ -64,12 +69,16 @@ export function HomeParticleNet() {
         y: Math.random() * height,
         vx: (Math.random() - 0.5) * 0.3,
         vy: (Math.random() - 0.5) * 0.3,
-        r: 1.2 + Math.random() * 1.1,
+        r: 2 + Math.random() * 1,
         orange: Math.random() < 0.25,
       }));
     }
 
     function draw() {
+      // The theme lives on <html> (.dark / .light) and can change while
+      // the net is running, so the colours are read every frame.
+      const dark = document.documentElement.classList.contains("dark");
+      const lineColor = dark ? BLUE : DEEP_BLUE;
       ctx.clearRect(0, 0, width, height);
       for (const dot of dots) {
         dot.x += dot.vx;
@@ -85,8 +94,8 @@ export function HomeParticleNet() {
           const dy = dots[i].y - dots[j].y;
           const distanceSquared = dx * dx + dy * dy;
           if (distanceSquared >= LINK_DISTANCE * LINK_DISTANCE) continue;
-          const alpha = (1 - Math.sqrt(distanceSquared) / LINK_DISTANCE) * 0.14;
-          ctx.strokeStyle = `rgba(${BLUE}, ${alpha.toFixed(3)})`;
+          const alpha = (1 - Math.sqrt(distanceSquared) / LINK_DISTANCE) * 0.25;
+          ctx.strokeStyle = `rgba(${lineColor}, ${alpha.toFixed(3)})`;
           ctx.beginPath();
           ctx.moveTo(dots[i].x, dots[i].y);
           ctx.lineTo(dots[j].x, dots[j].y);
@@ -94,7 +103,9 @@ export function HomeParticleNet() {
         }
       }
       for (const dot of dots) {
-        ctx.fillStyle = `rgba(${dot.orange ? ORANGE : BLUE}, 0.5)`;
+        // Orange dots only in dark mode; light mode is all deep blue.
+        const dotColor = dot.orange && dark ? ORANGE : dark ? BLUE : DEEP_BLUE;
+        ctx.fillStyle = `rgba(${dotColor}, 0.6)`;
         ctx.beginPath();
         ctx.arc(dot.x, dot.y, dot.r, 0, Math.PI * 2);
         ctx.fill();

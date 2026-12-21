@@ -63,12 +63,18 @@
 
 .home-case-card {
   min-width: 0;
-  border: 1px solid var(--home-rule);
-  /* Glassy: translucent with a blur behind it, so the page background
-     shows through softly instead of a flat solid card. */
-  background: color-mix(in srgb, var(--card) 72%, transparent);
-  backdrop-filter: blur(14px) saturate(1.25);
-  -webkit-backdrop-filter: blur(14px) saturate(1.25);
+  /* Glassy: translucent with a blur behind it, so the particle net
+     shows through the gaps and faintly through the cards. Light values
+     here; .dark below carries the dark values. */
+  border: 1px solid rgba(20, 24, 31, 0.14);
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.dark .home-case-card {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(26, 30, 38, 0.55);
 }
 
 .home-case-featured {
@@ -514,8 +520,19 @@
 .home-testimonial-card {
   min-width: 0;
   margin: 0;
+  border: 1px solid rgba(20, 24, 31, 0.14);
   border-top: 2px solid var(--primary);
-  padding: 1.25rem 0.25rem 1rem;
+  padding: 1.25rem 1rem 1rem;
+  /* Glassy, matching the case cards. */
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.dark .home-testimonial-card {
+  border-color: rgba(255, 255, 255, 0.14);
+  border-top-color: var(--primary);
+  background: rgba(26, 30, 38, 0.55);
 }
 
 .home-testimonial-card blockquote {

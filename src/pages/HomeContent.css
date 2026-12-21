@@ -48,11 +48,18 @@
 
 .home-stepper-detail {
   min-width: 0;
-  border: 1px solid var(--home-rule);
+  border: 1px solid rgba(20, 24, 31, 0.14);
   padding: clamp(1.25rem, 3vw, 2rem);
-  background: color-mix(in srgb, var(--card) 62%, transparent);
-  backdrop-filter: blur(14px) saturate(1.25);
-  -webkit-backdrop-filter: blur(14px) saturate(1.25);
+  /* Glassy, matching the case cards. Light values here; .dark below
+     carries the dark values. */
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.dark .home-stepper-detail {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(26, 30, 38, 0.55);
 }
 
 .home-stepper-number {
@@ -346,9 +353,18 @@
 
 .home-contact-form-wrap {
   min-width: 0;
-  border: 1px solid var(--home-rule);
+  border: 1px solid rgba(20, 24, 31, 0.14);
   padding: clamp(1rem, 3vw, 2rem);
-  background: var(--card);
+  /* Glassy, matching the case cards. Light values here; .dark below
+     carries the dark values. */
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.dark .home-contact-form-wrap {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(26, 30, 38, 0.55);
 }
 
 .home-contact-form {
