@@ -3159,7 +3159,7 @@
           "A crawl of the whole site, every page saved as markdown, HTML or text, with emails and contacts pulled out.",
           "The same 16 checks on every page: SEO, security headers, accessibility and performance.",
           "A console where a person reviews the findings.",
-          "Six MCP tools, so an AI agent can start a crawl and question the findings in plain language.",
+          "Six MCP tools (start_audit, get_audit_status, get_audit_summary, get_audit_findings, get_finding, get_page_audit), so an AI agent can start a crawl and question the findings in plain language.",
           "The same result every time: no AI deciding whether a check passed."
         ],
         "evidence": [
