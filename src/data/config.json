@@ -3204,7 +3204,7 @@
       {
         "id": "site-audit-crawler",
         "published": true,
-        "order": 3,
+        "order": 4,
         "featured": true,
         "status": "built",
         "origin": "own-product",
@@ -3303,7 +3303,7 @@
       {
         "id": "real-estate-market-intelligence",
         "published": true,
-        "order": 4,
+        "order": 5,
         "featured": true,
         "year": "2026",
         "status": "pilot",
@@ -3443,7 +3443,7 @@
         "id": "progress-report-automation",
         "industry": "Construction",
         "niche": "Builders running three or more live projects, reporting to their clients",
-        "order": 5,
+        "order": 6,
         "featured": true,
         "origin": "none",
         "plainSummary": "A tool that drafts the weekly client progress report for builders running three or more live projects, from site photos, notes and voice messages, in your template, for the project manager to check before it goes out.",
@@ -3622,7 +3622,7 @@
         "id": "compliance-audit-engine",
         "industry": "Conveyancing and legal compliance",
         "niche": "Conveyancing firms onboarding new clients",
-        "order": 6,
+        "order": 7,
         "origin": "none",
         "plainSummary": "A system that chases ID, proof of address and source of funds for a new conveyancing matter, runs sanctions and PEP screening, and assembles the audit-ready file before the matter opens, for the fee earner to review.",
         "published": true,
@@ -3762,7 +3762,7 @@
             }
           ]
         },
-        "featured": true
+        "featured": false
       },
       {
         "after": "Every renewal has a schedule, a named next step, and a record of what was said.",
@@ -3806,7 +3806,7 @@
         "id": "insurance-renewal-chasing",
         "industry": "Insurance",
         "niche": "Independent insurance brokers chasing renewals across a book of policies",
-        "order": 7,
+        "order": 8,
         "origin": "none",
         "plainSummary": "A renewal chaser for independent brokers: it reads each renewal, works out the premium change, flags the accounts worth re-shopping, and chases the clients who have not replied, on a fixed schedule, until the renewal is done.",
         "proposal": {
@@ -3990,7 +3990,7 @@
         "id": "mortgage-document-chasing",
         "industry": "Mortgages",
         "niche": "Mortgage brokerages chasing documents and keeping cases moving",
-        "order": 8,
+        "order": 9,
         "origin": "none",
         "plainSummary": "A document chaser for mortgage brokerages: it keeps a per-case list of what is still missing, chases the client until it arrives, reads payslips, bank statements and ID into the case file, and tells the client where their offer stands.",
         "proposal": {
@@ -4174,7 +4174,7 @@
         "id": "whatsapp-catalogue-assistant",
         "industry": "Retail",
         "niche": "Small retailers answering product and price questions on WhatsApp",
-        "order": 9,
+        "order": 10,
         "origin": "none",
         "plainSummary": "An assistant that reads your product catalogue and answers customer questions on WhatsApp, price, sizes, availability, and hands the tricky ones to your staff.",
         "published": true,
@@ -4314,7 +4314,7 @@
       {
         "id": "lettings-agent-chaser",
         "published": true,
-        "order": 10,
+        "order": 11,
         "status": "on-request",
         "origin": "none",
         "niche": "Independent lettings agents managing hundreds of properties",
@@ -4537,7 +4537,7 @@
         "id": "invoice-receipt-extraction",
         "industry": "Accounting",
         "niche": "Small accounting teams entering invoices into spreadsheets",
-        "order": 11,
+        "order": 12,
         "origin": "none",
         "plainSummary": "A document workflow that reads invoices and receipts, pulls out the fields you agree, and puts them in a table for your team to check before they go into the books.",
         "published": true,
@@ -4715,7 +4715,7 @@
         "id": "b2b-lead-list",
         "industry": "Business research",
         "niche": "Sales teams researching business contacts in one defined industry",
-        "order": 12,
+        "order": 13,
         "origin": "none",
         "plainSummary": "An AI research process that gathers public business details for one defined industry into a list your sales team can check, every record with a link back to where it came from, and a short note on why each business qualifies.",
         "published": true,
@@ -4851,9 +4851,9 @@
         "id": "website-answer-assistant",
         "published": true,
         "hidden": false,
-        "order": 13,
+        "order": 3,
         "year": "2026",
-        "status": "ongoing",
+        "status": "built",
         "origin": "employer",
         "niche": "Schools, colleges and training institutes whose visitors keep asking the same questions",
         "industry": "Education",
@@ -4921,7 +4921,7 @@
         "cta": {
           "label": "Talk about your website"
         },
-        "featured": false
+        "featured": true
       },
       {
         "id": "chat-sentiment-analytics",

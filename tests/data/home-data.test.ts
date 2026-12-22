@@ -28,14 +28,27 @@ describe("homepage data contract", () => {
       .map((item) => item.id);
     expect([...featured].sort()).toEqual([
       "accountants-records-chaser",
-      "compliance-audit-engine",
       "progress-report-automation",
       "real-estate-market-intelligence",
       "rfp-bid-intelligence",
       "site-audit-crawler",
+      "website-answer-assistant",
     ].sort());
-    // The ZIT assistant is live now but still not featured; the featured six stay unchanged.
-    expect(featured).not.toContain("website-answer-assistant");
+    // The ZIT assistant is delivered, so it is featured 3rd; the
+    // conveyancing AML proposal drops out of featured and stays in the
+    // full list. Display order comes from the `order` field, not the
+    // raw array, so assert it through the selectors.
+    expect(createHomeSelectors(home).getUseCases()
+      .filter((item) => item.featured === true)
+      .map((item) => item.id)).toEqual([
+      "accountants-records-chaser",
+      "rfp-bid-intelligence",
+      "website-answer-assistant",
+      "site-audit-crawler",
+      "real-estate-market-intelligence",
+      "progress-report-automation",
+    ]);
+    expect(featured).not.toContain("compliance-audit-engine");
   });
 
   it("gives every proposal case the full skeleton", () => {

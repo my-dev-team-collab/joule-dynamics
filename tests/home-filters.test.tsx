@@ -6,6 +6,14 @@ import { act } from "react";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { ThemeProvider } from "@/components/theme-provider";
 import { HomePage } from "@/pages/HomePage";
+import { scrollHomeHash } from "@/lib/home-scroll";
+
+// The collapse scroll is the behaviour under test here; the real helper
+// only measures layout, which jsdom cannot do.
+vi.mock("@/lib/home-scroll", async (importOriginal) => {
+  const original = await importOriginal<typeof import("@/lib/home-scroll")>();
+  return { ...original, scrollHomeHash: vi.fn(() => true) };
+});
 
 // @ts-expect-error test env flag
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
@@ -64,6 +72,32 @@ describe("home case-study filters", () => {
     await waitFor(() => expect(visibleCardTitles()).toHaveLength(6));
     // The reveal runs through a MutationObserver, so this test is slow
     // under a loaded suite; give it room instead of timing out at 5s.
+  }, 15000);
+
+  it("scrolls back to the case-studies grid when collapsing to featured work", async () => {
+    const scrollMock = vi.mocked(scrollHomeHash);
+    scrollMock.mockClear();
+    render(
+      <ThemeProvider defaultTheme="dark" storageKey="joule-ui-theme">
+        <MemoryRouter initialEntries={["/"]}>
+          <HomePage />
+        </MemoryRouter>
+      </ThemeProvider>,
+    );
+    expect(visibleCardTitles()).toHaveLength(6);
+
+    fireEvent.click(screen.getByRole("button", { name: "Show all work (19)" }));
+    await waitFor(() => expect(visibleCardTitles()).toHaveLength(19));
+    // Expanding only grows the page downward, so nothing scrolls.
+    expect(scrollMock).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole("button", { name: "Show featured work" }));
+    await waitFor(() => expect(visibleCardTitles()).toHaveLength(6));
+    // Collapsing removes thirteen cards, so the scroll position the
+    // button was tapped from no longer exists once the grid re-renders;
+    // without an explicit scroll the browser clamps it to the bottom
+    // of the shortened page. The collapse must return to the grid top.
+    await waitFor(() => expect(scrollMock).toHaveBeenCalledWith("#case-studies"));
   }, 15000);
 
   it("hydrates the prerendered page without a mismatch", async () => {

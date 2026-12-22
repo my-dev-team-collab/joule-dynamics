@@ -2,6 +2,7 @@ import { useState } from "react";
 import { HomeCaseCard } from "@/components/home/HomeCaseCard";
 import { HomeSectionHeading } from "@/components/home/HomeSectionHeading";
 import type { HomeData, HomeSolution, HomeUseCase } from "@/data/home.schema";
+import { scrollHomeHash } from "@/lib/home-scroll";
 
 export type CaseFilters = {
   solutionId: string;
@@ -51,6 +52,18 @@ export function HomeCaseStudies({
 
   function setStatus(status: string) {
     onFiltersChange({ ...filters, status });
+  }
+
+  function showFeatured() {
+    setShowAll(false);
+    // Collapsing removes thirteen cards below the fold, so the scroll
+    // position the button was tapped from no longer exists once React
+    // re-renders; the browser clamps it to the bottom of the shortened
+    // page. Scroll back to the top of this section after the new layout
+    // is committed, through the same smooth-scroll helper every other
+    // in-page anchor uses. The section top sits above the grid, so its
+    // position is unchanged by the collapse.
+    window.requestAnimationFrame(() => scrollHomeHash(`#${section.id}`));
   }
 
   return (
@@ -143,7 +156,7 @@ export function HomeCaseStudies({
           <button
             type="button"
             className="home-button home-button-quiet"
-            onClick={() => setShowAll(false)}
+            onClick={showFeatured}
             aria-expanded={showAll}
           >
             {data.ui.showFeaturedCases}
