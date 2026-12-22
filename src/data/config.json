@@ -1142,10 +1142,10 @@
       "id": "sentimentscope",
       "rank": 2,
       "isFeatured": true,
-      "title": "SentimentScope: WhatsApp Sentiment Intelligence & Agentic RAG",
+      "title": "SentimentScope: Ask Your Business Archive Anything",
       "displayTitle": "SentimentScope",
-      "subtitle": "Analytics, sentiment analysis, and chat over exported WhatsApp conversations.",
-      "businessUseCase": "Analyzes multi-language WhatsApp chat exports to track customer sentiment across regional languages and answer business questions with verifiable citations.",
+      "subtitle": "Upload an exported WhatsApp chat and ask questions about it in plain language, in the language your customers use.",
+      "businessUseCase": "A small business keeps its records in WhatsApp: orders, payments, customer promises, supplier chats, all mixed together. SentimentScope turns an exported chat into searchable records, answers questions by pointing at the messages the answer came from, and shows the patterns and the mood in English, Hausa, Igbo, Yoruba or Nigerian Pidgin.",
       "myRole": "Designed the backend architecture, query router, grounded retrieval pipeline, and streaming API.",
       "category": "Agentic RAG",
       "status": "Open Source",
@@ -1166,29 +1166,48 @@
       ],
       "challenge": "Exported WhatsApp conversations combine messages, languages, and dates in a format that is difficult to analyse or search manually.",
       "solutionLabel": "HOW THIS WORKS",
-      "solution": "Parses .txt and ZIP exports into relational records. Celery workers run sentiment classification, embedding generation, and vector indexing. Chat routes analytical questions to SQL, conversational questions to ChromaDB, and grounds generated answers in the matching conversation. Server-sent events report background-job progress.",
+      "solution": "Parses .txt and ZIP exports into relational records. Analytical questions go to SQL, conversational questions to ChromaDB retrieval, and every answer is grounded in the matching conversation, with the messages shown as evidence. Dashboards show the patterns in the messages and how the mood changes over time. Sentiment uses the AfroXLMR-mini model, fine-tuned on Nigerian languages and Pidgin. Uploads are deleted after 4 hours; nothing is kept.",
       "beforeAfter": {
-        "before": "Conversation exports required manual review to find trends and answer questions.",
-        "after": "The application presents sentiment dashboards, progress updates, and citation-backed chat over the uploaded conversations."
+        "before": "Finding one message meant scrolling through thousands of chats, and settling a disputed payment or order took longer than the answer.",
+        "after": "Questions are answered with the messages shown as evidence, and dashboards show the patterns and the mood across the archive."
       },
       "resultsLabel": "IMPLEMENTATION DETAILS",
       "results": [
-        "384-dimensional embeddings are used for conversational retrieval"
+        "Answers point back to the actual messages they came from.",
+        "Five languages: English, Hausa, Igbo, Yoruba and Nigerian Pidgin.",
+        "Uploads deleted after 4 hours; nothing is kept.",
+        "384-dimensional embeddings are used for conversational retrieval."
       ],
       "architectureDiagram": "[WhatsApp .txt or ZIP Export]\n          |\n          v\n[Parser and Relational Records]\n          |\n          +--> [Sentiment Classification]\n          +--> [Embedding and ChromaDB Index]\n          |\n          v\n[Question Router]\n     /              \\\n[SQL Analytics]   [Semantic Retrieval]\n     \\              /\n      [Grounded Answer with Source Context]",
-      "plainSummary": "SentimentScope analyses exported WhatsApp conversations and lets users ask questions about the selected chats. It combines sentiment dashboards, SQL analytics, and conversation retrieval.",
+      "plainSummary": "SentimentScope turns an exported WhatsApp chat into searchable records. Ask questions in plain language and get answers that point at the messages they came from, with dashboards for the patterns and the mood, in English, Hausa, Igbo, Yoruba or Nigerian Pidgin.",
       "origin": "own-product",
       "myScope": "Designed the backend architecture, query router, grounded retrieval pipeline, and streaming API.",
       "resultsDetailed": [
         {
-          "text": "384-dimensional embeddings are used for conversational retrieval",
+          "text": "Answers point back to the actual messages they came from.",
+          "basis": "documented",
+          "source": "Project documentation"
+        },
+        {
+          "text": "Five languages: English, Hausa, Igbo, Yoruba and Nigerian Pidgin.",
+          "basis": "documented",
+          "source": "Project documentation"
+        },
+        {
+          "text": "Uploads deleted after 4 hours; nothing is kept.",
+          "basis": "documented",
+          "source": "Project documentation"
+        },
+        {
+          "text": "384-dimensional embeddings are used for conversational retrieval.",
           "basis": "documented",
           "source": "Project documentation"
         }
       ],
       "limits": [
         "The sources record no retrieval-quality or answer-quality evaluation.",
-        "Hosting details and real-user counts are not stated."
+        "Hosting details and real-user counts are not stated.",
+        "Sentiment quality depends on the AfroXLMR-mini model; see its own entry for measured accuracy."
       ],
       "published": true,
       "visibility": {
@@ -2101,16 +2120,16 @@
       "isFeatured": true,
       "title": "Zibeh Institute Website AI Assistant",
       "displayTitle": "Zibeh Website Assistant",
-      "subtitle": "A website chat assistant with hybrid retrieval, reranking, and streamed responses.",
-      "businessUseCase": "Helps website visitors find answers grounded in institutional content.",
-      "myRole": "Led AI/ML and data work at Zibeh; the assistant's project-level task split is not documented.",
+      "subtitle": "A website chat assistant that answers visitor questions from the institute's own published content, in about 1.4 seconds.",
+      "businessUseCase": "Prospective students ask the same questions about 45 courses: the fee, how long it takes, what they need to join, how to apply. The assistant answers instantly, any time of day, from the institute's own published information, and sends each visitor to the right contact on WhatsApp, by phone or by email.",
+      "myRole": "Led the design and build as the institute's AI/ML and data lead, from retrieval and answer generation to the live widget and its release.",
       "category": "Agentic RAG",
       "status": "Active Releases",
-      "highlightMetric": "92% held-out intent accuracy",
+      "highlightMetric": "A full answer in 1.35 seconds at the median.",
       "highlightMetricEvidence": {
-        "text": "92% held-out intent accuracy",
-        "basis": "documented",
-        "source": "Software/AI/Data Generalist CV; held-out set size not stated"
+        "text": "A full answer in 1.35 seconds at the median",
+        "basis": "measured",
+        "source": "ZIT website assistant documentation, live latency run, 20 Dec 2026"
       },
       "githubUrl": "",
       "techStack": [
@@ -2119,62 +2138,86 @@
         "Supabase PostgreSQL",
         "pgvector",
         "BM25",
+        "BGE embeddings",
+        "Cohere intent classification",
+        "Groq",
+        "Gemini",
         "React",
         "TypeScript",
-        "Cohere Reranking",
+        "Cloudflare Turnstile",
         "SSE"
       ],
-      "challenge": "Website visitors need a way to ask questions about institutional information without relying on broad, ungrounded answers.",
+      "challenge": "Website visitors need a way to ask questions about institutional information without relying on broad, ungrounded answers, and staff were spending their days repeating the same answers.",
       "solutionLabel": "HOW THIS WORKS",
-      "solution": "The assistant combines BM25 and dense-vector retrieval with Reciprocal Rank Fusion, reranks the results with Cohere, and streams responses through a React and TypeScript widget backed by FastAPI.",
+      "solution": "Hybrid retrieval, vector plus BM25, over the published course snapshot, with a relevance gate. A Cohere reranker scores the visitor's intent against 16 labels to choose the fast path or search; it does not rerank retrieved chunks. Free Groq and Gemini models generate from retrieved facts only, with a 2,000-token cap and failover. A validator strips unsupported links and phone numbers before the answer is shown. Answers stream through a React widget backed by FastAPI, with a security check once per session.",
       "beforeAfter": {
-        "before": "Visitors had to find relevant institutional information by navigating website pages.",
-        "after": "A chat widget retrieves relevant content and streams a response; held-out intent results are documented separately from system test counts."
+        "before": "Visitors had to find relevant institutional information by navigating website pages, or wait for a reply by phone or email.",
+        "after": "A chat widget answers from the institute's own content in about 1.4 seconds and streams the response, with buttons to apply, view a course, or reach the school."
       },
       "resultsLabel": "DOCUMENTED IMPLEMENTATION AND TESTING",
       "results": [
-        "274 chunks in active releases",
-        "263 backend tests and 69 widget tests",
-        "215 retrieval cases and 130 FAQ-tuner cases",
-        "92% held-out intent accuracy; the held-out set size is not stated"
+        "Retrieval at 1.000 in the top 3 results and 0.989 at the top single result, over 175 scored questions.",
+        "A full answer in 1.35 seconds at the median and 2.72 seconds at p95, over 9 live turns against the production backend.",
+        "25 out of 25 real questions passed the final live evaluation.",
+        "10 simultaneous users answered in testing, limited by the free-tier Cohere allowance of 10 calls a minute; comfortable use is around 5. A paying deployment lifts this limit, because the ceiling comes from the free plans, not from the system itself.",
+        "345 backend tests passing, 90 widget tests passing.",
+        "Published snapshot: 274 chunks, 114 links, 65 documents, 215 active evaluation cases.",
+        "The whole system runs on free tiers and free-only models."
       ],
-      "architectureDiagram": "[Institutional Website Content]\n       |\n       v\n[Chunking and PostgreSQL / pgvector]\n       |\n       +--> [BM25 Retrieval]\n       +--> [Dense BGE Retrieval]\n                 |\n                 v\n       [Reciprocal Rank Fusion]\n                 |\n                 v\n       [Cohere Reranking]\n                 |\n                 v\n       [FastAPI SSE -> React / TypeScript Widget]",
-      "plainSummary": "The Zibeh website assistant answers visitor questions using hybrid retrieval and a React chat widget. The available CV records implementation and test figures but does not state the assistant's user count.",
+      "architectureDiagram": "[Published course content]\n        |\n        v\n[Chunking and PostgreSQL / pgvector]\n        |\n        v\n[Hybrid retrieval: BGE vector + BM25]\n        |\n        v\n[Intent check (Cohere): fast path or search]\n        |\n        v\n[Generation from retrieved facts only\n (Groq / Gemini, free models)]\n        |\n        v\n[Validator strips unsupported links\n and phone numbers]\n        |\n        v\n[FastAPI SSE -> React widget on zibeh.ng]",
+      "plainSummary": "The Zibeh website assistant answers visitor questions about 45 courses from the institute's own published content, in about 1.4 seconds, and sends each visitor to the right contact. Live on zibeh.ng since 20 December 2026.",
       "origin": "employer",
       "clientLabel": "Zibeh Institute of Technology",
       "period": "Within the Zibeh role; software, AI/ML and data track from Jul 2024",
       "myScope": "The sources do not split assistant tasks between team members.",
       "resultsDetailed": [
         {
-          "text": "274 chunks in active releases",
-          "basis": "documented",
-          "source": "Software/AI/Data Generalist CV"
+          "text": "Retrieval at 1.000 in the top 3 results and 0.989 at the top single result, over 175 scored questions.",
+          "basis": "measured",
+          "source": "ZIT website assistant documentation, retrieval quality, 20 Dec 2026"
         },
         {
-          "text": "263 backend tests and 69 widget tests",
-          "basis": "documented",
-          "source": "Software/AI/Data Generalist CV"
+          "text": "A full answer in 1.35 seconds at the median and 2.72 seconds at p95, over 9 live turns against the production backend.",
+          "basis": "measured",
+          "source": "ZIT website assistant documentation, live latency run, 20 Dec 2026"
         },
         {
-          "text": "215 retrieval cases and 130 FAQ-tuner cases",
-          "basis": "documented",
-          "source": "Software/AI/Data Generalist CV"
+          "text": "25 out of 25 real questions passed the final live evaluation.",
+          "basis": "measured",
+          "source": "ZIT website assistant documentation, Phase 6 final verification, 20 Dec 2026"
         },
         {
-          "text": "92% held-out intent accuracy; the held-out set size is not stated",
+          "text": "10 simultaneous users answered in testing, limited by the free-tier Cohere allowance of 10 calls a minute; comfortable use is around 5. A paying deployment lifts this limit, because the ceiling comes from the free plans, not from the system itself.",
+          "basis": "measured",
+          "source": "ZIT website assistant documentation, capacity measurement, 20 Dec 2026"
+        },
+        {
+          "text": "345 backend tests passing, 90 widget tests passing.",
+          "basis": "measured",
+          "source": "ZIT website assistant documentation, test suites, 21 Dec 2026"
+        },
+        {
+          "text": "Published snapshot: 274 chunks, 114 links, 65 documents, 215 active evaluation cases.",
           "basis": "documented",
-          "source": "Software/AI/Data Generalist CV"
+          "source": "ZIT website assistant documentation, content under test, 20 Dec 2026"
+        },
+        {
+          "text": "The whole system runs on free tiers and free-only models.",
+          "basis": "documented",
+          "source": "ZIT website assistant documentation"
         }
       ],
       "limits": [
-        "The held-out intent set size is not stated.",
-        "The sources do not state where the assistant is deployed, how many visitors use it, or the project-level split of work."
+        "No measured figure yet for enrolments or support calls removed; that needs live usage data over time.",
+        "The Diploma in Cybersecurity duration is answered inconsistently in live tests (6 months in most runs, 12 in one).",
+        "A browser-based concurrency test with real production sessions is still the truest capacity figure."
       ],
       "published": true,
       "visibility": {
         "portfolio": true,
         "home": true
-      }
+      },
+      "liveUrl": "https://zit-website-assistant.vercel.app"
     },
     {
       "id": "azure-iot-soil-monitoring",
@@ -4812,37 +4855,43 @@
         "year": "2026",
         "status": "ongoing",
         "origin": "employer",
-        "niche": "Schools and institutions answering questions from their own web content",
+        "niche": "Schools, colleges and training institutes whose visitors keep asking the same questions",
         "industry": "Education",
         "solutionIds": [
           "answers-from-docs"
         ],
-        "title": "Let your website answer the questions your staff keep repeating",
-        "plainSummary": "A chat box on the Zibeh Institute of Technology website that answers visitors' questions using only the information already published on the site, and shows where each answer came from.",
-        "challenge": "Visitors ask the same questions again and again, and staff spend their time answering instead of doing their actual work.",
-        "howThisWorks": "It searches the site's pages two ways, picks the best matches, and writes an answer with links to the pages it used.",
-        "before": "Visitors search pages or contact the institution for information already published.",
-        "after": "Visitors get an answer in seconds, with links to the pages it came from, instead of waiting for a member of staff.",
+        "title": "Every visitor question answered in seconds, day and night",
+        "plainSummary": "A chat assistant on the Zibeh Institute of Technology website that answers questions about 45 courses, fees and applications in about 1.4 seconds, using only the school's own published information, and sends each visitor straight to the right contact on WhatsApp, by phone or by email.",
+        "challenge": "Visitors asked the same questions again and again, the fee, how long a course takes, what they need to join, how to apply, and staff spent their days answering instead of doing their actual work. Every question left waiting was a possible enrolment lost.",
+        "howThisWorks": "A visitor types a question in plain words. The assistant finds the matching facts in the school's own published course information and writes a short answer from those facts only, with buttons to apply, view the course, or reach the school on WhatsApp, by phone or by email. It never invents a fee, a duration or a phone number. It remembers the conversation, so a follow-up like \"and how long does it take?\" gets answered in context. Off-topic questions and manipulation attempts are turned away politely, with the school's contacts offered instead.",
+        "before": "Visitors searched through pages, or waited for a reply by phone or email, for information the school had already published.",
+        "after": "Visitors get an answer in about 1.4 seconds, with buttons to apply or reach the school, any time of day.",
         "youGet": [
-          "The assistant, set up on your website and your content.",
-          "A chat box on your site.",
-          "Tested retrieval and intent evaluation."
+          "A chat assistant on your website, answering from your own published content.",
+          "Answers with buttons to apply, view a course, or reach you on WhatsApp, by phone or by email.",
+          "Follow-up questions answered in context, and off-topic questions turned away politely.",
+          "Nothing invented: every answer comes from your own published facts."
         ],
         "evidence": [
           {
-            "text": "92% held-out intent accuracy; test-set size not stated",
-            "basis": "documented",
-            "source": "Software/AI/Data Generalist CV"
+            "text": "Right course facts in the top 3 results for 100% of 175 tested questions",
+            "basis": "measured",
+            "source": "ZIT website assistant documentation, measured 20 Dec 2026"
           },
           {
-            "text": "215 retrieval cases and 130 FAQ-tuner cases",
-            "basis": "documented",
-            "source": "Software/AI/Data Generalist CV"
+            "text": "A full answer in 1.35 seconds at the median, 2.72 seconds at p95, over 9 live turns",
+            "basis": "measured",
+            "source": "ZIT website assistant documentation, live latency run"
           },
           {
-            "text": "263 backend tests and 69 widget tests",
+            "text": "25 out of 25 real questions passed the final live evaluation",
+            "basis": "measured",
+            "source": "ZIT website assistant documentation, Phase 6 final verification"
+          },
+          {
+            "text": "Live on zibeh.ng since 20 December 2026, covering 45 courses across 9 categories",
             "basis": "documented",
-            "source": "Software/AI/Data Generalist CV"
+            "source": "ZIT website assistant documentation"
           }
         ],
         "proofProjectIds": [
@@ -4850,9 +4899,10 @@
         ],
         "testimonialIds": [],
         "demo": {
-          "kind": "none",
-          "url": "",
-          "label": ""
+          "kind": "link",
+          "url": "https://zibeh.ng",
+          "label": "Try it live on zibeh.ng",
+          "address": "zibeh.ng"
         },
         "techForYourTeam": {
           "stack": [
@@ -4860,9 +4910,13 @@
             "FastAPI",
             "Supabase PostgreSQL with pgvector",
             "React",
-            "TypeScript"
+            "TypeScript",
+            "BGE embeddings",
+            "Cohere intent classification",
+            "Groq and Gemini models",
+            "Cloudflare Turnstile"
           ],
-          "note": "Retrieval combines BM25, vector search, reciprocal rank fusion and Cohere reranking."
+          "note": "Answers come only from retrieved facts, checked before they are shown. Retrieval is hybrid vector plus BM25 over the school's published content. Cohere scores the visitor's intent to choose the fast path or search; it does not rerank retrieved chunks. Generation runs on Groq and Gemini models with a 2,000-token cap and failover. A security check runs once per session, and row level security is on all 23 database tables."
         },
         "cta": {
           "label": "Talk about your website"
