@@ -2916,7 +2916,29 @@
           "label": "Who-owes-what dashboard, concept mock",
           "alt": "Concept mock of the who-owes-what dashboard: a client list with missing records per client and a countdown to the 31 January deadline.",
           "caption": "Concept mock, not a live product",
-          "address": "Concept mock"
+          "address": "Concept mock",
+          "gallery": [
+            {
+              "image": "case-studies/accountants-records-chaser-concept",
+              "alt": "Concept mock of the who-owes-what dashboard: a client list with missing records per client and a countdown to the 31 January deadline.",
+              "caption": "Concept mock, not a live product"
+            },
+            {
+              "image": "case-studies/accountants-records-chaser-concept-2",
+              "alt": "Concept mock of the proposed impact: four tiles showing hours spent chasing records 60 to 70 percent less, clients chased on schedule with every client with missing items, late returns caused by missing records 50 percent fewer, and records received before the internal deadline, 80 percent on time.",
+              "caption": "Concept mock, not a live product"
+            },
+            {
+              "image": "case-studies/accountants-records-chaser-concept-3",
+              "alt": "Concept mock of the flow in five steps: the client list and checklist go in, missing items are worked out, a dated chase is drafted and approved by a member of the practice, the chase is sent by email, and receipts are read into the books with a live dashboard showing who owes what.",
+              "caption": "Concept mock, not a live product"
+            },
+            {
+              "image": "case-studies/accountants-records-chaser-concept-4",
+              "alt": "Concept mock of the dated chase message to Client 01, naming the Self Assessment return, receipts and invoices, and the Making Tax Digital update as still missing, needed by 31 January, with chasing stopping the moment the records arrive.",
+              "caption": "Concept mock, not a live product"
+            }
+          ]
         },
         "featured": true,
         "howThisWorks": "The client list and the per-client checklist go in. The system works out what is still missing for each client, sends a dated request naming exactly those items, and follows a fixed chasing schedule that stops the moment the records arrive. A live list shows who owes what, and for how long.",
@@ -3350,7 +3372,29 @@
           "label": "Finished progress report, concept mock",
           "alt": "Concept mock of the finished client progress report, drafted from site photos and notes in the client layout.",
           "caption": "Concept mock, not a live product",
-          "address": "Concept mock"
+          "address": "Concept mock",
+          "gallery": [
+            {
+              "image": "case-studies/progress-report-automation-concept",
+              "alt": "Concept mock of the finished client progress report, drafted from site photos and notes in the client layout.",
+              "caption": "Concept mock, not a live product"
+            },
+            {
+              "image": "case-studies/progress-report-automation-concept-2",
+              "alt": "Concept mock of the proposed impact: four tiles showing hours spent compiling reports 75 percent less, reports sent on time every week on the same day, client questions about progress 50 percent fewer, and Friday hours returned to the site, a full day a week.",
+              "caption": "Concept mock, not a live product"
+            },
+            {
+              "image": "case-studies/progress-report-automation-concept-3",
+              "alt": "Concept mock of the flow in four steps: you send it in, a draft takes shape, a person reads it first, and you pass it on, with the project manager checking the draft.",
+              "caption": "Concept mock, not a live product"
+            },
+            {
+              "image": "case-studies/progress-report-automation-concept-4",
+              "alt": "Concept mock of the finished weekly progress report in the client template, with progress this week, delays and weather, photos sorted by site and date, and a dated record kept for claims.",
+              "caption": "Concept mock, not a live product"
+            }
+          ]
         },
         "howThisWorks": "Site photos, notes and messages go in. The tool drafts the report in your template, in your format. A person checks it, corrects what needs correcting, and sends it out.",
         "id": "progress-report-automation",
@@ -3507,7 +3551,29 @@
           "label": "Conveyancing AML file, concept mock",
           "alt": "Concept mock of the conveyancing AML file: identity, address and source-of-funds checklist with sanctions and PEP screening status.",
           "caption": "Concept mock, not a live product",
-          "address": "Concept mock"
+          "address": "Concept mock",
+          "gallery": [
+            {
+              "image": "case-studies/compliance-audit-engine-concept",
+              "alt": "Concept mock of the conveyancing AML file: identity, address and source-of-funds checklist with sanctions and PEP screening status.",
+              "caption": "Concept mock, not a live product"
+            },
+            {
+              "image": "case-studies/compliance-audit-engine-concept-2",
+              "alt": "Concept mock of the proposed impact: four tiles showing minutes spent on checks per matter 50 percent less, matters opened late for missing documents 50 percent fewer, files ready before the matter opens with every file reviewed first, and hours returned to fee earners, a day a week per fee earner.",
+              "caption": "Concept mock, not a live product"
+            },
+            {
+              "image": "case-studies/compliance-audit-engine-concept-3",
+              "alt": "Concept mock of the flow in five steps: client details in, missing documents chased, sanctions and PEP screening run, the file assembled with each item linked to its source, and a fee earner reviewing before the matter opens with licensed sign-off where required.",
+              "caption": "Concept mock, not a live product"
+            },
+            {
+              "image": "case-studies/compliance-audit-engine-concept-4",
+              "alt": "Concept mock of the reviewed audit-ready file: proof of identity, proof of address and source of funds received, sanctions and PEP screening clear, each item linked to its source, reviewed by a fee earner with licensed sign-off where required.",
+              "caption": "Concept mock, not a live product"
+            }
+          ]
         },
         "howThisWorks": "The client's details go in. The system chases the missing documents, runs sanctions and PEP screening, and assembles the audit-ready file, each item linked to its source. A fee earner reviews the file before the matter opens, and a licensed person signs off where the rules require it.",
         "id": "compliance-audit-engine",
@@ -3669,7 +3735,29 @@
           "label": "Renewal pipeline, concept mock",
           "alt": "Concept mock of the renewal pipeline: renewals due in 90, 60 and 30 days with chased and escalated status.",
           "caption": "Concept mock, not a live product",
-          "address": "Concept mock"
+          "address": "Concept mock",
+          "gallery": [
+            {
+              "image": "case-studies/insurance-renewal-chasing-concept",
+              "alt": "Concept mock of the renewal pipeline: renewals due in 90, 60 and 30 days with chased and escalated status.",
+              "caption": "Concept mock, not a live product"
+            },
+            {
+              "image": "case-studies/insurance-renewal-chasing-concept-2",
+              "alt": "Concept mock of the proposed impact: four tiles showing time spent per renewal 50 percent less, renewals missed with zero missed renewals, clients re-shopped where the premium jumped with every flagged account reviewed, and renewals completed on time, 90 percent on time.",
+              "caption": "Concept mock, not a live product"
+            },
+            {
+              "image": "case-studies/insurance-renewal-chasing-concept-3",
+              "alt": "Concept mock of the flow in five steps: the policy list and expiry dates go in, the renewal document is read, re-shopping is flagged, personalised outreach is drafted for a broker to approve, and non-responders are chased on a fixed schedule with everything logged.",
+              "caption": "Concept mock, not a live product"
+            },
+            {
+              "image": "case-studies/insurance-renewal-chasing-concept-4",
+              "alt": "Concept mock of the completed renewal log: four policies showing the renewal document read, the premium change reviewed with re-shopping flagged, the chase sent on schedule, and the renewal completed on time, each with a dated record.",
+              "caption": "Concept mock, not a live product"
+            }
+          ]
         },
         "howThisWorks": "The policy list and expiry dates go in. The system reads each renewal document, works out the premium change against the expiring policy, flags the accounts where the change is worth re-shopping, and chases non-responders on a fixed schedule, logging everything back to the broker's own system.",
         "id": "insurance-renewal-chasing",
@@ -3831,7 +3919,29 @@
           "label": "Case-file checklist, concept mock",
           "alt": "Concept mock of the case-file checklist: missing documents per case with chase status and a rate-expiry diary.",
           "caption": "Concept mock, not a live product",
-          "address": "Concept mock"
+          "address": "Concept mock",
+          "gallery": [
+            {
+              "image": "case-studies/mortgage-document-chasing-concept",
+              "alt": "Concept mock of the case-file checklist: missing documents per case with chase status and a rate-expiry diary.",
+              "caption": "Concept mock, not a live product"
+            },
+            {
+              "image": "case-studies/mortgage-document-chasing-concept-2",
+              "alt": "Concept mock of the proposed impact: four tiles showing hours spent chasing documents 60 percent less, cases waiting on documents 50 percent fewer, clients calling for updates with 50 percent fewer calls, and remortgages lapsing unnoticed with zero missed end dates.",
+              "caption": "Concept mock, not a live product"
+            },
+            {
+              "image": "case-studies/mortgage-document-chasing-concept-3",
+              "alt": "Concept mock of the flow in five steps: the case list goes in, missing documents are worked out per case, the chase is sent and stops on receipt, documents are read into the case file, and a plain case summary is sent to the client.",
+              "caption": "Concept mock, not a live product"
+            },
+            {
+              "image": "case-studies/mortgage-document-chasing-concept-4",
+              "alt": "Concept mock of the plain case update for Case 01: payslips and ID received, bank statements still missing, where the offer stands, and rate-expiry dates watched in the background.",
+              "caption": "Concept mock, not a live product"
+            }
+          ]
         },
         "howThisWorks": "The case list goes in. The system keeps a per-case list of missing documents, chases the client by email or message until each one arrives, reads the documents into the case file, and sends the client a plain summary of where their case stands.",
         "id": "mortgage-document-chasing",
@@ -3993,7 +4103,29 @@
           "label": "Catalogue answers on WhatsApp, concept mock",
           "alt": "Concept mock of a WhatsApp chat where the assistant answers a product question from the catalogue.",
           "caption": "Concept mock, not a live product",
-          "address": "Concept mock"
+          "address": "Concept mock",
+          "gallery": [
+            {
+              "image": "case-studies/whatsapp-catalogue-assistant-concept",
+              "alt": "Concept mock of a WhatsApp chat where the assistant answers a product question from the catalogue.",
+              "caption": "Concept mock, not a live product"
+            },
+            {
+              "image": "case-studies/whatsapp-catalogue-assistant-concept-2",
+              "alt": "Concept mock of four before and after tiles: 80 percent of routine questions answered without staff, 50 percent less staff typing time, answers in under a minute, and every question answered at any hour.",
+              "caption": "Concept mock, not a live product"
+            },
+            {
+              "image": "case-studies/whatsapp-catalogue-assistant-concept-3",
+              "alt": "Concept mock of the four-step flow: catalogue connected, customer asks on WhatsApp, answer found in the catalogue, uncertain questions routed to staff.",
+              "caption": "Concept mock, not a live product"
+            },
+            {
+              "image": "case-studies/whatsapp-catalogue-assistant-concept-4",
+              "alt": "Concept mock of an answered WhatsApp chat: the assistant answers a stock question from the catalogue and hands a sizes question to a member of staff.",
+              "caption": "Concept mock, not a live product"
+            }
+          ]
         },
         "howThisWorks": "Your catalogue is connected, and the assistant answers from it. If a detail is missing or the question is uncertain, it goes to a staff member instead of guessing.",
         "id": "whatsapp-catalogue-assistant",
@@ -4166,7 +4298,29 @@
           "label": "Lettings triage queue, concept mock",
           "alt": "Concept mock of the lettings triage queue: maintenance, arrears and references sorted for the day.",
           "caption": "Concept mock, not a live product",
-          "address": "Concept mock"
+          "address": "Concept mock",
+          "gallery": [
+            {
+              "image": "case-studies/lettings-agent-chaser-concept",
+              "alt": "Concept mock of the lettings triage queue: maintenance, arrears and references sorted for the day.",
+              "caption": "Concept mock, not a live product"
+            },
+            {
+              "image": "case-studies/lettings-agent-chaser-concept-2",
+              "alt": "Concept mock of the proposed impact: four tiles showing maintenance requests triaged the same day for every request, arrears cases chased on schedule for every case, tenancies stalled on references 50 percent fewer, and certificates expiring unnoticed with zero missed dates.",
+              "caption": "Concept mock, not a live product"
+            },
+            {
+              "image": "case-studies/lettings-agent-chaser-concept-3",
+              "alt": "Concept mock of the flow in five steps: the inbox goes in, requests are triaged, chases run on schedule, certificate dates are watched, and an agent approves with everything logged against the property.",
+              "caption": "Concept mock, not a live product"
+            },
+            {
+              "image": "case-studies/lettings-agent-chaser-concept-4",
+              "alt": "Concept mock of the logged maintenance record for one property: the maintenance request triaged, landlord approval drafted, arrears chased on a fixed cadence, references followed up, and certificate dates watched, all logged against the property.",
+              "caption": "Concept mock, not a live product"
+            }
+          ]
         },
         "techForYourTeam": {
           "note": "Property-management system access is gated and paid, so the pilot starts on the inbox and the spreadsheet, and the PMS connection is agreed with the agency before any build. The build never moves money, only chases and drafts.",
@@ -4312,7 +4466,29 @@
           "label": "Extracted fields beside the receipt, concept mock",
           "alt": "Concept mock of extracted invoice fields shown beside the scanned receipt, with uncertain values flagged.",
           "caption": "Concept mock, not a live product",
-          "address": "Concept mock"
+          "address": "Concept mock",
+          "gallery": [
+            {
+              "image": "case-studies/invoice-receipt-extraction-concept",
+              "alt": "Concept mock of extracted invoice fields shown beside the scanned receipt, with uncertain values flagged.",
+              "caption": "Concept mock, not a live product"
+            },
+            {
+              "image": "case-studies/invoice-receipt-extraction-concept-2",
+              "alt": "Concept mock of four before and after tiles: 70 percent less typing time, uncertain fields flagged before they enter the books, twice as many documents a day, and 50 percent fewer mistyped figures.",
+              "caption": "Concept mock, not a live product"
+            },
+            {
+              "image": "case-studies/invoice-receipt-extraction-concept-3",
+              "alt": "Concept mock of the four-step flow: documents in by email or upload, fields read, uncertain values flagged, person approves and the clean table is exported.",
+              "caption": "Concept mock, not a live product"
+            },
+            {
+              "image": "case-studies/invoice-receipt-extraction-concept-4",
+              "alt": "Concept mock of the reviewable export: supplier, invoice number and date read from the document, total flagged for review, with the original kept with the record.",
+              "caption": "Concept mock, not a live product"
+            }
+          ]
         },
         "howThisWorks": "We agree the fields and the rules first. The workflow reads each document, prepares the fields, and flags the uncertain ones for a person to approve or correct.",
         "id": "invoice-receipt-extraction",
@@ -4468,7 +4644,29 @@
           "label": "Lead list with traced sources, concept mock",
           "alt": "Concept mock of the lead list with the source traced beside each record.",
           "caption": "Concept mock, not a live product",
-          "address": "Concept mock"
+          "address": "Concept mock",
+          "gallery": [
+            {
+              "image": "case-studies/b2b-lead-list-concept",
+              "alt": "Concept mock of the lead list with the source traced beside each record.",
+              "caption": "Concept mock, not a live product"
+            },
+            {
+              "image": "case-studies/b2b-lead-list-concept-2",
+              "alt": "Concept mock of four before and after tiles: 50 percent less research time, every record with a source link, every list reviewed first, and twice as many outreach-ready contacts a week.",
+              "caption": "Concept mock, not a live product"
+            },
+            {
+              "image": "case-studies/b2b-lead-list-concept-3",
+              "alt": "Concept mock of the four-step flow: scope agreed first, public sources searched, records prepared with source links, team reviews and the structured export is handed over.",
+              "caption": "Concept mock, not a live product"
+            },
+            {
+              "image": "case-studies/b2b-lead-list-concept-4",
+              "alt": "Concept mock of the structured lead export: four records with source references and a note on why each qualifies, reviewed before anyone is contacted.",
+              "caption": "Concept mock, not a live product"
+            }
+          ]
         },
         "howThisWorks": "We agree the industry, the fields and the allowed sources first. Records are prepared with a source reference for each one, so the team can check them before anyone is contacted.",
         "id": "b2b-lead-list",
