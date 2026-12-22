@@ -88,6 +88,28 @@ describe("homepage images with files present in the manifest", () => {
     expect(container.textContent).toContain(useCase.title);
   });
 
+  it("renders a try-it link for a link demo instead of the placeholder", () => {
+    const useCase = data.useCases.find((item) => item.id === "website-answer-assistant");
+    if (!useCase) throw new Error("Expected the website-answer-assistant case study.");
+    if (useCase.demo.kind !== "link") throw new Error("Expected a link demo for the ZIT assistant case study.");
+    const { container } = render(<HomeArtifactFrame useCase={useCase} ui={data.ui} />);
+    expect(container.querySelector("img")).toBeNull();
+    const link = screen.getByRole("link", { name: useCase.demo.label });
+    expect((link as HTMLAnchorElement).getAttribute("href")).toBe(useCase.demo.url);
+    expect(link.getAttribute("target")).toBe("_blank");
+    expect(link.getAttribute("rel")).toContain("noopener");
+  });
+
+  it("keeps the typographic placeholder for a demo with kind none", () => {
+    const useCase = data.useCases.find((item) => item.id === "sensor-data-backend");
+    if (!useCase) throw new Error("Expected the sensor-data-backend case study.");
+    if (useCase.demo.kind !== "none") throw new Error("Expected a none demo for the sensor case study.");
+    const { container } = render(<HomeArtifactFrame useCase={useCase} ui={data.ui} />);
+    expect(container.querySelector("img")).toBeNull();
+    expect(container.querySelector("a")).toBeNull();
+    expect(container.textContent).toContain(useCase.title);
+  });
+
   it("renders a swipeable carousel when a case study has a screenshot gallery", () => {
     const useCase = data.useCases.find((item) => item.id === "humanitarian-data-pipeline");
     if (!useCase) throw new Error("Expected the humanitarian-data-pipeline case study.");

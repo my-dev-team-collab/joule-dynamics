@@ -223,6 +223,17 @@ function CaseDetail({
         </details>
       </div>
       <div className="home-case-dialog-footer">
+        {useCase.demo.kind === "link" && (
+          <a
+            className="home-button home-button-quiet"
+            href={useCase.demo.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {useCase.demo.label}
+            <span aria-hidden="true"> ↗</span>
+          </a>
+        )}
         <button type="button" className="home-button home-button-primary" onClick={() => onDiscuss(useCase)}>
           {data.ui.discussCase}
         </button>

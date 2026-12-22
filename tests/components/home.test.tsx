@@ -475,6 +475,30 @@ describe("homepage components", () => {
     expect(screen.getByText(useCase.proposal.impact[0].value)).toBeTruthy();
   });
 
+  it("shows the try-it link in the case detail for a link demo", () => {
+    const useCase = data.useCases.find((item) => item.id === "website-answer-assistant");
+    if (!useCase) throw new Error("Expected the website-answer-assistant case study.");
+    if (useCase.demo.kind !== "link") throw new Error("Expected a link demo for the ZIT assistant case study.");
+    const onDiscuss = vi.fn();
+
+    render(
+      <HomeCaseDialog
+        data={data}
+        useCase={useCase}
+        testimonial={() => undefined}
+        onOpenChange={vi.fn()}
+        onDiscuss={onDiscuss}
+      />,
+    );
+
+    const link = screen.getByRole("link", { name: useCase.demo.label });
+    expect((link as HTMLAnchorElement).getAttribute("href")).toBe(useCase.demo.url);
+    expect(link.getAttribute("target")).toBe("_blank");
+    expect(link.getAttribute("rel")).toContain("noopener");
+    // The discuss action stays beside it, unchanged.
+    expect(screen.getByRole("button", { name: data.ui.discussCase })).toBeTruthy();
+  });
+
   it("shows the portrait now that the portrait file exists", () => {
     const { container } = renderWithRouter(<HomeAbout data={data} number={1} />);
     const image = container.querySelector("img");

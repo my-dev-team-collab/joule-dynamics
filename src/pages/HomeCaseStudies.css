@@ -458,6 +458,22 @@
   line-height: 1;
 }
 
+/* A live product has no screenshot to show, so the artifact area carries
+   the try-it link instead of the typographic placeholder: same panel,
+   same type treatment, with the link as a primary button. */
+.home-artifact-link {
+  display: flex;
+  min-height: 14rem;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.8rem;
+  padding: 1.25rem;
+}
+
+.home-artifact-link .home-button {
+  align-self: flex-start;
+}
+
 .home-empty-state {
   grid-column: 1 / -1;
   border: 1px solid var(--home-rule);

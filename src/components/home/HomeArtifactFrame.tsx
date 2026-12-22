@@ -18,6 +18,28 @@ type Slide = {
   srcSet?: string;
 };
 
+function LiveLink({ useCase, className }: Props) {
+  return (
+    <div className={`home-artifact home-artifact-link${className ? ` ${className}` : ""}`}>
+      <span className="home-artifact-rule" />
+      <span className="home-artifact-index">{useCase.industry}</span>
+      <span className="home-artifact-name">{useCase.title}</span>
+      <a
+        className="home-button home-button-primary"
+        href={useCase.demo.url}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {useCase.demo.label}
+        <span aria-hidden="true"> ↗</span>
+      </a>
+      {useCase.demo.address && (
+        <span className="home-artifact-id">{useCase.demo.address}</span>
+      )}
+    </div>
+  );
+}
+
 function Placeholder({ useCase, className }: Props) {
   return (
     <div className={`home-artifact home-artifact-type${className ? ` ${className}` : ""}`} aria-hidden="true">
@@ -212,6 +234,10 @@ export function HomeArtifactFrame({ useCase, ui, className = "" }: Props) {
       returnFocusRef.current = null;
     }
   }, [lightboxOpen]);
+
+  if (useCase.demo.kind === "link") {
+    return <LiveLink useCase={useCase} ui={ui} className={className} />;
+  }
 
   if (useCase.demo.kind !== "screenshot") {
     return <Placeholder useCase={useCase} ui={ui} className={className} />;
