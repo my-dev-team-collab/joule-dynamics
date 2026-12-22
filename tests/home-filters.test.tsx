@@ -76,6 +76,13 @@ describe("home case-study filters", () => {
 
   it("scrolls back to the case-studies grid when collapsing to featured work", async () => {
     const scrollMock = vi.mocked(scrollHomeHash);
+    // The previous test ends by collapsing, which schedules the scroll
+    // through requestAnimationFrame; that frame can fire after this test
+    // starts. Drain pending frames first, then clear, so its scroll
+    // cannot leak into this test's "expanding scrolls nothing" assertion.
+    await new Promise<void>((resolve) => {
+      window.requestAnimationFrame(() => window.requestAnimationFrame(() => resolve()));
+    });
     scrollMock.mockClear();
     render(
       <ThemeProvider defaultTheme="dark" storageKey="joule-ui-theme">

@@ -5064,9 +5064,9 @@
         ],
         "evidence": [
           {
-            "text": "32 local government areas where need is acute but fewer than 10 partners operate, affecting 2.96 million people",
+            "text": "21 local government areas where need is acute but fewer than 10 partners operate, affecting 1.86 million people",
             "basis": "documented",
-            "source": "Project README; HDX HAPI dataset"
+            "source": "N-HIP dashboard, live data verified 20 Dec 2026; HDX HAPI dataset"
           },
           {
             "text": "7.85 million people in need across 65 crisis-affected local government areas in Borno, Adamawa and Yobe",
