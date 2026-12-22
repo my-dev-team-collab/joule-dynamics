@@ -1,4 +1,5 @@
 .home-case-dialog {
+  --home-rule: color-mix(in srgb, var(--border) 82%, transparent);
   padding: 0;
   /* The dialog is portalled outside .home-page, so it needs the same
      system sans stack for its body copy. */
