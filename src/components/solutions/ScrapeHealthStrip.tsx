@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { supabase } from "@/lib/supabaseClient";
+import { backendGet } from "@/lib/backendClient";
 import { Activity, CheckCircle2, XCircle, AlertCircle } from "lucide-react";
 
 interface RunRow {
@@ -20,13 +20,11 @@ export default function ScrapeHealthStrip() {
 
   const fetchData = async () => {
     try {
-      const { data, error } = await supabase
-        .from("v_recent_runs")
-        .select("*")
-        .order("started_at", { ascending: false });
-
-      if (!error && data) {
-        setRuns(data as unknown as RunRow[]);
+      // Served by the backend dashboard route (SEC-01). The browser no
+      // longer reads Supabase direct.
+      const data = await backendGet<RunRow[]>("/api/v1/real-estate/dashboard/runs");
+      if (data) {
+        setRuns(data);
       }
     } catch (err) {
       console.error(err);
@@ -37,17 +35,10 @@ export default function ScrapeHealthStrip() {
 
   useEffect(() => {
     void fetchData();
-
-    const channel = supabase
-      .channel('public:scrape_runs')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'scrape_runs' }, () => {
-        void fetchData();
-      })
-      .subscribe();
-
-    return () => {
-      void supabase.removeChannel(channel);
-    };
+    // The realtime subscription was removed in Stage 2 Phase 1 (SEC-01):
+    // the browser no longer holds a Supabase client, and the live realtime
+    // publication holds zero tables, so the channel received nothing.
+    // Polling replaces it in Phase 10 (FE-05).
   }, []);
 
   if (loading) {

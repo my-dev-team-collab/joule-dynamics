@@ -1,46 +1,24 @@
 /**
  * SystemStatusBar.tsx
- * Repurposed (revamp): adds the Dev Hub badge + tooltip from config.devHub,
- * alongside the existing telemetry readouts. The badge turns the Vercel subdomain
- * from a potential credibility gap into a transparency signal.
+ * Repurposed (revamp): adds the Dev Hub badge + tooltip from config.devHub.
+ * The badge turns the Vercel subdomain from a potential credibility gap
+ * into a transparency signal.
  */
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { devHub } from "virtual:config/devHub";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { LogoIcon, LogoLockup } from "@/components/ui/Logo";
 import { Menu, X } from "lucide-react";
-import { supabase } from "@/lib/supabaseClient";
 
-interface TelemetryData {
-  uptime_pct: number;
-  latency_ms: number;
-  status: string;
-}
-
+// Telemetry was removed in Stage 2 Phase 1 (SEC-01): the header read
+// v_latest_telemetry direct from Supabase, and that view does not exist
+// live, so the fetch always failed. The header points at the backend
+// health route instead in Phase 10 (FE-19).
 
 export function SystemStatusBar() {
   const [tooltipVisible, setTooltipVisible] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [telemetry, setTelemetry] = useState<TelemetryData | null>(null);
 
-  useEffect(() => {
-    async function fetchTelemetry() {
-      try {
-        const { data, error } = await supabase
-          .from("v_latest_telemetry")
-          .select("*")
-          .limit(1)
-          .maybeSingle();
-        
-        if (data && !error) {
-          setTelemetry(data as TelemetryData);
-        }
-      } catch {
-        // Silently ignore, just means we won't render telemetry
-      }
-    }
-    fetchTelemetry();
-  }, []);
 
   const navLinks = [
     { label: "Solutions", href: "/#solutions" },
@@ -114,31 +92,6 @@ export function SystemStatusBar() {
               </div>
             )}
           </div>
-
-          {/* Telemetry readouts (hidden on very small screens) */}
-          {telemetry && (
-            <div className="hidden md:flex items-center gap-4">
-              <div className="flex items-center gap-1.5">
-                <span className="font-mono text-xs text-muted-foreground">UPTIME</span>
-                <span className="font-mono text-xs text-primary font-bold">{telemetry.uptime_pct}%</span>
-              </div>
-
-              <div className="flex items-center gap-1.5">
-                <span className="font-mono text-xs text-muted-foreground">LATENCY</span>
-                <span className="font-mono text-xs text-primary font-bold">{telemetry.latency_ms}ms</span>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <span className="relative flex h-1.5 w-1.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-none opacity-75 bg-primary" />
-                  <span className="relative inline-flex rounded-none h-1.5 w-1.5 bg-primary" />
-                </span>
-                <span className="font-mono text-xs font-bold text-primary">
-                  {telemetry.status}
-                </span>
-              </div>
-            </div>
-          )}
 
           {/* Theme toggle: always visible */}
           <ThemeToggle />

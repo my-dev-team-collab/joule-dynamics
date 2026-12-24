@@ -15,7 +15,7 @@
  */
 import { useEffect, useState, useRef, useCallback, lazy, Suspense, type ComponentType, type ReactNode } from "react";
 import { useSearchParams } from "react-router-dom";
-import { supabase } from "@/lib/supabaseClient";
+import { backendGet } from "@/lib/backendClient";
 import { SystemStatusBar } from "@/components/layout/SystemStatusBar";
 import { LogoIcon } from "@/components/ui/Logo";
 import CredentialFooter from "@/components/layout/CredentialFooter";
@@ -388,63 +388,23 @@ export default function RealEstatePage() {
   }, [loadChatWidget]);
 
   // ── Once-only: fetch distinct property metadata for filter dropdown options ──
-  // Uses v_rate_volatility (has anon SELECT grant) rather than the properties
-  // table directly (which may be protected by RLS). This gives us the full
-  // universe of tracked properties for populating the filter controls.
+  // Served by the backend dashboard route (SEC-01). The browser no longer
+  // reads Supabase direct.
   useEffect(() => {
-    supabase
-      .from("v_rate_volatility")
-      .select("property_id, property_name, market, platform, bedrooms, is_active")
-      .order("recorded_at", { ascending: false })
-      .limit(2500)
-      // No is_active filter here — dropdown options should show ALL properties
-      // (active and previously tracked) so Status filter works correctly.
-      .then(({ data: rows }) => {
+    backendGet<PropertyMeta[]>("/api/v1/real-estate/dashboard/properties")
+      .then((rows) => {
         if (!rows) return;
-        // Deduplicate by property_id to get one entry per property
-        const seen = new Map<string, PropertyMeta>();
-        for (const r of rows) {
-          if (!seen.has(r.property_id)) {
-            seen.set(r.property_id, {
-              id: r.property_id,
-              name: r.property_name,
-              market: r.market,
-              platform: r.platform,
-              bedrooms: r.bedrooms,
-            });
-          }
-        }
-        const sorted = Array.from(seen.values()).sort((a, b) =>
-          a.market.localeCompare(b.market) || a.name.localeCompare(b.name)
-        );
-        setAllProperties(sorted);
+        setAllProperties(rows);
+      })
+      .catch((e) => {
+        console.error("Failed to fetch property list:", e);
       });
   }, []);
 
-  // Realtime subscription to scrape_runs for live ingestion observability
-  useEffect(() => {
-    const channel = supabase
-      .channel('realestate:scrape_health_monitor')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'scrape_runs' }, () => {
-        supabase.from("v_scrape_health").select("*").then(({ data: rows }) => {
-          if (rows) setScrapeHealth(rows as unknown as ScrapeHealthRow[]);
-        });
-        supabase
-          .from("v_recent_runs")
-          .select("*")
-          .ilike("job_type", "%REAL_ESTATE%")
-          .order("started_at", { ascending: false })
-          .limit(5)
-          .then(({ data: rows }) => {
-            if (rows) setRecentRuns(rows as unknown as RecentRunRow[]);
-          });
-      })
-      .subscribe();
-
-    return () => {
-      void supabase.removeChannel(channel);
-    };
-  }, []);
+  // Realtime subscriptions were removed in Stage 2 Phase 1 (SEC-01): the
+  // browser no longer holds a Supabase client, and the live realtime
+  // publication holds zero tables, so the channels received nothing.
+  // Polling replaces them in Phase 10 (FE-05).
 
   // Derive distinct options dynamically from allProperties (not from filtered data)
   const platforms      = [...new Set(allProperties.map(p => p.platform).filter(Boolean))].sort();
@@ -453,25 +413,19 @@ export default function RealEstatePage() {
   )].sort((a, b) => a - b);
 
   // ── Server-side filtered fetch — re-fires on every filter change ───────────
+  // Served by the backend dashboard routes (SEC-01). The browser no longer
+  // reads Supabase direct.
   // Stringify the property-id array to get a stable dependency value.
   const filterPropertyIdsKey = filterPropertyIds.join(",");
   useEffect(() => {
     const fetchData = async () => {
       setLoading(true);
       try {
-        // Build filtered v_rate_volatility query
-        let query = supabase
-          .from("v_rate_volatility")
-          .select("*")
-          .order("recorded_at", { ascending: false })
-          .order("stay_date",   { ascending: false })
-          .limit(2500);
-
         const countryMarkets = filterCountry !== "all"
           ? [...new Set(allProperties.filter(p => getMarketCountry(p.market) === filterCountry).map(p => p.market))]
           : [];
 
-        // Determine effective property IDs for RPC and filtering.
+        // Determine effective property IDs for the KPI call and filtering.
         // Derived from the stable joined key (not the fresh array built
         // from search params each render) so the effect only re-runs when
         // the selected IDs actually change.
@@ -485,58 +439,41 @@ export default function RealEstatePage() {
             : countryPropIds;
         }
 
-        if (filterMarket !== "all") {
-          query = query.eq("market", filterMarket);
-        } else if (filterCountry !== "all" && countryMarkets.length > 0) {
-          query = query.in("market", countryMarkets);
-        }
+        const isActive = filterTracked === "all" ? undefined
+          : filterTracked === "tracked" ? true : false;
 
-        if (filterPlatform !== "all")        query = query.eq("platform", filterPlatform);
-        if (filterBedrooms !== "all")        query = query.eq("bedrooms", Number(filterBedrooms));
-        if (filterTracked === "tracked")     query = query.eq("is_active", true);
-        if (filterTracked === "untracked")   query = query.eq("is_active", false);
-        if (effectivePropertyIds && effectivePropertyIds.length > 0) {
-          query = query.in("property_id", effectivePropertyIds);
-        }
-        if (filterStartDate)                 query = query.gte("stay_date", filterStartDate);
-        if (filterEndDate)                   query = query.lte("stay_date", filterEndDate);
-
-        // Build parameterized RPC call
-        const rpcParams: Record<string, unknown> = {
-          p_market:        filterMarket !== "all"        ? filterMarket        : null,
-          p_platform:      filterPlatform !== "all"      ? filterPlatform      : null,
-          p_bedrooms:      filterBedrooms !== "all"      ? Number(filterBedrooms) : null,
-          p_is_active:     filterTracked === "all"       ? null
-                         : filterTracked === "tracked"   ? true : false,
-          p_property_ids:  effectivePropertyIds,
-          p_start_date:    filterStartDate ?? null,
-          p_end_date:      filterEndDate   ?? null,
+        // Shared filter params for the KPI and volatility routes
+        const sharedParams = {
+          market: filterMarket !== "all" ? filterMarket : undefined,
+          markets: filterMarket === "all" && countryMarkets.length > 0
+            ? countryMarkets.join(",") : undefined,
+          platform: filterPlatform !== "all" ? filterPlatform : undefined,
+          bedrooms: filterBedrooms !== "all" ? Number(filterBedrooms) : undefined,
+          is_active: isActive,
+          property_ids: effectivePropertyIds && effectivePropertyIds.length > 0
+            ? effectivePropertyIds.join(",") : undefined,
+          start_date: filterStartDate ?? undefined,
+          end_date: filterEndDate ?? undefined,
         };
 
-        const [kpiRes, dataRes, healthRes, runsRes] = await Promise.all([
-          supabase.rpc("get_dashboard_kpis", rpcParams),
-          query,
-          supabase.from("v_scrape_health").select("*"),
-          supabase
-            .from("v_recent_runs")
-            .select("*")
-            .ilike("job_type", "%REAL_ESTATE%")
-            .order("started_at", { ascending: false })
-            .limit(5),
+        const [kpiData, rows, healthRows, runRows] = await Promise.all([
+          backendGet<Record<string, unknown>>("/api/v1/real-estate/dashboard/kpis", sharedParams),
+          backendGet<RateRow[]>("/api/v1/real-estate/dashboard/volatility", sharedParams),
+          backendGet<ScrapeHealthRow[]>("/api/v1/real-estate/dashboard/scrape-health"),
+          backendGet<RecentRunRow[]>("/api/v1/real-estate/dashboard/recent-runs", { job_type: "REAL_ESTATE", limit: 5 }),
         ]);
 
-        if (kpiRes.data) {
-          const d = kpiRes.data as Record<string, unknown>;
-          setKpis((d.real_estate as RealEstateKPIs) ?? null);
+        if (kpiData) {
+          setKpis((kpiData.real_estate as RealEstateKPIs) ?? null);
         }
-        if (dataRes.data) {
-          setData(dataRes.data);
+        if (rows) {
+          setData(rows);
         }
-        if (healthRes.data) {
-          setScrapeHealth(healthRes.data as unknown as ScrapeHealthRow[]);
+        if (healthRows) {
+          setScrapeHealth(healthRows);
         }
-        if (runsRes.data) {
-          setRecentRuns(runsRes.data as unknown as RecentRunRow[]);
+        if (runRows) {
+          setRecentRuns(runRows);
         }
       } catch (e) {
         console.error("Unexpected error fetching dashboard data:", e);
