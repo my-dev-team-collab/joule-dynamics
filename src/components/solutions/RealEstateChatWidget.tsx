@@ -236,6 +236,30 @@ function repairBrokenMarkdownTable(text: string): string {
   return repaired;
 }
 
+const SESSION_STORAGE_KEY = 'pulse_session_id';
+
+// Asks the server for a fresh signed session id. Returns null when the
+// backend cannot be reached or refuses.
+async function requestSessionId(baseUrl: string): Promise<string | null> {
+  try {
+    const res = await fetch(`${baseUrl}/api/v1/real-estate/session`, { method: 'POST' });
+    if (!res.ok) return null;
+    const data = await res.json();
+    return typeof data.session_id === 'string' ? data.session_id : null;
+  } catch {
+    return null;
+  }
+}
+
+// Stored user turns carry the filters the widget sent with the question,
+// as "User Context Filters: {...}\nUser Query: <question>". Only the
+// question is shown.
+function stripContextPrefix(text: string): string {
+  const marker = '\nUser Query: ';
+  const idx = text.indexOf(marker);
+  return idx >= 0 ? text.slice(idx + marker.length) : text;
+}
+
 export default function RealEstateChatWidget({ defaultOpen = false }: { defaultOpen?: boolean }) {
   const [isOpen, setIsOpen] = useState(defaultOpen);
   const [messages, setMessages] = useState<Message[]>([
@@ -249,8 +273,10 @@ export default function RealEstateChatWidget({ defaultOpen = false }: { defaultO
   const [loadingStatus, setLoadingStatus] = useState<string | null>(null);
   const [searchParams] = useSearchParams();
 
-  // Browser-scoped persistent session ID
-  const [sessionId, setSessionId] = useState(() => crypto.randomUUID());
+  // Server issued session id (SES-01). The id is issued by POST /session,
+  // stored in localStorage, and sent in every chat request. No id is made
+  // on the client. The stored history for the id is fetched on mount.
+  const [sessionId, setSessionId] = useState<string | null>(null);
   const [isMaximized, setIsMaximized] = useState(false);
   
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -266,8 +292,9 @@ export default function RealEstateChatWidget({ defaultOpen = false }: { defaultO
     }
   }, [input]);
 
-  const handleNewChat = () => {
-    setSessionId(crypto.randomUUID());
+  const handleNewChat = async () => {
+    // A new chat asks the server for a fresh id, clears the stored id and
+    // clears the shown history.
     setMessages([
       {
         sender: 'assistant',
@@ -276,7 +303,61 @@ export default function RealEstateChatWidget({ defaultOpen = false }: { defaultO
       }
     ]);
     setInput('');
+    const baseUrl = import.meta.env.VITE_BACKEND_URL;
+    if (!baseUrl) {
+      localStorage.removeItem(SESSION_STORAGE_KEY);
+      setSessionId(null);
+      return;
+    }
+    const freshId = await requestSessionId(baseUrl);
+    if (freshId) {
+      localStorage.setItem(SESSION_STORAGE_KEY, freshId);
+      setSessionId(freshId);
+    } else {
+      localStorage.removeItem(SESSION_STORAGE_KEY);
+      setSessionId(null);
+    }
   };
+
+  // On mount, reuse the stored server issued id and render its stored
+  // history. A rejected stored id (400 or 404) gets a fresh id instead.
+  useEffect(() => {
+    let cancelled = false;
+    const loadSession = async () => {
+      const baseUrl = import.meta.env.VITE_BACKEND_URL;
+      if (!baseUrl) return;
+      const storedId = localStorage.getItem(SESSION_STORAGE_KEY);
+      if (storedId) {
+        try {
+          const res = await fetch(`${baseUrl}/api/v1/real-estate/session/history?session_id=${encodeURIComponent(storedId)}`);
+          if (res.ok) {
+            const data = await res.json();
+            if (cancelled) return;
+            setSessionId(storedId);
+            const turns = (data.messages || [])
+              .filter((m: { role?: string }) => m.role === 'user' || m.role === 'assistant')
+              .map((m: { role: 'user' | 'assistant'; content: string }) => ({
+                sender: m.role,
+                text: stripContextPrefix(m.content),
+              }));
+            if (turns.length > 0) setMessages(turns);
+            return;
+          }
+        } catch {
+          // A failed history fetch falls through to a fresh id below.
+        }
+      }
+      const freshId = await requestSessionId(baseUrl);
+      if (!cancelled && freshId) {
+        localStorage.setItem(SESSION_STORAGE_KEY, freshId);
+        setSessionId(freshId);
+      }
+    };
+    loadSession();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === 'Enter' && !e.shiftKey) {
