@@ -366,7 +366,10 @@ export default function RealEstateChatWidget({ defaultOpen = false }: { defaultO
     };
 
     try {
-      const baseUrl = import.meta.env.VITE_BACKEND_URL ?? "https://johnalbarkaibrahim-sentimentscope.hf.space";
+      const baseUrl = import.meta.env.VITE_BACKEND_URL;
+      if (!baseUrl) {
+        throw { message: "Pulse is not configured. Please try again later.", retryable: false };
+      }
       const apiUrl = `${baseUrl}/api/v1/real-estate/chat/stream`;
       
       setLoadingStatus("Connecting...");
