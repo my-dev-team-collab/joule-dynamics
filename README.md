@@ -461,10 +461,10 @@ Create a `.env` file in the root directory:
 ```env
 # Supabase Data API
 VITE_SUPABASE_URL=https://your-project.supabase.co
-VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
+VITE_SUPABASE_PUBLISHABLE_KEY=your-supabase-publishable-key
 
 # Intelligence API (FastAPI backend)
-VITE_BACKEND_URL=https://johnjodinho-sentimentscope.hf.space
+VITE_BACKEND_URL=https://joule-dynamics-server.onrender.com
 ```
 
 ### 3. Run Development Server

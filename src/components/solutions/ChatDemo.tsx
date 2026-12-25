@@ -55,7 +55,14 @@ export default function ChatDemo() {
     setLoading(true);
 
     try {
-      const baseUrl = import.meta.env.VITE_BACKEND_URL ?? "https://johnalbarkaibrahim-sentimentscope.hf.space";
+      const baseUrl = import.meta.env.VITE_BACKEND_URL;
+      if (!baseUrl) {
+        appendMessage({
+          role: "assistant",
+          text: "Chat is not configured. Please try again later.",
+        });
+        return;
+      }
       const apiUrl = `${baseUrl}/api/rag/chat`;
       const response = await fetch(
         apiUrl,
