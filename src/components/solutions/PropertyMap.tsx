@@ -203,31 +203,67 @@ export default function PropertyMap({ data, loading, totalProperties, activeMark
       markerContainer.addEventListener("mouseenter", () => { inner.style.transform = "scale(1.2)"; });
       markerContainer.addEventListener("mouseleave", () => { inner.style.transform = "scale(1)"; });
 
-      // Popup content
+      // Popup content, built with DOM nodes and textContent (SEC-02).
+      // Database fields are never placed into an HTML string, so markup in
+      // a property name, market, platform, currency or URL renders as plain
+      // text instead of running in the visitor browser.
       const rateStr = prop.nightly_rate != null
         ? `${prop.currency === "USD" ? "$" : prop.currency}${prop.nightly_rate.toFixed(0)}/night`
         : "Rate unavailable";
-      
+
       const pctColor = isSurge ? "#fbbf24" : (isDrop ? "#34d399" : "#9ca3af");
       const pctBadge = isSurge ? "▲ SURGE" : (isDrop ? "▼ DROP" : "");
-      const pctStr = prop.pct_above_trailing_avg != null
-        ? `<div style="color:${pctColor};font-size:11px;margin-bottom:4px;display:flex;align-items:center;gap:4px">
-            <span>${prop.pct_above_trailing_avg > 0 ? "▲ +" : (prop.pct_above_trailing_avg < 0 ? "▼ " : "")}${prop.pct_above_trailing_avg.toFixed(1)}% vs 7d avg</span>
-            ${pctBadge ? `<span style="font-size:9px;font-weight:700;padding:1px 4px;border-radius:3px;background:rgba(255,255,255,0.1);border:1px solid currentColor">${pctBadge}</span>` : ""}
-          </div>`
-        : "";
+
+      const popupEl = document.createElement("div");
+      popupEl.style.cssText = "font-family:system-ui,sans-serif;font-size:12px;padding:4px 0;color:#e5e7eb";
+
+      const nameEl = document.createElement("div");
+      nameEl.style.cssText = "font-weight:600;font-size:13px;margin-bottom:4px;color:#9ca3af";
+      nameEl.textContent = prop.property_name;
+      popupEl.appendChild(nameEl);
+
+      const marketEl = document.createElement("div");
+      marketEl.style.cssText = "color:#9ca3af;margin-bottom:6px";
+      marketEl.textContent = `${prop.market} · ${prop.platform}`;
+      popupEl.appendChild(marketEl);
+
+      const rateEl = document.createElement("div");
+      rateEl.style.cssText = `font-weight:700;font-size:14px;color:${isSurge ? "#f59e0b" : isDrop ? "#10b981" : "#9ca3af"};margin-bottom:2px`;
+      rateEl.textContent = rateStr;
+      popupEl.appendChild(rateEl);
+
+      if (prop.pct_above_trailing_avg != null) {
+        const pctEl = document.createElement("div");
+        pctEl.style.cssText = `color:${pctColor};font-size:11px;margin-bottom:4px;display:flex;align-items:center;gap:4px`;
+        const pctText = document.createElement("span");
+        pctText.textContent = `${prop.pct_above_trailing_avg > 0 ? "▲ +" : (prop.pct_above_trailing_avg < 0 ? "▼ " : "")}${prop.pct_above_trailing_avg.toFixed(1)}% vs 7d avg`;
+        pctEl.appendChild(pctText);
+        if (pctBadge) {
+          const badgeEl = document.createElement("span");
+          badgeEl.style.cssText = "font-size:9px;font-weight:700;padding:1px 4px;border-radius:3px;background:rgba(255,255,255,0.1);border:1px solid currentColor";
+          badgeEl.textContent = pctBadge;
+          pctEl.appendChild(badgeEl);
+        }
+        popupEl.appendChild(pctEl);
+      }
+
+      const availEl = document.createElement("div");
+      availEl.style.cssText = `color:${prop.is_available ? "#4ade80" : "#9ca3af"};font-size:11px`;
+      availEl.textContent = prop.is_available ? "✓ Available" : "Unavailable";
+      popupEl.appendChild(availEl);
+
+      if (prop.url) {
+        const linkEl = document.createElement("a");
+        linkEl.setAttribute("href", prop.url);
+        linkEl.setAttribute("target", "_blank");
+        linkEl.setAttribute("rel", "noopener noreferrer");
+        linkEl.style.cssText = "display:inline-block;margin-top:6px;color:#f97316;font-size:11px;text-decoration:none";
+        linkEl.textContent = "View listing →";
+        popupEl.appendChild(linkEl);
+      }
 
       const popup = new mapboxgl.Popup({ offset: 16, closeButton: true, maxWidth: "260px" })
-        .setHTML(`
-          <div style="font-family:system-ui,sans-serif;font-size:12px;padding:4px 0;color:#e5e7eb">
-            <div style="font-weight:600;font-size:13px;margin-bottom:4px;color:#9ca3af">${prop.property_name}</div>
-            <div style="color:#9ca3af;margin-bottom:6px">${prop.market} · ${prop.platform}</div>
-            <div style="font-weight:700;font-size:14px;color:${isSurge ? "#f59e0b" : isDrop ? "#10b981" : "#9ca3af"};margin-bottom:2px">${rateStr}</div>
-            ${pctStr}
-            <div style="color:${prop.is_available ? "#4ade80" : "#9ca3af"};font-size:11px">${prop.is_available ? "✓ Available" : "Unavailable"}</div>
-            ${prop.url ? `<a href="${prop.url}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:6px;color:#f97316;font-size:11px;text-decoration:none">View listing →</a>` : ""}
-          </div>
-        `);
+        .setDOMContent(popupEl);
 
       const marker = new mapboxgl.Marker({ element: el })
         .setLngLat([prop.longitude, prop.latitude])
