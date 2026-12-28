@@ -11,7 +11,8 @@
  * re-runs when the dataset changes due to a filter change, but respects a
  * manual user selection if that property is still in the filtered dataset.
  */
-import React, { useState, useEffect, useRef, useMemo } from "react";
+import React, { useEffect, useRef, useMemo } from "react";
+import { Link } from "react-router-dom";
 
 import { Badge } from "@/components/ui/badge";
 import {
@@ -111,12 +112,25 @@ export interface RealEstateDemoProps {
   loading: boolean;
   startDate?: string | null;
   endDate?: string | null;
+  // FE-09: the chart pick lives on the page, so the chat widget can send
+  // it with the question. The demo notifies the page of every change
+  // (auto-select on data change, or a manual pick). Both are optional:
+  // without them the demo keeps its own pick and reports nothing.
+  selectedPropertyId?: string | null;
+  onSelectProperty?: (id: string | null) => void;
+  // FE-08: the last completed scrape run, for the live cadence line.
+  // Null means no run is known yet, so no cadence claim is shown.
+  lastRunAt?: string | null;
 }
 
 // ── Component ─────────────────────────────────────────────────────────────────
 
-export default function RealEstateDemo({ data, loading, startDate, endDate }: RealEstateDemoProps) {
-  const [selectedPropertyId, setSelectedPropertyId] = useState<string | null>(null);
+export default function RealEstateDemo({ data, loading, startDate, endDate, selectedPropertyId = null, onSelectProperty, lastRunAt = null }: RealEstateDemoProps) {
+  // FE-09: the pick is owned by the page. selectProperty reports a change
+  // up; the page passes the new value back down as the prop.
+  const selectProperty = (id: string | null) => {
+    onSelectProperty?.(id);
+  };
 
   // Tracks whether the user explicitly picked a property via the dropdown.
   // When true, auto-selection respects the choice as long as the property is
@@ -161,14 +175,14 @@ export default function RealEstateDemo({ data, loading, startDate, endDate }: Re
 
   useEffect(() => {
     if (uniqueProperties.length === 0) {
-      setSelectedPropertyId(null);
+      selectProperty(null);
       userHasManuallySelected.current = false;
       return;
     }
 
     // Single-property lock takes full precedence
     if (isSinglePropertyLocked) {
-      setSelectedPropertyId(uniqueProperties[0].id);
+      selectProperty(uniqueProperties[0].id);
       userHasManuallySelected.current = false;
       return;
     }
@@ -211,9 +225,9 @@ export default function RealEstateDemo({ data, loading, startDate, endDate }: Re
         if (b[1].maxVol !== a[1].maxVol) return b[1].maxVol - a[1].maxVol;
         return b[1].count - a[1].count;
       });
-      setSelectedPropertyId(pool[0][0]);
+      selectProperty(pool[0][0]);
     } else {
-      setSelectedPropertyId(uniqueProperties[0].id);
+      selectProperty(uniqueProperties[0].id);
     }
     // data is intentionally the only dep — we want to re-score on every data change
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -222,7 +236,7 @@ export default function RealEstateDemo({ data, loading, startDate, endDate }: Re
   // Handle user manually picking a property from the dropdown
   const handleUserSelectProperty = (id: string) => {
     userHasManuallySelected.current = true;
-    setSelectedPropertyId(id);
+    selectProperty(id);
   };
 
   // ── Volatility alerts ──────────────────────────────────────────────────────
@@ -399,7 +413,7 @@ export default function RealEstateDemo({ data, loading, startDate, endDate }: Re
     ? `Historical pricing snapshot for stay dates ${dateRangeLabel}. Rates reflect actual prices recorded at the time.`
     : temporalContext === "future"
     ? `Forward pricing snapshot for stay dates ${dateRangeLabel}. Rates reflect prices quoted at the time of scraping.`
-    : "Latest recorded prices and availability compared to a property's 7-day trailing average benchmark. Rates and availability reflect a live 2-night check-in window starting each day and are refreshed 4× daily. This does not represent full-calendar occupancy.";
+    : "Latest recorded prices and availability compared to a property's 7-day trailing average benchmark. Rates and availability reflect a live 2-night check-in window starting each day" + (lastRunAt ? `; last sync ${timeAgo(lastRunAt)}` : "") + ". This does not represent full-calendar occupancy.";
 
   // ── Availability badge labels ──────────────────────────────────────────────
   const availLabel = (isAvailable: boolean, stale: boolean): { text: string; className: string } => {
@@ -745,6 +759,16 @@ export default function RealEstateDemo({ data, loading, startDate, endDate }: Re
                         <span className="font-semibold text-foreground text-sm truncate" title={row.property_name}>
                           {row.property_name}
                         </span>
+                        {/* FE-12: link to the property detail page. */}
+                        <Link
+                          to={`/real-estate/${row.property_id}`}
+                          onClick={(e) => e.stopPropagation()}
+                          className="text-muted-foreground hover:text-primary transition-colors shrink-0"
+                          title="View property details"
+                          aria-label={`View details for ${row.property_name}`}
+                        >
+                          <ArrowRight className="size-3" />
+                        </Link>
                         {row.url && (
                           <a
                             href={row.url}
@@ -901,6 +925,16 @@ export default function RealEstateDemo({ data, loading, startDate, endDate }: Re
                           <td className="px-4 py-3 font-medium text-foreground">
                             <span className="flex items-center gap-1.5">
                               <span className="max-w-[200px] truncate" title={row.property_name}>{row.property_name}</span>
+                              {/* FE-12: link to the property detail page. */}
+                              <Link
+                                to={`/real-estate/${row.property_id}`}
+                                onClick={(e) => e.stopPropagation()}
+                                className="text-muted-foreground hover:text-primary transition-colors shrink-0"
+                                title="View property details"
+                                aria-label={`View details for ${row.property_name}`}
+                              >
+                                <ArrowRight className="size-3" />
+                              </Link>
                               {row.url && (
                                 <a href={row.url} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-muted-foreground hover:text-primary transition-colors shrink-0" title="View listing">
                                   <ExternalLink className="size-3" />

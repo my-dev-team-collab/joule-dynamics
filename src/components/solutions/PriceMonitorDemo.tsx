@@ -180,28 +180,16 @@ export default function PriceMonitorDemo() {
     }
   };
 
+  // DAT-12: the realtime channels were removed; the browser no longer
+  // holds a Supabase client. The data refetches every 60 seconds instead.
   useEffect(() => {
     void fetchData();
     void fetchAlerts();
-
-    const priceChannel = supabase
-      .channel('public:price_history')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'price_history' }, () => {
-        void fetchData();
-      })
-      .subscribe();
-
-    const alertsChannel = supabase
-      .channel('public:price_alerts')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'price_alerts' }, () => {
-        void fetchAlerts();
-      })
-      .subscribe();
-
-    return () => {
-      void supabase.removeChannel(priceChannel);
-      void supabase.removeChannel(alertsChannel);
-    };
+    const timer = window.setInterval(() => {
+      void fetchData();
+      void fetchAlerts();
+    }, 60000);
+    return () => window.clearInterval(timer);
   }, []);
 
   // Calculate total tracked products per category from spreadData

@@ -4,25 +4,38 @@
  * The badge turns the Vercel subdomain from a potential credibility gap
  * into a transparency signal.
  */
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { devHub } from "virtual:config/devHub";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { LogoIcon, LogoLockup } from "@/components/ui/Logo";
 import { Menu, X } from "lucide-react";
+import { backendGet } from "@/lib/backendClient";
 
 // Telemetry was removed in Stage 2 Phase 1 (SEC-01): the header read
 // v_latest_telemetry direct from Supabase, and that view does not exist
-// live, so the fetch always failed. The header points at the backend
-// health route instead in Phase 10 (FE-19).
+// live, so the fetch always failed.
 
 export function SystemStatusBar() {
   const [tooltipVisible, setTooltipVisible] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  // FE-19: backend health from /api/v1/ready on mount. "ok" while the
+  // check has not run yet, so the bar renders clean on first paint;
+  // "degraded" when the check fails, with a note in the header.
+  const [backendHealth, setBackendHealth] = useState<"ok" | "degraded">("ok");
+
+  useEffect(() => {
+    backendGet<{ status: string }>("/api/v1/ready")
+      .then((res) => {
+        if (res?.status !== "ok") setBackendHealth("degraded");
+      })
+      .catch(() => setBackendHealth("degraded"));
+  }, []);
 
 
   const navLinks = [
     { label: "Solutions", href: "/#solutions" },
     { label: "Portfolio", href: "/portfolio" },
+    { label: "Real Estate", href: "/real-estate" },
     { label: "How It Works", href: "/#how-it-works" },
     { label: "About", href: "/#about" },
     { label: "Get Audit", href: "/#contact" },
@@ -60,6 +73,17 @@ export function SystemStatusBar() {
 
         {/* Center / Right: Dev Hub badge + telemetry + theme toggle */}
         <div className="flex items-center gap-3 ml-auto">
+
+          {/* FE-19: degraded note when the backend health check fails. */}
+          {backendHealth === "degraded" && (
+            <span
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-sm border border-red-500/40 bg-red-500/10 px-2 py-1 text-xs font-medium text-red-500"
+              title="The backend health check failed. Live data may be stale."
+            >
+              <span className="size-1.5 rounded-full bg-red-500" />
+              Backend degraded
+            </span>
+          )}
 
           {/* Dev Hub Badge */}
           <div className="relative hidden sm:flex">

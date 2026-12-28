@@ -30,3 +30,26 @@ export async function backendGet<T>(
   }
   return (await res.json()) as T;
 }
+
+// Like backendGet, but returns the HTTP status instead of throwing, so the
+// caller can tell a 404 (missing property) from a backend failure.
+export async function backendGetStatus<T>(
+  path: string,
+  params?: Record<string, string | number | boolean | undefined>,
+): Promise<{ status: number; data: T | null }> {
+  const query = new URLSearchParams();
+  if (params) {
+    for (const [key, value] of Object.entries(params)) {
+      if (value !== undefined && value !== null && value !== "") {
+        query.set(key, String(value));
+      }
+    }
+  }
+  const suffix = query.toString();
+  const url = `${BACKEND_URL}${path}${suffix ? `?${suffix}` : ""}`;
+  const res = await fetch(url);
+  if (!res.ok) {
+    return { status: res.status, data: null };
+  }
+  return { status: res.status, data: (await res.json()) as T };
+}

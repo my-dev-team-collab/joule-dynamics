@@ -45,6 +45,9 @@ export default function PropertyMap({ data, loading, totalProperties, activeMark
   const { theme } = useTheme();
 
   const [mapReady, setMapReady] = useState(false);
+  // FE-06: when the Mapbox key is missing, the map area shows this
+  // message naming the key, never its value, instead of a grey box.
+  const [mapError, setMapError] = useState<string | null>(null);
 
   // Theme at mount only: the map is created once, and the style-sync effect
   // below handles later theme changes, so the map must not be recreated
@@ -106,7 +109,9 @@ export default function PropertyMap({ data, loading, totalProperties, activeMark
 
     const token = import.meta.env.VITE_MAP_BOX_API_KEY as string | undefined;
     if (!token) {
+      // FE-06: name the missing key in the map area, never its value.
       console.error("PropertyMap: VITE_MAP_BOX_API_KEY is not set");
+      setMapError("VITE_MAP_BOX_API_KEY");
       return;
     }
 
@@ -258,9 +263,18 @@ export default function PropertyMap({ data, loading, totalProperties, activeMark
         linkEl.setAttribute("target", "_blank");
         linkEl.setAttribute("rel", "noopener noreferrer");
         linkEl.style.cssText = "display:inline-block;margin-top:6px;color:#f97316;font-size:11px;text-decoration:none";
-        linkEl.textContent = "View listing →";
+        // FE-12: the external listing link stays, labelled as leaving
+        // the site.
+        linkEl.textContent = "View listing (leaves this site) →";
         popupEl.appendChild(linkEl);
       }
+
+      // FE-12: link to the property detail page on this site.
+      const detailEl = document.createElement("a");
+      detailEl.setAttribute("href", `/real-estate/${prop.property_id}`);
+      detailEl.style.cssText = "display:inline-block;margin-top:6px;margin-left:10px;color:#f97316;font-size:11px;text-decoration:none";
+      detailEl.textContent = "View details →";
+      popupEl.appendChild(detailEl);
 
       const popup = new mapboxgl.Popup({ offset: 16, closeButton: true, maxWidth: "260px" })
         .setDOMContent(popupEl);
@@ -352,8 +366,16 @@ export default function PropertyMap({ data, loading, totalProperties, activeMark
           </div>
         )}
 
+        {/* FE-06: missing Mapbox key message, naming the key only. */}
+        {mapError && (
+          <div className="absolute inset-0 flex flex-col items-center justify-center z-10 bg-card/80 gap-2">
+            <MapPin className="size-6 text-muted-foreground opacity-40" />
+            <p className="text-xs text-muted-foreground">Map unavailable: the {mapError} key is not set.</p>
+          </div>
+        )}
+
         {/* No coordinates message */}
-        {!loading && properties.length === 0 && (
+        {!loading && !mapError && properties.length === 0 && (
           <div className="absolute inset-0 flex flex-col items-center justify-center z-10 bg-card/80 gap-2">
             <MapPin className="size-6 text-muted-foreground opacity-40" />
             <p className="text-xs text-muted-foreground">No coordinate data yet. Latitude and longitude will populate after the view update runs.</p>
