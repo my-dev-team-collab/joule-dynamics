@@ -52,6 +52,10 @@ interface RealEstateKPIs {
   spikes_7d: number;
   tracking_since: string | null;
   last_scrape_status: Record<string, string> | null;
+  // DAT-04 label basis, added in Phase 11. Optional because a backend
+  // deployed before Phase 11 does not return them yet.
+  total_properties?: number;
+  properties_reporting_7d?: number;
 }
 
 interface ScrapeHealthRow {
@@ -884,7 +888,11 @@ export default function RealEstatePage() {
 
             return (
               <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4">
-                <KPICard label="Properties Tracked" value={kpis.properties_tracked} subtext="Active short-term rentals" />
+                {/* DAT-04: the tracked count states its basis from the live
+                    KPI fields (active of total, reporting in the last 7 days)
+                    instead of a hardcoded "65". Falls back to the old static
+                    text when the backend predates Phase 11. */}
+                <KPICard label="Properties Tracked" value={kpis.properties_tracked} subtext={kpis.total_properties !== undefined && kpis.properties_reporting_7d !== undefined ? `${kpis.properties_tracked} of ${kpis.total_properties} total · ${kpis.properties_reporting_7d} reporting in 7 days` : "Active short-term rentals"} />
                 <KPICard label="Rate Changes (7d)"  value={kpis.rate_changes_7d} subtext="Historical pricing events" />
                 <KPICard 
                   label="25%+ Spikes (7d)"   

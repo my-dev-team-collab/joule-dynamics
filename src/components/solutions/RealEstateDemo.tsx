@@ -389,9 +389,11 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
     : temporalContext === "future" ? "Rate Projections"
     : "Nightly Rate History";
 
+  // DAT-05: the label names the window exactly, the average over the prior
+  // 7 calendar days, matching the backend definition.
   const trailingAvgLabel = temporalContext === "future"
     ? "Avg at time of first booking"
-    : "7-day Trailing Avg";
+    : "Trailing average, prior 7 days";
 
   const chartEmptyMessage = temporalContext === "future"
     ? "No pricing data found for this future date range. Data will appear once the scraper captures rates for these dates."
