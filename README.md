@@ -432,8 +432,6 @@ In addition to the Real Estate Rate Monitor, the platform includes modular proof
 
 | System | Route | Data Pipeline & Ingestion | Analytical Engine |
 |---|---|---|---|
-| **Pricing Intelligence Engine** | [`/live-systems#pricing`](https://www.jouledynamics.me/live-systems#pricing) | Hourly e-commerce SKU scraper | `v_category_price_index` rolls pricing into category buckets; `v_price_volatility` isolates stealth markdowns. |
-| **B2B Lead Prospector** | [`/live-systems#leads`](https://www.jouledynamics.me/live-systems#leads) | Automated directory crawler | `v_lead_generation_metrics` calculates enrichment velocity and email verification rates. |
 | **Customer Support Assistant** | [`/live-systems#assistant`](https://www.jouledynamics.me/live-systems#assistant) | Supabase `pgvector` store | Zero-hallucination RAG agent answering from a 15-document enterprise knowledge base. |
 
 ---

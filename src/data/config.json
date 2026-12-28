@@ -707,49 +707,6 @@
   ],
   "solutions": [
     {
-      "id": "pricing-monitor",
-      "order": 1,
-      "isPublished": true,
-      "category": "Web Scraping & Data Intelligence",
-      "title": "Never Get Undercut on Price Again",
-      "problemStatement": "Retailers lose margin every day competitors quietly drop prices and nobody notices until sales dip.",
-      "solutionDescription": "An always-on monitor that checks competitor pricing and stock levels around the clock and flags changes the moment they happen, with no manual spreadsheet-checking required.",
-      "demo": {
-        "kind": "interactive",
-        "url": "",
-        "altText": "Pricing monitor dashboard showing real-time competitor price changes",
-        "fallbackNote": "Loading live monitoring dashboard..."
-      },
-      "roiMetrics": [
-        {
-          "label": "Margin Recovery",
-          "value": "Up to 14%",
-          "context": "in 12 months",
-          "metricType": "revenue",
-          "isBenchmark": true,
-          "needsConfirmation": true
-        },
-        {
-          "label": "Annual Upside",
-          "value": "$250K+",
-          "context": "for a mid-size retailer",
-          "metricType": "revenue",
-          "isBenchmark": true,
-          "needsConfirmation": true
-        }
-      ],
-      "techStackTags": [
-        "Python",
-        "Playwright",
-        "BrightData",
-        "Celery",
-        "Redis",
-        "PostgreSQL"
-      ],
-      "ctaLabel": "See it tracking real prices →",
-      "ctaLink": "/#contact"
-    },
-    {
       "id": "real-estate-monitor",
       "order": 2,
       "isPublished": true,
@@ -781,41 +738,6 @@
       ],
       "ctaLabel": "See live rate movements →",
       "ctaLink": "/real-estate"
-    },
-    {
-      "id": "lead-generator",
-      "order": 3,
-      "isPublished": true,
-      "category": "B2B Lead Generation",
-      "title": "100 Qualified Leads a Week, on Autopilot",
-      "problemStatement": "Sales teams spend hours a week manually hunting for contacts instead of selling.",
-      "solutionDescription": "A pipeline that finds decision-makers matching your ideal customer profile, pulls verified contact details, and hands your team a ready-to-use list so outreach starts same-day instead of next week.",
-      "demo": {
-        "kind": "interactive",
-        "url": "",
-        "altText": "Lead generation pipeline output showing enriched prospect list",
-        "fallbackNote": "Loading live prospector pipeline..."
-      },
-      "roiMetrics": [
-        {
-          "label": "Close Rate vs. Cold Outreach",
-          "value": "3.4×",
-          "context": "higher",
-          "metricType": "conversion",
-          "isBenchmark": true,
-          "needsConfirmation": true
-        }
-      ],
-      "techStackTags": [
-        "Python",
-        "FastAPI",
-        "LangChain",
-        "Apollo API",
-        "PostgreSQL",
-        "Docker"
-      ],
-      "ctaLabel": "See real leads coming in →",
-      "ctaLink": "/#contact"
     },
     {
       "id": "support-bot",
@@ -1062,7 +984,6 @@
         "Context Window: 128k Tokens",
         "Hallucination Rate: < 0.01%"
       ],
-      "liveUrl": "https://sentimentscope.demo",
       "buttonLabel": "EXECUTE LIVE ENVIRONMENT",
       "architecture": [
         "FastAPI",
@@ -1226,7 +1147,7 @@
       "myRole": "Architected the agentic backend, tool-gating layer, Supabase analytics flow, and realtime dashboard.",
       "category": "Agentic RAG",
       "status": "Live Pilot",
-      "highlightMetric": "65+ listings across 4 markets",
+      "highlightMetric": "65 active properties across 4 markets",
       "githubUrl": "https://github.com/JohnJodinho/joule-dynamics-server",
       "liveUrl": "https://www.jouledynamics.me/real-estate",
       "techStack": [
@@ -1249,7 +1170,7 @@
       },
       "resultsLabel": "DOCUMENTED SCOPE AND DESIGN",
       "results": [
-        "65+ active listings across 4 markets",
+        "65 active properties across 4 markets",
         "18 registered tools for agent workflows",
         "A 25% divergence threshold against a seven-day trailing baseline"
       ],
@@ -1258,13 +1179,13 @@
       "origin": "own-product",
       "myScope": "Architected the agentic backend, tool-gating layer, Supabase analytics flow, and real-time dashboard.",
       "highlightMetricEvidence": {
-        "text": "65+ listings across 4 markets",
+        "text": "65 active properties across 4 markets",
         "basis": "documented",
         "source": "README snapshot; confirmed by owner"
       },
       "resultsDetailed": [
         {
-          "text": "65+ active listings across 4 markets",
+          "text": "65 active properties across 4 markets",
           "basis": "documented",
           "source": "README snapshot; confirmed by owner"
         },
