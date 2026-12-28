@@ -337,6 +337,20 @@ export default function RealEstateChatWidget({
   // a re-render, so two sends in one tick would both pass a state
   // check and start two turns.
   const loadingRef = useRef(false);
+  // FE-03 fix 2: the 30 second timer lives in a ref so handleCancel
+  // can clear it directly instead of relying on the aborted fetch's
+  // finally, and the token handler can clear it when content starts.
+  const turnTimeoutRef = useRef<number | undefined>(undefined);
+  // FE-03 fix 2: the question a user cancel ended. It sits in the
+  // input for editing, but sending it unchanged must not re-send it:
+  // a request goes out again only once the user has typed a (new)
+  // question. Cleared when a new turn starts.
+  const [cancelledText, setCancelledText] = useState<string | null>(null);
+  // Send is blocked while the input still holds the cancelled
+  // question unchanged, so the button that swaps in where Cancel was
+  // cannot re-send it on a stray second click.
+  const isResendBlocked =
+    cancelledText !== null && input === cancelledText;
 
   // Ends the turn with an error bubble: replaces an empty streaming
   // bubble, appends the error to a partial one, or replaces an
@@ -515,8 +529,15 @@ export default function RealEstateChatWidget({
     let text = queryToSend || input;
     let targetErrorIndex = retryIndex;
 
-    // Detect if this is a retry invocation (no text provided or explicit retryIndex)
+    // FE-03 fix 2: an empty input never resurrects the last question.
+    // Only an explicit "Try again" click (retryIndex set) may re-send
+    // the question an error bubble belongs to. Enter or a form submit
+    // with an empty input does nothing, matching the disabled send
+    // button. Before this, any empty submit re-sent the last user
+    // message on its own.
     if (!text.trim()) {
+      if (retryIndex === undefined) return;
+      // Detect if this is a retry invocation (no text provided or explicit retryIndex)
       if (targetErrorIndex === undefined) {
         // Find the last error message if retryIndex was not explicitly provided
         for (let i = messages.length - 1; i >= 0; i--) {
@@ -541,7 +562,20 @@ export default function RealEstateChatWidget({
         if (lastUserMsg) text = lastUserMsg.text;
       }
     }
-    
+
+    // FE-03 fix 2: after a user cancel, the restored question must be
+    // edited before it can go out again. Sending the unchanged
+    // cancelled text is a no-op, so a stray second click on the send
+    // button that swapped in where Cancel was cannot re-send it.
+    if (
+      !queryToSend &&
+      retryIndex === undefined &&
+      cancelledText !== null &&
+      text === cancelledText
+    ) {
+      return;
+    }
+
     if (!text.trim() || loadingRef.current) return;
 
     // If retrying an error message, remove that error bubble from history so it disappears immediately on retry
@@ -566,7 +600,13 @@ export default function RealEstateChatWidget({
       setMessages((prev) => [...prev, userMsg]);
       sentTextRef.current = text;
     }
-    
+
+    // FE-03 fix 2: the sent text is recorded on every path, including
+    // a retry, so a later cancel restores the question that was
+    // actually sent. A new turn also lifts the cancelled-text guard.
+    sentTextRef.current = text;
+    setCancelledText(null);
+
     // FE-03 fix: this turn's id. The timeout, the catch and the
     // finally below all check it, so only this turn can end itself.
     const turnId = turnIdRef.current + 1;
@@ -582,7 +622,6 @@ export default function RealEstateChatWidget({
     // FE-03: 30 second timeout on the whole turn. A hang aborts the
     // fetch and the read loop and shows a timeout message (BE-02 caps
     // the server turn at 30 seconds too).
-    let turnTimeout: number | undefined;
     const abortController = new AbortController();
     abortRef.current = abortController;
     abortReasonRef.current = null;
@@ -590,7 +629,7 @@ export default function RealEstateChatWidget({
     // aborted fetch to reject left hangs with no message when the
     // rejection never arrived, and a late rejection could overwrite
     // the timeout with a cancel.
-    turnTimeout = window.setTimeout(() => {
+    turnTimeoutRef.current = window.setTimeout(() => {
       if (turnId !== turnIdRef.current || turnSettledRef.current) return;
       abortReasonRef.current = "timeout";
       abortController.abort();
@@ -707,6 +746,15 @@ export default function RealEstateChatWidget({
                   break;
                 case "token":
                   setLoadingStatus(null);
+                  // FE-03 fix 2: content is streaming, so the turn is
+                  // no longer waiting. Clear the 30 second timer: it
+                  // must only fire while the turn is genuinely waiting
+                  // for a first response, never append an error to an
+                  // answer that already streamed.
+                  if (turnTimeoutRef.current !== undefined) {
+                    window.clearTimeout(turnTimeoutRef.current);
+                    turnTimeoutRef.current = undefined;
+                  }
                   setMessages((prev) => {
                     const newMsgs = [...prev];
                     const lastIdx = newMsgs.length - 1;
@@ -802,7 +850,10 @@ export default function RealEstateChatWidget({
       failTurn(turnId, errorMessage, isRetryable, restoreInput);
     } finally {
       if (wakeTimer !== undefined) window.clearTimeout(wakeTimer);
-      if (turnTimeout !== undefined) window.clearTimeout(turnTimeout);
+      if (turnTimeoutRef.current !== undefined) {
+        window.clearTimeout(turnTimeoutRef.current);
+        turnTimeoutRef.current = undefined;
+      }
       if (abortRef.current === abortController) abortRef.current = null;
       // Ends a turn that finished normally. A turn already ended by
       // cancel, timeout or an error is settled, and a superseded turn
@@ -811,16 +862,25 @@ export default function RealEstateChatWidget({
     }
   };
 
-  // FE-03 fix: cancel ends the turn directly (error bubble, input
+  // FE-03 fix 2: cancel ends the turn directly (error bubble, input
   // restored, loading cleared) instead of waiting for the aborted
   // fetch to reject. The late rejection then finds a settled turn
-  // and does nothing, so no re-send can follow a cancel.
+  // and does nothing, so no re-send can follow a cancel. The turn is
+  // superseded here, the timer is cleared here, and the cancelled
+  // question is remembered so sending it unchanged is a no-op until
+  // the user types a new question.
   const handleCancel = () => {
     const turnId = turnIdRef.current;
     if (!abortRef.current || turnSettledRef.current) return;
     abortReasonRef.current = "cancel";
+    setCancelledText(sentTextRef.current);
     abortRef.current.abort();
     failTurn(turnId, "Request was cancelled.", false, true);
+    if (turnTimeoutRef.current !== undefined) {
+      window.clearTimeout(turnTimeoutRef.current);
+      turnTimeoutRef.current = undefined;
+    }
+    turnIdRef.current = turnId + 1;
   };
 
   return (
@@ -1070,10 +1130,11 @@ export default function RealEstateChatWidget({
                 ) : (
                   <button
                     type="submit"
-                    disabled={!input.trim()}
+                    disabled={!input.trim() || isResendBlocked}
+                    title={isResendBlocked ? "Edit the question to send it again" : "Send message"}
                     className={`p-1.5 rounded-none flex items-center justify-center w-8 h-8 transition-all shrink-0 ${
-                      !input.trim() 
-                        ? "bg-muted text-muted-foreground cursor-not-allowed" 
+                      !input.trim() || isResendBlocked
+                        ? "bg-muted text-muted-foreground cursor-not-allowed"
                         : "bg-primary text-primary-foreground hover:bg-primary/90"
                     }`}
                     aria-label="Send message"
