@@ -14,7 +14,7 @@
  *    sits at the front of the Global Filters bar.
  */
 import { useEffect, useState, useRef, useCallback, useMemo, lazy, Suspense, type ComponentType, type ReactNode } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams, useNavigate } from "react-router-dom";
 import { backendGet } from "@/lib/backendClient";
 import { SystemStatusBar } from "@/components/layout/SystemStatusBar";
 import { LogoIcon } from "@/components/ui/Logo";
@@ -396,6 +396,14 @@ export default function RealEstatePage() {
   const loadingMoreRef = useRef(false);
   const healthFailuresRef = useRef(0);
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
+
+  // FE-12 fix: "View details" from a map popup navigates inside the
+  // app instead of a full page load. Memoised so the map effect does
+  // not rebuild its markers on every render.
+  const navigate = useNavigate();
+  const handleViewDetails = useCallback((id: string) => {
+    navigate(`/real-estate/${id}`);
+  }, [navigate]);
 
   // ── Chat widget: fetched on demand only ──────────────────────────────────────
   // The widget pulls in react-markdown + remark-gfm, so it is not bundled with
@@ -974,6 +982,12 @@ export default function RealEstatePage() {
                 totalProperties={kpis?.properties_tracked}
                 activeMarket={filterMarket}
                 activeCountry={filterCountry}
+                // FE-09 fix: a map pick is a page-level pick, so Pulse
+                // answers for it, like a chart or table pick.
+                onSelectProperty={setSelectedPropertyId}
+                // FE-12 fix: detail links from map popups navigate
+                // inside the app instead of a full page load.
+                onViewDetails={handleViewDetails}
               />
             </Suspense>
           </LazyMount>

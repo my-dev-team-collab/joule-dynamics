@@ -36,9 +36,17 @@ interface PropertyMapProps {
   totalProperties?: number;
   activeMarket?: string;
   activeCountry?: string;
+  // FE-09 fix: a map pick is a page-level pick, like the chart and
+  // the table, so Pulse answers for it. The page passes its setter.
+  onSelectProperty?: (id: string) => void;
+  // FE-12 fix: "View details" navigates inside the app instead of a
+  // full page load, so a deep link never hits the hosting 404. The
+  // page passes its navigate callback; without one the plain link
+  // stays and the hosting rewrite serves the page.
+  onViewDetails?: (id: string) => void;
 }
 
-export default function PropertyMap({ data, loading, totalProperties, activeMarket, activeCountry }: PropertyMapProps) {
+export default function PropertyMap({ data, loading, totalProperties, activeMarket, activeCountry, onSelectProperty, onViewDetails }: PropertyMapProps) {
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<mapboxgl.Map | null>(null);
   const markersRef = useRef<mapboxgl.Marker[]>([]);
@@ -270,10 +278,18 @@ export default function PropertyMap({ data, loading, totalProperties, activeMark
       }
 
       // FE-12: link to the property detail page on this site.
+      // Navigates inside the app when the page passed a callback, so
+      // the link never does a full page load.
       const detailEl = document.createElement("a");
       detailEl.setAttribute("href", `/real-estate/${prop.property_id}`);
       detailEl.style.cssText = "display:inline-block;margin-top:6px;margin-left:10px;color:#f97316;font-size:11px;text-decoration:none";
       detailEl.textContent = "View details →";
+      if (onViewDetails) {
+        detailEl.addEventListener("click", (e) => {
+          e.preventDefault();
+          onViewDetails(prop.property_id);
+        });
+      }
       popupEl.appendChild(detailEl);
 
       const popup = new mapboxgl.Popup({ offset: 16, closeButton: true, maxWidth: "260px" })
@@ -284,12 +300,21 @@ export default function PropertyMap({ data, loading, totalProperties, activeMark
         .setPopup(popup)
         .addTo(mapRef.current!);
 
+      // FE-09 fix: clicking a marker picks the property for the page,
+      // the same as picking it in the table or the chart dropdown.
+      // The popup still opens on the same click.
+      if (onSelectProperty) {
+        markerContainer.addEventListener("click", () => {
+          onSelectProperty(prop.property_id);
+        });
+      }
+
       markersRef.current.push(marker);
     });
 
     // Auto-fit bounds dynamically so no market is ever off-screen
     fitMapToProperties(properties);
-  }, [mapReady, properties, activeMarket, activeCountry, fitMapToProperties]);
+  }, [mapReady, properties, activeMarket, activeCountry, fitMapToProperties, onSelectProperty, onViewDetails]);
 
   return (
     <div className="flex flex-col gap-3">
