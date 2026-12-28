@@ -120,20 +120,12 @@ export default function LeadGeneratorDemo() {
     }
   };
 
+  // DAT-12: the realtime channel was removed; the browser no longer holds
+  // a Supabase client. The data refetches every 60 seconds instead.
   useEffect(() => {
     void fetchData();
-
-    // Realtime subscription
-    const channel = supabase
-      .channel('public:leads')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'leads' }, () => {
-        void fetchData();
-      })
-      .subscribe();
-
-    return () => {
-      void supabase.removeChannel(channel);
-    };
+    const timer = window.setInterval(() => { void fetchData(); }, 60000);
+    return () => window.clearInterval(timer);
   }, []);
 
   if (loading) {

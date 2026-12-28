@@ -6,6 +6,7 @@ import { ScrollToHash } from "@/components/portfolio/ScrollToHash";
 
 const HomePage = lazy(() => import("@/pages/HomePage"));
 const RealEstatePage = lazy(() => import("@/pages/RealEstatePage"));
+const RealEstateDetailPage = lazy(() => import("@/pages/RealEstateDetailPage"));
 const PortfolioPage = lazy(() => import("@/pages/PortfolioPage"));
 const WheelchairDemoPage = lazy(() => import("@/pages/WheelchairDemoPage"));
 const NotFound = lazy(() => import("@/components/sections/NotFound"));
@@ -42,6 +43,7 @@ export default function App() {
               <Route path="/" element={<HomePage />} />
               <Route path="/case-studies/:id" element={<HomePage />} />
               <Route path="/real-estate" element={<RealEstatePage />} />
+              <Route path="/real-estate/:id" element={<RealEstateDetailPage />} />
               <Route path="/portfolio" element={<PortfolioPage />} />
               <Route path="/wheelchair-demo" element={<WheelchairDemoPage />} />
               <Route path="/wheelchair" element={<Navigate to="/wheelchair-demo" replace />} />

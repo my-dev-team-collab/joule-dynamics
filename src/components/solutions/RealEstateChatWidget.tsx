@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Bot, X, AlertCircle, Activity, Loader2, Maximize2, Minimize2, MessageSquarePlus, ArrowUp, Download, Mail, ExternalLink, MessageSquare, FileText, Database, Copy, Check } from 'lucide-react';
+import { Bot, X, AlertCircle, Activity, Loader2, Maximize2, Minimize2, MessageSquarePlus, ArrowUp, Download, Mail, ExternalLink, MessageSquare, FileText, Copy, Check } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import type { Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -11,6 +11,10 @@ interface Message {
   text: string;
   path?: string;
   suggested_actions?: string[];
+  // FE-11: methodology section titles the backend used for this answer
+  // (RAG-01 / RAG-02 sources from the SSE done event). Empty or missing
+  // means the answer used no sources, so no grounding notice shows.
+  sources?: string[];
   isError?: boolean;
   retryable?: boolean;
   isStreaming?: boolean;
@@ -76,15 +80,25 @@ const MessageBubble = ({
               )}
             </div>
           ) : (
-            <div className="prose dark:prose-invert prose-sm max-w-full break-words overflow-x-hidden prose-p:leading-relaxed prose-pre:bg-muted prose-pre:text-muted-foreground prose-a:text-primary">
-              <ReactMarkdown 
-                remarkPlugins={[remarkGfm]}
-                components={markdownComponents}
-              >
-                {msg.text}
-              </ReactMarkdown>
-              {!isComplete && <span className="inline-block w-1.5 h-4 ml-1 bg-primary animate-pulse align-middle" />}
-            </div>
+            <>
+              <div className="prose dark:prose-invert prose-sm max-w-full break-words overflow-x-hidden prose-p:leading-relaxed prose-pre:bg-muted prose-pre:text-muted-foreground prose-a:text-primary">
+                <ReactMarkdown
+                  remarkPlugins={[remarkGfm]}
+                  components={markdownComponents}
+                >
+                  {msg.text}
+                </ReactMarkdown>
+                {!isComplete && <span className="inline-block w-1.5 h-4 ml-1 bg-primary animate-pulse align-middle" />}
+              </div>
+              {/* FE-11: grounding is per answer, from the backend sources.
+                  An answer with sources names them; an answer with none
+                  shows no grounding notice at all. */}
+              {msg.sources && msg.sources.length > 0 && (
+                <p className="mt-2 pt-2 border-t border-border/40 text-[11px] leading-snug text-muted-foreground">
+                  Grounded in live page data: {msg.sources.join(", ")}
+                </p>
+              )}
+            </>
           )
         ) : (
           <p className="whitespace-pre-wrap break-words">{msg.text}</p>
@@ -260,7 +274,20 @@ function stripContextPrefix(text: string): string {
   return idx >= 0 ? text.slice(idx + marker.length) : text;
 }
 
-export default function RealEstateChatWidget({ defaultOpen = false }: { defaultOpen?: boolean }) {
+export default function RealEstateChatWidget({
+  defaultOpen = false,
+  // FE-09: the property the user picked in the chart, lifted to the page
+  // so the widget can send it with the question. Null means no pick.
+  selectedPropertyId = null,
+  selectedPropertyName = null,
+  // FE-09: how many rows the page is showing, sent with the question.
+  rowCount = null,
+}: {
+  defaultOpen?: boolean;
+  selectedPropertyId?: string | null;
+  selectedPropertyName?: string | null;
+  rowCount?: number | null;
+}) {
   const [isOpen, setIsOpen] = useState(defaultOpen);
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -281,6 +308,13 @@ export default function RealEstateChatWidget({ defaultOpen = false }: { defaultO
   
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  // FE-03: the in-flight turn's abort control. handleCancel aborts it;
+  // the 30 second timer aborts it on a hang. abortReasonRef tells the
+  // error handler which of the two happened.
+  const abortRef = useRef<AbortController | null>(null);
+  const abortReasonRef = useRef<"timeout" | "cancel" | null>(null);
+  const sentTextRef = useRef("");
 
   // Auto-expand textarea height as user types up to max limit (140px)
   useEffect(() => {
@@ -428,10 +462,12 @@ export default function RealEstateChatWidget({ defaultOpen = false }: { defaultO
     } else if (!queryToSend && text === input) {
       const userMsg: Message = { sender: 'user', text };
       setMessages((prev) => [...prev, userMsg]);
+      sentTextRef.current = text;
       setInput('');
     } else if (queryToSend) {
       const userMsg: Message = { sender: 'user', text };
       setMessages((prev) => [...prev, userMsg]);
+      sentTextRef.current = text;
     }
     
     setLoading(true);
@@ -439,6 +475,18 @@ export default function RealEstateChatWidget({ defaultOpen = false }: { defaultO
     // DEP-04: timer for the backend waking note, cleared once the
     // fetch answers or the turn ends.
     let wakeTimer: number | undefined;
+
+    // FE-03: 30 second timeout on the whole turn. A hang aborts the
+    // fetch and the read loop and shows a timeout message (BE-02 caps
+    // the server turn at 30 seconds too).
+    let turnTimeout: number | undefined;
+    const abortController = new AbortController();
+    abortRef.current = abortController;
+    abortReasonRef.current = null;
+    turnTimeout = window.setTimeout(() => {
+      abortReasonRef.current = "timeout";
+      abortController.abort();
+    }, 30000);
 
     // Capture URL SearchParam Filters to send to backend
     const activeFilters = {
@@ -449,6 +497,12 @@ export default function RealEstateChatWidget({ defaultOpen = false }: { defaultO
       start_date: searchParams.get('start') || null,
       end_date: searchParams.get('end') || null,
     };
+
+    // FE-14: the picked property ids from the URL filter, sent with the
+    // question as in FE-09.
+    const pickedPropertyIds = searchParams.get('properties')
+      ? searchParams.get('properties')!.split(',').filter(Boolean)
+      : [];
 
     try {
       const baseUrl = import.meta.env.VITE_BACKEND_URL;
@@ -472,11 +526,19 @@ export default function RealEstateChatWidget({ defaultOpen = false }: { defaultO
           'Content-Type': 'application/json',
           'Accept': 'text/event-stream'
         },
+        signal: abortController.signal,
         body: JSON.stringify({
           message: text,
           session_id: sessionId,
           context: activeFilters,
-          client_context: activeFilters
+          client_context: activeFilters,
+          // FE-09: the chart pick and the row count, so the backend
+          // answers for the picked property without asking which one.
+          selected_property_id: selectedPropertyId ?? undefined,
+          selected_property_name: selectedPropertyName ?? undefined,
+          row_count: rowCount ?? undefined,
+          // FE-14: the picked property ids from the URL filter.
+          property_ids: pickedPropertyIds.length > 0 ? pickedPropertyIds : undefined,
         })
       });
 
@@ -548,6 +610,9 @@ export default function RealEstateChatWidget({ defaultOpen = false }: { defaultO
                         ...newMsgs[lastIdx], 
                         isStreaming: false,
                         path: payload.path_used,
+                        // FE-11: sources the backend used for this
+                        // answer, shown under the message.
+                        sources: Array.isArray(payload.sources) ? payload.sources : [],
                         suggested_actions: Array.isArray(payload.suggested_actions) ? payload.suggested_actions : []
                       };
                     }
@@ -599,8 +664,17 @@ export default function RealEstateChatWidget({ defaultOpen = false }: { defaultO
         errorMessage = "Failed to connect to the server. Please check your internet connection.";
         isRetryable = true;
       } else if (errRecord.name === 'AbortError') {
-        errorMessage = "Request was cancelled.";
-        isRetryable = false;
+        // FE-03: a timeout abort and a user cancel are different
+        // outcomes. The timeout shows a timeout message; the cancel
+        // restores the sent text so the user can edit and resend it.
+        if (abortReasonRef.current === 'timeout') {
+          errorMessage = "Pulse took too long to respond (30 seconds). Please try again.";
+          isRetryable = true;
+        } else {
+          errorMessage = "Request was cancelled.";
+          isRetryable = false;
+          setInput(sentTextRef.current);
+        }
       }
 
       setMessages((prev) => {
@@ -656,9 +730,18 @@ export default function RealEstateChatWidget({ defaultOpen = false }: { defaultO
       });
     } finally {
       if (wakeTimer !== undefined) window.clearTimeout(wakeTimer);
+      if (turnTimeout !== undefined) window.clearTimeout(turnTimeout);
+      abortRef.current = null;
       setLoading(false);
       setLoadingStatus(null);
     }
+  };
+
+  // FE-03: aborts the in-flight turn and restores the input. The error
+  // handler puts the sent text back into the box.
+  const handleCancel = () => {
+    abortReasonRef.current = "cancel";
+    abortRef.current?.abort();
   };
 
   return (
@@ -711,12 +794,9 @@ export default function RealEstateChatWidget({ defaultOpen = false }: { defaultO
 
           {/* Centered Content Column */}
           <div className={`flex flex-col flex-1 overflow-hidden ${isMaximized ? 'max-w-4xl mx-auto w-full' : 'w-full'}`}>
-            {/* Intelligence Grounding Notice */}
-            <div className="px-3.5 sm:px-4 py-2 bg-primary/10 border-b border-primary/20 flex items-center gap-2 text-xs text-primary shrink-0">
-              <span className="size-2 rounded-none bg-emerald-500 animate-pulse shrink-0" />
-              <Database className="w-3.5 h-3.5 shrink-0 text-primary" />
-              <span className="leading-snug text-xs">Answers grounded live from page data and methodology context.</span>
-            </div>
+            {/* FE-11: the static grounding banner is gone. Grounding is
+                shown per answer, under the message, only when the backend
+                returned sources for it. */}
 
             {/* Messages Feed */}
             <div className="flex-1 overflow-y-auto overflow-x-hidden p-3.5 sm:p-4 space-y-4 relative assistant-scrollbar w-full min-w-0">
@@ -729,18 +809,14 @@ export default function RealEstateChatWidget({ defaultOpen = false }: { defaultO
                 // Auto-repair markdown table only if broken patterns exist
                 formattedText = repairBrokenMarkdownTable(formattedText);
 
+                // FE-10: ISO timestamps still render as readable dates,
+                // but only strings that match a full ISO timestamp.
+                // The decimal to dollar rewrite is removed entirely, so
+                // "version 1.234" stays "version 1.234".
                 formattedText = formattedText.replace(/\b\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})?\b/g, (_match) => {
                   try {
                     return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).format(new Date(_match));
                   } catch { return _match; }
-                });
-                
-                formattedText = formattedText.replace(/(\$?)(\d+)\.(\d{3,})(%?)/g, (_match, dollar, whole, frac, percent) => {
-                  const num = parseFloat(`${whole}.${frac}`);
-                  if (!dollar && !percent) {
-                    return `$${num.toFixed(2)}`;
-                  }
-                  return `${dollar}${num.toFixed(2)}${percent}`;
                 });
               }
 
@@ -899,18 +975,33 @@ export default function RealEstateChatWidget({ defaultOpen = false }: { defaultO
                   )}
                 </div>
                 
-                <button
-                  type="submit"
-                  disabled={loading || !input.trim()}
-                  className={`p-1.5 rounded-none flex items-center justify-center w-8 h-8 transition-all shrink-0 ${
-                    loading || !input.trim() 
-                      ? "bg-muted text-muted-foreground cursor-not-allowed" 
-                      : "bg-primary text-primary-foreground hover:bg-primary/90"
-                  }`}
-                  aria-label="Send message"
-                >
-                  <ArrowUp className="w-4 h-4 stroke-[3]" />
-                </button>
+                {/* FE-03: while a turn is running, the send control
+                    becomes a cancel button that aborts the stream and
+                    restores the input. */}
+                {loading ? (
+                  <button
+                    type="button"
+                    onClick={handleCancel}
+                    className="p-1.5 rounded-none flex items-center justify-center w-8 h-8 transition-all shrink-0 bg-muted text-muted-foreground hover:bg-red-500/20 hover:text-red-500"
+                    aria-label="Cancel request"
+                    title="Cancel request"
+                  >
+                    <X className="w-4 h-4 stroke-[3]" />
+                  </button>
+                ) : (
+                  <button
+                    type="submit"
+                    disabled={!input.trim()}
+                    className={`p-1.5 rounded-none flex items-center justify-center w-8 h-8 transition-all shrink-0 ${
+                      !input.trim() 
+                        ? "bg-muted text-muted-foreground cursor-not-allowed" 
+                        : "bg-primary text-primary-foreground hover:bg-primary/90"
+                    }`}
+                    aria-label="Send message"
+                  >
+                    <ArrowUp className="w-4 h-4 stroke-[3]" />
+                  </button>
+                )}
               </div>
             </form>
           </div>
