@@ -436,6 +436,10 @@ export default function RealEstateChatWidget({ defaultOpen = false }: { defaultO
     
     setLoading(true);
 
+    // DEP-04: timer for the backend waking note, cleared once the
+    // fetch answers or the turn ends.
+    let wakeTimer: number | undefined;
+
     // Capture URL SearchParam Filters to send to backend
     const activeFilters = {
       country: searchParams.get('country') || 'all',
@@ -454,7 +458,14 @@ export default function RealEstateChatWidget({ defaultOpen = false }: { defaultO
       const apiUrl = `${baseUrl}/api/v1/real-estate/chat/stream`;
       
       setLoadingStatus("Connecting...");
-      
+
+      // DEP-04: the free Render instance sleeps when idle, so the
+      // first reply can take about 20 seconds. Say so after 8 seconds
+      // with no response, instead of leaving "Connecting..." on screen.
+      wakeTimer = window.setTimeout(() => {
+        setLoadingStatus("Waking up the backend, this can take about 20 seconds…");
+      }, 8000);
+
       const response = await fetch(apiUrl, {
         method: 'POST',
         headers: { 
@@ -468,6 +479,10 @@ export default function RealEstateChatWidget({ defaultOpen = false }: { defaultO
           client_context: activeFilters
         })
       });
+
+      // Headers arrived, so the backend is awake: the note must not
+      // fire later and overwrite the live status.
+      window.clearTimeout(wakeTimer);
 
       if (!response.ok) {
         const errBody = await response.json().catch(() => ({}));
@@ -640,6 +655,7 @@ export default function RealEstateChatWidget({ defaultOpen = false }: { defaultO
         ];
       });
     } finally {
+      if (wakeTimer !== undefined) window.clearTimeout(wakeTimer);
       setLoading(false);
       setLoadingStatus(null);
     }
