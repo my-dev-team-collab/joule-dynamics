@@ -140,7 +140,9 @@ export default function ServiceTierSection() {
                 <span className="font-medium text-foreground text-sm group-hover:text-primary transition-colors">
                   {build.title}
                 </span>
-                <span className="text-muted-foreground text-xs leading-relaxed line-clamp-3">
+                {/* FE-33: the clamp breaks at a word boundary, so no
+                    description ends mid-word. */}
+                <span className="text-muted-foreground text-xs leading-relaxed line-clamp-3 break-normal">
                   {build.description}
                 </span>
               </div>

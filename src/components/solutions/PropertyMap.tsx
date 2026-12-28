@@ -56,6 +56,12 @@ export default function PropertyMap({ data, loading, totalProperties, activeMark
   // FE-06: when the Mapbox key is missing, the map area shows this
   // message naming the key, never its value, instead of a grey box.
   const [mapError, setMapError] = useState<string | null>(null);
+  // FE-20: a style load failure shows a message and a retry button
+  // instead of a blank panel. Kept separate from the FE-06 missing
+  // key case, which names the key.
+  const [mapLoadError, setMapLoadError] = useState<string | null>(null);
+  // FE-20: bumping this recreates the map, which is what Retry does.
+  const [mapAttempt, setMapAttempt] = useState(0);
 
   // Theme at mount only: the map is created once, and the style-sync effect
   // below handles later theme changes, so the map must not be recreated
@@ -123,6 +129,9 @@ export default function PropertyMap({ data, loading, totalProperties, activeMark
       return;
     }
 
+    setMapLoadError(null);
+    setMapReady(false);
+
     const initialStyle = mountThemeRef.current === 'light'
       ? "mapbox://styles/mapbox/light-v11"
       : "mapbox://styles/mapbox/dark-v11";
@@ -142,6 +151,22 @@ export default function PropertyMap({ data, loading, totalProperties, activeMark
       setMapReady(true);
     });
 
+    // FE-20: a style load failure before the map is ready is a failed
+    // load, not a blank panel. Single tile errors carry a tile on the
+    // event and are transient, so they never raise the overlay; nor
+    // does an error once the map has already loaded.
+    mapRef.current.on("error", (e) => {
+      const map = mapRef.current;
+      if (!map || map.loaded()) return;
+      if ((e as { tile?: unknown }).tile) return;
+      const status = (e.error as { status?: number } | undefined)?.status;
+      setMapLoadError(
+        status === 401 || status === 403
+          ? "The map style failed to load. The Mapbox token was rejected."
+          : "The map failed to load. Check your connection and try again."
+      );
+    });
+
     // CRITICAL: cleanup to prevent memory leaks (per Mapbox skill requirement)
     return () => {
       markersRef.current.forEach(m => m.remove());
@@ -149,7 +174,14 @@ export default function PropertyMap({ data, loading, totalProperties, activeMark
       mapRef.current?.remove();
       mapRef.current = null;
     };
-  }, []); // Run once on mount
+  }, [mapAttempt]); // Re-runs only on retry (FE-20)
+
+  // FE-20: retry recreates the map from scratch.
+  const retryMap = useCallback(() => {
+    setMapLoadError(null);
+    setMapReady(false);
+    setMapAttempt((n) => n + 1);
+  }, []);
 
   // ── Sync Mapbox Style with Theme ──────────────────────────────────────────
   useEffect(() => {
@@ -319,13 +351,22 @@ export default function PropertyMap({ data, loading, totalProperties, activeMark
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <MapPin className="size-4 text-primary shrink-0" />
-          <h4 className="font-semibold text-foreground">Property Locations</h4>
+        {/* FE-31: on a phone the heading reads on one line with the
+            count below it, instead of the two sharing a cramped row. */}
+        <div className="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-2">
+          <div className="flex items-center gap-2">
+            <MapPin className="size-4 text-primary shrink-0" />
+            <h4 className="font-semibold text-foreground">Property Locations</h4>
+          </div>
           {!loading && properties.length > 0 && (
-            <span className="text-xs text-muted-foreground ml-1">
+            <span className="text-xs text-muted-foreground ml-6 sm:ml-1">
               {totalProperties && totalProperties > properties.length 
-                ? `${properties.length} of ${totalProperties} mapped (${totalProperties - properties.length} missing location data)`
+                // DAT-14: the unmapped rows are not missing coordinates.
+                // Every active property has latitude and longitude; these
+                // rows have no rate history in the last 7 days, so the
+                // map never receives them. The count comes from the same
+                // rows the map renders.
+                ? `${properties.length} of ${totalProperties} mapped (${totalProperties - properties.length} without recent rate data)`
                 : `${properties.length} tracked ${properties.length === 1 ? "property" : "properties"}`}
             </span>
           )}
@@ -399,8 +440,24 @@ export default function PropertyMap({ data, loading, totalProperties, activeMark
           </div>
         )}
 
+        {/* FE-20: a failed style load names the failure and offers a
+            retry that recreates the map, instead of a blank panel. */}
+        {!loading && !mapError && mapLoadError && (
+          <div className="absolute inset-0 flex flex-col items-center justify-center z-10 bg-card/80 gap-2">
+            <MapPin className="size-6 text-muted-foreground opacity-40" />
+            <p className="text-xs text-muted-foreground text-center px-4">{mapLoadError}</p>
+            <button
+              type="button"
+              onClick={retryMap}
+              className="text-xs font-medium px-3 py-1.5 rounded-md border border-border text-foreground hover:bg-muted/60 transition-colors"
+            >
+              Retry map
+            </button>
+          </div>
+        )}
+
         {/* No coordinates message */}
-        {!loading && !mapError && properties.length === 0 && (
+        {!loading && !mapError && !mapLoadError && properties.length === 0 && (
           <div className="absolute inset-0 flex flex-col items-center justify-center z-10 bg-card/80 gap-2">
             <MapPin className="size-6 text-muted-foreground opacity-40" />
             <p className="text-xs text-muted-foreground">No coordinate data yet. Latitude and longitude will populate after the view update runs.</p>

@@ -16,6 +16,12 @@ globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
 const BACKEND = "https://backend.test";
 const QUESTION = "What is the current rate for this property?";
+// FE-25: the greeting the mocked backend returns with each fresh
+// session. The first session gets GREETING_1, later ones GREETING_2,
+// so a test can tell a greeting that came from the session response
+// apart from any hard coded copy in the widget.
+const GREETING_1 = "Hello from the test backend.";
+const GREETING_2 = "Hello again from the test backend.";
 
 interface StreamHandle {
   controller: ReadableStreamDefaultController<string>;
@@ -23,10 +29,12 @@ interface StreamHandle {
 
 let streamHandles: StreamHandle[] = [];
 let streamCalls = 0;
+let sessionCalls = 0;
 
 function installFetch() {
   streamHandles = [];
   streamCalls = 0;
+  sessionCalls = 0;
   vi.stubGlobal(
     "fetch",
     vi.fn(async (url: string, options?: RequestInit) => {
@@ -34,9 +42,13 @@ function installFetch() {
         return { ok: true, json: async () => ({ messages: [] }) } as Response;
       }
       if (url.includes("/api/v1/real-estate/session")) {
+        sessionCalls += 1;
         return {
           ok: true,
-          json: async () => ({ session_id: "sess-test" }),
+          json: async () => ({
+            session_id: "sess-test",
+            greeting: sessionCalls === 1 ? GREETING_1 : GREETING_2,
+          }),
         } as Response;
       }
       if (url.includes("/api/v1/real-estate/chat/stream")) {
@@ -266,5 +278,69 @@ describe("Pulse cancel (FE-03)", () => {
       ).toBeTruthy(),
     );
     expect(streamCalls).toBe(1);
+  });
+});
+
+describe("Pulse greeting from the backend (FE-25, FE-29, FE-30)", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.stubEnv("VITE_BACKEND_URL", BACKEND);
+    localStorage.clear();
+    installFetch();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it("the opening greeting comes from the session response", async () => {
+    renderWidget();
+    await waitForSync(() =>
+      expect(screen.getByText(GREETING_1)).toBeTruthy(),
+    );
+    // The old hard coded widget greeting is gone entirely.
+    expect(
+      screen.queryByText(/I'm Pulse, your Real Estate Intelligence Assistant/),
+    ).toBeNull();
+  });
+
+  it("a new chat shows the greeting from the fresh session", async () => {
+    renderWidget();
+    await waitForSync(() =>
+      expect(screen.getByText(GREETING_1)).toBeTruthy(),
+    );
+
+    fireEvent.click(screen.getByTitle("New Chat"));
+    await waitForSync(() =>
+      expect(screen.getByText(GREETING_2)).toBeTruthy(),
+    );
+    expect(screen.queryByText(GREETING_1)).toBeNull();
+  });
+
+  it("the chat input shows no version chip", async () => {
+    renderWidget();
+    await waitForSync(() =>
+      expect(screen.getByText(GREETING_1)).toBeTruthy(),
+    );
+    expect(screen.queryByText("rate-monitor-v1")).toBeNull();
+  });
+
+  it("the suggested questions sit under the greeting", async () => {
+    renderWidget();
+    await waitForSync(() =>
+      expect(screen.getByText(GREETING_1)).toBeTruthy(),
+    );
+    const greeting = screen.getByText(GREETING_1);
+    // The button text carries a "→ " prefix, so match by role and name.
+    const firstQuestion = screen.getByRole("button", {
+      name: /What is the average rate in Miami\?/,
+    });
+    // The greeting bubble comes before the first suggested question
+    // in the document, so the questions sit directly under it.
+    expect(
+      greeting.compareDocumentPosition(firstQuestion) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
   });
 });

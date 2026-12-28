@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, Fragment } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Bot, X, AlertCircle, Activity, Loader2, Maximize2, Minimize2, MessageSquarePlus, ArrowUp, Download, Mail, ExternalLink, MessageSquare, FileText, Copy, Check } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
@@ -252,17 +252,29 @@ function repairBrokenMarkdownTable(text: string): string {
 
 const SESSION_STORAGE_KEY = 'pulse_session_id';
 
-// Asks the server for a fresh signed session id. Returns null when the
-// backend cannot be reached or refuses.
-async function requestSessionId(baseUrl: string): Promise<string | null> {
+// FE-25: asks the server for a fresh signed session id and the one
+// backend greeting. The greeting comes from the backend, so the widget
+// holds no greeting of its own. Returns null when the backend cannot
+// be reached or refuses.
+async function requestSession(baseUrl: string): Promise<{ sessionId: string; greeting: string | null } | null> {
   try {
     const res = await fetch(`${baseUrl}/api/v1/real-estate/session`, { method: 'POST' });
     if (!res.ok) return null;
     const data = await res.json();
-    return typeof data.session_id === 'string' ? data.session_id : null;
+    if (typeof data.session_id !== 'string') return null;
+    return {
+      sessionId: data.session_id,
+      greeting: typeof data.greeting === 'string' ? data.greeting : null,
+    };
   } catch {
     return null;
   }
+}
+
+// FE-25: the opening assistant message, from the backend greeting. No
+// message when the backend gave none, so nothing invented is shown.
+function greetingMessage(greeting: string | null): Message[] {
+  return greeting ? [{ sender: 'assistant', text: greeting }] : [];
 }
 
 // Stored user turns carry the filters the widget sent with the question,
@@ -298,12 +310,11 @@ export default function RealEstateChatWidget({
   rowCount?: number | null;
 }) {
   const [isOpen, setIsOpen] = useState(defaultOpen);
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      sender: 'assistant',
-      text: "Hello! I'm Pulse, your Real Estate Intelligence Assistant. Ask me about live rate volatility, property availability, or how our tracking methodology works."
-    }
-  ]);
+  // FE-25: no hard coded greeting. The opening message is the greeting
+  // the backend returns with the session (loaded on mount or on a new
+  // chat), so the widget and the backend can never say hello
+  // differently. It starts empty until that greeting arrives.
+  const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [loadingStatus, setLoadingStatus] = useState<string | null>(null);
@@ -439,14 +450,11 @@ export default function RealEstateChatWidget({
 
   const handleNewChat = async () => {
     // A new chat asks the server for a fresh id, clears the stored id and
-    // clears the shown history.
-    setMessages([
-      {
-        sender: 'assistant',
-        text: "Hello! I'm Pulse, your Real Estate Intelligence Assistant. Ask me about live rate volatility, property availability, or how our tracking methodology works.",
-        isStreaming: false
-      }
-    ]);
+    // clears the shown history. The opening message is the greeting that
+    // comes back with the fresh id (FE-25), never a hard coded copy.
+    // The greeting only lands while the chat is still empty, so a
+    // question sent before the fresh id arrives is never wiped.
+    setMessages([]);
     setInput('');
     const baseUrl = import.meta.env.VITE_BACKEND_URL;
     if (!baseUrl) {
@@ -454,10 +462,11 @@ export default function RealEstateChatWidget({
       setSessionId(null);
       return;
     }
-    const freshId = await requestSessionId(baseUrl);
-    if (freshId) {
-      localStorage.setItem(SESSION_STORAGE_KEY, freshId);
-      setSessionId(freshId);
+    const session = await requestSession(baseUrl);
+    if (session) {
+      localStorage.setItem(SESSION_STORAGE_KEY, session.sessionId);
+      setSessionId(session.sessionId);
+      setMessages((prev) => (prev.length === 0 ? greetingMessage(session.greeting) : prev));
     } else {
       localStorage.removeItem(SESSION_STORAGE_KEY);
       setSessionId(null);
@@ -485,17 +494,26 @@ export default function RealEstateChatWidget({
                 sender: m.role,
                 text: stripContextPrefix(m.content),
               }));
-            if (turns.length > 0) setMessages(turns);
+            // FE-25: stored turns win. With none yet, the opening
+            // message is the greeting the history endpoint returns.
+            // Either only lands while the chat is still empty, so a
+            // question sent before the history arrives is never wiped
+            // by a stale response.
+            if (turns.length > 0) setMessages((prev) => (prev.length === 0 ? turns : prev));
+            else setMessages((prev) => (prev.length === 0 ? greetingMessage(typeof data.greeting === 'string' ? data.greeting : null) : prev));
             return;
           }
         } catch {
           // A failed history fetch falls through to a fresh id below.
         }
       }
-      const freshId = await requestSessionId(baseUrl);
-      if (!cancelled && freshId) {
-        localStorage.setItem(SESSION_STORAGE_KEY, freshId);
-        setSessionId(freshId);
+      const session = await requestSession(baseUrl);
+      if (!cancelled && session) {
+        localStorage.setItem(SESSION_STORAGE_KEY, session.sessionId);
+        setSessionId(session.sessionId);
+        // FE-25: the greeting only lands while the chat is still empty,
+        // so a question sent before the session arrives is never wiped.
+        setMessages((prev) => (prev.length === 0 ? greetingMessage(session.greeting) : prev));
       }
     };
     loadSession();
@@ -889,7 +907,9 @@ export default function RealEstateChatWidget({
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 p-3 sm:p-4 bg-primary hover:bg-primary/90 text-primary-foreground font-medium rounded-none shadow-lg flex items-center gap-2 transition-all active:scale-95"
+          // FE-28: the button clears the phone safe area at the bottom,
+          // so it never sits on the home indicator or covers page copy.
+          className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))] sm:right-6 z-40 p-3 sm:p-4 bg-primary hover:bg-primary/90 text-primary-foreground font-medium rounded-none shadow-lg flex items-center gap-2 transition-all active:scale-95"
           aria-label="Toggle Intelligence Assistant"
         >
           <Bot className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -1027,16 +1047,39 @@ export default function RealEstateChatWidget({
               const formattedMsg = { ...msg, text: formattedText };
 
               return (
-                <MessageBubble
-                  key={idx}
-                  id={`msg-${idx}`}
-                  index={idx}
-                  msg={formattedMsg}
-                  isLastMessage={isLastMessage}
-                  handleSend={handleSend}
-                  loading={loading}
-                  markdownComponents={markdownComponents}
-                />
+                <Fragment key={idx}>
+                  <MessageBubble
+                    id={`msg-${idx}`}
+                    index={idx}
+                    msg={formattedMsg}
+                    isLastMessage={isLastMessage}
+                    handleSend={handleSend}
+                    loading={loading}
+                    markdownComponents={markdownComponents}
+                  />
+                  {/* FE-29: the suggested questions sit directly under
+                      the greeting bubble, inside the message list, so
+                      no large empty area sits between them. They show
+                      while the chat is still just the greeting (or the
+                      greeting plus a question waiting for its answer)
+                      and go away once the first answer arrives. */}
+                  {idx === 0 && messages.length <= 2 && (
+                    <div className="pt-1">
+                      <p className="text-[11px] text-muted-foreground mb-2 font-medium">Suggested questions:</p>
+                      <div className="flex flex-col gap-1.5">
+                        {STARTER_QUESTIONS.map((q, i) => (
+                          <button
+                            key={i}
+                            onClick={() => handleSend(q)}
+                            className="text-left text-xs text-primary hover:bg-accent hover:text-accent-foreground p-1.5 rounded transition-colors"
+                          >
+                            → {q}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </Fragment>
               );
             })}
             {loading && loadingStatus && (
@@ -1049,24 +1092,6 @@ export default function RealEstateChatWidget({
             )}
             <div ref={messagesEndRef} />
           </div>
-
-          {/* Starter Quick Questions */}
-          {messages.length <= 2 && (
-            <div className="p-3 border-t border-border bg-card/50">
-              <p className="text-[11px] text-muted-foreground mb-2 font-medium">Suggested questions:</p>
-              <div className="flex flex-col gap-1.5">
-                {STARTER_QUESTIONS.map((q, i) => (
-                  <button
-                    key={i}
-                    onClick={() => handleSend(q)}
-                    className="text-left text-xs text-primary hover:bg-accent hover:text-accent-foreground p-1.5 rounded transition-colors"
-                  >
-                    → {q}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
 
           {/* Input Box */}
           <div className="p-4 pb-8 md:pb-4 border-t border-border bg-card">
@@ -1095,9 +1120,8 @@ export default function RealEstateChatWidget({
               />
               <div className="flex justify-between items-center mt-1">
                 <div className="flex items-center gap-2">
-                  <span className="px-2 py-0.5 bg-muted rounded text-xs font-mono text-muted-foreground">
-                    rate-monitor-v1
-                  </span>
+                  {/* FE-30: the version chip is gone
+                      from the input box. */}
                   {input.length > 0 && (
                     <span 
                       className={`px-1.5 py-0.5 rounded text-xs font-mono transition-all duration-150 ${
