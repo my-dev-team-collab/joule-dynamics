@@ -24,9 +24,14 @@ export function SystemStatusBar() {
   const [backendHealth, setBackendHealth] = useState<"ok" | "degraded">("ok");
 
   useEffect(() => {
+    // FE-19 fix: /api/v1/ready answers {"status": "ready", ...} when
+    // the backend is up, not "ok". Checking for "ok" marked the
+    // backend degraded on every page although it was healthy. A
+    // non-200 (503 when a dependency is down) still throws below and
+    // shows the badge, as intended.
     backendGet<{ status: string }>("/api/v1/ready")
       .then((res) => {
-        if (res?.status !== "ok") setBackendHealth("degraded");
+        if (res?.status !== "ready" && res?.status !== "ok") setBackendHealth("degraded");
       })
       .catch(() => setBackendHealth("degraded"));
   }, []);

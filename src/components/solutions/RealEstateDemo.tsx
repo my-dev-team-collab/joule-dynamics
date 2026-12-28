@@ -11,7 +11,7 @@
  * re-runs when the dataset changes due to a filter change, but respects a
  * manual user selection if that property is still in the filtered dataset.
  */
-import React, { useEffect, useRef, useMemo } from "react";
+import React, { useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
 
 import { Badge } from "@/components/ui/badge";
@@ -132,11 +132,6 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
     onSelectProperty?.(id);
   };
 
-  // Tracks whether the user explicitly picked a property via the dropdown.
-  // When true, auto-selection respects the choice as long as the property is
-  // still in the filtered dataset. When the user's pick drops out, this resets.
-  const userHasManuallySelected = useRef(false);
-
   // Temporal context derived from active date filters
   const temporalContext: TemporalContext = useMemo(
     () => getTemporalContext(startDate, endDate),
@@ -173,33 +168,34 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
   // always lock to it — skip scoring and manual-pick logic entirely.
   const isSinglePropertyLocked = uniqueProperties.length === 1;
 
+  // FE-09 fix: the pick is owned by the page, and a pick that is still
+  // in the filtered dataset always sticks. Auto-selection only fills
+  // an empty selection or one that dropped out of the dataset, so a
+  // map, table or dropdown pick can never be overwritten by a
+  // re-score when the rows reload. The old ref-based guard could lose
+  // a manual pick on a data reload; this rule is stated on the
+  // current selection itself, so it holds on every re-run.
   useEffect(() => {
     if (uniqueProperties.length === 0) {
       selectProperty(null);
-      userHasManuallySelected.current = false;
       return;
     }
 
     // Single-property lock takes full precedence
     if (isSinglePropertyLocked) {
       selectProperty(uniqueProperties[0].id);
-      userHasManuallySelected.current = false;
       return;
     }
 
     const availableIds = new Set(uniqueProperties.map((p) => p.id));
 
-    // If user manually picked a property that's still in the dataset, keep it
-    if (userHasManuallySelected.current && selectedPropertyId && availableIds.has(selectedPropertyId)) {
+    // A current pick that is still in the dataset stays, whether the
+    // user picked it or auto-selection did.
+    if (selectedPropertyId && availableIds.has(selectedPropertyId)) {
       return;
     }
 
-    // Manual pick dropped out of dataset (filtered away) — reset and re-score
-    if (userHasManuallySelected.current) {
-      userHasManuallySelected.current = false;
-    }
-
-    // Always re-run scoring algorithm when data changes (filter change or mount)
+    // No pick, or the pick dropped out of the dataset: re-score.
     const propStats = new Map<string, { count: number; maxVol: number; isRecent: boolean }>();
     const now = Date.now();
     const twoDaysAgo = now - 48 * 3600 * 1000;
@@ -229,13 +225,13 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
     } else {
       selectProperty(uniqueProperties[0].id);
     }
-    // data is intentionally the only dep — we want to re-score on every data change
+    // Re-run when the rows change or the pick changes, so a pick that
+    // drops out is replaced and a manual pick is never overwritten.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data]);
+  }, [data, selectedPropertyId]);
 
   // Handle user manually picking a property from the dropdown
   const handleUserSelectProperty = (id: string) => {
-    userHasManuallySelected.current = true;
     selectProperty(id);
   };
 

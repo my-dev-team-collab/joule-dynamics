@@ -266,9 +266,18 @@ async function requestSessionId(baseUrl: string): Promise<string | null> {
 }
 
 // Stored user turns carry the filters the widget sent with the question,
-// as "User Context Filters: {...}\nUser Query: <question>". Only the
-// question is shown.
+// as "User Context Filters: {...}\n<user_query>\n<question>\n</user_query>".
+// Only the question is shown, so the context payload never renders as
+// a user message. The older "User Query: " marker is kept as a fallback
+// for turns stored before this format.
 function stripContextPrefix(text: string): string {
+  const openTag = "<user_query>";
+  const closeTag = "</user_query>";
+  const start = text.indexOf(openTag);
+  const end = text.indexOf(closeTag);
+  if (start >= 0 && end > start) {
+    return text.slice(start + openTag.length, end).trim();
+  }
   const marker = '\nUser Query: ';
   const idx = text.indexOf(marker);
   return idx >= 0 ? text.slice(idx + marker.length) : text;
@@ -315,6 +324,94 @@ export default function RealEstateChatWidget({
   const abortRef = useRef<AbortController | null>(null);
   const abortReasonRef = useRef<"timeout" | "cancel" | null>(null);
   const sentTextRef = useRef("");
+  // FE-03 fix: one id per turn. Cancel and the 30 second timeout end
+  // the turn directly instead of waiting for the aborted fetch to
+  // reject, so a cancel can never re-send and a hang always shows its
+  // timeout message. A late rejection from a superseded turn touches
+  // no state. turnSettledRef marks a turn whose outcome is already
+  // shown, so cancel, timeout and the catch can never stack two
+  // error bubbles for one turn.
+  const turnIdRef = useRef(0);
+  const turnSettledRef = useRef(false);
+  // Mirrors `loading` for the send guard: a state update lands after
+  // a re-render, so two sends in one tick would both pass a state
+  // check and start two turns.
+  const loadingRef = useRef(false);
+
+  // Ends the turn with an error bubble: replaces an empty streaming
+  // bubble, appends the error to a partial one, or replaces an
+  // existing error instead of stacking duplicates. Runs at most once
+  // per turn, so the first of cancel, timeout or a late rejection
+  // wins and the others do nothing.
+  const failTurn = (turnId: number, errorMessage: string, isRetryable: boolean, restoreInput: boolean) => {
+    if (turnId !== turnIdRef.current || turnSettledRef.current) return;
+    turnSettledRef.current = true;
+    if (restoreInput) setInput(sentTextRef.current);
+    setMessages((prev) => {
+      const newMsgs = [...prev];
+      const lastIdx = newMsgs.length - 1;
+
+      // If the last message is an empty streaming assistant message, replace it entirely
+      if (newMsgs[lastIdx] && newMsgs[lastIdx].sender === 'assistant' && newMsgs[lastIdx].isStreaming && newMsgs[lastIdx].text === "") {
+        newMsgs[lastIdx] = {
+          sender: 'assistant',
+          text: errorMessage,
+          isError: true,
+          retryable: isRetryable,
+          isStreaming: false
+        };
+        return newMsgs;
+      }
+
+      // If it was already streaming text and got interrupted, append the error text
+      if (newMsgs[lastIdx] && newMsgs[lastIdx].sender === 'assistant' && newMsgs[lastIdx].isStreaming) {
+        newMsgs[lastIdx] = {
+          ...newMsgs[lastIdx],
+          text: newMsgs[lastIdx].text + `\n\n**[Error]** ${errorMessage}`,
+          isError: true,
+          retryable: isRetryable,
+          isStreaming: false
+        };
+        return newMsgs;
+      }
+
+      // If the last message is already an error message, replace it instead of stacking duplicates
+      if (newMsgs[lastIdx] && newMsgs[lastIdx].sender === 'assistant' && newMsgs[lastIdx].isError) {
+        newMsgs[lastIdx] = {
+          sender: 'assistant',
+          text: errorMessage,
+          isError: true,
+          retryable: isRetryable,
+          isStreaming: false
+        };
+        return newMsgs;
+      }
+
+      return [
+        ...prev,
+        {
+          sender: 'assistant',
+          text: errorMessage,
+          isError: true,
+          retryable: isRetryable,
+          isStreaming: false
+        }
+      ];
+    });
+    loadingRef.current = false;
+    setLoading(false);
+    setLoadingStatus(null);
+  };
+
+  // Ends a turn that finished normally (stream done). A no-op when
+  // the turn already ended with an error or was superseded.
+  const endTurn = (turnId: number) => {
+    if (turnId !== turnIdRef.current || turnSettledRef.current) return;
+    turnSettledRef.current = true;
+    loadingRef.current = false;
+    setLoading(false);
+    setLoadingStatus(null);
+  };
 
   // Auto-expand textarea height as user types up to max limit (140px)
   useEffect(() => {
@@ -445,7 +542,7 @@ export default function RealEstateChatWidget({
       }
     }
     
-    if (!text.trim() || loading) return;
+    if (!text.trim() || loadingRef.current) return;
 
     // If retrying an error message, remove that error bubble from history so it disappears immediately on retry
     if (targetErrorIndex !== undefined) {
@@ -470,6 +567,12 @@ export default function RealEstateChatWidget({
       sentTextRef.current = text;
     }
     
+    // FE-03 fix: this turn's id. The timeout, the catch and the
+    // finally below all check it, so only this turn can end itself.
+    const turnId = turnIdRef.current + 1;
+    turnIdRef.current = turnId;
+    turnSettledRef.current = false;
+    loadingRef.current = true;
     setLoading(true);
 
     // DEP-04: timer for the backend waking note, cleared once the
@@ -483,9 +586,15 @@ export default function RealEstateChatWidget({
     const abortController = new AbortController();
     abortRef.current = abortController;
     abortReasonRef.current = null;
+    // FE-03 fix: the timeout ends the turn itself. Waiting for the
+    // aborted fetch to reject left hangs with no message when the
+    // rejection never arrived, and a late rejection could overwrite
+    // the timeout with a cancel.
     turnTimeout = window.setTimeout(() => {
+      if (turnId !== turnIdRef.current || turnSettledRef.current) return;
       abortReasonRef.current = "timeout";
       abortController.abort();
+      failTurn(turnId, "Pulse took too long to respond (30 seconds). Please try again.", true, false);
     }, 30000);
 
     // Capture URL SearchParam Filters to send to backend
@@ -517,7 +626,9 @@ export default function RealEstateChatWidget({
       // first reply can take about 20 seconds. Say so after 8 seconds
       // with no response, instead of leaving "Connecting..." on screen.
       wakeTimer = window.setTimeout(() => {
-        setLoadingStatus("Waking up the backend, this can take about 20 seconds…");
+        if (turnId === turnIdRef.current && !turnSettledRef.current) {
+          setLoadingStatus("Waking up the backend, this can take about 20 seconds…");
+        }
       }, 8000);
 
       const response = await fetch(apiUrl, {
@@ -570,6 +681,9 @@ export default function RealEstateChatWidget({
 
       while (true) {
         const { done, value } = await reader.read();
+        // FE-03 fix: a superseded turn stops here instead of appending
+        // tokens to a message the user already cancelled.
+        if (turnId !== turnIdRef.current) return;
         if (done) break;
 
         buffer += decoder.decode(value, { stream: true });
@@ -578,6 +692,7 @@ export default function RealEstateChatWidget({
 
         let currentEvent = "";
         for (const line of lines) {
+          if (turnId !== turnIdRef.current) return;
           if (line.startsWith("event: ")) {
             currentEvent = line.slice(7).trim();
           } else if (line.startsWith("data: ")) {
@@ -653,6 +768,10 @@ export default function RealEstateChatWidget({
       let isRetryable = typeof err === 'object' && err !== null && errRecord.retryable !== undefined
         ? Boolean(errRecord.retryable)
         : true;
+      // FE-03 fix: only a user cancel restores the sent text. The
+      // restore runs inside failTurn, which is a no-op when the turn
+      // already ended by the cancel or timeout itself.
+      let restoreInput = false;
 
       // Handle native network failures across all browsers (Chrome, Safari, Firefox)
       if (
@@ -667,81 +786,41 @@ export default function RealEstateChatWidget({
         // FE-03: a timeout abort and a user cancel are different
         // outcomes. The timeout shows a timeout message; the cancel
         // restores the sent text so the user can edit and resend it.
+        // Either may already have ended the turn directly; failTurn
+        // below is a no-op then, so the message shown is the first
+        // one, never a second bubble.
         if (abortReasonRef.current === 'timeout') {
           errorMessage = "Pulse took too long to respond (30 seconds). Please try again.";
           isRetryable = true;
         } else {
           errorMessage = "Request was cancelled.";
           isRetryable = false;
-          setInput(sentTextRef.current);
+          restoreInput = true;
         }
       }
 
-      setMessages((prev) => {
-        const newMsgs = [...prev];
-        const lastIdx = newMsgs.length - 1;
-        
-        // If the last message is an empty streaming assistant message, replace it entirely
-        if (newMsgs[lastIdx] && newMsgs[lastIdx].sender === 'assistant' && newMsgs[lastIdx].isStreaming && newMsgs[lastIdx].text === "") {
-           newMsgs[lastIdx] = {
-             sender: 'assistant',
-             text: errorMessage,
-             isError: true,
-             retryable: isRetryable,
-             isStreaming: false
-           };
-           return newMsgs;
-        }
-        
-        // If it was already streaming text and got interrupted, append the error text
-        if (newMsgs[lastIdx] && newMsgs[lastIdx].sender === 'assistant' && newMsgs[lastIdx].isStreaming) {
-           newMsgs[lastIdx] = {
-             ...newMsgs[lastIdx],
-             text: newMsgs[lastIdx].text + `\n\n**[Error]** ${errorMessage}`,
-             isError: true,
-             retryable: isRetryable,
-             isStreaming: false
-           };
-           return newMsgs;
-        }
-
-        // If the last message is already an error message, replace it instead of stacking duplicates
-        if (newMsgs[lastIdx] && newMsgs[lastIdx].sender === 'assistant' && newMsgs[lastIdx].isError) {
-          newMsgs[lastIdx] = {
-            sender: 'assistant',
-            text: errorMessage,
-            isError: true,
-            retryable: isRetryable,
-            isStreaming: false
-          };
-          return newMsgs;
-        }
-        
-        return [
-          ...prev,
-          {
-            sender: 'assistant',
-            text: errorMessage,
-            isError: true,
-            retryable: isRetryable,
-            isStreaming: false
-          }
-        ];
-      });
+      failTurn(turnId, errorMessage, isRetryable, restoreInput);
     } finally {
       if (wakeTimer !== undefined) window.clearTimeout(wakeTimer);
       if (turnTimeout !== undefined) window.clearTimeout(turnTimeout);
-      abortRef.current = null;
-      setLoading(false);
-      setLoadingStatus(null);
+      if (abortRef.current === abortController) abortRef.current = null;
+      // Ends a turn that finished normally. A turn already ended by
+      // cancel, timeout or an error is settled, and a superseded turn
+      // must not clear the new turn's loading state.
+      if (turnId === turnIdRef.current) endTurn(turnId);
     }
   };
 
-  // FE-03: aborts the in-flight turn and restores the input. The error
-  // handler puts the sent text back into the box.
+  // FE-03 fix: cancel ends the turn directly (error bubble, input
+  // restored, loading cleared) instead of waiting for the aborted
+  // fetch to reject. The late rejection then finds a settled turn
+  // and does nothing, so no re-send can follow a cancel.
   const handleCancel = () => {
+    const turnId = turnIdRef.current;
+    if (!abortRef.current || turnSettledRef.current) return;
     abortReasonRef.current = "cancel";
-    abortRef.current?.abort();
+    abortRef.current.abort();
+    failTurn(turnId, "Request was cancelled.", false, true);
   };
 
   return (

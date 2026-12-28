@@ -60,6 +60,14 @@ export default function RealEstateDetailPage() {
   const [notFound, setNotFound] = useState(false);
   const [fetchNonce, setFetchNonce] = useState(0);
 
+  // FE-12 fix: the tab title names the property once it loads, so a
+  // detail page never keeps a stale "Page Not Found" title from an
+  // earlier route. SeoManager sets the generic detail title on
+  // navigation; this replaces it with the name.
+  useEffect(() => {
+    if (property) document.title = `${property.name} | Joule Dynamics`;
+  }, [property]);
+
   const loadPage = useCallback(async (pageNum: number, append: boolean) => {
     if (!id) return;
     if (append) setLoadingMore(true);
