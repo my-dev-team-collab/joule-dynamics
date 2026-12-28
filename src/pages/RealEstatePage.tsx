@@ -13,21 +13,36 @@
  *  - A multi-select searchable checkbox dropdown for the "Properties" filter
  *    sits at the front of the Global Filters bar.
  */
-import { useEffect, useState, useRef, useCallback } from "react";
-import { useSearchParams } from "react-router-dom";
-import { supabase } from "@/lib/supabaseClient";
+import { useEffect, useState, useRef, useCallback, useMemo, lazy, Suspense, type ComponentType, type ReactNode } from "react";
+import { useSearchParams, useNavigate } from "react-router-dom";
+import { backendGet } from "@/lib/backendClient";
 import { SystemStatusBar } from "@/components/layout/SystemStatusBar";
 import { LogoIcon } from "@/components/ui/Logo";
 import CredentialFooter from "@/components/layout/CredentialFooter";
-import RealEstateDemo from "@/components/solutions/RealEstateDemo";
-import PropertyMap from "@/components/solutions/PropertyMap";
 import ServiceTierSection from "@/components/solutions/ServiceTierSection";
-import RealEstateChatWidget from "@/components/solutions/RealEstateChatWidget";
 import ScrapeHealthStrip from "@/components/solutions/ScrapeHealthStrip";
 import { ErrorBoundary } from "@/components/ui/ErrorBoundary";
-import { ChevronDown, Search, Check, ArrowLeft, Activity } from "lucide-react";
+import { ChevronDown, Search, Check, ArrowLeft, Activity, Bot } from "lucide-react";
 import { getMarketCountry } from "@/lib/marketConfig";
 import HierarchicalMarketSelect from "@/components/solutions/HierarchicalMarketSelect";
+import type { RateRow } from "@/components/solutions/RealEstateDemo";
+
+// ── Heavy sections, split out of the initial /real-estate chunk ───────────────
+// RealEstateDemo pulls in recharts, PropertyMap pulls in mapbox-gl. Both are
+// code-split and only mounted once their section is near the viewport, so the
+// initial JavaScript for the route stays small. The chat widget (react-markdown
+// + remark-gfm) is only fetched when the user opens it, via the floating button
+// below or the "open-pulse" event fired by ServiceTierSection.
+const RealEstateDemo = lazy(() => import("@/components/solutions/RealEstateDemo"));
+const PropertyMap = lazy(() => import("@/components/solutions/PropertyMap"));
+type ChatWidgetProps = {
+  defaultOpen?: boolean;
+  // FE-09: the chart pick and the row count, sent with each question.
+  selectedPropertyId?: string | null;
+  selectedPropertyName?: string | null;
+  rowCount?: number | null;
+};
+type ChatWidgetComponent = ComponentType<ChatWidgetProps>;
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -37,6 +52,10 @@ interface RealEstateKPIs {
   spikes_7d: number;
   tracking_since: string | null;
   last_scrape_status: Record<string, string> | null;
+  // DAT-04 label basis, added in Phase 11. Optional because a backend
+  // deployed before Phase 11 does not return them yet.
+  total_properties?: number;
+  properties_reporting_7d?: number;
 }
 
 interface ScrapeHealthRow {
@@ -211,6 +230,65 @@ function PropertyMultiSelect({ allProperties, selectedIds, onChange }: PropertyM
   );
 }
 
+// ── Lazy section mount ────────────────────────────────────────────────────────
+// Renders `fallback` until the section scrolls near the viewport, then mounts
+// `children` once and keeps them mounted. Used for the heavy chart/map sections
+// so their code-split chunks are only fetched when the user is about to see them.
+function LazyMount({ fallback, children }: { fallback: ReactNode; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  // No IntersectionObserver (older browser / SSR): mount immediately.
+  const [visible, setVisible] = useState(() => typeof IntersectionObserver === "undefined");
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "400px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return <div ref={ref}>{visible ? children : fallback}</div>;
+}
+
+// Skeleton placeholders matching the lazy sections' size, shown while their
+// chunks load so the page layout does not jump.
+function DemoSkeleton() {
+  return (
+    <div className="flex w-full flex-col gap-6 bg-card p-6 text-sm animate-pulse min-h-[400px]">
+      <div className="flex flex-col gap-3">
+        <div className="flex justify-between">
+          <div className="h-5 w-36 rounded bg-muted/60" />
+          <div className="h-6 w-24 rounded bg-muted/60" />
+        </div>
+        <div className="h-52 w-full rounded-md bg-muted/40" />
+      </div>
+      <div className="h-32 w-full rounded-md bg-muted/40" />
+    </div>
+  );
+}
+
+function MapSkeleton() {
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex items-center gap-2">
+        <div className="h-5 w-40 rounded bg-muted/60 animate-pulse" />
+      </div>
+      <div className="h-[380px] w-full rounded-lg border border-border bg-muted/20 animate-pulse" />
+    </div>
+  );
+}
+
 // ── Main Page ─────────────────────────────────────────────────────────────────
 
 export default function RealEstatePage() {
@@ -293,70 +371,96 @@ export default function RealEstatePage() {
 
   // ── State ──────────────────────────────────────────────────────────────────
   const [kpis, setKpis]           = useState<RealEstateKPIs | null>(null);
-  const [data, setData]           = useState<any[]>([]);
+  const [data, setData]           = useState<RateRow[]>([]);
   const [scrapeHealth, setScrapeHealth] = useState<ScrapeHealthRow[]>([]);
   const [recentRuns, setRecentRuns]     = useState<RecentRunRow[]>([]);
   const [loading, setLoading]     = useState(true);
   const [allProperties, setAllProperties] = useState<PropertyMeta[]>([]);
+  // FE-08: the market list from the backend (get_tracked_markets), so a
+  // market added in the database appears with no frontend edit.
+  const [markets, setMarkets] = useState<{ market: string; country: string; active_properties: number | null }[] | null>(null);
+  // FE-01: the page level error. Set by the once-only fetch or the main
+  // fetch; the panel below shows it with a retry button.
+  const [dashboardError, setDashboardError] = useState<string | null>(null);
+  // FE-01: bumped by the retry button so both fetches run again.
+  const [fetchNonce, setFetchNonce] = useState(0);
+  // FE-02: paged rows. totalRows is the true filtered total from the
+  // server; data holds the pages loaded so far.
+  const [totalRows, setTotalRows] = useState(0);
+  const [hasMoreRows, setHasMoreRows] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
+  // FE-05: the health poll error, shown in the strip after two failed
+  // polls in a row.
+  const [healthError, setHealthError] = useState<string | null>(null);
+  // FE-09: the chart pick, lifted from RealEstateDemo so the chat widget
+  // can send it with the question.
+  const [selectedPropertyId, setSelectedPropertyId] = useState<string | null>(null);
+  const rowsPageRef = useRef(1);
+  const hasMoreRowsRef = useRef(false);
+  const loadingMoreRef = useRef(false);
+  const healthFailuresRef = useRef(0);
+  const loadMoreRef = useRef<HTMLDivElement | null>(null);
+
+  // FE-12 fix: "View details" from a map popup navigates inside the
+  // app instead of a full page load. Memoised so the map effect does
+  // not rebuild its markers on every render.
+  const navigate = useNavigate();
+  const handleViewDetails = useCallback((id: string) => {
+    navigate(`/real-estate/${id}`);
+  }, [navigate]);
+
+  // ── Chat widget: fetched on demand only ──────────────────────────────────────
+  // The widget pulls in react-markdown + remark-gfm, so it is not bundled with
+  // the page. It loads the first time the user opens it — via the floating
+  // button below, or via the "open-pulse" event fired by ServiceTierSection.
+  const [ChatWidget, setChatWidget] = useState<ChatWidgetComponent | null>(null);
+  const chatWidgetRef = useRef<ChatWidgetComponent | null>(null);
+  const loadChatWidget = useCallback(() => {
+    if (chatWidgetRef.current) return;
+    void import("@/components/solutions/RealEstateChatWidget").then((m) => {
+      chatWidgetRef.current = m.default;
+      setChatWidget(() => m.default);
+    });
+  }, []);
+
+  useEffect(() => {
+    const handleOpenPulse = () => loadChatWidget();
+    window.addEventListener("open-pulse", handleOpenPulse);
+    return () => window.removeEventListener("open-pulse", handleOpenPulse);
+  }, [loadChatWidget]);
 
   // ── Once-only: fetch distinct property metadata for filter dropdown options ──
-  // Uses v_rate_volatility (has anon SELECT grant) rather than the properties
-  // table directly (which may be protected by RLS). This gives us the full
-  // universe of tracked properties for populating the filter controls.
+  // Served by the backend dashboard route (SEC-01). The browser no longer
+  // reads Supabase direct. FE-01: a failure sets the page error state
+  // instead of only logging, and the retry button re-runs it.
   useEffect(() => {
-    supabase
-      .from("v_rate_volatility")
-      .select("property_id, property_name, market, platform, bedrooms, is_active")
-      .order("recorded_at", { ascending: false })
-      .limit(2500)
-      // No is_active filter here — dropdown options should show ALL properties
-      // (active and previously tracked) so Status filter works correctly.
-      .then(({ data: rows }) => {
+    backendGet<PropertyMeta[]>("/api/v1/real-estate/dashboard/properties")
+      .then((rows) => {
         if (!rows) return;
-        // Deduplicate by property_id to get one entry per property
-        const seen = new Map<string, PropertyMeta>();
-        for (const r of rows) {
-          if (!seen.has(r.property_id)) {
-            seen.set(r.property_id, {
-              id: r.property_id,
-              name: r.property_name,
-              market: r.market,
-              platform: r.platform,
-              bedrooms: r.bedrooms,
-            });
-          }
-        }
-        const sorted = Array.from(seen.values()).sort((a, b) =>
-          a.market.localeCompare(b.market) || a.name.localeCompare(b.name)
-        );
-        setAllProperties(sorted);
-      });
-  }, []);
-
-  // Realtime subscription to scrape_runs for live ingestion observability
-  useEffect(() => {
-    const channel = supabase
-      .channel('realestate:scrape_health_monitor')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'scrape_runs' }, () => {
-        supabase.from("v_scrape_health").select("*").then(({ data: rows }) => {
-          if (rows) setScrapeHealth(rows as unknown as ScrapeHealthRow[]);
-        });
-        supabase
-          .from("v_recent_runs")
-          .select("*")
-          .ilike("job_type", "%REAL_ESTATE%")
-          .order("started_at", { ascending: false })
-          .limit(5)
-          .then(({ data: rows }) => {
-            if (rows) setRecentRuns(rows as unknown as RecentRunRow[]);
-          });
+        setAllProperties(rows);
       })
-      .subscribe();
+      .catch((e) => {
+        console.error("Failed to fetch property list:", e);
+        setDashboardError("The property list failed to load.");
+      });
+  }, [fetchNonce]);
 
-    return () => {
-      void supabase.removeChannel(channel);
-    };
-  }, []);
+  // FE-08: the tracked market list from the backend get_tracked_markets
+  // call, so a market added in the database appears with no frontend edit.
+  useEffect(() => {
+    backendGet<{ market: string; country: string; active_properties: number | null }[]>("/api/v1/real-estate/dashboard/markets")
+      .then((rows) => {
+        if (rows) setMarkets(rows);
+      })
+      .catch((e) => {
+        console.error("Failed to fetch market list:", e);
+      });
+  }, [fetchNonce]);
+
+  // Realtime subscriptions were removed in Stage 2 Phase 1 (SEC-01): the
+  // browser no longer holds a Supabase client, and the live realtime
+  // publication holds zero tables, so the channels received nothing.
+  // Polling replaces them below (FE-05).
 
   // Derive distinct options dynamically from allProperties (not from filtered data)
   const platforms      = [...new Set(allProperties.map(p => p.platform).filter(Boolean))].sort();
@@ -365,102 +469,183 @@ export default function RealEstatePage() {
   )].sort((a, b) => a - b);
 
   // ── Server-side filtered fetch — re-fires on every filter change ───────────
+  // Served by the backend dashboard routes (SEC-01). The browser no longer
+  // reads Supabase direct.
+  // Stringify the property-id array to get a stable dependency value.
+  const filterPropertyIdsKey = filterPropertyIds.join(",");
+
+  // Shared filter params for the KPI, health and paged rows routes.
+  const buildSharedParams = useCallback(() => {
+    const countryMarkets = filterCountry !== "all"
+      ? [...new Set(allProperties.filter(p => getMarketCountry(p.market) === filterCountry).map(p => p.market))]
+      : [];
+
+    // Determine effective property IDs for the KPI call and filtering.
+    // Derived from the stable joined key (not the fresh array built
+    // from search params each render) so the effect only re-runs when
+    // the selected IDs actually change.
+    let effectivePropertyIds: string[] | null = filterPropertyIdsKey ? filterPropertyIdsKey.split(",") : null;
+    if (filterCountry !== "all" && filterMarket === "all") {
+      const countryPropIds = allProperties
+        .filter(p => getMarketCountry(p.market) === filterCountry)
+        .map(p => p.id);
+      effectivePropertyIds = effectivePropertyIds
+        ? effectivePropertyIds.filter(id => countryPropIds.includes(id))
+        : countryPropIds;
+    }
+
+    const isActive = filterTracked === "all" ? undefined
+      : filterTracked === "tracked" ? true : false;
+
+    return {
+      market: filterMarket !== "all" ? filterMarket : undefined,
+      markets: filterMarket === "all" && countryMarkets.length > 0
+        ? countryMarkets.join(",") : undefined,
+      platform: filterPlatform !== "all" ? filterPlatform : undefined,
+      bedrooms: filterBedrooms !== "all" ? Number(filterBedrooms) : undefined,
+      is_active: isActive,
+      property_ids: effectivePropertyIds && effectivePropertyIds.length > 0
+        ? effectivePropertyIds.join(",") : undefined,
+      start_date: filterStartDate ?? undefined,
+      end_date: filterEndDate ?? undefined,
+    };
+  }, [filterCountry, filterMarket, filterPlatform, filterBedrooms, filterTracked,
+      filterStartDate, filterEndDate, filterPropertyIdsKey, allProperties]);
+
+  // FE-02: loads one page of 500 rows from the paged route. Page 1
+  // replaces the rows; later pages append. DAT-11: the route applies
+  // the 7 day default window when the caller picks no dates.
+  const loadRowsPage = useCallback(async (pageNum: number, append: boolean) => {
+    if (append) setLoadingMore(true);
+    try {
+      const page = await backendGet<{ rows: RateRow[]; total: number; page: number; page_size: number; loaded: number }>(
+        "/api/v1/real-estate/dashboard/volatility/paged",
+        { ...buildSharedParams(), page: pageNum, page_size: 500 },
+      );
+      setTotalRows(page.total);
+      rowsPageRef.current = pageNum;
+      const more = pageNum * page.page_size < page.total;
+      setHasMoreRows(more);
+      hasMoreRowsRef.current = more;
+      setData(prev => append ? [...prev, ...page.rows] : page.rows);
+      return true;
+    } catch (e) {
+      console.error("Failed to fetch rate rows:", e);
+      if (!append) setDashboardError("Rate rows failed to load.");
+      return false;
+    } finally {
+      if (append) setLoadingMore(false);
+    }
+  }, [buildSharedParams]);
+
   useEffect(() => {
     const fetchData = async () => {
       setLoading(true);
       try {
-        // Build filtered v_rate_volatility query
-        let query = supabase
-          .from("v_rate_volatility")
-          .select("*")
-          .order("recorded_at", { ascending: false })
-          .order("stay_date",   { ascending: false })
-          .limit(2500);
-
-        const countryMarkets = filterCountry !== "all"
-          ? [...new Set(allProperties.filter(p => getMarketCountry(p.market) === filterCountry).map(p => p.market))]
-          : [];
-
-        // Determine effective property IDs for RPC and filtering
-        let effectivePropertyIds: string[] | null = filterPropertyIds.length > 0 ? filterPropertyIds : null;
-        if (filterCountry !== "all" && filterMarket === "all") {
-          const countryPropIds = allProperties
-            .filter(p => getMarketCountry(p.market) === filterCountry)
-            .map(p => p.id);
-          effectivePropertyIds = effectivePropertyIds
-            ? effectivePropertyIds.filter(id => countryPropIds.includes(id))
-            : countryPropIds;
-        }
-
-        if (filterMarket !== "all") {
-          query = query.eq("market", filterMarket);
-        } else if (filterCountry !== "all" && countryMarkets.length > 0) {
-          query = query.in("market", countryMarkets);
-        }
-
-        if (filterPlatform !== "all")        query = query.eq("platform", filterPlatform);
-        if (filterBedrooms !== "all")        query = query.eq("bedrooms", Number(filterBedrooms));
-        if (filterTracked === "tracked")     query = query.eq("is_active", true);
-        if (filterTracked === "untracked")   query = query.eq("is_active", false);
-        if (effectivePropertyIds && effectivePropertyIds.length > 0) {
-          query = query.in("property_id", effectivePropertyIds);
-        }
-        if (filterStartDate)                 query = query.gte("stay_date", filterStartDate);
-        if (filterEndDate)                   query = query.lte("stay_date", filterEndDate);
-
-        // Build parameterized RPC call
-        const rpcParams: Record<string, unknown> = {
-          p_market:        filterMarket !== "all"        ? filterMarket        : null,
-          p_platform:      filterPlatform !== "all"      ? filterPlatform      : null,
-          p_bedrooms:      filterBedrooms !== "all"      ? Number(filterBedrooms) : null,
-          p_is_active:     filterTracked === "all"       ? null
-                         : filterTracked === "tracked"   ? true : false,
-          p_property_ids:  effectivePropertyIds,
-          p_start_date:    filterStartDate ?? null,
-          p_end_date:      filterEndDate   ?? null,
-        };
-
-        const [kpiRes, dataRes, healthRes, runsRes] = await Promise.all([
-          supabase.rpc("get_dashboard_kpis", rpcParams),
-          query,
-          supabase.from("v_scrape_health").select("*"),
-          supabase
-            .from("v_recent_runs")
-            .select("*")
-            .ilike("job_type", "%REAL_ESTATE%")
-            .order("started_at", { ascending: false })
-            .limit(5),
+        const [kpiData, healthRows, runRows] = await Promise.all([
+          backendGet<Record<string, unknown>>("/api/v1/real-estate/dashboard/kpis", buildSharedParams()),
+          backendGet<ScrapeHealthRow[]>("/api/v1/real-estate/dashboard/scrape-health"),
+          backendGet<RecentRunRow[]>("/api/v1/real-estate/dashboard/recent-runs", { job_type: "REAL_ESTATE_MONITOR", limit: 20 }),
         ]);
 
-        if (kpiRes.data) {
-          const d = kpiRes.data as Record<string, unknown>;
-          setKpis((d.real_estate as RealEstateKPIs) ?? null);
+        if (kpiData) {
+          setKpis((kpiData.real_estate as RealEstateKPIs) ?? null);
         }
-        if (dataRes.data) {
-          setData(dataRes.data);
+        if (healthRows) {
+          setScrapeHealth(healthRows);
         }
-        if (healthRes.data) {
-          setScrapeHealth(healthRes.data as unknown as ScrapeHealthRow[]);
+        if (runRows) {
+          setRecentRuns(runRows);
         }
-        if (runsRes.data) {
-          setRecentRuns(runsRes.data as unknown as RecentRunRow[]);
-        }
+        setDashboardError(null);
       } catch (e) {
+        // FE-01: the main fetch sets the page error state, with a retry
+        // button in the panel below, instead of only logging.
         console.error("Unexpected error fetching dashboard data:", e);
+        setDashboardError("Dashboard data failed to load. Check the backend and retry.");
       } finally {
         setLoading(false);
       }
+      // FE-02: first page of rows, replacing any rows from the old filter.
+      rowsPageRef.current = 1;
+      hasMoreRowsRef.current = false;
+      await loadRowsPage(1, false);
     };
 
     void fetchData();
-    // Stringify array to get a stable dependency value
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filterCountry, filterMarket, filterPlatform, filterBedrooms, filterTracked,
-      filterStartDate, filterEndDate, filterPropertyIds.join(",")]);
+      filterStartDate, filterEndDate, filterPropertyIdsKey, allProperties,
+      fetchNonce, loadRowsPage]);
+
+  // FE-05: one 60 second poll replaces the realtime channels. It
+  // refreshes the health data (scrape health and recent runs). Two
+  // failed polls in a row show the error state in the health strip.
+  useEffect(() => {
+    const pollHealth = async () => {
+      try {
+        const [healthRows, runRows] = await Promise.all([
+          backendGet<ScrapeHealthRow[]>("/api/v1/real-estate/dashboard/scrape-health"),
+          backendGet<RecentRunRow[]>("/api/v1/real-estate/dashboard/recent-runs", { job_type: "REAL_ESTATE_MONITOR", limit: 20 }),
+        ]);
+        if (healthRows) setScrapeHealth(healthRows);
+        if (runRows) setRecentRuns(runRows);
+        healthFailuresRef.current = 0;
+        setHealthError(null);
+      } catch (e) {
+        healthFailuresRef.current += 1;
+        if (healthFailuresRef.current >= 2) {
+          setHealthError("the backend did not answer twice in a row");
+        }
+      }
+    };
+    const timer = window.setInterval(() => { void pollHealth(); }, 60000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  // FE-02: infinite scroll. When the sentinel below the dashboard comes
+  // into view and more pages exist, the next page loads and appends.
+  useEffect(() => {
+    loadingMoreRef.current = loadingMore;
+  }, [loadingMore]);
+
+  useEffect(() => {
+    const el = loadMoreRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver((entries) => {
+      if (
+        entries.some((entry) => entry.isIntersecting) &&
+        hasMoreRowsRef.current &&
+        !loadingMoreRef.current &&
+        !loading
+      ) {
+        void loadRowsPage(rowsPageRef.current + 1, true);
+      }
+    }, { rootMargin: "600px" });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [loading, loadRowsPage]);
+
+  // FE-09: the selected property name for the chat widget, from the
+  // property metadata, falling back to the latest loaded row.
+  const selectedPropertyName = useMemo(() => {
+    if (!selectedPropertyId) return null;
+    const meta = allProperties.find(p => p.id === selectedPropertyId);
+    if (meta) return meta.name;
+    const row = data.find(r => r.property_id === selectedPropertyId);
+    return row?.property_name ?? null;
+  }, [selectedPropertyId, allProperties, data]);
 
   // ── Helpers ────────────────────────────────────────────────────────────────
+  // FE-07: fixed map from count to literal class names, so Tailwind sees
+  // every class at build time. No interpolated grid-cols class remains.
+  const SKELETON_GRID_CLASS: Record<number, string> = {
+    1: "grid grid-cols-1 gap-4 mb-6",
+    2: "grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6",
+    3: "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mb-6",
+    4: "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-6",
+  };
   const renderSkeleton = (count = 4) => (
-    <div className={`grid grid-cols-1 sm:grid-cols-2 md:grid-cols-${count} gap-4 mb-6`}>
+    <div className={SKELETON_GRID_CLASS[count] ?? SKELETON_GRID_CLASS[4]}>
       {Array.from({ length: count }).map((_, i) => (
         <div key={i} className="p-4 border border-border bg-card/50 rounded-lg animate-pulse">
           <div className="h-4 w-20 bg-muted/60 mb-2 rounded" />
@@ -469,6 +654,13 @@ export default function RealEstatePage() {
       ))}
     </div>
   );
+
+  // FE-01: the retry button re-runs the once-only fetch and the main
+  // fetch by bumping the nonce both effects depend on.
+  const retryFetch = useCallback(() => {
+    setDashboardError(null);
+    setFetchNonce(n => n + 1);
+  }, []);
 
   // ── Render ─────────────────────────────────────────────────────────────────
   return (
@@ -480,11 +672,11 @@ export default function RealEstatePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-xs font-mono">
             <a
-              href="/live-systems"
+              href="/"
               className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors font-medium"
             >
               <ArrowLeft className="size-3.5" />
-              <span>Live Systems</span>
+              <span>Home</span>
             </a>
             <span className="text-muted-foreground/40 font-sans">/</span>
             <span className="text-foreground font-semibold uppercase tracking-wider text-[11px] sm:text-xs truncate max-w-[200px] sm:max-w-none">
@@ -492,7 +684,7 @@ export default function RealEstatePage() {
             </span>
           </div>
           <div className="hidden sm:flex items-center gap-1.5 text-[10px] font-mono text-muted-foreground bg-muted/40 px-2 py-0.5 rounded border border-border/50">
-            <span className="size-1.5 rounded-full bg-green-500 animate-pulse" />
+            <span className="size-1.5 rounded-none bg-green-500 animate-pulse" />
             <span>LIVE FEED</span>
           </div>
         </div>
@@ -507,37 +699,55 @@ export default function RealEstatePage() {
             Real Estate Rate Monitor
           </h1>
           <p className="mt-3 sm:mt-4 text-sm sm:text-lg text-muted-foreground leading-relaxed">
-            Live nightly rate intelligence across short-term rental markets worldwide. Tracking competitor pricing, detecting rate volatility, and surfacing booking availability in real time by checking each listing up to 4 times daily. Originally built to monitor NYC and Miami pricing during the 2026 World Cup, the platform now monitors global markets including Lagos and Abuja, proving that expanding to new regions requires only a configuration change rather than an infrastructure rebuild.
+            Live rate intelligence for short-term rentals. It watches your listings and your competitors' prices across four markets, flags the moves that matter, and answers market questions in plain language. Ask Pulse, or get an email when a price passes a limit you set.
           </p>
         </div>
+
+        {/* FE-01: error panel with the failure reason and a retry button
+            that re-runs the fetch. Shown when the once-only fetch or the
+            main fetch fails. */}
+        {dashboardError && (
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 p-4 border border-red-500/40 bg-red-500/10 rounded-lg" role="alert">
+            <p className="flex-1 text-sm text-red-500">{dashboardError}</p>
+            <button
+              type="button"
+              onClick={retryFetch}
+              className="shrink-0 text-xs font-medium px-3 py-1.5 rounded-md border border-red-500/50 text-red-500 hover:bg-red-500/10 transition-colors"
+            >
+              Retry
+            </button>
+          </div>
+        )}
 
         {/* Global Filters */}
         <div className="flex flex-col gap-2.5 p-3.5 sm:p-4 border border-border bg-card/50 rounded-lg shadow-sm">
           <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Global Filters</span>
+          {/* FE-01: the controls stay enabled with no data, and an empty
+              state message says so, instead of hiding them. */}
+          {allProperties.length === 0 && !loading && (
+            <p className="text-xs text-muted-foreground">No properties loaded yet. The filters will fill in once the data arrives.</p>
+          )}
           <div className="grid grid-cols-1 sm:grid-cols-2 md:flex md:flex-wrap gap-2.5 sm:gap-3 items-end">
 
             {/* ── Multi-select property filter (Parent) ── */}
-            {allProperties.length > 0 && (
-              <div className="w-full sm:w-auto">
-                <PropertyMultiSelect
-                  allProperties={allProperties}
-                  selectedIds={filterPropertyIds}
-                  onChange={setPropertyFilter}
-                />
-              </div>
-            )}
+            <div className="w-full sm:w-auto">
+              <PropertyMultiSelect
+                allProperties={allProperties}
+                selectedIds={filterPropertyIds}
+                onChange={setPropertyFilter}
+              />
+            </div>
 
             {/* ── Combined Country & Market Hierarchical Matrix Filter (Power BI style) ── */}
-            {allProperties.length > 0 && (
-              <div className="w-full sm:w-auto">
-                <HierarchicalMarketSelect
-                  allProperties={allProperties}
-                  selectedCountry={filterCountry}
-                  selectedMarket={filterMarket}
-                  onSelect={handleHierarchySelect}
-                />
-              </div>
-            )}
+            <div className="w-full sm:w-auto">
+              <HierarchicalMarketSelect
+                allProperties={allProperties}
+                markets={markets}
+                selectedCountry={filterCountry}
+                selectedMarket={filterMarket}
+                onSelect={handleHierarchySelect}
+              />
+            </div>
 
             {platforms.length > 1 && (
               <div className="flex flex-col gap-1 w-full sm:w-auto">
@@ -645,10 +855,15 @@ export default function RealEstatePage() {
             const lastCheckTime = activeRun?.started_at || lastCompletedRun?.finished_at || lastCompletedRun?.started_at || reHealth?.last_started_at || (data.length > 0 ? data[0].recorded_at : null);
             const freshnessText = isRunning
               ? (activeRun?.started_at ? `Syncing (started ${timeAgo(activeRun.started_at)})` : "Sync in progress")
-              : (lastCompletedRun?.finished_at ? `Refreshed ${timeAgo(lastCompletedRun.finished_at)}` : (lastCheckTime ? `Refreshed ${timeAgo(lastCheckTime)}` : "Live (4× Daily)"));
+              // FE-08: the last run time from the health route. No
+              // hard coded cadence claim remains as a fallback.
+              : (lastCompletedRun?.finished_at ? `Refreshed ${timeAgo(lastCompletedRun.finished_at)}` : (lastCheckTime ? `Refreshed ${timeAgo(lastCheckTime)}` : "Live"));
 
-            // Dynamic properties count derived live from RPC & recent scraper runs
-            const totalTracked = kpis?.properties_tracked || lastCompletedRun?.items_attempted || 0;
+            // FE-13: the count comes from the KPI call only. Until it
+            // returns, the skeleton above shows (loading state), never
+            // a run count. The card and the badge agree because both
+            // use this number.
+            const totalTracked = kpis.properties_tracked;
             const attempted = (reHealth && reHealth.items_attempted > 0)
               ? reHealth.items_attempted
               : (lastCompletedRun && lastCompletedRun.items_attempted > 0 ? lastCompletedRun.items_attempted : totalTracked);
@@ -673,7 +888,11 @@ export default function RealEstatePage() {
 
             return (
               <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4">
-                <KPICard label="Properties Tracked" value={kpis.properties_tracked} subtext="Active short-term rentals" />
+                {/* DAT-04: the tracked count states its basis from the live
+                    KPI fields (active of total, reporting in the last 7 days)
+                    instead of a hardcoded "65". Falls back to the old static
+                    text when the backend predates Phase 11. */}
+                <KPICard label="Properties Tracked" value={kpis.properties_tracked} subtext={kpis.total_properties !== undefined && kpis.properties_reporting_7d !== undefined ? `${kpis.properties_tracked} of ${kpis.total_properties} total · ${kpis.properties_reporting_7d} reporting in 7 days` : "Active short-term rentals"} />
                 <KPICard label="Rate Changes (7d)"  value={kpis.rate_changes_7d} subtext="Historical pricing events" />
                 <KPICard 
                   label="25%+ Spikes (7d)"   
@@ -692,8 +911,8 @@ export default function RealEstatePage() {
 
                   <div className="flex items-center gap-2 my-1">
                     <span className="relative flex size-2 shrink-0">
-                      <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${pulseColor}`} />
-                      <span className={`relative inline-flex rounded-full size-2 ${pulseColor}`} />
+                      <span className={`animate-ping absolute inline-flex h-full w-full rounded-none opacity-75 ${pulseColor}`} />
+                      <span className={`relative inline-flex rounded-none size-2 ${pulseColor}`} />
                     </span>
                     <span className={`text-lg sm:text-2xl font-bold ${statusColorText}`}>
                       {statusLabel}
@@ -717,27 +936,69 @@ export default function RealEstatePage() {
           })()}
         </ErrorBoundary>
 
-        {/* Main Dashboard Widget */}
+        {/* Main Dashboard Widget — recharts loads with this section */}
         <ErrorBoundary fallbackMessage="Failed to load Rate Monitor dashboard.">
           <div className="border border-border rounded-lg overflow-hidden bg-card/30">
-            <RealEstateDemo
-              data={data}
-              loading={loading}
-              startDate={filterStartDate}
-              endDate={filterEndDate}
-            />
+            <LazyMount fallback={<DemoSkeleton />}>
+              <Suspense fallback={<DemoSkeleton />}>
+                <RealEstateDemo
+                  data={data}
+                  loading={loading}
+                  startDate={filterStartDate}
+                  endDate={filterEndDate}
+                  selectedPropertyId={selectedPropertyId}
+                  onSelectProperty={setSelectedPropertyId}
+                  lastRunAt={recentRuns.find(r =>
+                    (r.status === 'SUCCESS' || r.finished_at !== null) &&
+                    r.job_type?.toUpperCase().includes('REAL_ESTATE')
+                  )?.finished_at ?? null}
+                />
+              </Suspense>
+            </LazyMount>
           </div>
         </ErrorBoundary>
 
-        {/* Property Map */}
+        {/* FE-02: the true total and the count loaded, so a cut off is
+            visible. The sentinel below loads the next page on scroll. */}
+        {totalRows > 0 && (
+          <p className="text-xs text-muted-foreground -mt-4">
+            Showing {data.length} of {totalRows} rows
+            {hasMoreRows ? " — scroll for more" : ""}
+          </p>
+        )}
+        <div ref={loadMoreRef} aria-hidden="true" />
+        {hasMoreRows && !loadingMore && (
+          <button
+            type="button"
+            onClick={() => void loadRowsPage(rowsPageRef.current + 1, true)}
+            className="text-xs font-medium px-3 py-1.5 rounded-md border border-border text-foreground hover:bg-muted/60 transition-colors"
+          >
+            Load more rows
+          </button>
+        )}
+        {loadingMore && (
+          <p className="text-xs text-muted-foreground">Loading more rows…</p>
+        )}
+
+        {/* Property Map — mapbox-gl loads with this section */}
         <ErrorBoundary fallbackMessage="Failed to load property map.">
-          <PropertyMap
-            data={data}
-            loading={loading}
-            totalProperties={kpis?.properties_tracked}
-            activeMarket={filterMarket}
-            activeCountry={filterCountry}
-          />
+          <LazyMount fallback={<MapSkeleton />}>
+            <Suspense fallback={<MapSkeleton />}>
+              <PropertyMap
+                data={data}
+                loading={loading}
+                totalProperties={kpis?.properties_tracked}
+                activeMarket={filterMarket}
+                activeCountry={filterCountry}
+                // FE-09 fix: a map pick is a page-level pick, so Pulse
+                // answers for it, like a chart or table pick.
+                onSelectProperty={setSelectedPropertyId}
+                // FE-12 fix: detail links from map popups navigate
+                // inside the app instead of a full page load.
+                onViewDetails={handleViewDetails}
+              />
+            </Suspense>
+          </LazyMount>
         </ErrorBoundary>
 
         {/* Service Tier Section */}
@@ -746,9 +1007,31 @@ export default function RealEstatePage() {
       </main>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
-        <ScrapeHealthStrip />
+        {/* FE-05: the strip shows the polled runs (real estate only) and
+            the poll error after two failed polls. */}
+        <ScrapeHealthStrip runs={recentRuns} loading={loading} error={healthError} />
 
-        <RealEstateChatWidget />
+        {/* Chat widget — fetched on first open, not with the initial bundle.
+            The stand-in button below is identical to the widget's own floating
+            button; once loaded, the widget renders its own button/panel. */}
+        {ChatWidget ? (
+          <ChatWidget
+            defaultOpen
+            selectedPropertyId={selectedPropertyId}
+            selectedPropertyName={selectedPropertyName}
+            rowCount={data.length}
+          />
+        ) : (
+          <button
+            onClick={loadChatWidget}
+            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 p-3 sm:p-4 bg-primary hover:bg-primary/90 text-primary-foreground font-medium rounded-none shadow-lg flex items-center gap-2 transition-all active:scale-95"
+            aria-label="Toggle Intelligence Assistant"
+          >
+            <Bot className="w-5 h-5 sm:w-6 sm:h-6" />
+            {/* Hide text on small screens for responsiveness */}
+            <span className="hidden sm:inline-block text-sm font-semibold pr-1">Ask Pulse</span>
+          </button>
+        )}
 
         <CredentialFooter />
       </div>

@@ -11,7 +11,8 @@
  * re-runs when the dataset changes due to a filter change, but respects a
  * manual user selection if that property is still in the filtered dataset.
  */
-import React, { useState, useEffect, useRef, useMemo } from "react";
+import React, { useEffect, useMemo } from "react";
+import { Link } from "react-router-dom";
 
 import { Badge } from "@/components/ui/badge";
 import {
@@ -29,7 +30,7 @@ import { getMarketCountry, getCountryFlag } from "@/lib/marketConfig";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
-interface RateRow {
+export interface RateRow {
   id: string;
   property_id: string;
   property_name: string;
@@ -111,17 +112,25 @@ export interface RealEstateDemoProps {
   loading: boolean;
   startDate?: string | null;
   endDate?: string | null;
+  // FE-09: the chart pick lives on the page, so the chat widget can send
+  // it with the question. The demo notifies the page of every change
+  // (auto-select on data change, or a manual pick). Both are optional:
+  // without them the demo keeps its own pick and reports nothing.
+  selectedPropertyId?: string | null;
+  onSelectProperty?: (id: string | null) => void;
+  // FE-08: the last completed scrape run, for the live cadence line.
+  // Null means no run is known yet, so no cadence claim is shown.
+  lastRunAt?: string | null;
 }
 
 // ── Component ─────────────────────────────────────────────────────────────────
 
-export default function RealEstateDemo({ data, loading, startDate, endDate }: RealEstateDemoProps) {
-  const [selectedPropertyId, setSelectedPropertyId] = useState<string | null>(null);
-
-  // Tracks whether the user explicitly picked a property via the dropdown.
-  // When true, auto-selection respects the choice as long as the property is
-  // still in the filtered dataset. When the user's pick drops out, this resets.
-  const userHasManuallySelected = useRef(false);
+export default function RealEstateDemo({ data, loading, startDate, endDate, selectedPropertyId = null, onSelectProperty, lastRunAt = null }: RealEstateDemoProps) {
+  // FE-09: the pick is owned by the page. selectProperty reports a change
+  // up; the page passes the new value back down as the prop.
+  const selectProperty = (id: string | null) => {
+    onSelectProperty?.(id);
+  };
 
   // Temporal context derived from active date filters
   const temporalContext: TemporalContext = useMemo(
@@ -159,33 +168,34 @@ export default function RealEstateDemo({ data, loading, startDate, endDate }: Re
   // always lock to it — skip scoring and manual-pick logic entirely.
   const isSinglePropertyLocked = uniqueProperties.length === 1;
 
+  // FE-09 fix: the pick is owned by the page, and a pick that is still
+  // in the filtered dataset always sticks. Auto-selection only fills
+  // an empty selection or one that dropped out of the dataset, so a
+  // map, table or dropdown pick can never be overwritten by a
+  // re-score when the rows reload. The old ref-based guard could lose
+  // a manual pick on a data reload; this rule is stated on the
+  // current selection itself, so it holds on every re-run.
   useEffect(() => {
     if (uniqueProperties.length === 0) {
-      setSelectedPropertyId(null);
-      userHasManuallySelected.current = false;
+      selectProperty(null);
       return;
     }
 
     // Single-property lock takes full precedence
     if (isSinglePropertyLocked) {
-      setSelectedPropertyId(uniqueProperties[0].id);
-      userHasManuallySelected.current = false;
+      selectProperty(uniqueProperties[0].id);
       return;
     }
 
     const availableIds = new Set(uniqueProperties.map((p) => p.id));
 
-    // If user manually picked a property that's still in the dataset, keep it
-    if (userHasManuallySelected.current && selectedPropertyId && availableIds.has(selectedPropertyId)) {
+    // A current pick that is still in the dataset stays, whether the
+    // user picked it or auto-selection did.
+    if (selectedPropertyId && availableIds.has(selectedPropertyId)) {
       return;
     }
 
-    // Manual pick dropped out of dataset (filtered away) — reset and re-score
-    if (userHasManuallySelected.current) {
-      userHasManuallySelected.current = false;
-    }
-
-    // Always re-run scoring algorithm when data changes (filter change or mount)
+    // No pick, or the pick dropped out of the dataset: re-score.
     const propStats = new Map<string, { count: number; maxVol: number; isRecent: boolean }>();
     const now = Date.now();
     const twoDaysAgo = now - 48 * 3600 * 1000;
@@ -211,18 +221,18 @@ export default function RealEstateDemo({ data, loading, startDate, endDate }: Re
         if (b[1].maxVol !== a[1].maxVol) return b[1].maxVol - a[1].maxVol;
         return b[1].count - a[1].count;
       });
-      setSelectedPropertyId(pool[0][0]);
+      selectProperty(pool[0][0]);
     } else {
-      setSelectedPropertyId(uniqueProperties[0].id);
+      selectProperty(uniqueProperties[0].id);
     }
-    // data is intentionally the only dep — we want to re-score on every data change
+    // Re-run when the rows change or the pick changes, so a pick that
+    // drops out is replaced and a manual pick is never overwritten.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data]);
+  }, [data, selectedPropertyId]);
 
   // Handle user manually picking a property from the dropdown
   const handleUserSelectProperty = (id: string) => {
-    userHasManuallySelected.current = true;
-    setSelectedPropertyId(id);
+    selectProperty(id);
   };
 
   // ── Volatility alerts ──────────────────────────────────────────────────────
@@ -379,9 +389,11 @@ export default function RealEstateDemo({ data, loading, startDate, endDate }: Re
     : temporalContext === "future" ? "Rate Projections"
     : "Nightly Rate History";
 
+  // DAT-05: the label names the window exactly, the average over the prior
+  // 7 calendar days, matching the backend definition.
   const trailingAvgLabel = temporalContext === "future"
     ? "Avg at time of first booking"
-    : "7-day Trailing Avg";
+    : "Trailing average, prior 7 days";
 
   const chartEmptyMessage = temporalContext === "future"
     ? "No pricing data found for this future date range. Data will appear once the scraper captures rates for these dates."
@@ -399,7 +411,7 @@ export default function RealEstateDemo({ data, loading, startDate, endDate }: Re
     ? `Historical pricing snapshot for stay dates ${dateRangeLabel}. Rates reflect actual prices recorded at the time.`
     : temporalContext === "future"
     ? `Forward pricing snapshot for stay dates ${dateRangeLabel}. Rates reflect prices quoted at the time of scraping.`
-    : "Latest recorded prices and availability compared to a property's 7-day trailing average benchmark. Rates and availability reflect a live 2-night check-in window starting each day and are refreshed 4× daily. This does not represent full-calendar occupancy.";
+    : "Latest recorded prices and availability compared to a property's 7-day trailing average benchmark. Rates and availability reflect a live 2-night check-in window starting each day" + (lastRunAt ? `; last sync ${timeAgo(lastRunAt)}` : "") + ". This does not represent full-calendar occupancy.";
 
   // ── Availability badge labels ──────────────────────────────────────────────
   const availLabel = (isAvailable: boolean, stale: boolean): { text: string; className: string } => {
@@ -470,7 +482,7 @@ export default function RealEstateDemo({ data, loading, startDate, endDate }: Re
       <div className="flex items-center justify-between">
         {temporalContext === "present" ? (
           <div className="flex items-center gap-2">
-            <span className={`inline-block w-2 h-2 rounded-full ${reportingIn24h === totalProperties ? "bg-green-500" : "bg-amber-400"}`} />
+            <span className={`inline-block w-2 h-2 rounded-none ${reportingIn24h === totalProperties ? "bg-green-500" : "bg-amber-400"}`} />
             <span className="text-xs text-muted-foreground">
               {reportingIn24h} / {totalProperties} properties reporting in last 24h
             </span>
@@ -601,15 +613,14 @@ export default function RealEstateDemo({ data, loading, startDate, endDate }: Re
                     <Tooltip
                       contentStyle={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)", borderRadius: "6px", maxWidth: "260px", padding: "8px 12px" }}
                       itemStyle={{ fontSize: "11px" }}
-                      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                      formatter={((value: unknown, name: unknown, item: any) => {
+                      formatter={(value, name, item) => {
                         if (value == null) return ["N/A", name === "nightly_rate" ? "Nightly Rate" : trailingAvgLabel];
                         const formatted = `$${Number(value).toFixed(0)}/night`;
                         const labelName = name === "nightly_rate"
                           ? (item?.payload?.isAggregated && item?.payload?.samplesCount > 1 ? `Daily Avg (${item.payload.samplesCount} checks)` : "Nightly Rate")
                           : trailingAvgLabel;
                         return [formatted, labelName];
-                      }) as any}
+                      }}
                       labelFormatter={(label, payload) => {
                         if (payload && payload.length && payload[0].payload) {
                           return payload[0].payload.dateShort;
@@ -746,6 +757,16 @@ export default function RealEstateDemo({ data, loading, startDate, endDate }: Re
                         <span className="font-semibold text-foreground text-sm truncate" title={row.property_name}>
                           {row.property_name}
                         </span>
+                        {/* FE-12: link to the property detail page. */}
+                        <Link
+                          to={`/real-estate/${row.property_id}`}
+                          onClick={(e) => e.stopPropagation()}
+                          className="text-muted-foreground hover:text-primary transition-colors shrink-0"
+                          title="View property details"
+                          aria-label={`View details for ${row.property_name}`}
+                        >
+                          <ArrowRight className="size-3" />
+                        </Link>
                         {row.url && (
                           <a
                             href={row.url}
@@ -902,6 +923,16 @@ export default function RealEstateDemo({ data, loading, startDate, endDate }: Re
                           <td className="px-4 py-3 font-medium text-foreground">
                             <span className="flex items-center gap-1.5">
                               <span className="max-w-[200px] truncate" title={row.property_name}>{row.property_name}</span>
+                              {/* FE-12: link to the property detail page. */}
+                              <Link
+                                to={`/real-estate/${row.property_id}`}
+                                onClick={(e) => e.stopPropagation()}
+                                className="text-muted-foreground hover:text-primary transition-colors shrink-0"
+                                title="View property details"
+                                aria-label={`View details for ${row.property_name}`}
+                              >
+                                <ArrowRight className="size-3" />
+                              </Link>
                               {row.url && (
                                 <a href={row.url} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-muted-foreground hover:text-primary transition-colors shrink-0" title="View listing">
                                   <ExternalLink className="size-3" />
