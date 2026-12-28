@@ -4,22 +4,7 @@ import { Bot, X, AlertCircle, Activity, Loader2, Maximize2, Minimize2, MessageSq
 import ReactMarkdown from 'react-markdown';
 import type { Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import html2pdf from 'html2pdf.js';
-
-export const exportMarkdownToPdf = (elementId: string, filename: string = 'Real_Estate_Report.pdf') => {
-  const element = document.getElementById(elementId);
-  if (!element) return;
-  
-  const opt = {
-    margin:       [10, 10, 10, 10] as [number, number, number, number],
-    filename:     filename,
-    image:        { type: 'jpeg' as const, quality: 0.98 },
-    html2canvas:  { scale: 2, useCORS: true },
-    jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' } as const
-  };
-
-  html2pdf().set(opt).from(element).save();
-};
+import { exportMarkdownToPdf } from '@/lib/export-markdown-to-pdf';
 
 interface Message {
   sender: 'assistant' | 'user';
@@ -143,7 +128,7 @@ const MessageBubble = ({
               key={actionIdx}
               onClick={() => handleSend(action)}
               disabled={loading}
-              className="inline-flex items-center max-w-full px-2.5 py-1 sm:px-3 sm:py-1.5 text-xs font-medium text-primary dark:text-primary bg-primary/10 hover:bg-primary/20 border border-primary/30 hover:border-primary/50 rounded-full shadow-sm transition-all duration-150 active:scale-95 disabled:opacity-50 text-left whitespace-normal break-words"
+              className="inline-flex items-center max-w-full px-2.5 py-1 sm:px-3 sm:py-1.5 text-xs font-medium text-primary dark:text-primary bg-primary/10 hover:bg-primary/20 border border-primary/30 hover:border-primary/50 rounded-none shadow-sm transition-all duration-150 active:scale-95 disabled:opacity-50 text-left whitespace-normal break-words"
             >
               <span className="break-words leading-tight">{action}</span>
             </button>
@@ -195,7 +180,7 @@ const TOOL_LABELS: Record<string, string> = {
   suggest_actions:               "Preparing suggested actions...",
 };
 
-function formatToolLabel(tool: string, args?: Record<string, any>): string {
+function formatToolLabel(tool: string, args?: Record<string, string | number | boolean | null | undefined>): string {
   if (args) {
     const market = args.market || args.p_market;
     const property = args.property_name || args.name || args.p_property_name;
@@ -251,8 +236,32 @@ function repairBrokenMarkdownTable(text: string): string {
   return repaired;
 }
 
-export default function RealEstateChatWidget() {
-  const [isOpen, setIsOpen] = useState(false);
+const SESSION_STORAGE_KEY = 'pulse_session_id';
+
+// Asks the server for a fresh signed session id. Returns null when the
+// backend cannot be reached or refuses.
+async function requestSessionId(baseUrl: string): Promise<string | null> {
+  try {
+    const res = await fetch(`${baseUrl}/api/v1/real-estate/session`, { method: 'POST' });
+    if (!res.ok) return null;
+    const data = await res.json();
+    return typeof data.session_id === 'string' ? data.session_id : null;
+  } catch {
+    return null;
+  }
+}
+
+// Stored user turns carry the filters the widget sent with the question,
+// as "User Context Filters: {...}\nUser Query: <question>". Only the
+// question is shown.
+function stripContextPrefix(text: string): string {
+  const marker = '\nUser Query: ';
+  const idx = text.indexOf(marker);
+  return idx >= 0 ? text.slice(idx + marker.length) : text;
+}
+
+export default function RealEstateChatWidget({ defaultOpen = false }: { defaultOpen?: boolean }) {
+  const [isOpen, setIsOpen] = useState(defaultOpen);
   const [messages, setMessages] = useState<Message[]>([
     {
       sender: 'assistant',
@@ -264,8 +273,10 @@ export default function RealEstateChatWidget() {
   const [loadingStatus, setLoadingStatus] = useState<string | null>(null);
   const [searchParams] = useSearchParams();
 
-  // Browser-scoped persistent session ID
-  const [sessionId, setSessionId] = useState(() => crypto.randomUUID());
+  // Server issued session id (SES-01). The id is issued by POST /session,
+  // stored in localStorage, and sent in every chat request. No id is made
+  // on the client. The stored history for the id is fetched on mount.
+  const [sessionId, setSessionId] = useState<string | null>(null);
   const [isMaximized, setIsMaximized] = useState(false);
   
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -281,8 +292,9 @@ export default function RealEstateChatWidget() {
     }
   }, [input]);
 
-  const handleNewChat = () => {
-    setSessionId(crypto.randomUUID());
+  const handleNewChat = async () => {
+    // A new chat asks the server for a fresh id, clears the stored id and
+    // clears the shown history.
     setMessages([
       {
         sender: 'assistant',
@@ -291,7 +303,61 @@ export default function RealEstateChatWidget() {
       }
     ]);
     setInput('');
+    const baseUrl = import.meta.env.VITE_BACKEND_URL;
+    if (!baseUrl) {
+      localStorage.removeItem(SESSION_STORAGE_KEY);
+      setSessionId(null);
+      return;
+    }
+    const freshId = await requestSessionId(baseUrl);
+    if (freshId) {
+      localStorage.setItem(SESSION_STORAGE_KEY, freshId);
+      setSessionId(freshId);
+    } else {
+      localStorage.removeItem(SESSION_STORAGE_KEY);
+      setSessionId(null);
+    }
   };
+
+  // On mount, reuse the stored server issued id and render its stored
+  // history. A rejected stored id (400 or 404) gets a fresh id instead.
+  useEffect(() => {
+    let cancelled = false;
+    const loadSession = async () => {
+      const baseUrl = import.meta.env.VITE_BACKEND_URL;
+      if (!baseUrl) return;
+      const storedId = localStorage.getItem(SESSION_STORAGE_KEY);
+      if (storedId) {
+        try {
+          const res = await fetch(`${baseUrl}/api/v1/real-estate/session/history?session_id=${encodeURIComponent(storedId)}`);
+          if (res.ok) {
+            const data = await res.json();
+            if (cancelled) return;
+            setSessionId(storedId);
+            const turns = (data.messages || [])
+              .filter((m: { role?: string }) => m.role === 'user' || m.role === 'assistant')
+              .map((m: { role: 'user' | 'assistant'; content: string }) => ({
+                sender: m.role,
+                text: stripContextPrefix(m.content),
+              }));
+            if (turns.length > 0) setMessages(turns);
+            return;
+          }
+        } catch {
+          // A failed history fetch falls through to a fresh id below.
+        }
+      }
+      const freshId = await requestSessionId(baseUrl);
+      if (!cancelled && freshId) {
+        localStorage.setItem(SESSION_STORAGE_KEY, freshId);
+        setSessionId(freshId);
+      }
+    };
+    loadSession();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === 'Enter' && !e.shiftKey) {
@@ -370,6 +436,10 @@ export default function RealEstateChatWidget() {
     
     setLoading(true);
 
+    // DEP-04: timer for the backend waking note, cleared once the
+    // fetch answers or the turn ends.
+    let wakeTimer: number | undefined;
+
     // Capture URL SearchParam Filters to send to backend
     const activeFilters = {
       country: searchParams.get('country') || 'all',
@@ -381,11 +451,21 @@ export default function RealEstateChatWidget() {
     };
 
     try {
-      const baseUrl = import.meta.env.VITE_BACKEND_URL ?? "https://johnalbarkaibrahim-sentimentscope.hf.space";
+      const baseUrl = import.meta.env.VITE_BACKEND_URL;
+      if (!baseUrl) {
+        throw { message: "Pulse is not configured. Please try again later.", retryable: false };
+      }
       const apiUrl = `${baseUrl}/api/v1/real-estate/chat/stream`;
       
       setLoadingStatus("Connecting...");
-      
+
+      // DEP-04: the free Render instance sleeps when idle, so the
+      // first reply can take about 20 seconds. Say so after 8 seconds
+      // with no response, instead of leaving "Connecting..." on screen.
+      wakeTimer = window.setTimeout(() => {
+        setLoadingStatus("Waking up the backend, this can take about 20 seconds…");
+      }, 8000);
+
       const response = await fetch(apiUrl, {
         method: 'POST',
         headers: { 
@@ -399,6 +479,10 @@ export default function RealEstateChatWidget() {
           client_context: activeFilters
         })
       });
+
+      // Headers arrived, so the backend is awake: the note must not
+      // fire later and overwrite the live status.
+      window.clearTimeout(wakeTimer);
 
       if (!response.ok) {
         const errBody = await response.json().catch(() => ({}));
@@ -474,7 +558,7 @@ export default function RealEstateChatWidget() {
                 case "error":
                   throw payload;
               }
-            } catch (e: any) {
+            } catch (e: unknown) {
               if (currentEvent === "error") throw e;
             }
             currentEvent = "";
@@ -485,24 +569,36 @@ export default function RealEstateChatWidget() {
       if (!receivedDoneEvent) {
         throw { message: "Connection to Pulse was interrupted mid-stream. Please check your network and try again.", retryable: true };
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
+      // The stream can throw a string, an Error, or a plain object shaped
+      // like { message, retryable }, so narrow from unknown instead of any.
+      const errRecord = (typeof err === "object" && err !== null ? err : {}) as {
+        message?: unknown;
+        error?: unknown;
+        name?: unknown;
+        retryable?: unknown;
+      };
+      const rawMessage = errRecord.message || errRecord.error;
+      const messageText = typeof errRecord.message === "string" ? errRecord.message : "";
       let errorMessage = typeof err === 'string'
         ? err
-        : (err.message || err.error || "An unexpected error occurred. Please try again later.");
-      let isRetryable = typeof err === 'object' && err !== null && err.retryable !== undefined
-        ? Boolean(err.retryable)
+        : (typeof rawMessage === 'string' && rawMessage
+          ? rawMessage
+          : "An unexpected error occurred. Please try again later.");
+      let isRetryable = typeof err === 'object' && err !== null && errRecord.retryable !== undefined
+        ? Boolean(errRecord.retryable)
         : true;
 
       // Handle native network failures across all browsers (Chrome, Safari, Firefox)
       if (
-        (err.name === 'TypeError' && (err.message?.includes('fetch') || err.message?.includes('Failed to fetch') || err.message?.includes('Load failed'))) ||
-        err.message?.toLowerCase().includes('failed to fetch') ||
-        err.message?.toLowerCase().includes('networkerror') ||
-        err.message?.toLowerCase().includes('load failed')
+        (errRecord.name === 'TypeError' && (messageText.includes('fetch') || messageText.includes('Failed to fetch') || messageText.includes('Load failed'))) ||
+        messageText.toLowerCase().includes('failed to fetch') ||
+        messageText.toLowerCase().includes('networkerror') ||
+        messageText.toLowerCase().includes('load failed')
       ) {
         errorMessage = "Failed to connect to the server. Please check your internet connection.";
         isRetryable = true;
-      } else if (err.name === 'AbortError') {
+      } else if (errRecord.name === 'AbortError') {
         errorMessage = "Request was cancelled.";
         isRetryable = false;
       }
@@ -559,6 +655,7 @@ export default function RealEstateChatWidget() {
         ];
       });
     } finally {
+      if (wakeTimer !== undefined) window.clearTimeout(wakeTimer);
       setLoading(false);
       setLoadingStatus(null);
     }
@@ -570,7 +667,7 @@ export default function RealEstateChatWidget() {
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 p-3 sm:p-4 bg-primary hover:bg-primary/90 text-primary-foreground font-medium rounded-full shadow-lg flex items-center gap-2 transition-all active:scale-95"
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 p-3 sm:p-4 bg-primary hover:bg-primary/90 text-primary-foreground font-medium rounded-none shadow-lg flex items-center gap-2 transition-all active:scale-95"
           aria-label="Toggle Intelligence Assistant"
         >
           <Bot className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -616,7 +713,7 @@ export default function RealEstateChatWidget() {
           <div className={`flex flex-col flex-1 overflow-hidden ${isMaximized ? 'max-w-4xl mx-auto w-full' : 'w-full'}`}>
             {/* Intelligence Grounding Notice */}
             <div className="px-3.5 sm:px-4 py-2 bg-primary/10 border-b border-primary/20 flex items-center gap-2 text-xs text-primary shrink-0">
-              <span className="size-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+              <span className="size-2 rounded-none bg-emerald-500 animate-pulse shrink-0" />
               <Database className="w-3.5 h-3.5 shrink-0 text-primary" />
               <span className="leading-snug text-xs">Answers grounded live from page data and methodology context.</span>
             </div>
@@ -661,7 +758,7 @@ export default function RealEstateChatWidget() {
                 td: ({ children, ...props }) => (
                   <td className="p-2 border-b border-border/50" {...props}>{children}</td>
                 ),
-                a: ({ children, href, title, ...props }: any) => {
+                a: ({ children, href, ...props }: React.ComponentProps<"a">) => {
                   const isWhatsApp = href?.startsWith('https://wa.me');
                   const isEmail = href?.startsWith('mailto:');
                   
@@ -694,7 +791,7 @@ export default function RealEstateChatWidget() {
                           <span>MD</span>
                         </a>
                         <button
-                          onClick={() => exportMarkdownToPdf(`msg-${idx}`, `Real_Estate_Report_${sessionId}.pdf`)}
+                          onClick={() => void exportMarkdownToPdf(`msg-${idx}`, `Real_Estate_Report_${sessionId}.pdf`)}
                           className="inline-flex items-center gap-2 px-3.5 py-1.5 font-medium text-primary dark:text-primary bg-primary/10 border border-primary/30 hover:bg-primary/20 rounded-lg transition-colors no-underline"
                         >
                           <FileText className="w-4 h-4" />
@@ -729,7 +826,7 @@ export default function RealEstateChatWidget() {
             })}
             {loading && loadingStatus && (
               <div className="flex justify-start">
-                <div className="flex items-center gap-2 bg-transparent text-primary py-1.5 px-3 border border-primary/20 bg-primary/5 rounded-full mt-2 animate-in fade-in zoom-in duration-300">
+                <div className="flex items-center gap-2 bg-transparent text-primary py-1.5 px-3 border border-primary/20 bg-primary/5 rounded-none mt-2 animate-in fade-in zoom-in duration-300">
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
                   <span className="text-xs font-medium tracking-wide">{loadingStatus}</span>
                 </div>
@@ -805,7 +902,7 @@ export default function RealEstateChatWidget() {
                 <button
                   type="submit"
                   disabled={loading || !input.trim()}
-                  className={`p-1.5 rounded-full flex items-center justify-center w-8 h-8 transition-all shrink-0 ${
+                  className={`p-1.5 rounded-none flex items-center justify-center w-8 h-8 transition-all shrink-0 ${
                     loading || !input.trim() 
                       ? "bg-muted text-muted-foreground cursor-not-allowed" 
                       : "bg-primary text-primary-foreground hover:bg-primary/90"
