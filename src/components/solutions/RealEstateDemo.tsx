@@ -331,19 +331,27 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
 
   // ── Market averages ────────────────────────────────────────────────────────
   const marketSummary = useMemo(() => {
-    const map: Record<string, { sum: number; count: number; total: number }> = {};
+    const map: Record<string, { sum: number; count: number; total: number; lastSeenSum: number; lastSeenCount: number }> = {};
     latestPerProperty.forEach(r => {
       if (!r.market) return;
-      if (!map[r.market]) map[r.market] = { sum: 0, count: 0, total: 0 };
+      if (!map[r.market]) map[r.market] = { sum: 0, count: 0, total: 0, lastSeenSum: 0, lastSeenCount: 0 };
       map[r.market].total += 1;
+      // FE-37: the last seen rate is the mean over every latest row
+      // with a rate, available or not, so a fully booked market still
+      // shows a rate instead of a bare "Fully Booked".
+      if (r.nightly_rate !== null) {
+        map[r.market].lastSeenSum += r.nightly_rate;
+        map[r.market].lastSeenCount += 1;
+      }
       if (r.nightly_rate !== null && r.is_available) {
         map[r.market].sum += r.nightly_rate;
         map[r.market].count += 1;
       }
     });
-    return Object.entries(map).map(([market, { sum, count, total }]) => ({
+    return Object.entries(map).map(([market, { sum, count, total, lastSeenSum, lastSeenCount }]) => ({
       market,
       avg: count > 0 ? sum / count : null,
+      lastSeenAvg: lastSeenCount > 0 ? lastSeenSum / lastSeenCount : null,
       count,
       total,
     })).sort((a, b) => {
@@ -405,7 +413,7 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
     ? `Mean nightly rate across priced listings for ${dateRangeLabel}.`
     : temporalContext === "future"
     ? `Mean projected rate across pre-priced listings for ${dateRangeLabel}.`
-    : "Current mean nightly rate aggregated across all priced listings in each respective region.";
+    : "Current mean nightly rate across priced listings in each region. A market with no available listing shows its last seen rate.";
 
   const snapshotDescription = temporalContext === "historical"
     ? `Historical pricing snapshot for stay dates ${dateRangeLabel}. Rates reflect actual prices recorded at the time.`
@@ -484,7 +492,13 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
           <div className="flex items-center gap-2">
             <span className={`inline-block w-2 h-2 rounded-none ${reportingIn24h === totalProperties ? "bg-green-500" : "bg-amber-400"}`} />
             <span className="text-xs text-muted-foreground">
-              {reportingIn24h} / {totalProperties} properties reporting in last 24h
+              {/* FE-35: the strip states its basis and names the
+                  listings that did not report as the gone listings,
+                  so the total reads the same as the KPI card. */}
+              {reportingIn24h} of {totalProperties} properties reported in the last 24h
+              {totalProperties > reportingIn24h && (
+                <> · {totalProperties - reportingIn24h} gone {totalProperties - reportingIn24h === 1 ? "listing has" : "listings have"} not reported</>
+              )}
             </span>
           </div>
         ) : (
@@ -531,7 +545,9 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
                 >
                   <div className="flex flex-col gap-0.5 min-w-0 flex-1">
                     <span className="font-medium text-foreground text-sm flex items-center gap-1.5 min-w-0">
-                      <span className="truncate" title={spike.property_name}>{spike.property_name}</span>
+                      {/* FE-23: the name wraps to two lines at word
+                          boundaries instead of cutting mid-word. */}
+                      <span className="line-clamp-2 leading-snug min-w-0" title={spike.property_name}>{spike.property_name}</span>
                       {spike.url && (
                         <a href={spike.url} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-muted-foreground hover:text-primary transition-colors shrink-0" title="View listing">
                           <ExternalLink className="size-3" />
@@ -684,8 +700,17 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
                     <div key={m.market} className="p-2.5 rounded border border-border/60 bg-card/40 flex flex-col gap-0.5 hover:border-border transition-colors">
                       <span className="text-xs text-muted-foreground truncate capitalize">{m.market}</span>
                       <span className="text-sm font-bold text-foreground">
-                        {m.avg !== null ? `$${m.avg.toFixed(0)}` : <span className="text-xs font-semibold text-muted-foreground">Fully Booked</span>}
-                        {m.avg !== null && <span className="text-[10px] font-normal text-muted-foreground">/nt</span>}
+                        {/* FE-37: every market card shows a rate. A
+                            market with no available listing shows its
+                            last seen rate, never bold "Fully Booked"
+                            with no price. */}
+                        {m.avg !== null ? (
+                          <>${m.avg.toFixed(0)}<span className="text-[10px] font-normal text-muted-foreground">/nt</span></>
+                        ) : m.lastSeenAvg !== null ? (
+                          <>${m.lastSeenAvg.toFixed(0)}<span className="text-[10px] font-normal text-muted-foreground">/nt · last seen</span></>
+                        ) : (
+                          <span className="text-xs font-semibold text-muted-foreground">No rate data</span>
+                        )}
                       </span>
                       <span className="text-[10px] text-muted-foreground/80 font-mono">
                         {m.count > 0 
@@ -732,6 +757,12 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
                 const isStale = temporalContext === "present" && hoursSince > 24;
                 const isPriced = row.nightly_rate !== null;
                 const { text: availText, className: availClass } = availLabel(row.is_available, isStale);
+                // FE-32: in the present context an unavailable row
+                // already says "Unavailable" where the rate would be,
+                // so the NO pill next to it is dropped. The pill stays
+                // where it adds information: priced rows, and the
+                // historical and future contexts.
+                const showAvailPill = !(temporalContext === "present" && !row.is_available);
 
                 const recentPriced = data
                   .filter(r => r.property_id === row.property_id && r.nightly_rate !== null)
@@ -754,7 +785,9 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
                     {/* Top Line: Name + Rate + Avail */}
                     <div className="flex items-start justify-between gap-2 mb-1.5">
                       <div className="flex items-center gap-1.5 min-w-0 flex-1">
-                        <span className="font-semibold text-foreground text-sm truncate" title={row.property_name}>
+                        {/* FE-23: the name wraps to two lines at word
+                            boundaries instead of cutting mid-word. */}
+                        <span className="font-semibold text-foreground text-sm line-clamp-2 leading-snug min-w-0" title={row.property_name}>
                           {row.property_name}
                         </span>
                         {/* FE-12: link to the property detail page. */}
@@ -784,9 +817,11 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
                         <span className="font-bold text-foreground text-sm">
                           {isPriced ? formatRate(row) : <span className="text-xs text-muted-foreground font-normal">Unavailable</span>}
                         </span>
-                        <span className={`font-mono text-[9px] px-1.5 py-0.5 rounded border border-border/50 ${availClass}`}>
-                          {availText}
-                        </span>
+                        {showAvailPill && (
+                          <span className={`font-mono text-[9px] px-1.5 py-0.5 rounded border border-border/50 ${availClass}`}>
+                            {availText}
+                          </span>
+                        )}
                       </div>
                     </div>
 
@@ -877,6 +912,11 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
                       const isPriced = row.nightly_rate !== null;
 
                       const { text: availText, className: availClass } = availLabel(row.is_available, isStale);
+                      // FE-32: same rule as the mobile card. In the
+                      // present context an unavailable row already says
+                      // "Unavailable" in the Rate column, so the NO pill
+                      // in the Avail. column is dropped.
+                      const showAvailPill = !(temporalContext === "present" && !row.is_available);
 
                       const recentPriced = data
                         .filter(r => r.property_id === row.property_id && r.nightly_rate !== null)
@@ -922,7 +962,10 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
                         >
                           <td className="px-4 py-3 font-medium text-foreground">
                             <span className="flex items-center gap-1.5">
-                              <span className="max-w-[200px] truncate" title={row.property_name}>{row.property_name}</span>
+                              {/* FE-23: the name wraps to two lines at
+                                  word boundaries instead of cutting
+                                  mid-word. */}
+                              <span className="max-w-[200px] line-clamp-2 whitespace-normal leading-snug" title={row.property_name}>{row.property_name}</span>
                               {/* FE-12: link to the property detail page. */}
                               <Link
                                 to={`/real-estate/${row.property_id}`}
@@ -970,7 +1013,11 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
                             ) : "—"}
                           </td>
                           <td className="px-4 py-3">
-                            <span className={`font-mono text-[10px] ${availClass}`}>{availText}</span>
+                            {showAvailPill ? (
+                              <span className={`font-mono text-[10px] ${availClass}`}>{availText}</span>
+                            ) : (
+                              <span className="text-muted-foreground">—</span>
+                            )}
                           </td>
                           <td className="px-4 py-3 text-muted-foreground" title={new Date(row.recorded_at).toLocaleString()}>
                             {lastCheckedDisplay}

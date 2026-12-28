@@ -7,9 +7,11 @@ export function ThemeToggle() {
 
   return (
     <Button
-      variant="outline"
+      // FE-36: a ghost button with a focus-visible ring only, so no
+      // outline stays around the toggle after a tap on a phone.
+      variant="ghost"
       size="icon"
-      className="h-7 w-7 rounded-none border-border bg-transparent"
+      className="h-7 w-7 rounded-none bg-transparent"
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
     >
       {/* Sun: visible in light mode, hides in dark */}

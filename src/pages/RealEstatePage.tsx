@@ -690,7 +690,11 @@ export default function RealEstatePage() {
         </div>
       </div>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-28 sm:pb-20 space-y-8 sm:space-y-12">
+      {/* FE-21: the page ends on a normal section gap (pb-8), not the
+          old 112px, so the footer follows the last section instead of
+          floating below a void. The button clearance lives at the very
+          bottom of the page (FE-28), not here. */}
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-8 sm:pb-10 space-y-8 sm:space-y-12">
 
         {/* Header */}
         <div className="max-w-3xl pt-2 sm:pt-4">
@@ -792,21 +796,32 @@ export default function RealEstatePage() {
 
             <div className="flex flex-col gap-1 w-full sm:w-auto col-span-1 sm:col-span-2 md:col-span-1">
               <label className="text-[10px] text-muted-foreground">Stay Dates</label>
-              <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center sm:gap-1.5">
-                <input
-                  type="date"
-                  className="w-full sm:w-auto rounded-md border border-border bg-background px-2 py-1 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary min-w-0"
-                  value={filterStartDate || ""}
-                  onChange={e => setFilter("start", e.target.value || null)}
-                  title="Start Date"
-                />
-                <input
-                  type="date"
-                  className="w-full sm:w-auto rounded-md border border-border bg-background px-2 py-1 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary min-w-0"
-                  value={filterEndDate || ""}
-                  onChange={e => setFilter("end", e.target.value || null)}
-                  title="End Date"
-                />
+              <div className="grid grid-cols-2 gap-2 sm:flex sm:items-end sm:gap-1.5">
+                {/* FE-34: each date input carries its own label, so
+                    check-in and check-out are never two identical
+                    boxes showing the same placeholder. */}
+                <div className="flex flex-col gap-1 min-w-0">
+                  <label className="text-[10px] text-muted-foreground">Check-in</label>
+                  <input
+                    type="date"
+                    className="w-full sm:w-auto rounded-md border border-border bg-background px-2 py-1 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary min-w-0"
+                    value={filterStartDate || ""}
+                    onChange={e => setFilter("start", e.target.value || null)}
+                    aria-label="Check-in date"
+                    title="Check-in date"
+                  />
+                </div>
+                <div className="flex flex-col gap-1 min-w-0">
+                  <label className="text-[10px] text-muted-foreground">Check-out</label>
+                  <input
+                    type="date"
+                    className="w-full sm:w-auto rounded-md border border-border bg-background px-2 py-1 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary min-w-0"
+                    value={filterEndDate || ""}
+                    onChange={e => setFilter("end", e.target.value || null)}
+                    aria-label="Check-out date"
+                    title="Check-out date"
+                  />
+                </div>
               </div>
             </div>
 
@@ -897,7 +912,12 @@ export default function RealEstatePage() {
                 <KPICard 
                   label="25%+ Spikes (7d)"   
                   value={kpis.spikes_7d} 
-                  subtext={surgesCount > 0 || dropsCount > 0 ? `${surgesCount} Surges ▲ · ${dropsCount} Drops ▼` : "Volatility anomalies"}
+                  // FE-22: the headline counts spikes from the KPI call
+                  // while the surges and drops count the rows shown, two
+                  // different sources. The subtext says so instead of
+                  // reading as one total.
+                  subtext={surgesCount > 0 || dropsCount > 0 ? `${surgesCount} surges, ${dropsCount} drops in the rows shown` : "Volatility anomalies"}
+                  wrapSubtext
                 />
 
                 {/* Enterprise Pipeline Observability & Data Freshness Card */}
@@ -919,8 +939,11 @@ export default function RealEstatePage() {
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between text-[10px] sm:text-[11px] text-muted-foreground pt-1 border-t border-border/40 gap-1 truncate">
-                    <span className="truncate" title={`Last sync run: ${lastCheckTime ? new Date(lastCheckTime).toLocaleString() : 'Live'}`}>
+                  {/* FE-24: on a phone the freshness text sits above
+                      the sync badge with no truncation, so the full
+                      refresh time reads instead of ending in "...". */}
+                  <div className="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between text-[10px] sm:text-[11px] text-muted-foreground pt-1 border-t border-border/40 sm:gap-1">
+                    <span title={`Last sync run: ${lastCheckTime ? new Date(lastCheckTime).toLocaleString() : 'Live'}`}>
                       {freshnessText}
                     </span>
                     <span 
@@ -1006,7 +1029,9 @@ export default function RealEstatePage() {
 
       </main>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+      {/* FE-28: the final padding clears the floating chat button, so
+          no footer copy sits under it at the bottom of the page. */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
         {/* FE-05: the strip shows the polled runs (real estate only) and
             the poll error after two failed polls. */}
         <ScrapeHealthStrip runs={recentRuns} loading={loading} error={healthError} />
@@ -1024,7 +1049,9 @@ export default function RealEstatePage() {
         ) : (
           <button
             onClick={loadChatWidget}
-            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 p-3 sm:p-4 bg-primary hover:bg-primary/90 text-primary-foreground font-medium rounded-none shadow-lg flex items-center gap-2 transition-all active:scale-95"
+            // FE-28: the stand-in button clears the phone safe area,
+            // like the widget's own button.
+            className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))] sm:right-6 z-40 p-3 sm:p-4 bg-primary hover:bg-primary/90 text-primary-foreground font-medium rounded-none shadow-lg flex items-center gap-2 transition-all active:scale-95"
             aria-label="Toggle Intelligence Assistant"
           >
             <Bot className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -1039,13 +1066,13 @@ export default function RealEstatePage() {
   );
 }
 
-function KPICard({ label, value, valueClass = "", subtext }: { label: string; value: string | number; valueClass?: string; subtext?: string }) {
+function KPICard({ label, value, valueClass = "", subtext, wrapSubtext = false }: { label: string; value: string | number; valueClass?: string; subtext?: string; wrapSubtext?: boolean }) {
   return (
     <div className="p-3 sm:p-4 border border-border bg-card/50 rounded-lg flex flex-col justify-between shadow-sm">
       <span className="text-[10px] sm:text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1">{label}</span>
       <span className={`text-lg sm:text-2xl font-bold text-foreground capitalize my-0.5 ${valueClass}`}>{value}</span>
       {subtext && (
-        <span className="text-[10px] sm:text-[11px] text-muted-foreground pt-1 border-t border-border/40 truncate">
+        <span className={`text-[10px] sm:text-[11px] text-muted-foreground pt-1 border-t border-border/40 ${wrapSubtext ? "whitespace-normal leading-snug" : "truncate"}`}>
           {subtext}
         </span>
       )}
