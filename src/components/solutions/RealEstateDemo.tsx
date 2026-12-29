@@ -121,11 +121,20 @@ export interface RealEstateDemoProps {
   // FE-08: the last completed scrape run, for the live cadence line.
   // Null means no run is known yet, so no cadence claim is shown.
   lastRunAt?: string | null;
+  // FE-35 fix round 1: the KPI tracked total and the named gone
+  // listings, so the strip states the same total as the KPI card.
+  // Null means the backend has not returned them yet, and the strip
+  // falls back to the counts from the loaded rows.
+  totalTracked?: number | null;
+  goneListings?: { id: string; name: string; market: string }[] | null;
+  // FE-37 fix round 1: the backend last seen average per market, from
+  // the get_market_averages RPC, used when the loaded rows yield none.
+  marketLastSeen?: Record<string, number>;
 }
 
 // ── Component ─────────────────────────────────────────────────────────────────
 
-export default function RealEstateDemo({ data, loading, startDate, endDate, selectedPropertyId = null, onSelectProperty, lastRunAt = null }: RealEstateDemoProps) {
+export default function RealEstateDemo({ data, loading, startDate, endDate, selectedPropertyId = null, onSelectProperty, lastRunAt = null, totalTracked = null, goneListings = null, marketLastSeen = {} }: RealEstateDemoProps) {
   // FE-09: the pick is owned by the page. selectProperty reports a change
   // up; the page passes the new value back down as the prop.
   const selectProperty = (id: string | null) => {
@@ -323,11 +332,19 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
   }, [data, selectedPropertyId]);
 
   // ── Health indicator — only meaningful in present mode ─────────────────────
-  const totalProperties = uniqueProperties.length;
   const reportingIn24h = useMemo(() => new Set(
     data.filter(r => (Date.now() - new Date(r.recorded_at).getTime()) < 24 * 3600 * 1000)
         .map(r => r.property_id)
   ).size, [data]);
+  // FE-35 fix round 1: the strip total is the KPI tracked total, not the
+  // count of properties in the loaded rows, so it reads the same as the
+  // KPI card. When the backend names the gone listings, the reported
+  // count comes from the same source, so numerator, denominator and
+  // names always agree. Without them, fall back to the row counts.
+  const stripTotal = totalTracked ?? uniqueProperties.length;
+  const stripReported = goneListings !== null && goneListings !== undefined
+    ? stripTotal - goneListings.length
+    : reportingIn24h;
 
   // ── Market averages ────────────────────────────────────────────────────────
   const marketSummary = useMemo(() => {
@@ -351,7 +368,10 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
     return Object.entries(map).map(([market, { sum, count, total, lastSeenSum, lastSeenCount }]) => ({
       market,
       avg: count > 0 ? sum / count : null,
-      lastSeenAvg: lastSeenCount > 0 ? lastSeenSum / lastSeenCount : null,
+      // FE-37 fix round 1: when the loaded rows yield no rate for a
+      // market, fall back to the backend last seen average, so the card
+      // still shows a rate.
+      lastSeenAvg: lastSeenCount > 0 ? lastSeenSum / lastSeenCount : (marketLastSeen?.[market] ?? null),
       count,
       total,
     })).sort((a, b) => {
@@ -360,7 +380,7 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
       if (b.avg !== null) return 1;
       return a.market.localeCompare(b.market);
     });
-  }, [latestPerProperty]);
+  }, [latestPerProperty, marketLastSeen]);
 
   // ── Market averages grouped by country for N-market scaling ──────────────────
   const marketsByCountry = useMemo(() => {
@@ -489,17 +509,25 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
       {/* ── Temporal context badge (non-present) OR Health Indicator (present) ── */}
       <div className="flex items-center justify-between">
         {temporalContext === "present" ? (
-          <div className="flex items-center gap-2">
-            <span className={`inline-block w-2 h-2 rounded-none ${reportingIn24h === totalProperties ? "bg-green-500" : "bg-amber-400"}`} />
-            <span className="text-xs text-muted-foreground">
-              {/* FE-35: the strip states its basis and names the
-                  listings that did not report as the gone listings,
-                  so the total reads the same as the KPI card. */}
-              {reportingIn24h} of {totalProperties} properties reported in the last 24h
-              {totalProperties > reportingIn24h && (
-                <> · {totalProperties - reportingIn24h} gone {totalProperties - reportingIn24h === 1 ? "listing has" : "listings have"} not reported</>
-              )}
-            </span>
+          <div className="flex flex-col gap-1">
+            <div className="flex items-center gap-2">
+              <span className={`inline-block w-2 h-2 rounded-none ${stripReported === stripTotal ? "bg-green-500" : "bg-amber-400"}`} />
+              <span className="text-xs text-muted-foreground">
+                {/* FE-35 fix round 1: the strip states its basis and
+                    names the listings that did not report as the gone
+                    listings, so the total reads the same as the KPI
+                    card. The names come from the backend gone list. */}
+                {stripReported} of {stripTotal} properties reported in the last 24h
+                {stripTotal > stripReported && (
+                  <> · {stripTotal - stripReported} gone {stripTotal - stripReported === 1 ? "listing has" : "listings have"} not reported</>
+                )}
+              </span>
+            </div>
+            {goneListings !== null && goneListings !== undefined && goneListings.length > 0 && (
+              <span className="text-xs text-muted-foreground">
+                Not reported: {goneListings.map((g) => `${g.name} (${g.market})`).join(", ")}
+              </span>
+            )}
           </div>
         ) : (
           <div className="flex items-center gap-2">

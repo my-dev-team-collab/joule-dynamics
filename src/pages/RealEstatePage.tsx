@@ -56,6 +56,10 @@ interface RealEstateKPIs {
   // deployed before Phase 11 does not return them yet.
   total_properties?: number;
   properties_reporting_7d?: number;
+  // FE-35 fix round 1: the listings that did not report in the last 24h,
+  // named, from the backend. Optional because a backend deployed before
+  // this fix does not return it yet.
+  gone_listings?: { id: string; name: string; market: string }[];
 }
 
 interface ScrapeHealthRow {
@@ -378,7 +382,19 @@ export default function RealEstatePage() {
   const [allProperties, setAllProperties] = useState<PropertyMeta[]>([]);
   // FE-08: the market list from the backend (get_tracked_markets), so a
   // market added in the database appears with no frontend edit.
-  const [markets, setMarkets] = useState<{ market: string; country: string; active_properties: number | null }[] | null>(null);
+  const [markets, setMarkets] = useState<{ market: string; country: string; active_properties: number | null; last_seen_avg: number | null; priced_properties?: number | null }[] | null>(null);
+
+  // FE-37 fix round 1: the backend last seen average per market, for the
+  // demo to fall back on when the loaded rows yield no rate.
+  const marketLastSeen = useMemo(
+    () =>
+      Object.fromEntries(
+        (markets ?? [])
+          .filter((m) => m.last_seen_avg !== null && m.last_seen_avg !== undefined)
+          .map((m) => [m.market, m.last_seen_avg as number]),
+      ),
+    [markets],
+  );
   // FE-01: the page level error. Set by the once-only fetch or the main
   // fetch; the panel below shows it with a retry button.
   const [dashboardError, setDashboardError] = useState<string | null>(null);
@@ -448,7 +464,7 @@ export default function RealEstatePage() {
   // FE-08: the tracked market list from the backend get_tracked_markets
   // call, so a market added in the database appears with no frontend edit.
   useEffect(() => {
-    backendGet<{ market: string; country: string; active_properties: number | null }[]>("/api/v1/real-estate/dashboard/markets")
+    backendGet<{ market: string; country: string; active_properties: number | null; last_seen_avg: number | null; priced_properties?: number | null }[]>("/api/v1/real-estate/dashboard/markets")
       .then((rows) => {
         if (rows) setMarkets(rows);
       })
@@ -971,6 +987,13 @@ export default function RealEstatePage() {
                   endDate={filterEndDate}
                   selectedPropertyId={selectedPropertyId}
                   onSelectProperty={setSelectedPropertyId}
+                  // FE-35 fix round 1: the KPI tracked total and the
+                  // named gone listings, so the strip states the same
+                  // total as the KPI card. FE-37 fix round 1: the
+                  // backend last seen average per market.
+                  totalTracked={kpis?.properties_tracked ?? null}
+                  goneListings={kpis?.gone_listings ?? null}
+                  marketLastSeen={marketLastSeen}
                   lastRunAt={recentRuns.find(r =>
                     (r.status === 'SUCCESS' || r.finished_at !== null) &&
                     r.job_type?.toUpperCase().includes('REAL_ESTATE')
