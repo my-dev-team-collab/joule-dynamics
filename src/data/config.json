@@ -807,7 +807,39 @@
       "role": "Founder"
     },
     "maxTestimonialsToShow": 3,
-    "testimonials": []
+    "testimonials": [
+      {
+        "id": "rfp-director-proposals",
+        "consent": true,
+        "quote": "This app workflow went from a fragile prototype to a dependable system that turned our bid PDFs into structured BlueSheets with Word reports. The onboarding docs handoff is straightforward, and it makes operations easier.",
+        "role": "Director of Proposals",
+        "company": "US-based water-sector construction and infrastructure contractor",
+        "relatedUseCaseIds": [
+          "rfp-bid-intelligence"
+        ]
+      },
+      {
+        "id": "azure-iot-engineering-lead",
+        "consent": true,
+        "quote": "John delivered a clean Azure IoT Hub, Event Hubs, Functions, and PostgreSQL pipeline for our greenhouse farms. A very good job done!",
+        "role": "Engineering Lead",
+        "company": "Agricultural hardware company, Jos",
+        "relatedUseCaseIds": [
+          "sensor-data-backend"
+        ]
+      },
+      {
+        "id": "zit-coo",
+        "consent": true,
+        "quote": "On our institutional website assistant, apart from the build, the test coverage in the report gave us real confidence about how and what to expect of the assistant when working with visitors. Real work done under good engineering practices.",
+        "author": "Mr. Ernest Obagboye",
+        "role": "Chief Operating Officer",
+        "company": "Zibeh Institute of Technology, Jos",
+        "relatedUseCaseIds": [
+          "website-answer-assistant"
+        ]
+      }
+    ]
   },
   "about": {
     "headline": "Engineering Rigor, Applied to AI.",
@@ -5210,7 +5242,39 @@
         "featured": false
       }
     ],
-    "testimonials": [],
+    "testimonials": [
+      {
+        "id": "rfp-director-proposals",
+        "consent": true,
+        "quote": "This app workflow went from a fragile prototype to a dependable system that turned our bid PDFs into structured BlueSheets with Word reports. The onboarding docs handoff is straightforward, and it makes operations easier.",
+        "role": "Director of Proposals",
+        "company": "US-based water-sector construction and infrastructure contractor",
+        "relatedUseCaseIds": [
+          "rfp-bid-intelligence"
+        ]
+      },
+      {
+        "id": "azure-iot-engineering-lead",
+        "consent": true,
+        "quote": "John delivered a clean Azure IoT Hub, Event Hubs, Functions, and PostgreSQL pipeline for our greenhouse farms. A very good job done!",
+        "role": "Engineering Lead",
+        "company": "Agricultural hardware company, Jos",
+        "relatedUseCaseIds": [
+          "sensor-data-backend"
+        ]
+      },
+      {
+        "id": "zit-coo",
+        "consent": true,
+        "quote": "On our institutional website assistant, apart from the build, the test coverage in the report gave us real confidence about how and what to expect of the assistant when working with visitors. Real work done under good engineering practices.",
+        "name": "Mr. Ernest Obagboye",
+        "role": "Chief Operating Officer",
+        "company": "Zibeh Institute of Technology, Jos",
+        "relatedUseCaseIds": [
+          "website-answer-assistant"
+        ]
+      }
+    ],
     "testimonialsMaxToShow": 6,
     "howItWorks": {
       "steps": [

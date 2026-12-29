@@ -475,7 +475,7 @@ export interface RootConfig {
     testimonials: Array<{
       _placeholder?: boolean;
       quote: string;
-      author: string;
+      author?: string;
       role: string;
       company?: string;
       id?: string;

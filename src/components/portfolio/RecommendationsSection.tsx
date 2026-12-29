@@ -14,7 +14,9 @@ function RecommendationCard({ item }: { item: Recommendation }) {
         “{item.quote}”
       </blockquote>
       <figcaption className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
-        <span className="font-semibold text-foreground">{item.name || item.author}</span>
+        {(item.name || item.author) && (
+          <span className="font-semibold text-foreground">{item.name || item.author}</span>
+        )}
         <span className="text-muted-foreground">{item.role}</span>
         {item.company && <span className="text-muted-foreground">· {item.company}</span>}
         {typeof item.rating === "number" && (
