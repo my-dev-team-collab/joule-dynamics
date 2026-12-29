@@ -362,20 +362,20 @@ describe("homepage components", () => {
 
   it("never renders placeholder testimonials and always offers the next story", () => {
     const selectors = createHomeSelectors(data);
-    // The placeholder layout samples were removed on 29 Dec 2026 because
-    // the production build rejects them; nothing placeholder may reach
-    // the page, and the section renders its empty state until real
-    // testimonials arrive.
+    // No placeholder layout samples remain in the config; the three real
+    // testimonials reach the page, and the section still offers the next
+    // story beside them.
     expect(data.testimonials.filter((item) => item._placeholder)).toHaveLength(0);
-    expect(selectors.getTestimonials()).toHaveLength(0);
+    expect(selectors.getTestimonials()).toHaveLength(3);
     const { container } = render(
       <HomeTestimonials data={data} testimonials={selectors.getTestimonials()} number={1} />,
     );
-    expect(container.querySelectorAll("figure")).toHaveLength(0);
+    expect(container.querySelectorAll("figure")).toHaveLength(3);
     expect(container.textContent).not.toContain("Sample Client");
     expect(container.textContent).not.toContain("5.0");
+    expect(container.textContent).toContain("Mr. Ernest Obagboye");
     expect(screen.getByRole("heading", { name: data.ui.yourStoryNextHeading })).toBeTruthy();
-    expect(screen.getByText(data.ui.noTestimonialLabel)).toBeTruthy();
+    expect(screen.queryByText(data.ui.noTestimonialLabel)).toBeNull();
     const storyLink = screen.getByRole("link", { name: new RegExp(data.ui.yourStoryNextCta) });
     expect(storyLink.getAttribute("href")).toBe("#contact");
   });
