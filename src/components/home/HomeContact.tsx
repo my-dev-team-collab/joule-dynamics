@@ -131,7 +131,7 @@ export function HomeContact({ data, solutions, number, prefill, onContactVisible
           <p className="home-contact-privacy">{data.contact.form.privacyLine}</p>
         </div>
 
-        <div className="home-contact-form-wrap">
+        <div className="home-contact-form-wrap home-reveal">
           <HomeContactPanel
             data={data}
             solutions={solutions}

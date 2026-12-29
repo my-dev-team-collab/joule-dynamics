@@ -75,7 +75,7 @@ export function HomeCaseStudies({
         heading={section.heading}
         intro={section.intro}
       />
-      <div className="home-case-filters" aria-label={data.ui.caseFiltersLabel}>
+      <div className="home-case-filters home-reveal" aria-label={data.ui.caseFiltersLabel}>
         <fieldset>
           <legend>{data.ui.filterBySolution}</legend>
           <div className="home-filter-row">
@@ -140,7 +140,7 @@ export function HomeCaseStudies({
         )}
       </div>
       {!filtersActive && cases.length > displayedCases.length && (
-        <div className="home-case-show-all">
+        <div className="home-case-show-all home-reveal">
           <button
             type="button"
             className="home-button home-button-quiet"
@@ -152,7 +152,7 @@ export function HomeCaseStudies({
         </div>
       )}
       {!filtersActive && showAll && (
-        <div className="home-case-show-all">
+        <div className="home-case-show-all home-reveal">
           <button
             type="button"
             className="home-button home-button-quiet"
