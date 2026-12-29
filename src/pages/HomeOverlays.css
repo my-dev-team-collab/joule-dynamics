@@ -412,15 +412,22 @@
 
 .home-enhanced .home-reveal:not(.is-visible) {
   opacity: 0;
-  transform: translateY(12px);
+  transform: translateY(30px);
 }
 
 .home-reveal {
-  transition: opacity 400ms ease, transform 400ms ease, border-color 200ms ease, box-shadow 200ms ease;
+  transition: opacity 800ms cubic-bezier(0.22, 1, 0.36, 1), transform 800ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, box-shadow 200ms ease;
   /* Staggered entrances: HomePage sets --stagger per element from its
      position among its siblings, and clears it once the entrance
      finishes, so later hover transitions are never delayed. */
   transition-delay: var(--stagger, 0ms);
+}
+
+/* Once the entrance has finished, the slow entrance transition gives
+   way to a quick one, so the case-card hover lift stays snappy
+   instead of taking the full entrance time to rise and settle. */
+.home-reveal.is-settled {
+  transition: opacity 200ms ease, transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
 }
 
 

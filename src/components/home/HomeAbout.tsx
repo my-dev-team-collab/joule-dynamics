@@ -28,7 +28,7 @@ export function HomeAbout({ data, number }: Props) {
         intro={section.intro}
       />
       <div className="home-about-grid">
-        <div className="home-profile-image">
+        <div className="home-profile-image home-reveal">
           {photoAvailable ? (
             <img
               src={data.about.photo.src}
@@ -49,7 +49,7 @@ export function HomeAbout({ data, number }: Props) {
             </div>
           )}
         </div>
-        <div className="home-about-copy">
+        <div className="home-about-copy home-reveal">
           <h3>{data.about.headline}</h3>
           {data.about.story.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           <div className="home-credential-block">

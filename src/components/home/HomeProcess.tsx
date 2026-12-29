@@ -93,7 +93,7 @@ export function HomeProcess({ data, number }: Props) {
         <p className="home-mono-label">{data.ui.engagementHeading}</p>
         <div>
           {data.howItWorks.engagement.map((item) => (
-            <article key={item.id}>
+            <article key={item.id} className="home-reveal">
               <h3>{item.title}</h3>
               <p>{item.body}</p>
             </article>

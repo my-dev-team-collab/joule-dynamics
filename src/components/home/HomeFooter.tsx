@@ -11,7 +11,7 @@ function isInternalLink(href: string): boolean {
 export function HomeFooter({ data }: Props) {
   return (
     <footer className="home-footer">
-      <div className="home-footer-inner">
+      <div className="home-footer-inner home-reveal">
         <div>
           <a href="#top" className="home-wordmark inline-flex items-center gap-2 font-heading text-xl font-bold text-foreground">
             <LogoIcon className="h-5 w-5 shrink-0" />

@@ -71,7 +71,7 @@ export function HomeTestimonials({ data, testimonials, number }: Props) {
         aria-live="polite"
       >
         {visible.map((item, index) => (
-          <figure key={item.id} data-testimonial-card className="home-testimonial-card">
+          <figure key={item.id} data-testimonial-card className="home-testimonial-card home-reveal">
             <blockquote>{`“${item.quote}”`}</blockquote>
             <figcaption>
               <span>{[item.name, item.role, item.company].filter(Boolean).join(" · ")}</span>
@@ -88,14 +88,14 @@ export function HomeTestimonials({ data, testimonials, number }: Props) {
           </figure>
         ))}
         {ratingSummary && (
-          <aside className="home-testimonial-card home-rating-card" aria-label="Average rating">
+          <aside className="home-testimonial-card home-rating-card home-reveal" aria-label="Average rating">
             <p className="home-rating-value">{ratingSummary.average.toFixed(1)}</p>
             <p className="home-rating-label">
               {`Average rating from ${ratingSummary.count} recommendation${ratingSummary.count === 1 ? "" : "s"}`}
             </p>
           </aside>
         )}
-        <article className="home-testimonial-card home-your-story-card">
+        <article className="home-testimonial-card home-your-story-card home-reveal">
           <h3>{data.ui.yourStoryNextHeading}</h3>
           <p>{data.ui.yourStoryNextBody}</p>
           <a className="home-text-link" href={data.hero.primaryCta.target}>

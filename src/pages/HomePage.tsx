@@ -170,16 +170,21 @@ export function HomePage({ sourceData = realHomeData }: Props) {
       if (element.classList.contains("is-visible")) return;
       if (!reduceMotion) {
         // Stagger the entrance by the element's position among its
-        // siblings (at most ~300ms). The delay is cleared when the
-        // entrance finishes so hover transitions are never delayed.
+        // siblings (at most ~540ms). The delay is cleared when the
+        // entrance finishes so hover transitions are never delayed,
+        // and the element is marked settled so later hover lifts use
+        // a quick transition instead of the slow entrance one.
         const siblings = element.parentElement
           ? [...element.parentElement.querySelectorAll(":scope > .home-reveal")]
           : [];
         const index = Math.max(0, siblings.indexOf(element));
-        element.style.setProperty("--stagger", `${Math.min(index, 5) * 60}ms`);
+        element.style.setProperty("--stagger", `${Math.min(index, 6) * 90}ms`);
         element.addEventListener(
           "transitionend",
-          () => element.style.removeProperty("--stagger"),
+          () => {
+            element.style.removeProperty("--stagger");
+            element.classList.add("is-settled");
+          },
           { once: true },
         );
         revealObserver?.observe(element);
@@ -189,13 +194,16 @@ export function HomePage({ sourceData = realHomeData }: Props) {
     };
     let revealObserver: IntersectionObserver | undefined;
     if (!reduceMotion) {
+      // Reveal once a quarter of the element is in view, and only
+      // inside the viewport minus its bottom 12%, so items appear as
+      // the reader scrolls to them instead of the moment they peek in.
       revealObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           entry.target.classList.add("is-visible");
           revealObserver?.unobserve(entry.target);
         });
-      }, { threshold: 0.1 });
+      }, { threshold: 0.25, rootMargin: "0px 0px -12% 0px" });
     }
     // Observe the elements present at mount, and any that mount later.
     // Filtering the case studies unmounts cards and mounts new ones; the
