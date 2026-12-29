@@ -362,9 +362,11 @@ describe("homepage components", () => {
 
   it("never renders placeholder testimonials and always offers the next story", () => {
     const selectors = createHomeSelectors(data);
-    // The config still holds three placeholder layout samples; none
-    // of them may reach the page.
-    expect(data.testimonials.filter((item) => item._placeholder)).toHaveLength(3);
+    // The placeholder layout samples were removed on 29 Dec 2026 because
+    // the production build rejects them; nothing placeholder may reach
+    // the page, and the section renders its empty state until real
+    // testimonials arrive.
+    expect(data.testimonials.filter((item) => item._placeholder)).toHaveLength(0);
     expect(selectors.getTestimonials()).toHaveLength(0);
     const { container } = render(
       <HomeTestimonials data={data} testimonials={selectors.getTestimonials()} number={1} />,

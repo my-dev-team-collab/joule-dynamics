@@ -19,7 +19,11 @@ describe("homepage data contract", () => {
     expect(createHomeSelectors(home).getUseCases()).toHaveLength(19);
     expect(home.useCases.filter((item) => item.status !== "on-request").length).toBeGreaterThanOrEqual(10);
     expect(home.useCases.filter((item) => item.status === "on-request").length).toBe(9);
-    expect(home.testimonials).toHaveLength(3);
+    // No testimonials in config yet: the placeholder layout samples were
+    // removed on 29 Dec 2026 because the production build rejects them.
+    // Real ones go in when John sends them; the section renders its
+    // "Your story next?" empty state until then.
+    expect(home.testimonials).toHaveLength(0);
   });
 
   it("features exactly six case studies, the strongest proof first", () => {
