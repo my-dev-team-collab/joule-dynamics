@@ -5,12 +5,13 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import config from "@/data/config.json";
-import type { RootConfig } from "@/types/data";
-
-const { services } = config as RootConfig;
+import { services } from "virtual:config/services";
+import type { ServiceMatrix } from "@/types/data";
 
 export default function TechnicalMatrix() {
+  const visibleServices = (services as unknown as ServiceMatrix[])
+    .filter((service) => service.needsConfirmation !== true);
+
   return (
     <section className="py-16 border-b border-border">
       {/* Section identifier */}
@@ -27,7 +28,7 @@ export default function TechnicalMatrix() {
 
       {/* 3-column service grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
-        {services.map((service) => (
+        {visibleServices.map((service) => (
           <Card
             key={service.id}
             className="group flex flex-col gap-0 rounded-sm py-0 border-border bg-card hover:border-primary transition-colors duration-200"
@@ -60,17 +61,19 @@ export default function TechnicalMatrix() {
               </div>
 
               {/* ── ROI Vector meter ── */}
-              <div className="pt-4 border-t border-border">
-                <p className="font-mono text-[10px] tracking-widest text-muted-foreground uppercase mb-1">
-                  ROI VECTOR
-                </p>
-                <p
-                  className="font-mono text-xs font-bold tracking-wider uppercase leading-snug"
-                  style={{ color: "var(--color-accent)" }}
-                >
-                  ▸ {service.roiVector}
-                </p>
-              </div>
+              {!service.roiVectorNeedsConfirmation && (
+                <div className="pt-4 border-t border-border">
+                  <p className="font-mono text-[10px] tracking-widest text-muted-foreground uppercase mb-1">
+                    ROI VECTOR
+                  </p>
+                  <p
+                    className="font-mono text-xs font-bold tracking-wider uppercase leading-snug"
+                    style={{ color: "var(--color-accent)" }}
+                  >
+                    ▸ {service.roiVector}
+                  </p>
+                </div>
+              )}
             </CardContent>
           </Card>
         ))}

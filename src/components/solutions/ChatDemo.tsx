@@ -55,7 +55,14 @@ export default function ChatDemo() {
     setLoading(true);
 
     try {
-      const baseUrl = import.meta.env.VITE_BACKEND_URL ?? "https://johnalbarkaibrahim-sentimentscope.hf.space";
+      const baseUrl = import.meta.env.VITE_BACKEND_URL;
+      if (!baseUrl) {
+        appendMessage({
+          role: "assistant",
+          text: "Chat is not configured. Please try again later.",
+        });
+        return;
+      }
       const apiUrl = `${baseUrl}/api/rag/chat`;
       const response = await fetch(
         apiUrl,
@@ -74,7 +81,7 @@ export default function ChatDemo() {
 
       const data = (await response.json()) as RagResponse;
       appendMessage({ role: "assistant", text: getAssistantText(data) });
-    } catch (error) {
+    } catch {
       appendMessage({
         role: "assistant",
         text: "Sorry, I couldn't fetch an answer right now. Please try again in a moment.",
@@ -98,7 +105,7 @@ export default function ChatDemo() {
           <p className="text-sm font-semibold text-foreground">Amara Home & Kitchen Support</p>
           <p className="text-xs text-muted-foreground">Ask product, shipping, returns, or warranty questions.</p>
         </div>
-        <span className="rounded-full bg-primary/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.24em] text-primary">
+        <span className="rounded-none bg-primary/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.24em] text-primary">
           Live demo
         </span>
       </div>

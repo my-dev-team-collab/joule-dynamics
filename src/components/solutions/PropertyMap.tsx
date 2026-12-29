@@ -6,7 +6,7 @@ import { useRef, useEffect, useState, useMemo, useCallback } from "react";
 import mapboxgl from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
 import { MapPin } from "lucide-react";
-import { useTheme } from "../theme-provider";
+import { useTheme } from "@/components/theme-context";
 import { getMarketCountry, getCountryFlag } from "@/lib/marketConfig";
 
 interface PropertyPoint {
@@ -15,13 +15,20 @@ interface PropertyPoint {
   url: string;
   market: string;
   platform: string;
-  latitude: number;
-  longitude: number;
+  latitude: number | null;
+  longitude: number | null;
   nightly_rate: number | null;
   is_available: boolean;
   currency: string;
   pct_above_trailing_avg: number | null;
 }
+
+// A PropertyPoint with coordinates confirmed present (after the dedupe
+// memo's null checks); map bounds and markers only ever use these.
+type MappedPropertyPoint = PropertyPoint & {
+  latitude: number;
+  longitude: number;
+};
 
 interface PropertyMapProps {
   data: PropertyPoint[];
@@ -29,24 +36,47 @@ interface PropertyMapProps {
   totalProperties?: number;
   activeMarket?: string;
   activeCountry?: string;
+  // FE-09 fix: a map pick is a page-level pick, like the chart and
+  // the table, so Pulse answers for it. The page passes its setter.
+  onSelectProperty?: (id: string) => void;
+  // FE-12 fix: "View details" navigates inside the app instead of a
+  // full page load, so a deep link never hits the hosting 404. The
+  // page passes its navigate callback; without one the plain link
+  // stays and the hosting rewrite serves the page.
+  onViewDetails?: (id: string) => void;
 }
 
-export default function PropertyMap({ data, loading, totalProperties, activeMarket, activeCountry }: PropertyMapProps) {
+export default function PropertyMap({ data, loading, totalProperties, activeMarket, activeCountry, onSelectProperty, onViewDetails }: PropertyMapProps) {
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<mapboxgl.Map | null>(null);
   const markersRef = useRef<mapboxgl.Marker[]>([]);
   const { theme } = useTheme();
 
   const [mapReady, setMapReady] = useState(false);
+  // FE-06: when the Mapbox key is missing, the map area shows this
+  // message naming the key, never its value, instead of a grey box.
+  const [mapError, setMapError] = useState<string | null>(null);
+  // FE-20: a style load failure shows a message and a retry button
+  // instead of a blank panel. Kept separate from the FE-06 missing
+  // key case, which names the key.
+  const [mapLoadError, setMapLoadError] = useState<string | null>(null);
+  // FE-20: bumping this recreates the map, which is what Retry does.
+  const [mapAttempt, setMapAttempt] = useState(0);
+
+  // Theme at mount only: the map is created once, and the style-sync effect
+  // below handles later theme changes, so the map must not be recreated
+  // when the theme toggles.
+  const mountThemeRef = useRef(theme);
 
   // Deduplicate properties (one marker per location)
   const properties = useMemo(() => {
     const seen = new Set<string>();
-    const unique: PropertyPoint[] = [];
+    const unique: MappedPropertyPoint[] = [];
     for (const row of data) {
-      if (!seen.has(row.property_id) && row.latitude !== null && row.longitude !== null) {
+      const { latitude, longitude } = row;
+      if (!seen.has(row.property_id) && latitude !== null && longitude !== null) {
         seen.add(row.property_id);
-        unique.push(row);
+        unique.push({ ...row, latitude, longitude });
       }
     }
     return unique;
@@ -63,7 +93,7 @@ export default function PropertyMap({ data, loading, totalProperties, activeMark
   }, [properties]);
 
   // ── Dynamic bounds-fitting (prevents any market from rendering off-screen) ──
-  const fitMapToProperties = useCallback((targetProps: PropertyPoint[]) => {
+  const fitMapToProperties = useCallback((targetProps: MappedPropertyPoint[]) => {
     if (!mapRef.current || targetProps.length === 0) return;
 
     if (targetProps.length === 1) {
@@ -76,7 +106,7 @@ export default function PropertyMap({ data, loading, totalProperties, activeMark
     }
 
     const bounds = new mapboxgl.LngLatBounds();
-    targetProps.forEach((p: PropertyPoint) => {
+    targetProps.forEach((p: MappedPropertyPoint) => {
       bounds.extend([p.longitude, p.latitude]);
     });
 
@@ -93,12 +123,17 @@ export default function PropertyMap({ data, loading, totalProperties, activeMark
 
     const token = import.meta.env.VITE_MAP_BOX_API_KEY as string | undefined;
     if (!token) {
+      // FE-06: name the missing key in the map area, never its value.
       console.error("PropertyMap: VITE_MAP_BOX_API_KEY is not set");
+      setMapError("VITE_MAP_BOX_API_KEY");
       return;
     }
 
-    const initialStyle = theme === 'light' 
-      ? "mapbox://styles/mapbox/light-v11" 
+    setMapLoadError(null);
+    setMapReady(false);
+
+    const initialStyle = mountThemeRef.current === 'light'
+      ? "mapbox://styles/mapbox/light-v11"
       : "mapbox://styles/mapbox/dark-v11";
 
     // Initial center is neutral global Atlantic view before fitBounds takes over
@@ -116,6 +151,22 @@ export default function PropertyMap({ data, loading, totalProperties, activeMark
       setMapReady(true);
     });
 
+    // FE-20: a style load failure before the map is ready is a failed
+    // load, not a blank panel. Single tile errors carry a tile on the
+    // event and are transient, so they never raise the overlay; nor
+    // does an error once the map has already loaded.
+    mapRef.current.on("error", (e) => {
+      const map = mapRef.current;
+      if (!map || map.loaded()) return;
+      if ((e as { tile?: unknown }).tile) return;
+      const status = (e.error as { status?: number } | undefined)?.status;
+      setMapLoadError(
+        status === 401 || status === 403
+          ? "The map style failed to load. The Mapbox token was rejected."
+          : "The map failed to load. Check your connection and try again."
+      );
+    });
+
     // CRITICAL: cleanup to prevent memory leaks (per Mapbox skill requirement)
     return () => {
       markersRef.current.forEach(m => m.remove());
@@ -123,7 +174,14 @@ export default function PropertyMap({ data, loading, totalProperties, activeMark
       mapRef.current?.remove();
       mapRef.current = null;
     };
-  }, []); // Run once on mount
+  }, [mapAttempt]); // Re-runs only on retry (FE-20)
+
+  // FE-20: retry recreates the map from scratch.
+  const retryMap = useCallback(() => {
+    setMapLoadError(null);
+    setMapReady(false);
+    setMapAttempt((n) => n + 1);
+  }, []);
 
   // ── Sync Mapbox Style with Theme ──────────────────────────────────────────
   useEffect(() => {
@@ -142,7 +200,7 @@ export default function PropertyMap({ data, loading, totalProperties, activeMark
     markersRef.current.forEach(m => m.remove());
     markersRef.current = [];
 
-    properties.forEach((prop: PropertyPoint) => {
+    properties.forEach((prop: MappedPropertyPoint) => {
       const isSurge = prop.pct_above_trailing_avg !== null && prop.pct_above_trailing_avg >= 25;
       const isDrop  = prop.pct_above_trailing_avg !== null && prop.pct_above_trailing_avg <= -25;
       const isUnavailable = !prop.is_available;
@@ -190,54 +248,125 @@ export default function PropertyMap({ data, loading, totalProperties, activeMark
       markerContainer.addEventListener("mouseenter", () => { inner.style.transform = "scale(1.2)"; });
       markerContainer.addEventListener("mouseleave", () => { inner.style.transform = "scale(1)"; });
 
-      // Popup content
+      // Popup content, built with DOM nodes and textContent (SEC-02).
+      // Database fields are never placed into an HTML string, so markup in
+      // a property name, market, platform, currency or URL renders as plain
+      // text instead of running in the visitor browser.
       const rateStr = prop.nightly_rate != null
         ? `${prop.currency === "USD" ? "$" : prop.currency}${prop.nightly_rate.toFixed(0)}/night`
         : "Rate unavailable";
-      
+
       const pctColor = isSurge ? "#fbbf24" : (isDrop ? "#34d399" : "#9ca3af");
       const pctBadge = isSurge ? "▲ SURGE" : (isDrop ? "▼ DROP" : "");
-      const pctStr = prop.pct_above_trailing_avg != null
-        ? `<div style="color:${pctColor};font-size:11px;margin-bottom:4px;display:flex;align-items:center;gap:4px">
-            <span>${prop.pct_above_trailing_avg > 0 ? "▲ +" : (prop.pct_above_trailing_avg < 0 ? "▼ " : "")}${prop.pct_above_trailing_avg.toFixed(1)}% vs 7d avg</span>
-            ${pctBadge ? `<span style="font-size:9px;font-weight:700;padding:1px 4px;border-radius:3px;background:rgba(255,255,255,0.1);border:1px solid currentColor">${pctBadge}</span>` : ""}
-          </div>`
-        : "";
+
+      const popupEl = document.createElement("div");
+      popupEl.style.cssText = "font-family:system-ui,sans-serif;font-size:12px;padding:4px 0;color:#e5e7eb";
+
+      const nameEl = document.createElement("div");
+      nameEl.style.cssText = "font-weight:600;font-size:13px;margin-bottom:4px;color:#9ca3af";
+      nameEl.textContent = prop.property_name;
+      popupEl.appendChild(nameEl);
+
+      const marketEl = document.createElement("div");
+      marketEl.style.cssText = "color:#9ca3af;margin-bottom:6px";
+      marketEl.textContent = `${prop.market} · ${prop.platform}`;
+      popupEl.appendChild(marketEl);
+
+      const rateEl = document.createElement("div");
+      rateEl.style.cssText = `font-weight:700;font-size:14px;color:${isSurge ? "#f59e0b" : isDrop ? "#10b981" : "#9ca3af"};margin-bottom:2px`;
+      rateEl.textContent = rateStr;
+      popupEl.appendChild(rateEl);
+
+      if (prop.pct_above_trailing_avg != null) {
+        const pctEl = document.createElement("div");
+        pctEl.style.cssText = `color:${pctColor};font-size:11px;margin-bottom:4px;display:flex;align-items:center;gap:4px`;
+        const pctText = document.createElement("span");
+        pctText.textContent = `${prop.pct_above_trailing_avg > 0 ? "▲ +" : (prop.pct_above_trailing_avg < 0 ? "▼ " : "")}${prop.pct_above_trailing_avg.toFixed(1)}% vs 7d avg`;
+        pctEl.appendChild(pctText);
+        if (pctBadge) {
+          const badgeEl = document.createElement("span");
+          badgeEl.style.cssText = "font-size:9px;font-weight:700;padding:1px 4px;border-radius:3px;background:rgba(255,255,255,0.1);border:1px solid currentColor";
+          badgeEl.textContent = pctBadge;
+          pctEl.appendChild(badgeEl);
+        }
+        popupEl.appendChild(pctEl);
+      }
+
+      const availEl = document.createElement("div");
+      availEl.style.cssText = `color:${prop.is_available ? "#4ade80" : "#9ca3af"};font-size:11px`;
+      availEl.textContent = prop.is_available ? "✓ Available" : "Unavailable";
+      popupEl.appendChild(availEl);
+
+      if (prop.url) {
+        const linkEl = document.createElement("a");
+        linkEl.setAttribute("href", prop.url);
+        linkEl.setAttribute("target", "_blank");
+        linkEl.setAttribute("rel", "noopener noreferrer");
+        linkEl.style.cssText = "display:inline-block;margin-top:6px;color:#f97316;font-size:11px;text-decoration:none";
+        // FE-12: the external listing link stays, labelled as leaving
+        // the site.
+        linkEl.textContent = "View listing (leaves this site) →";
+        popupEl.appendChild(linkEl);
+      }
+
+      // FE-12: link to the property detail page on this site.
+      // Navigates inside the app when the page passed a callback, so
+      // the link never does a full page load.
+      const detailEl = document.createElement("a");
+      detailEl.setAttribute("href", `/real-estate/${prop.property_id}`);
+      detailEl.style.cssText = "display:inline-block;margin-top:6px;margin-left:10px;color:#f97316;font-size:11px;text-decoration:none";
+      detailEl.textContent = "View details →";
+      if (onViewDetails) {
+        detailEl.addEventListener("click", (e) => {
+          e.preventDefault();
+          onViewDetails(prop.property_id);
+        });
+      }
+      popupEl.appendChild(detailEl);
 
       const popup = new mapboxgl.Popup({ offset: 16, closeButton: true, maxWidth: "260px" })
-        .setHTML(`
-          <div style="font-family:system-ui,sans-serif;font-size:12px;padding:4px 0;color:#e5e7eb">
-            <div style="font-weight:600;font-size:13px;margin-bottom:4px;color:#9ca3af">${prop.property_name}</div>
-            <div style="color:#9ca3af;margin-bottom:6px">${prop.market} · ${prop.platform}</div>
-            <div style="font-weight:700;font-size:14px;color:${isSurge ? "#f59e0b" : isDrop ? "#10b981" : "#9ca3af"};margin-bottom:2px">${rateStr}</div>
-            ${pctStr}
-            <div style="color:${prop.is_available ? "#4ade80" : "#9ca3af"};font-size:11px">${prop.is_available ? "✓ Available" : "Unavailable"}</div>
-            ${prop.url ? `<a href="${prop.url}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:6px;color:#f97316;font-size:11px;text-decoration:none">View listing →</a>` : ""}
-          </div>
-        `);
+        .setDOMContent(popupEl);
 
       const marker = new mapboxgl.Marker({ element: el })
         .setLngLat([prop.longitude, prop.latitude])
         .setPopup(popup)
         .addTo(mapRef.current!);
 
+      // FE-09 fix: clicking a marker picks the property for the page,
+      // the same as picking it in the table or the chart dropdown.
+      // The popup still opens on the same click.
+      if (onSelectProperty) {
+        markerContainer.addEventListener("click", () => {
+          onSelectProperty(prop.property_id);
+        });
+      }
+
       markersRef.current.push(marker);
     });
 
     // Auto-fit bounds dynamically so no market is ever off-screen
     fitMapToProperties(properties);
-  }, [mapReady, properties, activeMarket, activeCountry, fitMapToProperties]);
+  }, [mapReady, properties, activeMarket, activeCountry, fitMapToProperties, onSelectProperty, onViewDetails]);
 
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <MapPin className="size-4 text-primary shrink-0" />
-          <h4 className="font-semibold text-foreground">Property Locations</h4>
+        {/* FE-31: on a phone the heading reads on one line with the
+            count below it, instead of the two sharing a cramped row. */}
+        <div className="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-2">
+          <div className="flex items-center gap-2">
+            <MapPin className="size-4 text-primary shrink-0" />
+            <h4 className="font-semibold text-foreground">Property Locations</h4>
+          </div>
           {!loading && properties.length > 0 && (
-            <span className="text-xs text-muted-foreground ml-1">
+            <span className="text-xs text-muted-foreground ml-6 sm:ml-1">
               {totalProperties && totalProperties > properties.length 
-                ? `${properties.length} of ${totalProperties} mapped (${totalProperties - properties.length} missing location data)`
+                // DAT-14: the unmapped rows are not missing coordinates.
+                // Every active property has latitude and longitude; these
+                // rows have no rate history in the last 7 days, so the
+                // map never receives them. The count comes from the same
+                // rows the map renders.
+                ? `${properties.length} of ${totalProperties} mapped (${totalProperties - properties.length} without recent rate data)`
                 : `${properties.length} tracked ${properties.length === 1 ? "property" : "properties"}`}
             </span>
           )}
@@ -282,15 +411,15 @@ export default function PropertyMap({ data, loading, totalProperties, activeMark
       {/* Legend */}
       <div className="flex items-center gap-4 text-[10px] text-muted-foreground">
         <span className="flex items-center gap-1">
-          <span className="inline-block w-2.5 h-2.5 rounded-full bg-primary/80 border border-primary" />
+          <span className="inline-block w-2.5 h-2.5 rounded-none bg-primary/80 border border-primary" />
           Active
         </span>
         <span className="flex items-center gap-1">
-          <span className="inline-block w-2.5 h-2.5 rounded-full bg-amber-500/30 border border-amber-500" />
+          <span className="inline-block w-2.5 h-2.5 rounded-none bg-amber-500/30 border border-amber-500" />
           Rate spike ≥ 25%
         </span>
         <span className="flex items-center gap-1">
-          <span className="inline-block w-2.5 h-2.5 rounded-full bg-muted/40 border border-muted-foreground/40" />
+          <span className="inline-block w-2.5 h-2.5 rounded-none bg-muted/40 border border-muted-foreground/40" />
           Unavailable
         </span>
       </div>
@@ -303,8 +432,32 @@ export default function PropertyMap({ data, loading, totalProperties, activeMark
           </div>
         )}
 
+        {/* FE-06: missing Mapbox key message, naming the key only. */}
+        {mapError && (
+          <div className="absolute inset-0 flex flex-col items-center justify-center z-10 bg-card/80 gap-2">
+            <MapPin className="size-6 text-muted-foreground opacity-40" />
+            <p className="text-xs text-muted-foreground">Map unavailable: the {mapError} key is not set.</p>
+          </div>
+        )}
+
+        {/* FE-20: a failed style load names the failure and offers a
+            retry that recreates the map, instead of a blank panel. */}
+        {!loading && !mapError && mapLoadError && (
+          <div className="absolute inset-0 flex flex-col items-center justify-center z-10 bg-card/80 gap-2">
+            <MapPin className="size-6 text-muted-foreground opacity-40" />
+            <p className="text-xs text-muted-foreground text-center px-4">{mapLoadError}</p>
+            <button
+              type="button"
+              onClick={retryMap}
+              className="text-xs font-medium px-3 py-1.5 rounded-md border border-border text-foreground hover:bg-muted/60 transition-colors"
+            >
+              Retry map
+            </button>
+          </div>
+        )}
+
         {/* No coordinates message */}
-        {!loading && properties.length === 0 && (
+        {!loading && !mapError && !mapLoadError && properties.length === 0 && (
           <div className="absolute inset-0 flex flex-col items-center justify-center z-10 bg-card/80 gap-2">
             <MapPin className="size-6 text-muted-foreground opacity-40" />
             <p className="text-xs text-muted-foreground">No coordinate data yet. Latitude and longitude will populate after the view update runs.</p>

@@ -1,0 +1,517 @@
+.home-page {
+  --home-measure: 68ch;
+  --home-rule: color-mix(in srgb, var(--border) 82%, transparent);
+  /* Body copy on the home page uses the system sans stack, not the
+     bundled IBM Plex Sans. Monospace stays for labels, numbers and
+     eyebrows, and Barlow Condensed for headings; the rest of the site
+     keeps its own stacks. The dialog is portalled outside .home-page,
+     so it gets the same stack in HomeOverlays.css. */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-sans);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Soft fade-up on the hero when the page loads. Pure CSS, so the server
+   render and the first client render are identical; the existing
+   prefers-reduced-motion rule cuts the animation to ~0ms. */
+@keyframes home-hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.home-hero-copy {
+  animation: home-hero-rise 600ms ease both;
+}
+
+.home-problem-picker {
+  animation: home-hero-rise 600ms ease 120ms both;
+}
+
+.home-page * {
+  box-sizing: border-box;
+}
+
+.home-page a,
+.home-page button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.home-skip-link {
+  position: fixed;
+  z-index: 100;
+  left: 1rem;
+  top: -5rem;
+  padding: 0.75rem 1rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.home-skip-link:focus {
+  top: 1rem;
+}
+
+.home-wordmark {
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.home-header {
+  min-height: 56px;
+}
+
+.home-header [aria-current="location"] {
+  color: var(--primary);
+}
+
+.home-mobile-menu {
+  box-shadow: none !important;
+}
+
+.home-section {
+  width: min(100% - 2rem, 1200px);
+  margin-inline: auto;
+  padding-block: clamp(3rem, 7vw, 6rem);
+  border-bottom: 1px solid var(--home-rule);
+  scroll-margin-top: 4.5rem;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(2rem, 6vw, 6rem);
+  width: min(100% - 2rem, 1200px);
+  margin-inline: auto;
+}
+
+.home-hero {
+  padding-block: clamp(3rem, 7vw, 6.5rem);
+  border-bottom: 1px solid var(--home-rule);
+}
+
+.home-hero-copy {
+  grid-column: 1 / span 7;
+  align-self: center;
+}
+
+.home-eyebrow,
+.home-mono-label {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.home-eyebrow {
+  margin-bottom: 1.25rem;
+  color: var(--primary);
+}
+
+.home-hero h1 {
+  max-width: 13ch;
+  margin: 0;
+  font-size: clamp(2.8rem, 6.1vw, 5.3rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.home-plain-gloss {
+  max-width: 58ch;
+  margin: 1.5rem 0 0;
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.home-lede {
+  max-width: var(--home-measure);
+  margin: 1rem 0 0;
+  color: var(--muted-foreground);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.home-button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--primary);
+  border-radius: 0;
+  padding: 0.75rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 120ms ease;
+}
+
+.home-button:active {
+  transform: scale(0.98);
+}
+
+.home-button-primary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.home-button-primary:hover {
+  background: color-mix(in srgb, var(--primary) 88%, var(--foreground));
+}
+
+.home-button-quiet {
+  color: var(--foreground);
+}
+
+.home-button-quiet:hover {
+  background: var(--secondary);
+}
+
+.home-trust-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  list-style: none;
+}
+
+.home-trust-line li::before {
+  content: "— ";
+  color: var(--primary);
+}
+
+.home-problem-picker {
+  grid-column: 9 / -1;
+  align-self: end;
+}
+
+.home-problem-picker > p {
+  margin-bottom: 0.75rem;
+}
+
+.home-problem-picker ul,
+.home-example-list,
+.home-evidence-preview,
+.home-title-block,
+.home-about ul,
+.home-deliverables,
+.home-dialog-evidence {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-problem-picker li {
+  border-top: 1px solid var(--home-rule);
+}
+
+.home-problem-chip {
+  display: grid;
+  min-height: 48px;
+  grid-template-columns: 2rem 1fr auto;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--foreground);
+  font-size: 0.9rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.home-problem-chip:hover {
+  color: var(--primary);
+}
+
+.home-chip-arrow {
+  color: var(--muted-foreground);
+}
+
+.home-section-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 0.7fr);
+  align-items: end;
+  column-gap: 2rem;
+  row-gap: 0.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.home-section-heading .home-mono-label {
+  grid-column: 1 / -1;
+}
+
+.home-section-heading h2 {
+  max-width: 18ch;
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.3rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.home-section-heading > p:last-child {
+  max-width: 45ch;
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-solution:hover {
+    border-color: color-mix(in srgb, var(--primary) 45%, transparent);
+    box-shadow: 0 12px 28px rgb(3 105 161 / 0.12);
+  }
+}
+
+.home-solution-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid rgba(20, 24, 31, 0.14);
+}
+
+.dark .home-solution-grid {
+  border-top-color: rgba(255, 255, 255, 0.14);
+}
+
+.home-solution {
+  grid-column: span 4;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  border-right: 1px solid rgba(20, 24, 31, 0.14);
+  border-bottom: 1px solid rgba(20, 24, 31, 0.14);
+  padding: 1.5rem;
+  /* Glassy, matching the case cards. Light values here; .dark below
+     carries the dark values. */
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.dark .home-solution {
+  border-right-color: rgba(255, 255, 255, 0.14);
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+  background: rgba(26, 30, 38, 0.55);
+}
+
+.home-solution:nth-child(3n + 1) {
+  border-left: 1px solid rgba(20, 24, 31, 0.14);
+}
+
+.dark .home-solution:nth-child(3n + 1) {
+  border-left-color: rgba(255, 255, 255, 0.14);
+}
+
+.home-solution-featured {
+  grid-column: span 6;
+  min-height: 18rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.home-solution-featured:nth-child(3n + 1) {
+  border-left: 1px solid rgba(20, 24, 31, 0.14);
+}
+
+.dark .home-solution-featured:nth-child(3n + 1) {
+  border-left-color: rgba(255, 255, 255, 0.14);
+}
+
+.home-solution blockquote {
+  max-width: 28ch;
+  margin: 1.25rem 0 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.home-solution-summary {
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.home-example-list {
+  display: grid;
+  gap: 0.55rem;
+  margin-block: 0.5rem 1.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.home-example-list li::before,
+.home-deliverables li::before {
+  content: "— ";
+  color: var(--primary);
+}
+
+.home-text-link {
+  min-height: 44px;
+  margin-top: auto;
+  border: 0;
+  padding: 0.65rem 0;
+  background: transparent;
+  color: var(--primary);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+}
+
+.home-text-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+
+/* Particle net background (option C). The canvas is fixed behind the
+   page content and never takes pointer input; main and footer sit above
+   it, and the sticky header paints above it on its own z-index. The
+   fallback is a static, very subtle gradient: it is what visitors with
+   reduced motion see, and a soft base for everyone else. */
+.home-particle-net {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.home-particle-fallback {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(55% 45% at 18% 12%, rgb(14 165 233 / 0.07), transparent 70%),
+    radial-gradient(50% 45% at 85% 88%, rgb(249 115 22 / 0.05), transparent 70%);
+}
+
+.home-page > main,
+.home-page > footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Hero proof strip: four verified figures that count up when they
+   scroll into view. The numbers use the existing HomeCountUp, so the
+   server render and the reduced-motion path show the final values. */
+.home-proof-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 2.5rem 0 0;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid var(--home-rule);
+}
+
+.home-proof-item dt {
+  font-family: var(--font-mono);
+  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.home-proof-item dd {
+  margin: 0.35rem 0 0;
+  color: var(--muted-foreground);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+/* Stack marquee: one slow horizontal loop of the tech already listed
+   on the case studies. The track holds the list twice so the loop is
+   seamless. It pauses on hover and when it scrolls off screen (the
+   is-paused class from HomeHero), and never animates under
+   prefers-reduced-motion, where the names wrap as a static list. */
+.home-stack-marquee {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  overflow: hidden;
+  border-top: 1px solid var(--home-rule);
+  border-bottom: 1px solid var(--home-rule);
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.home-stack-track {
+  display: flex;
+  width: max-content;
+  animation: home-stack-scroll 90s linear infinite;
+}
+
+@keyframes home-stack-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.home-stack-marquee:hover .home-stack-track,
+.home-stack-marquee.is-paused .home-stack-track {
+  animation-play-state: paused;
+}
+
+.home-stack-track ul {
+  display: flex;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-stack-track li {
+  padding: 0.8rem 1.25rem;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.home-stack-track li:not(:last-child)::after {
+  content: "·";
+  margin-left: 2.5rem;
+  color: var(--primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-stack-track {
+    width: 100%;
+    flex-wrap: wrap;
+    animation: none;
+  }
+
+  .home-stack-track ul {
+    flex-wrap: wrap;
+  }
+
+  .home-stack-track ul:last-child {
+    display: none;
+  }
+}

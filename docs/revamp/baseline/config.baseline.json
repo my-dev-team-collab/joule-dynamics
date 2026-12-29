@@ -1,0 +1,942 @@
+{
+  "meta": {
+    "title": "John Albarka Ibrahim | AI / ML Engineer & Systems Architect",
+    "description": "AI / ML Engineer and Systems Architect. Production Agentic RAG backends, fine-tuned multilingual LLMs, and distributed data systems built with industrial engineering rigor."
+  },
+  "devHub": {
+    "badgeLabel": "Live Build",
+    "tooltip": "This is our active engineering hub, hosted on Vercel. Everything here is real, working code, with public repositories, benchmarks, and live pilots."
+  },
+  "hero": {
+    "headline": "John Albarka Ibrahim",
+    "subheadline": "AI / ML Engineer & Systems Architect building production Agentic RAG backends, fine-tuned multilingual LLMs, and high-throughput data architectures with industrial engineering rigor.",
+    "primaryCtaLabel": "Download CV",
+    "primaryCtaLink": "/cv/John_Albarka_Ibrahim_CV.pdf",
+    "secondaryCtaLabel": "Explore 10 Projects",
+    "secondaryCtaLink": "/portfolio"
+  },
+  "profile": {
+    "name": "John Albarka Ibrahim",
+    "role": "AI Engineer",
+    "headline": "John Albarka Ibrahim",
+    "subheadline": "AI Engineer building production Agentic RAG backends, fine-tuned multilingual LLMs, and high-throughput data architectures with industrial engineering rigor.",
+    "cvUrl": "/cv/John_Albarka_Ibrahim_CV.pdf",
+    "cvPdfUrl": "/cv/John_Albarka_Ibrahim_CV.pdf",
+    "cvDocxUrl": "/cv/John_Albarka_Ibrahim_CV.docx",
+    "location": "Nigeria",
+    "availability": ""
+  },
+  "experience": [
+    {
+      "id": "zibeh-lead",
+      "role": "AI / ML Lead",
+      "organization": "Zibeh Institute of Technology",
+      "location": "Jos, Nigeria",
+      "timeline": "Jul 2024 : Present",
+      "achievements": [
+        "Direct the institute's AI/ML and Data Science initiatives, supervising applied machine learning, LLM systems, and analytics dashboard development.",
+        "Mentor students through end-to-end data science projects from problem formulation to model evaluation, achieving an 80% project completion rate.",
+        "Coordinate technical delivery across multiple engineering cohorts, translating research into production-grade AI solutions."
+      ]
+    },
+    {
+      "id": "teknowledge-trainer",
+      "role": "Virtual AI / ML Trainer",
+      "organization": "TeKnowledge",
+      "location": "Lagos, Nigeria",
+      "timeline": "May 2025",
+      "achievements": [
+        "Delivered an intensive Microsoft Azure AI and Microsoft Copilot bootcamp to 50+ participants, covering Azure AI services, LLMs, and generative AI development.",
+        "Guided participants in integrating OpenAI GPT models with Azure cloud services to construct real-time automation and conversational Q&A prototypes.",
+        "Achieved 100% course completion with participants shipping functional LLM prototypes."
+      ]
+    },
+    {
+      "id": "3mtt-trainer",
+      "role": "AI / ML Trainer",
+      "organization": "3MTT (in collaboration with A+ Computer Training Technology)",
+      "location": "Bauchi, Nigeria",
+      "timeline": "Feb 2024 : May 2024",
+      "achievements": [
+        "Designed and instructed a 12-week applied AI/ML curriculum covering Python, machine learning, computer vision, and LLM fundamentals.",
+        "Trained 20+ participants through hands-on implementation of classification, image recognition, and conversational bots with a 90% project completion rate."
+      ]
+    },
+    {
+      "id": "mlsa",
+      "role": "Microsoft Learn Student Ambassador",
+      "organization": "Microsoft",
+      "location": "Nigeria",
+      "timeline": "2022 : 2025",
+      "achievements": [
+        "Organized community workshops and technical sessions on Responsible AI, Large Language Models, and Microsoft Azure cloud engineering."
+      ]
+    }
+  ],
+  "education": {
+    "degree": "B.Eng. Mechanical Engineering",
+    "honors": "First Class Honors",
+    "institution": "University of Jos, Nigeria",
+    "timeline": "2018 : 2023"
+  },
+  "certifications": [
+    {
+      "id": "ai-102",
+      "title": "Microsoft Certified: Azure AI Engineer Associate (AI-102)",
+      "issuer": "Microsoft",
+      "year": "2024",
+      "code": "AI-102",
+      "credentialUrl": "https://learn.microsoft.com/api/credentials/share/en-gb/JohnIbrahim-5208/F16A875BAAD30AB6?sharingId=45BC9760803DA596"
+    },
+    {
+      "id": "ai-900",
+      "title": "Microsoft Certified: Azure AI Fundamentals (AI-900)",
+      "issuer": "Microsoft",
+      "year": "2024",
+      "code": "AI-900",
+      "credentialUrl": "https://learn.microsoft.com/api/credentials/share/en-gb/JohnIbrahim-5208/6B0E9423F3A3C06B?sharingId=45BC9760803DA596"
+    },
+    {
+      "id": "dp-900",
+      "title": "Microsoft Certified: Azure Data Fundamentals (DP-900)",
+      "issuer": "Microsoft",
+      "year": "2023",
+      "code": "DP-900",
+      "credentialUrl": "https://learn.microsoft.com/api/credentials/share/en-gb/JohnIbrahim-5208/88F212D81E7E1078?sharingId=45BC9760803DA596"
+    },
+    {
+      "id": "az-900",
+      "title": "Microsoft Certified: Azure Fundamentals (AZ-900)",
+      "issuer": "Microsoft",
+      "year": "2023",
+      "code": "AZ-900",
+      "credentialUrl": "https://learn.microsoft.com/api/credentials/share/en-gb/JohnIbrahim-5208/6C8CACE8E8187B06?sharingId=45BC9760803DA596"
+    },
+    {
+      "id": "michigan-python",
+      "title": "Python 3 Programming Specialization",
+      "issuer": "University of Michigan",
+      "year": "Coursera"
+    },
+    {
+      "id": "ucsc-c",
+      "title": "Coding for Everyone: C and C++ Specialization",
+      "issuer": "UC Santa Cruz",
+      "year": "Coursera"
+    }
+  ],
+  "groupedSkills": [
+    {
+      "category": "Agentic RAG & LLMs",
+      "skills": [
+        "Agentic Tool Calling",
+        "Dynamic Schema Gating",
+        "ChromaDB",
+        "pgvector",
+        "FAISS",
+        "LangChain",
+        "Groq",
+        "Grounded Synthesis",
+        "AST SQL Validation",
+        "Prompt Hardening",
+        "SSE Streaming"
+      ]
+    },
+    {
+      "category": "Model Training & Fine-Tuning",
+      "skills": [
+        "PyTorch",
+        "Hugging Face Transformers",
+        "TRL SFTTrainer",
+        "LoRA / QLoRA",
+        "GGUF Quantization",
+        "llama.cpp",
+        "Afro-XLMR",
+        "ONNX Runtime",
+        "INT8 CPU Quantization"
+      ]
+    },
+    {
+      "category": "Backend & Distributed Systems",
+      "skills": [
+        "FastAPI",
+        "Node.js",
+        "Python (AsyncIO)",
+        "Celery",
+        "Redis Streams",
+        "PostgreSQL",
+        "Docker",
+        "Playwright",
+        "REST APIs"
+      ]
+    },
+    {
+      "category": "Cloud, Data & Observability",
+      "skills": [
+        "Microsoft Azure",
+        "GCP",
+        "PostGIS",
+        "Supabase",
+        "Langfuse",
+        "OpenTelemetry",
+        "GitHub Actions",
+        "Power BI Service"
+      ]
+    },
+    {
+      "category": "Engineering Foundations",
+      "skills": [
+        "Mechanical Systems Design",
+        "Failure Mode Analysis",
+        "Sensor Fusion",
+        "Microcontroller C++",
+        "Deterministic Logic"
+      ]
+    }
+  ],
+  "solutions": [
+    {
+      "id": "pricing-monitor",
+      "order": 1,
+      "isPublished": true,
+      "category": "Web Scraping & Data Intelligence",
+      "title": "Never Get Undercut on Price Again",
+      "problemStatement": "Retailers lose margin every day competitors quietly drop prices and nobody notices until sales dip.",
+      "solutionDescription": "An always-on monitor that checks competitor pricing and stock levels around the clock and flags changes the moment they happen, with no manual spreadsheet-checking required.",
+      "demo": {
+        "kind": "interactive",
+        "url": "",
+        "altText": "Pricing monitor dashboard showing real-time competitor price changes",
+        "fallbackNote": "Loading live monitoring dashboard..."
+      },
+      "roiMetrics": [
+        {
+          "label": "Margin Recovery",
+          "value": "Up to 14%",
+          "context": "in 12 months",
+          "metricType": "revenue",
+          "isBenchmark": true
+        },
+        {
+          "label": "Annual Upside",
+          "value": "$250K+",
+          "context": "for a mid-size retailer",
+          "metricType": "revenue",
+          "isBenchmark": true
+        }
+      ],
+      "techStackTags": ["Python", "Playwright", "BrightData", "Celery", "Redis", "PostgreSQL"],
+      "ctaLabel": "See it tracking real prices →",
+      "ctaLink": "/live-systems#pricing"
+    },
+    {
+      "id": "real-estate-monitor",
+      "order": 2,
+      "isPublished": true,
+      "category": "Real Estate Intelligence",
+      "title": "Know Before Your Competitors Which Listings Are Underpricing",
+      "problemStatement": "Property managers reprice manually and reactively, usually after they've already lost bookings to a competitor who moved first.",
+      "solutionDescription": "An always-on rate monitor that tracks nightly prices across Airbnb and direct listings, flags anomalies against a 7-day trailing average, and surfaces high-volatility opportunities the moment they appear.",
+      "demo": {
+        "kind": "interactive",
+        "url": "",
+        "altText": "Real estate rate volatility monitor showing live nightly rate movements",
+        "fallbackNote": "Loading live rate monitor..."
+      },
+      "roiMetrics": [
+        {
+          "label": "Occupancy Uplift",
+          "value": "12–18%",
+          "context": "via dynamic repricing",
+          "metricType": "revenue",
+          "isBenchmark": true
+        }
+      ],
+      "techStackTags": ["Python", "Playwright", "BrightData", "PostgreSQL"],
+      "ctaLabel": "See live rate movements →",
+      "ctaLink": "/real-estate"
+    },
+    {
+      "id": "lead-generator",
+      "order": 3,
+      "isPublished": true,
+      "category": "B2B Lead Generation",
+      "title": "100 Qualified Leads a Week, on Autopilot",
+      "problemStatement": "Sales teams spend hours a week manually hunting for contacts instead of selling.",
+      "solutionDescription": "A pipeline that finds decision-makers matching your ideal customer profile, pulls verified contact details, and hands your team a ready-to-use list so outreach starts same-day instead of next week.",
+      "demo": {
+        "kind": "interactive",
+        "url": "",
+        "altText": "Lead generation pipeline output showing enriched prospect list",
+        "fallbackNote": "Loading live prospector pipeline..."
+      },
+      "roiMetrics": [
+        {
+          "label": "Close Rate vs. Cold Outreach",
+          "value": "3.4×",
+          "context": "higher",
+          "metricType": "conversion",
+          "isBenchmark": true
+        }
+      ],
+      "techStackTags": ["Python", "FastAPI", "LangChain", "Apollo API", "PostgreSQL", "Docker"],
+      "ctaLabel": "See real leads coming in →",
+      "ctaLink": "/live-systems#leads"
+    },
+    {
+      "id": "support-bot",
+      "order": 4,
+      "isPublished": true,
+      "category": "RAG / Conversational AI",
+      "title": "Answers Your Customers Instantly, From Your Own Docs",
+      "problemStatement": "Support teams re-answer the same FAQs all day, and customers wait hours for simple answers.",
+      "solutionDescription": "A chat assistant trained on your FAQs, policies, or product docs that answers instantly and correctly, on WhatsApp or your website, and escalates to a human only when it actually needs to.",
+      "demo": {
+        "kind": "interactive",
+        "url": "",
+        "altText": "Live smart support chatbot demo widget",
+        "fallbackNote": "Ask a question below to try the live demo"
+      },
+      "roiMetrics": [
+        {
+          "label": "AI Support Market Growth",
+          "value": "4×",
+          "context": "by 2030",
+          "metricType": "market",
+          "isBenchmark": true
+        },
+        {
+          "label": "Repetitive Support Time Freed",
+          "value": "Hours/week",
+          "context": "estimated",
+          "metricType": "time",
+          "isBenchmark": true
+        }
+      ],
+      "techStackTags": ["FastAPI", "LangChain", "Pinecone", "OpenAI", "WAHA API", "React"],
+      "ctaLabel": "Try the live assistant →",
+      "ctaLink": "/live-systems#assistant"
+    }
+  ],
+  "howItWorks": [
+    {
+      "step": 1,
+      "title": "10-Minute Audit",
+      "description": "We identify the highest-leverage automation opportunity in your workflow with no jargon and no obligation."
+    },
+    {
+      "step": 2,
+      "title": "Pilot Build",
+      "description": "A small, fixed-scope pilot proves the value before any large commitment. Pilots are fixed-scope and fixed-price; ongoing support is a monthly retainer."
+    },
+    {
+      "step": 3,
+      "title": "Scale & Support",
+      "description": "Once proven, we expand coverage and provide ongoing support so the system keeps delivering."
+    }
+  ],
+  "socialProof": {
+    "founderNote": {
+      "quote": "I built and ran these pipelines against real e-commerce and B2B targets to prove them end-to-end before offering them as a service. What you see below are the actual systems running live.",
+      "author": "John Albarka Ibrahim",
+      "role": "Founder"
+    },
+    "maxTestimonialsToShow": 3,
+    "testimonials": []
+  },
+  "about": {
+    "headline": "Engineering Rigor, Applied to AI.",
+    "bio": "I am John Albarka Ibrahim, an AI / ML Engineer and Systems Architect with a First Class degree in Mechanical Engineering. In mechanical systems, guessing tolerances or ignoring boundary conditions leads to physical failure. I bring that exact discipline to AI engineering: ensuring RAG pipelines are rigorously grounded, SQL queries are AST-validated, transformer models are efficiently quantized for CPU/edge inference, and agentic workflows are strictly gated rather than blindly executing arbitrary tools. Joule Dynamics is my proprietary engineering lab where these architectures are designed, tested, and deployed as live systems.",
+    "credentials": [
+      "Microsoft Certified: Azure AI Engineer Associate (AI-102)",
+      "B.Eng Mechanical Engineering, First Class Honors",
+      "AI / ML Lead, Zibeh Institute of Technology",
+      "10 Production & Applied Builds with Public Benchmarks"
+    ]
+  },
+  "contact": {
+    "headline": "Let's connect.",
+    "subheadline": "Open for full-time engineering roles, AI system architecture, and specialized advisory.",
+    "fields": [
+      { "name": "name", "label": "Name", "type": "text", "required": true },
+      { "name": "email", "label": "Work email", "type": "email", "required": true },
+      {
+        "name": "problem",
+        "label": "Inquiry Type",
+        "type": "select",
+        "required": true,
+        "options": [
+          "Recruiter / Full-Time Engineering Role",
+          "Contract / Technical Architecture",
+          "Pilot Build / Collaboration",
+          "General Inquiry"
+        ]
+      },
+      { "name": "notes", "label": "Message or Role Details", "type": "textarea", "required": false }
+    ],
+    "submitLabel": "Send Message",
+    "trustLine": "Direct response within 24 hours. You can also reach out directly via WhatsApp or LinkedIn.",
+    "privacyLine": "Your information is confidential and never shared."
+  },
+  "sections": [
+    { "id": "solutions", "label": "SOLUTIONS" },
+    { "id": "how-it-works", "label": "HOW THIS WORKS" },
+    { "id": "contact", "label": "GET YOUR FREE AUDIT" }
+  ],
+  "services": [
+    {
+      "id": "rag",
+      "title": "Agentic RAG",
+      "description": "Reasoning-heavy architectures for zero-hallucination compliance engines.",
+      "stack": ["Python", "FastAPI", "VectorDB", "LangChain"],
+      "roiVector": "Reduces manual lookup latency by 94%"
+    },
+    {
+      "id": "scraping",
+      "title": "Resilient Scraping Pipelines",
+      "description": "Enterprise data pipelines handling high-density target extraction with automatic proxy-rotation, TLS fingerprint emulation, and explicit bypass of Datadome, Cloudflare, and PerimeterX enterprise-grade bot defenses.",
+      "stack": ["TypeScript", "Playwright", "BrightData", "Celery"],
+      "roiVector": "Extracts 10k–50k records/hr · 99.8% bypass rate on enterprise scraper defenses"
+    },
+    {
+      "id": "infra",
+      "title": "AI Infrastructure",
+      "description": "Autonomous agent workflows injected directly into existing enterprise stacks.",
+      "stack": ["Docker", "Kubernetes", "Redis", "Azure AI"],
+      "roiVector": "Scales to 10k concurrent reasoning operations"
+    }
+  ],
+  "deployments": [
+    {
+      "id": "realm-logistics",
+      "role": "Systems Architect",
+      "organization": "REAL-M Project",
+      "timeline": "April 2026 - Present",
+      "metrics": [
+        "Designed a decision-intelligence platform for downstream oil & gas logistics.",
+        "Engineered regional energy arbitrage calculation pipelines.",
+        "Integrated real-time supply chain telemetry for predictive resource allocation."
+      ]
+    },
+    {
+      "id": "zibeh-institute",
+      "role": "Lead AI Instructor",
+      "organization": "Zibeh Institute & 3MTT Programme",
+      "timeline": "2024 - Present",
+      "metrics": [
+        "Facilitated intensive AI and machine learning bootcamps for technical cohorts.",
+        "Structured curriculum focused on production-ready AI orchestration and deployment.",
+        "Mentored developers transitioning into backend and data engineering tracks."
+      ]
+    }
+  ],
+  "labs": [
+    {
+      "id": "agentic-rag",
+      "title": "Smart Support Assistant",
+      "category": "Agentic RAG",
+      "description": "A customer support RAG engine that grounds answers strictly in provided documentation.",
+      "metrics": [
+        "Processing Latency: 312ms",
+        "Context Window: 128k Tokens",
+        "Hallucination Rate: < 0.01%"
+      ],
+      "liveUrl": "https://sentimentscope.demo",
+      "buttonLabel": "EXECUTE LIVE ENVIRONMENT",
+      "architecture": ["FastAPI", "React", "Pinecone", "OpenAI", "WAHA API"],
+      "terminalPayload": "{\n  \"status\": 200,\n  \"engine\": \"agentic-rag-v2\",\n  \"query\": \"What is the return policy?\",\n  \"retrieved_chunks\": 3,\n  \"answer\": \"Items can be returned within 30 days of delivery in their original packaging.\",\n  \"confidence\": 0.94,\n  \"latency_ms\": 312,\n  \"sources\": [\"returns_policy.pdf\", \"faq_v3.md\"]\n}"
+    },
+    {
+      "id": "scraper",
+      "title": "Enterprise Market Scraper",
+      "category": "Enterprise Scraping",
+      "description": "High-density target extraction pipeline with automatic proxy-rotation and TLS fingerprint emulation.",
+      "metrics": [
+        "Extraction Rate: 12.4k/hr",
+        "Bypass Success: 99.8%",
+        "Proxy Pool: 50k+ Rotating"
+      ],
+      "liveUrl": "https://github.com/JohnJodinho/joule-dynamics",
+      "buttonLabel": "VERIFY REPOSITORY & BENCHMARKS",
+      "architecture": ["Python", "Playwright", "BrightData", "Celery"],
+      "terminalPayload": "{\n  \"target\": \"competitor-pricing\",\n  \"records_extracted\": 47800,\n  \"extraction_rate\": \"12,400 records/hr\",\n  \"proxy_rotations\": 1140,\n  \"tls_fingerprint\": \"CHROME_120_EMULATED\",\n  \"bypass_status\": \"SUCCESS\",\n  \"defenses_bypassed\": [\"Datadome\", \"Cloudflare\", \"PerimeterX\"]\n}"
+    }
+  ],
+  "links": [
+    {
+      "id": "solutions",
+      "label": "Solutions",
+      "href": "/#solutions"
+    },
+    {
+      "id": "portfolio",
+      "label": "Portfolio",
+      "href": "/portfolio"
+    },
+    {
+      "id": "how-it-works",
+      "label": "How It Works",
+      "href": "/#how-it-works"
+    },
+    {
+      "id": "live-systems",
+      "label": "Live Systems",
+      "href": "/live-systems"
+    },
+    {
+      "id": "about",
+      "label": "About",
+      "href": "/#about"
+    },
+    {
+      "id": "contact",
+      "label": "Get Audit",
+      "href": "/#contact"
+    },
+    {
+      "id": "whatsapp",
+      "label": "WhatsApp",
+      "href": "https://wa.me/2348101344101"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/john-albarka-ibrahim/"
+    },
+    {
+      "id": "email",
+      "label": "Email",
+      "href": "mailto:john@jouledynamics.me"
+    }
+  ],
+  "projects": [
+    {
+      "id": "sentimentscope",
+      "rank": 1,
+      "isFeatured": true,
+      "title": "SentimentScope: WhatsApp Sentiment Intelligence & Agentic RAG",
+      "displayTitle": "SentimentScope",
+      "subtitle": "Turning chaotic multi-language chat exports into structured sentiment intelligence and hallucination-free answers.",
+      "businessUseCase": "Analyzes multi-language WhatsApp chat exports to track customer sentiment across regional languages and answer business questions with verifiable citations.",
+      "myRole": "Designed the backend architecture, query router, grounded retrieval pipeline, and streaming API.",
+      "scale": "Multilingual WhatsApp exports · CPU inference · Production backend",
+      "category": "Agentic RAG",
+      "status": "Production",
+      "highlightMetric": "Sub-10ms CPU Inference",
+      "githubUrl": "https://github.com/JohnJodinho/whatsapp-sentiment-backend",
+      "liveUrl": "https://whatsapp-sentiment-frontend.vercel.app",
+      "techStack": ["FastAPI", "Python", "ChromaDB", "PostgreSQL", "Celery", "Redis", "ONNX Runtime", "Groq", "Docker", "React"],
+      "challenge": "WhatsApp is how millions of businesses in emerging markets communicate with customers, but messy multi-language chat histories make it impossible to track customer sentiment or answer business questions without hours of manual scrolling.",
+      "solutionLabel": "HOW THIS WORKS",
+      "solution": "Built a production backend that routes queries through a four-tier architecture: deterministic lookups for simple questions, LLM-generated SQL for analytics, ChromaDB vector retrieval for conversational context, and grounded synthesis with strict source citations. Integrated a custom INT8 ONNX sentiment model running locally on CPU with Celery and Redis asynchronous workers.",
+      "beforeAfter": {
+        "before": "teams guessed customer sentiment or spent days combing through thousands of messages across English, Hausa, Yoruba, and Nigerian Pidgin.",
+        "after": "structured sentiment breakdown and citation-backed answers generated in seconds, with zero SQL injection risk and AST-validated queries."
+      },
+      "resultsLabel": "KEY OUTCOMES & METRICS",
+      "results": [
+        "4-tier query routing reduces unnecessary LLM API calls and prevents hallucination",
+        "Local 384-dimensional embeddings and ChromaDB vector search for context retrieval",
+        "Sub-10ms sentiment inference measured on INT8 ONNX single-sample CPU execution without GPU dependency",
+        "Hardened with AST-level SQL validation, tenant isolation, and token-by-token SSE streaming"
+      ],
+      "architectureDiagram": "[WhatsApp .txt/.zip Export]\n          |\n          v\n[Pre-Processor & Entity Masking]\n          |\n          v\n[Query Classifier & Router] <---> [AST SQL Validator]\n     /              \\                    |\n    v                v                   v\n[ChromaDB 384D]  [Postgres Analytics]  [INT8 ONNX Model]\n(Dense Vector)    (Relational Facts)    (Sub-10ms CPU)\n     \\              /                    |\n      v            v                     v\n    [Grounded Synthesis] <---------------+ \n          |\n          v\n[SSE Token Stream with Exact Message Citations]"
+    },
+    {
+      "id": "joule-dynamics",
+      "rank": 2,
+      "isFeatured": true,
+      "title": "Joule Dynamics: Agentic Real Estate Market Intelligence",
+      "displayTitle": "Joule Dynamics Real Estate Intelligence",
+      "subtitle": "Translating natural real estate questions into automated database queries, pricing alerts, and market benchmarks.",
+      "businessUseCase": "Automates competitor rate tracking and price spike detection across short-term rental listings so property managers do not lose bookings to quiet rate drops.",
+      "myRole": "Architected the agentic backend, tool-gating layer, Supabase analytics flow, and realtime dashboard.",
+      "scale": "65+ listings · 4 markets · 4 daily ingestion sweeps",
+      "category": "Agentic RAG",
+      "status": "Live Pilot",
+      "highlightMetric": "18-Tool Dynamic Gating",
+      "githubUrl": "https://github.com/JohnJodinho/joule-dynamics-server",
+      "liveUrl": "https://www.jouledynamics.me/real-estate",
+      "techStack": ["FastAPI", "PostgreSQL", "pgvector", "Supabase", "Groq", "Langfuse", "OpenTelemetry", "SSE Streaming", "Docker"],
+      "challenge": "Short-term rental managers lose bookings when competitors drop rates quietly. Checking listings by hand across multiple cities is exhausting and outdated by the time pricing decisions are made.",
+      "solutionLabel": "HOW THIS WORKS",
+      "solution": "An agentic backend with an 18-tool orchestration framework that translates plain English queries into parameterized PostgreSQL and pgvector operations. Uses local embeddings to dynamically select only the relevant tools per query, shrinking prompt token overhead by more than 75% while keeping multi-step reasoning intact.",
+      "beforeAfter": {
+        "before": "property managers spent hours cross-referencing Airbnb prices across spreadsheets and reacted days late to market price drops.",
+        "after": "multi-market rate tracking updated 4 times daily, with automated 25% spike anomaly detection and conversational intelligence."
+      },
+      "resultsLabel": "KEY OUTCOMES & METRICS",
+      "results": [
+        "18 specialized tools covering geospatial search, volatility baselines, and CMA generation",
+        "Dynamic tool discovery cuts prompt tokens by over 75% compared to injecting all 18 tool schemas per query",
+        "Full telemetry observability with Langfuse and OpenTelemetry tracking token spend and latency",
+        "Live pilot monitoring 65+ listings across New York, Miami, Lagos, and Abuja with 25% price spike alerts against rolling 7-day baselines"
+      ],
+      "architectureDiagram": "[User Natural Language Query]\n               |\n               v\n[Semantic Tool Router & Gating]\n (Filters 18 tools down to <=4 via local embeddings)\n               |\n   +-----------+-----------+\n   |                       |                       |\n   v                       v                       v\n[PostGIS Geospatial] [Market Volatility Engine] [pgvector Embeddings]\n   |                       |                       |\n   +-----------+-----------+\n               |\n               v\n[Langfuse Tracing & OpenTelemetry Span Logger]\n               |\n               v\n[Real-Time Pricing Alert / SSE Answer Delivery]"
+    },
+    {
+      "id": "homa-afrique-gemma",
+      "rank": 3,
+      "isFeatured": true,
+      "title": "Homa (Afrique-Gemma-4B): Multilingual Agricultural LLM",
+      "displayTitle": "Homa: Multilingual Agricultural LLM",
+      "subtitle": "Supervised fine-tuning of a 4B parameter model for Nigerian farmers across four indigenous languages.",
+      "businessUseCase": "Delivers localized agricultural guidance to smallholder farmers in four indigenous languages (English, Hausa, Igbo, Yoruba) with an offline edge model.",
+      "myRole": "Led the LoRA fine-tuning, evaluation, weight merging, and GGUF quantization pipeline.",
+      "scale": "5,500+ instruction pairs · 4 languages · 4B parameter model",
+      "category": "Model Training & Fine-Tuning",
+      "status": "Fine-Tuned Model",
+      "highlightMetric": "4B Gemma SFT / Q4 GGUF",
+      "githubUrl": "https://huggingface.co/fallback-ai/Homa-Afrique-Gemma-4B",
+      "liveUrl": "https://huggingface.co/fallback-ai/Homa-Afrique-Gemma-4B",
+      "techStack": ["PyTorch", "Hugging Face TRL", "LoRA", "Gemma-3 4B", "GGUF", "llama.cpp", "Python"],
+      "challenge": "Smallholder farmers across Nigeria need timely guidance on crops, soil management, and livestock, but general-purpose LLMs lack localized agricultural knowledge and fail when spoken to in indigenous languages.",
+      "solutionLabel": "HOW THIS WORKS",
+      "solution": "Led the fine-tuning pipeline for Homa as part of the Fallback AI team, adapting McGill-NLP/AfriqueGemma-4B using LoRA across attention and MLP layers. Trained on 5,500+ curated instruction-response pairs in English, Hausa, Igbo, and Yoruba, then merged weights and quantized to GGUF Q4_K_M for offline edge inference.",
+      "beforeAfter": {
+        "before": "extension workers had to travel physically to remote farms, while existing AI tools failed on regional terminology and crop diseases.",
+        "after": "a lightweight, quantized 4B model capable of running locally on modest hardware with explicit agricultural safety boundaries."
+      },
+      "resultsLabel": "KEY OUTCOMES & METRICS",
+      "results": [
+        "5,500+ language-balanced instruction pairs covering crop management and livestock health",
+        "Evaluated on held-out test sets with 71.5% token prediction accuracy",
+        "Merged and quantized to GGUF Q4_K_M for offline execution via llama.cpp and Ollama",
+        "Built-in out-of-domain guardrails to refuse unsafe medical or non-farming queries"
+      ],
+      "architectureDiagram": "[Curated Agronomy Dataset (5,500+ Pairs)]\n  (English, Hausa, Igbo, Yoruba)\n               |\n               v\n[Afrique-Gemma-4B Base Weights]\n               |\n               v\n[LoRA Rank=16 Target Modules]\n (q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj)\n               |\n               v\n[Evaluation: 71.5% Token Accuracy on Held-Out Prompts]\n               |\n               v\n[Weight Merging & GGUF Q4_K_M Quantization]\n               |\n               v\n[Offline Edge Inference via llama.cpp & Ollama]"
+    },
+    {
+      "id": "afroxlmr-mini",
+      "rank": 4,
+      "isFeatured": true,
+      "title": "AfroXLMR-mini: Nigerian Multilingual Sentiment Model",
+      "displayTitle": "AfroXLMR-mini",
+      "subtitle": "End-to-end transformer fine-tuning and INT8 quantization for sub-10ms CPU inference.",
+      "businessUseCase": "Classifies sentiment in mixed Nigerian Pidgin and regional dialects on cost-effective CPU servers without requiring high-cost cloud GPUs.",
+      "myRole": "Built the transfer-learning, evaluation, and INT8 ONNX optimization workflow for CPU serving.",
+      "scale": "140,256 training samples · 5 regional languages · 8.2ms CPU inference",
+      "category": "Model Training & Fine-Tuning",
+      "status": "Fine-Tuned Model",
+      "highlightMetric": "94.29% Macro F1 / 8.2ms INT8",
+      "githubUrl": "https://github.com/JohnJodinho/afroxlmr-mini-nigerian-sentiment",
+      "liveUrl": "https://huggingface.co/JohnAlbarkaIbrahim/afroxlmr-mini-nigerian-sentiment",
+      "techStack": ["PyTorch", "Hugging Face Transformers", "Afro-XLMR", "ONNX Runtime", "Python", "INT8 Quantization"],
+      "challenge": "Off-the-shelf sentiment models crumble when processing West African text because people blend English with Nigerian Pidgin, Hausa, Yoruba, and Igbo in everyday conversations.",
+      "solutionLabel": "HOW THIS WORKS",
+      "solution": "Designed a two-stage transfer learning pipeline starting from Davlan/afro-xlmr-mini. Pre-trained across 140,256 multilingual samples, followed by domain adaptation on 1,058 anonymized WhatsApp chat messages. Optimized the PyTorch model into INT8 ONNX for cost-effective CPU serving.",
+      "beforeAfter": {
+        "before": "sentiment classification accuracy on Nigerian Pidgin sat below 60% with heavy cloud GPU hosting bills.",
+        "after": "94.29% accuracy and 94.13% Macro F1 on WhatsApp chats, running in 8.2ms on basic CPU instances."
+      },
+      "resultsLabel": "KEY OUTCOMES & METRICS",
+      "results": [
+        "140,256 training samples spanning 5 regional languages",
+        "94.29% accuracy and 96.25% Macro F1 on Nigerian Pidgin test splits",
+        "Storage reduced from 469.9 MB to 112.9 MB (76% reduction) via dynamic INT8 quantization",
+        "Single-sample CPU inference latency dropped from 42ms to 8.2ms"
+      ],
+      "architectureDiagram": "[140,256 Multilingual Samples] -> [Stage 1: Base Pre-Training]\n                                                |\n                                                v\n[1,058 Real WhatsApp Chats]    -> [Stage 2: Domain Adaptation]\n(English, Pidgin, Hausa)                        |\n                                                v\n                                     [PyTorch Float32 Classifier]\n                                     (94.29% Accuracy / 470 MB)\n                                                |\n                                                v\n                                     [Dynamic INT8 Quantization]\n                                     (112.9 MB / 8.2ms CPU Latency)"
+    },
+    {
+      "id": "gemini-rag",
+      "rank": 5,
+      "bladeCode": "RAG-01",
+      "shortName": "GEMINI RAG",
+      "workshopMotif": "gemini-lens",
+      "chassisTiers": [
+        {
+          "title": "QUERY LENS",
+          "subtitle": "Confidence scoring & verified page anchors",
+          "badge": "ACTIVE",
+          "accent": true
+        },
+        {
+          "title": "FAISS INDEX",
+          "subtitle": "Dense similarity matching across indexed chunks",
+          "badge": "INDEXED"
+        },
+        {
+          "title": "DOC PARSER",
+          "subtitle": "Parses PDF layouts, CAD drawings, tables",
+          "badge": "ONLINE"
+        }
+      ],
+      "title": "Google Gemini RAG: Multi-Modal Document Intelligence",
+      "subtitle": "Accurate Q&A over complex PDF manuals, technical drawings, and data tables with source citations.",
+      "businessUseCase": "Enables teams to search complex PDF engineering manuals and diagrams with question answering backed by exact page citations.",
+      "category": "Agentic RAG",
+      "status": "Open Source",
+      "highlightMetric": "Multi-Modal FAISS Retrieval",
+      "githubUrl": "https://github.com/JohnJodinho/google-gemini-rag-app",
+      "techStack": ["Google Gemini API", "FAISS", "PyMuPDF", "Python", "Embeddings", "Streamlit"],
+      "challenge": "Real-world engineering documents and technical reports pack crucial data into charts, schematics, and multi-column tables that basic text extractors mangle into gibberish.",
+      "solutionLabel": "HOW THIS WORKS",
+      "solution": "Developed a specialized RAG pipeline that pairs Google Gemini with FAISS vector indexing. Extracts and chunks content from text, tables, and images within PDFs, applying fuzzy document matching, duplicate detection, and explicit source attribution with confidence scoring.",
+      "beforeAfter": {
+        "before": "analysts had to manually scan 100-page operational manuals and risk missing vital figures tucked inside diagrams.",
+        "after": "instant document retrieval with exact page citations and confidence scores, cutting verification time down to seconds."
+      },
+      "resultsLabel": "KEY OUTCOMES & METRICS",
+      "results": [
+        "Multi-modal chunking capable of extracting tables, visual diagrams, and dense text",
+        "FAISS vector indexing with persistent storage for rapid local retrieval",
+        "Strict citation and attribution rules to suppress hallucination",
+        "Fuzzy matching engine to handle misspelled queries and document titles"
+      ],
+      "architectureDiagram": "[PDF Technical Manuals & Schematics]\n                 |\n                 v\n      [PyMuPDF Parser & OCR Engine]\n      (Extracts Text, Tables & Images)\n                 |\n                 v\n      [Multi-Modal Chunking & Hashing]\n                 |\n                 v\n      [FAISS Local Vector Store & Index]\n                 |\n                 v\n      [Google Gemini Synthesizer & Verifier]\n                 |\n      [Cited Answer with Confidence Score & Page Ref]"
+    },
+    {
+      "id": "nexus-audit-crawler",
+      "rank": 6,
+      "bladeCode": "NEXUS-02",
+      "shortName": "NEXUS MCP",
+      "workshopMotif": "nexus-hub",
+      "chassisTiers": [
+        {
+          "title": "MCP ADAPTER",
+          "subtitle": "6-tool AI runtime for autonomous inspectors",
+          "badge": "ACTIVE",
+          "accent": true
+        },
+        {
+          "title": "REDIS BROKER",
+          "subtitle": "Token-bucket leases & dead-letter recovery",
+          "badge": "STREAMING"
+        },
+        {
+          "title": "WORKER FLEET",
+          "subtitle": "Async HTTP fast fetch & Playwright headless",
+          "badge": "106 TESTS PASS"
+        },
+        {
+          "title": "AUDIT LAKE",
+          "subtitle": "PostgreSQL relational state repository",
+          "badge": "SYNCED"
+        }
+      ],
+      "title": "Nexus: Distributed Technical Audit Crawler & MCP Query Engine",
+      "subtitle": "High-throughput distributed crawling paired with Model Context Protocol tools for AI agents.",
+      "businessUseCase": "Conducts high-throughput technical website audits and provides Model Context Protocol (MCP) tools for autonomous AI agents to query findings.",
+      "category": "Data & Web Intelligence",
+      "status": "Open Source",
+      "highlightMetric": "106 Automated Tests / MCP",
+      "githubUrl": "https://github.com/JohnJodinho/nexus-audit-crawler",
+      "liveUrl": "https://console.jouledynamics.me",
+      "techStack": ["Python", "AsyncIO", "Redis Streams", "PostgreSQL", "Playwright", "MCP", "Docker", "Pytest"],
+      "challenge": "Deep technical website audits require crawling thousands of dynamic pages without getting blocked, while giving AI agents a clean way to inspect audit findings programmatically.",
+      "solutionLabel": "HOW THIS WORKS",
+      "solution": "Architected a distributed web audit system using Redis Streams and consumer groups. It features a dual-engine crawler that starts with lightweight HTTP fetching and escalates to headless Playwright browsers only for JavaScript-heavy pages. Exposes an MCP adapter with 6 tools so AI agents can trigger audits and query findings.",
+      "beforeAfter": {
+        "before": "audits were slow, crashed on dynamic sites, and produced static spreadsheets that AI assistants could not interact with.",
+        "after": "fault-tolerant distributed crawling with dead-letter recovery and native MCP tools for autonomous AI agents."
+      },
+      "resultsLabel": "KEY OUTCOMES & METRICS",
+      "results": [
+        "6-tool Model Context Protocol (MCP) adapter enabling AI agents to conduct site audits",
+        "Dual-engine architecture with automatic escalation to headless browser execution",
+        "Redis Streams coordination with token-bucket rate limiting and stale-task reclamation",
+        "106 automated tests ensuring zero crawl state corruption or worker dropouts"
+      ],
+      "architectureDiagram": "[Autonomous AI Agent / MCP Host]\n                 |\n                 v\n    [Nexus 6-Tool MCP Adapter Server]\n                 |\n                 v\n    [Redis Streams Event Queue]\n    (Consumer Groups, Leases, Dead-Letter Recovery)\n                 |\n      +----------+----------+\n      |                     |\n      v (Static URLs)       v (Dynamic JS)\n[Async HTTP Worker]   [Playwright Headless Pool]\n      |                     |\n      +----------+----------+\n                 |\n                 v\n    [PostgreSQL Structured Audit Lake]\n    (106 Automated Tests Passing)"
+    },
+    {
+      "id": "price-monitor-lead-gen",
+      "rank": 7,
+      "bladeCode": "APM-03",
+      "shortName": "PRICE WATCH",
+      "workshopMotif": "price-funnel",
+      "chassisTiers": [
+        {
+          "title": "REGEX PARSER",
+          "subtitle": "Deterministic parser capturing >90% of requests",
+          "badge": "ZERO COST"
+        },
+        {
+          "title": "LLAMA-3 ENGINE",
+          "subtitle": "Self-healing schema repair on mutated DOM",
+          "badge": "ADAPTIVE",
+          "accent": true
+        },
+        {
+          "title": "STEALTH CORE",
+          "subtitle": "curl_cffi & Scrapling anti-bot evasion",
+          "badge": "CRON LIVE"
+        }
+      ],
+      "title": "Autonomous Price Monitor & B2B Lead Generator",
+      "subtitle": "Cost-efficient tiered extraction combining deterministic scraping with LLM fallback across three specialized engines.",
+      "businessUseCase": "Maintains automated price monitoring, booking rate checks, and B2B prospecting pipelines that self-repair on layout changes while minimizing token expenses.",
+      "category": "Data & Web Intelligence",
+      "status": "Production",
+      "highlightMetric": ">90% Token Reduction / Tiered",
+      "githubUrl": "https://github.com/JohnJodinho/price_monitor_lead_gen",
+      "techStack": ["Python", "SQLAlchemy Async", "PostgreSQL", "curl_cffi", "Scrapling", "Groq", "GitHub Actions"],
+      "challenge": "Web scraping pipelines break whenever websites update their layout. Sending every scraped page to an LLM for parsing fixes the breakage, but it explodes API bills.",
+      "solutionLabel": "HOW THIS WORKS",
+      "solution": "Built a unified background scraping engine with three autonomous workers: e-commerce price monitoring, real estate rate tracking, and B2B lead generation. Relies on StealthyFetcher with curl_cffi and Scrapling for anti-bot bypass, using fast Tier-1 regex and DOM extraction first, with automated Groq and LLaMA-3 fallback only when layouts mutate.",
+      "beforeAfter": {
+        "before": "scrapers broke weekly requiring manual code fixes, or cost hundreds of dollars in unnecessary LLM token fees.",
+        "after": "fully autonomous daily runs via GitHub Actions that repair themselves when websites change, keeping token costs near zero."
+      },
+      "resultsLabel": "KEY OUTCOMES & METRICS",
+      "results": [
+        "Tiered extraction saves over 90% in token spend by reserving LLMs for structural fallbacks",
+        "Three distinct engines: retail price tracking, booking rate monitoring, and B2B prospecting",
+        "Stealthy HTTP fetching using curl_cffi and Scrapling to evade bot detection",
+        "Serverless cron execution powered by scheduled GitHub Actions workflows writing to PostgreSQL"
+      ],
+      "architectureDiagram": "[Scheduled GitHub Actions Runner]\n                 |\n                 v\n[StealthyFetcher (curl_cffi + Scrapling Session)]\n                 |\n                 v\n[Tier-1: Deterministic Selector & Regex Engine]\n         /                            \\\n   (Match Success: >90%)        (DOM Mutated / Zero Match)\n       /                                \\\n      v                                  v\n[Structured Dict]            [Tier-2: Groq LLaMA-3 Parsing]\n      |                                  |\n      +----------------+-----------------+\n                       |\n                       v\n         [Async SQLAlchemy PostgreSQL Mart]"
+    },
+    {
+      "id": "smart-image-gallery",
+      "rank": 8,
+      "bladeCode": "VEC-04",
+      "shortName": "VECTOR CLIP",
+      "workshopMotif": "vector-space",
+      "chassisTiers": [
+        {
+          "title": "SEARCH API",
+          "subtitle": "Sub-second visual and semantic query routing",
+          "badge": "ONLINE"
+        },
+        {
+          "title": "HNSW GRAPH",
+          "subtitle": "High-dimensional nearest neighbor traversal",
+          "badge": "512D VECTOR",
+          "accent": true
+        },
+        {
+          "title": "CLIP ENCODER",
+          "subtitle": "ViT-B/32 multimodal vision and text weights",
+          "badge": "PRE-TRAINED"
+        }
+      ],
+      "title": "VectorGallery: Multimodal CLIP Embeddings & Vector Search",
+      "subtitle": "Semantic image discovery and similarity retrieval integrated into live e-commerce.",
+      "businessUseCase": "Integrates multimodal visual and descriptive search into online store catalogs so shoppers can find products using descriptive phrases and photos.",
+      "category": "Agentic RAG",
+      "status": "Production",
+      "highlightMetric": "512D CLIP / HNSW Vectors",
+      "githubUrl": "https://github.com/JohnJodinho/smart_image_gallery",
+      "techStack": ["FastAPI", "CLIP", "HNSW Vector Index", "Python", "Docker"],
+      "challenge": "Traditional keyword search on e-commerce sites fails when shoppers describe visual styles (such as vintage denim jacket with brass buttons) instead of typing exact catalog titles.",
+      "solutionLabel": "HOW THIS WORKS",
+      "solution": "Built at Zibeh Institute of Technology and integrated into a live retail store in partnership with their engineering team. Converts product imagery and text queries into 512-dimensional multimodal CLIP vectors, indexed with HNSW for sub-second visual similarity search.",
+      "beforeAfter": {
+        "before": "shoppers got zero results if their search terms did not match exact product names or tags.",
+        "after": "natural language visual search and image-to-image similarity that lifted search retrieval speed by 85%."
+      },
+      "resultsLabel": "KEY OUTCOMES & METRICS",
+      "results": [
+        "512-dimensional multimodal CLIP embeddings for text-to-image and image-to-image retrieval",
+        "HNSW vector indexing delivering sub-second similarity matching across catalog items",
+        "Dual persistence model with JSONL ground truth to prevent index desynchronization",
+        "Directly integrated into a live production store catalog"
+      ],
+      "architectureDiagram": "[Store Catalog Inventory]         [User Query (Text or Photo)]\n           |                                    |\n           v                                    v\n[OpenAI CLIP Vision Encoder]       [CLIP Dual Text/Vision Encoder]\n           |                                    |\n           v (512D Vectors)                     v (512D Vector Query)\n[HNSW Graph-Based Index] <----------------------+\n           |\n           v (Sub-second K-NN Graph Traversal)\n[JSONL Persistence Ground Truth]\n           |\n           v\n[FastAPI Response -> Live Production Catalog]"
+    },
+    {
+      "id": "nigeria-humanitarian-platform",
+      "rank": 9,
+      "bladeCode": "NHIP-05",
+      "shortName": "N-HIP GIS",
+      "workshopMotif": "terrain-hex",
+      "chassisTiers": [
+        {
+          "title": "POWER BI CLOUD",
+          "subtitle": "Vulnerability matrices & demographic heatmaps",
+          "badge": "LIVE"
+        },
+        {
+          "title": "POSTGRES MART",
+          "subtitle": "Normalized crisis fact tables & SQL views",
+          "badge": "REPLICATED"
+        },
+        {
+          "title": "POSTGIS SPATIAL",
+          "subtitle": "37 States & 774 LGA boundary resolution",
+          "badge": "VALIDATED",
+          "accent": true
+        },
+        {
+          "title": "HDX INGEST",
+          "subtitle": "Automated daily ETL with Pydantic contracts",
+          "badge": "AUTOMATED"
+        }
+      ],
+      "title": "N-HIP: Nigeria Humanitarian Intelligence Platform",
+      "subtitle": "Automated ETL and spatial data engineering for crisis response and resource allocation across Nigeria.",
+      "businessUseCase": "Aggregates daily United Nations humanitarian indicators into standardized spatial data and interactive reports for crisis response coordination across all 37 States and 774 LGAs.",
+      "category": "Data & Web Intelligence",
+      "status": "Open Source",
+      "highlightMetric": "PostGIS 37 States / 774 LGAs",
+      "githubUrl": "https://github.com/JohnJodinho/nigeria-humanitarian-intelligence-platform",
+      "liveUrl": "https://app.powerbi.com/view?r=eyJrIjoiMjYwNWNkMGQtMmQ3NS00OTI2LThkODktNDYyZDhhNGYxMmEwIiwidCI6ImRhOWM1Yzg5LWI2MmEtNDdhNC05MmEyLTY4Y2FjNjFmYTg1YyIsImMiOjh9&pageName=ad3927a0e6f554a8cdb5",
+      "techStack": ["Python 3.12", "PostgreSQL 17", "PostGIS 3.4", "Pydantic", "GitHub Actions", "Power BI Service"],
+      "challenge": "Humanitarian response teams in Nigeria frequently work with fragmented reports from NGOs and government agencies, making it hard to see where aid is urgently needed during crises.",
+      "solutionLabel": "HOW THIS WORKS",
+      "solution": "Automated end-to-end data pipeline extracting humanitarian indicators from the United Nations OCHA Humanitarian Data Exchange (HDX HAPI v2). Enforces Pydantic validation, aligns PostGIS boundaries across all 37 States and 774 Local Government Areas, stores relational facts in Supabase PostgreSQL, and serves interactive SQL data marts to a live Power BI Service report.",
+      "beforeAfter": {
+        "before": "relief coordinators manually stitched inconsistent spreadsheets together, slowing down critical field decisions.",
+        "after": "automated daily pipeline delivering clean, geographically grounded operational intelligence to field leaders via live cloud dashboards."
+      },
+      "resultsLabel": "KEY OUTCOMES & METRICS",
+      "results": [
+        "Live interactive Power BI Service report with demographic and cluster vulnerability heatmaps",
+        "Automated daily ETL pipeline extracting from UN OCHA HDX HAPI v2 via GitHub Actions",
+        "Spatial data normalization using PostGIS across all 37 States and 774 Nigerian LGAs",
+        "Pydantic data contract validation preventing malformed or duplicated crisis records"
+      ],
+      "architectureDiagram": "[UN OCHA HDX HAPI v2 REST API]\n               |\n               v (GitHub Actions Daily Runner)\n[Pydantic v2 Schema Validation & Cleaners]\n               |\n               v\n[PostGIS Spatial Harmonization (37 States / 774 LGAs)]\n               |\n               v\n[Supabase PostgreSQL 17 Relational Fact Marts]\n               |\n               v\n[Live Power BI Service Interactive Cloud Reports]"
+    },
+    {
+      "id": "assistive-wheelchair",
+      "rank": 10,
+      "bladeCode": "WHEEL-06",
+      "shortName": "SMART WHEEL",
+      "workshopMotif": "wheel-path",
+      "chassisTiers": [
+        {
+          "title": "SAFETY BRAKE",
+          "subtitle": "Sub-50ms deterministic reaction & emergency stop",
+          "badge": "CRITICAL",
+          "accent": true
+        },
+        {
+          "title": "SENSOR FUSION",
+          "subtitle": "Ultrasonic distance arrays & infrared inputs",
+          "badge": "INTERRUPT"
+        },
+        {
+          "title": "PWM MOTOR DRV",
+          "subtitle": "High-torque PWM on 100kg steel chassis",
+          "badge": "12V DIRECT"
+        }
+      ],
+      "title": "Smart Assistive Wheelchair: Microcontroller Sensor Fusion & Edge Obstacle Avoidance",
+      "subtitle": "Multi-sensor collision avoidance, embedded firmware, and physical chassis engineering for mobility assistance.",
+      "businessUseCase": "Provides an affordable, durable assistive wheelchair with real-time sensor fusion for automatic obstacle detection and emergency braking.",
+      "category": "Embedded & Robotics",
+      "status": "Applied Research",
+      "highlightMetric": "100kg Chassis / <50ms Sensing",
+      "githubUrl": "https://github.com/JohnJodinho/smart-assistive-wheelchair",
+      "techStack": ["C++", "Arduino / ATmega", "Ultrasonic Arrays", "Infrared Sensors", "H-Bridge Motor Control", "Mechanical CAD", "Welded Steel Fabrication"],
+      "challenge": "Mobility-impaired individuals face high risks of collisions and steep costs for imported assistive equipment, lacking localized solutions tailored to rugged terrain and everyday obstacles.",
+      "solutionLabel": "HOW THIS WORKS",
+      "solution": "Engineered a powered smart wheelchair integrating ultrasonic distance arrays, infrared proximity sensors, and an embedded microcontroller. Authored deterministic C++ firmware for real-time obstacle avoidance with sub-50ms reaction times, paired with a custom welded steel chassis and dual high-torque DC motor drive.",
+      "beforeAfter": {
+        "before": "fragile imported wheelchairs cost thousands of dollars with zero collision awareness, causing frequent accidents in tight corridors.",
+        "after": "a durable, locally fabricated chassis with autonomous obstacle sensing and automatic emergency braking."
+      },
+      "resultsLabel": "KEY OUTCOMES & METRICS",
+      "results": [
+        "Multi-sensor array delivering sub-50ms obstacle detection and automatic deceleration",
+        "Custom welded steel chassis designed and load-tested for up to 100kg passenger weight",
+        "Dual high-torque 12V DC motor drive powered by an H-bridge PWM motor controller",
+        "Complete mechanical engineering documentation including stress analysis and wiring schematics"
+      ],
+      "architectureDiagram": "[Ultrasonic Sensor Array] + [Infrared Proximity Sensors]\n                   \\         /\n                    v       v\n       [Embedded Microcontroller Unit]\n       (Sub-50ms Deterministic C++ Firmware)\n                    |\n                    v\n       [Dynamic Collision Avoidance & Safety State]\n       (Perimeter Scan -> Emergency Braking)\n                    |\n                    v\n       [High-Torque PWM Motor Drivers]\n                    |\n       [100kg Rated Structural Steel Chassis]"
+    }
+  ]
+}

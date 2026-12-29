@@ -39,12 +39,12 @@
   --color-iso-edge-active: var(--iso-edge-active);
   --color-iso-glow: var(--iso-glow);
   --color-iso-accent: var(--iso-accent);
-  --radius-xs: 2px;
-  --radius-sm: 2px;
-  --radius-md: 3px;
-  --radius-lg: 4px;
-  --radius-xl: 4px;
-  --radius-2xl: 4px;
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
   --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-heading: "Barlow Condensed", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -70,7 +70,7 @@
     --border: #D4D4D8;
     --input: #D4D4D8;
     --ring: #0EA5E9;
-    --radius: 0.25rem;
+    --radius: 0;
 
     --text-cyan: #0369A1;
     --text-orange: #C2410C;
@@ -89,23 +89,23 @@
   }
 
   .dark {
-    /* Dark Mode: Telemetry Dashboard */
-    --background: #18181B;
+    /* Dark Mode: Telemetry Dashboard, softer charcoal */
+    --background: #121418;
     --foreground: #FAFAFA;
-    --card: #202024;
+    --card: #1A1E26;
     --card-foreground: #FAFAFA;
-    --popover: #202024;
+    --popover: #1A1E26;
     --popover-foreground: #FAFAFA;
     --primary: #0EA5E9;
     --primary-foreground: #09090B;
-    --secondary: #27272A;
+    --secondary: #232833;
     --secondary-foreground: #FAFAFA;
-    --muted: #27272A;
+    --muted: #232833;
     --muted-foreground: #A1A1AA;
     --accent: #F97316;
     --accent-foreground: #09090B;
-    --border: #3F3F46;
-    --input: #3F3F46;
+    --border: #333A46;
+    --input: #333A46;
     --ring: #0EA5E9;
 
     --text-cyan: #0EA5E9;
@@ -113,15 +113,15 @@
     --warning-bg: #431407;
     --warning-foreground: #FDBA74;
 
-    --iso-top: #2A2A30;
-    --iso-left: #202024;
-    --iso-right: #18181B;
+    --iso-top: #232833;
+    --iso-left: #1A1E26;
+    --iso-right: #121418;
     --iso-edge: #71717A;
     --iso-edge-active: #0EA5E9;
     --iso-glow: #0EA5E9;
     --iso-accent: #F97316;
-    --iso-detail-bg: #202024;
-    --iso-detail-border: #3F3F46;
+    --iso-detail-bg: #1A1E26;
+    --iso-detail-border: #333A46;
   }
 
   *, ::before, ::after {
@@ -157,7 +157,7 @@
   }
   
   .dark .assistant-scrollbar {
-    scrollbar-color: #3f3f46 transparent;
+    scrollbar-color: #333a46 transparent;
   }
   
   .assistant-scrollbar::-webkit-scrollbar {
@@ -171,11 +171,11 @@
   
   .assistant-scrollbar::-webkit-scrollbar-thumb {
     background: #d1d5db;
-    border-radius: 9999px;
+    border-radius: 0;
   }
   
   .dark .assistant-scrollbar::-webkit-scrollbar-thumb {
-    background: #3f3f46;
+    background: #333a46;
   }
   
   .assistant-scrollbar::-webkit-scrollbar-thumb:hover {
@@ -183,6 +183,6 @@
   }
   
   .dark .assistant-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: #52525b;
+    background: #454e5c;
   }
 }

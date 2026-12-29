@@ -12,6 +12,12 @@ export interface PropertyMeta {
 
 interface HierarchicalMarketSelectProps {
   allProperties: PropertyMeta[];
+  // FE-08: the tracked market list from the backend (get_tracked_markets).
+  // When it has loaded, the country grouping comes from it, so a market
+  // added in the database appears under its own name with no frontend
+  // edit. Null until the fetch returns; the hierarchy then falls back to
+  // deriving the list from the loaded properties.
+  markets?: { market: string; country: string; active_properties: number | null }[] | null;
   selectedCountry: string;
   selectedMarket: string;
   onSelect: (country: string, market: string) => void;
@@ -19,6 +25,7 @@ interface HierarchicalMarketSelectProps {
 
 export default function HierarchicalMarketSelect({
   allProperties,
+  markets = null,
   selectedCountry,
   selectedMarket,
   onSelect,
@@ -27,7 +34,10 @@ export default function HierarchicalMarketSelect({
   const [search, setSearch] = useState("");
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Group properties by country and then market
+  // Group properties by country and then market. FE-08: when the backend
+  // market list has loaded, it is the source of the (country, market)
+  // pairs; the property counts still come from the loaded properties.
+  // A market with no properties yet still appears, with a count of 0.
   const hierarchy = useMemo(() => {
     const countryMap = new Map<string, {
       country: string;
@@ -35,9 +45,7 @@ export default function HierarchicalMarketSelect({
       markets: Map<string, number>;
     }>();
 
-    for (const p of allProperties) {
-      if (!p.market) continue;
-      const country = getMarketCountry(p.market);
+    const addMarket = (country: string, market: string, count: number) => {
       if (!countryMap.has(country)) {
         countryMap.set(country, {
           country,
@@ -46,8 +54,22 @@ export default function HierarchicalMarketSelect({
         });
       }
       const entry = countryMap.get(country)!;
-      entry.totalProps += 1;
-      entry.markets.set(p.market, (entry.markets.get(p.market) || 0) + 1);
+      entry.totalProps += count;
+      entry.markets.set(market, (entry.markets.get(market) || 0) + count);
+    };
+
+    if (markets !== null) {
+      for (const m of markets) {
+        if (!m.market) continue;
+        const count = allProperties.filter(p => p.market === m.market).length;
+        addMarket(m.country || "Other", m.market, count);
+      }
+    } else {
+      for (const p of allProperties) {
+        if (!p.market) continue;
+        const country = getMarketCountry(p.market);
+        addMarket(country, p.market, 1);
+      }
     }
 
     return Array.from(countryMap.values())
@@ -59,7 +81,7 @@ export default function HierarchicalMarketSelect({
           .map(([market, count]) => ({ market, count }))
           .sort((a, b) => a.market.localeCompare(b.market)),
       }));
-  }, [allProperties]);
+  }, [allProperties, markets]);
 
   // Expanded countries state (default expand all or the selected country)
   const [expandedCountries, setExpandedCountries] = useState<Record<string, boolean>>(() => {
@@ -71,17 +93,25 @@ export default function HierarchicalMarketSelect({
     return initial;
   });
 
-  // Ensure selected country is expanded when selectedMarket changes
-  useEffect(() => {
-    if (selectedMarket !== "all") {
-      const country = getMarketCountry(selectedMarket);
-      if (country) {
-        setExpandedCountries(prev => ({ ...prev, [country]: true }));
-      }
-    } else if (selectedCountry !== "all") {
-      setExpandedCountries(prev => ({ ...prev, [selectedCountry]: true }));
-    }
-  }, [selectedMarket, selectedCountry]);
+  // Ensure the selected country is expanded when the selection changes.
+  // Adjusted during render (the documented "adjusting state when a prop
+  // changes" pattern) instead of in an effect, so no setState runs inside
+  // an effect body.
+  // FE-08: the selected market's country comes from the hierarchy (which
+  // reflects the backend market list), not the hardcoded file.
+  const selectedCountryToExpand =
+    selectedMarket !== "all"
+      ? hierarchy.find(h => h.markets.some(m => m.market === selectedMarket))?.country
+        ?? getMarketCountry(selectedMarket)
+      : selectedCountry !== "all"
+        ? selectedCountry
+        : null;
+  if (
+    selectedCountryToExpand !== null &&
+    expandedCountries[selectedCountryToExpand] !== true
+  ) {
+    setExpandedCountries((prev) => ({ ...prev, [selectedCountryToExpand]: true }));
+  }
 
   // Close on outside click
   useEffect(() => {

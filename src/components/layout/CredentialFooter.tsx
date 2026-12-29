@@ -3,14 +3,13 @@
  * Lean footer: brand lock, direct-access nav links, and SYS bar.
  * Credentials/About content lives in AboutSection (homepage only).
  */
-import config from "@/data/config.json";
-import type { LinkNode, RootConfig } from "@/types/data";
+import { links } from "virtual:config/links";
+import type { LinkNode } from "@/types/data";
 import { Link } from "react-router-dom";
 import { Mail } from "lucide-react";
 import { LogoLockup } from "../ui/Logo";
 
 
-const { links } = config as unknown as RootConfig;
 const LINKS = links as LinkNode[];
 
 /** Internal hrefs (starting with /) use a plain <a>, external get target="_blank" */
@@ -26,7 +25,7 @@ function LinkItem({ link }: { link: LinkNode }) {
         className="group inline-flex items-center gap-1.5 font-mono text-xs tracking-wider uppercase text-muted-foreground transition-colors duration-150 hover:text-accent"
       >
         <span
-          className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-muted-foreground transition-colors duration-150 group-hover:bg-accent"
+          className="inline-block h-1.5 w-1.5 shrink-0 rounded-none bg-muted-foreground transition-colors duration-150 group-hover:bg-accent"
           aria-hidden="true"
         />
         {link.label}
@@ -43,7 +42,7 @@ function LinkItem({ link }: { link: LinkNode }) {
       className="group inline-flex items-center gap-1.5 font-mono text-xs tracking-wider uppercase text-muted-foreground transition-colors duration-150 hover:text-accent"
     >
       <span
-        className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-muted-foreground transition-colors duration-150 group-hover:bg-accent"
+        className="inline-block h-1.5 w-1.5 shrink-0 rounded-none bg-muted-foreground transition-colors duration-150 group-hover:bg-accent"
         aria-hidden="true"
       />
       {link.label}
@@ -53,7 +52,9 @@ function LinkItem({ link }: { link: LinkNode }) {
 
 export default function CredentialFooter() {
   return (
-    <footer className="border-t border-border bg-card mt-16">
+    // FE-21: the footer follows the last section on a normal gap
+    // (mt-8), not the old 64px that stacked on the page padding.
+    <footer className="border-t border-border bg-card mt-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
 
@@ -64,11 +65,11 @@ export default function CredentialFooter() {
               Built on Industrial Logic.
             </p>
             <a
-              href="mailto:john@jouledynamics.me"
+              href="mailto:john.albarka.ibrahim@gmail.com"
               className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors font-mono"
             >
               <Mail className="size-3" />
-              john@jouledynamics.me
+              john.albarka.ibrahim@gmail.com
             </a>
             <p className="text-xs text-muted-foreground font-mono">
               © 2026 Joule Dynamics
@@ -91,8 +92,18 @@ export default function CredentialFooter() {
 
         {/* Bottom SYS bar */}
         <div className="mt-10 pt-6 border-t border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
-          <p className="font-mono text-muted-foreground tracking-wider leading-relaxed break-words">
-            SYS // JOULE-DYNAMICS-V2.0.0 · STACK: REACT 19 · VITE · TAILWIND V4 · POSTGRES · FASTAPI · GROQ · LANGFUSE
+          <p className="font-mono text-muted-foreground tracking-wider leading-relaxed">
+            {/* FE-27: on a phone the stack line reads as two even lines
+                instead of wrapping ragged across three. The full line
+                stays on desktop. */}
+            <span className="sm:hidden">
+              SYS // JOULE-DYNAMICS-V2.0.0
+              <br />
+              STACK: REACT 19 · VITE · TAILWIND V4 · FASTAPI
+            </span>
+            <span className="hidden sm:inline">
+              SYS // JOULE-DYNAMICS-V2.0.0 · STACK: REACT 19 · VITE · TAILWIND V4 · POSTGRES · FASTAPI · GROQ · LANGFUSE
+            </span>
           </p>
           <p className="font-mono text-muted-foreground tracking-wider shrink-0">
             Active Development Hub : Vercel

@@ -1,0 +1,549 @@
+/* Process stepper: the step list beside the detail card on desktop,
+   the list above the card on small screens. Step buttons only change
+   the card, they never navigate, so the page never jumps. */
+.home-stepper {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  border-top: 1px solid var(--home-rule);
+}
+
+.home-stepper-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-stepper-step {
+  display: flex;
+  width: 100%;
+  min-height: 56px;
+  align-items: baseline;
+  gap: 0.75rem;
+  border: 0;
+  border-bottom: 1px solid var(--home-rule);
+  padding: 0.9rem 0.25rem;
+  background: transparent;
+  color: var(--foreground);
+  cursor: pointer;
+  font-size: 1rem;
+  text-align: left;
+}
+
+.home-stepper-step:hover {
+  color: var(--primary);
+}
+
+.home-stepper-step.is-active {
+  color: var(--primary);
+  box-shadow: inset 2px 0 0 var(--primary);
+}
+
+.home-stepper-title {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.home-stepper-detail {
+  min-width: 0;
+  border: 1px solid rgba(20, 24, 31, 0.14);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  /* Glassy, matching the case cards. Light values here; .dark below
+     carries the dark values. */
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.dark .home-stepper-detail {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(26, 30, 38, 0.55);
+}
+
+.home-stepper-number {
+  margin: 0;
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: clamp(2.5rem, 5vw, 3.75rem);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.home-stepper-detail h3,
+.home-engagement h3 {
+  margin: 1rem 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+.home-stepper-detail dl {
+  display: grid;
+  gap: 1rem;
+  margin: 1.5rem 0 0;
+}
+
+.home-stepper-detail dt {
+  margin-bottom: 0.35rem;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+}
+
+.home-stepper-detail dd {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.home-stepper-nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.home-stepper-nav button {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid var(--home-rule);
+  background: transparent;
+  color: var(--foreground);
+  cursor: pointer;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.home-stepper-nav button:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.home-stepper-nav button:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.home-process-body,
+.home-engagement p {
+  color: var(--muted-foreground);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.home-engagement {
+  margin-top: 2rem;
+  border-top: 1px solid var(--home-rule);
+  padding-top: 1.25rem;
+}
+
+.home-engagement > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.home-engagement article {
+  border-bottom: 1px solid var(--home-rule);
+  padding-bottom: 0.75rem;
+}
+
+.home-engagement h3 {
+  margin-top: 0.75rem;
+  font-size: 1.15rem;
+}
+
+.home-about-grid {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.8fr) minmax(0, 1.5fr);
+  gap: clamp(2rem, 6vw, 5rem);
+}
+
+.home-profile-image {
+  width: min(100%, 24rem);
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--home-rule);
+  background: var(--card);
+}
+
+.home-profile-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-monogram {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  color: var(--primary);
+  font-family: var(--font-heading);
+  font-size: clamp(4rem, 12vw, 8rem);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+}
+
+.home-about-copy h3 {
+  max-width: 20ch;
+  margin: 0 0 1rem;
+  font-size: 1.8rem;
+  line-height: 1.05;
+}
+
+.home-about-copy > p {
+  max-width: var(--home-measure);
+  color: var(--muted-foreground);
+  line-height: 1.7;
+}
+
+.home-credential-block,
+.home-language-block {
+  margin-top: 1.75rem;
+}
+
+.home-credential-block ul,
+.home-language-block ul {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+}
+
+.home-credential-block li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--home-rule);
+  padding-bottom: 0.6rem;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.home-language-block ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.home-language-block li {
+  border: 1px solid var(--home-rule);
+  padding: 0.4rem 0.55rem;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+}
+
+.home-faq-list {
+  border-top: 1px solid var(--home-rule);
+}
+
+.home-faq-item {
+  border-bottom: 1px solid var(--home-rule);
+}
+
+.home-faq-item > button {
+  display: grid;
+  width: 100%;
+  min-height: 60px;
+  grid-template-columns: 2.25rem 1fr 2rem;
+  align-items: center;
+  gap: 0.5rem;
+  border: 0;
+  padding: 0.75rem 0;
+  background: transparent;
+  color: var(--foreground);
+  cursor: pointer;
+  font-size: 1rem;
+  text-align: left;
+}
+
+.home-faq-index {
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+.home-faq-toggle {
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  text-align: right;
+}
+
+.home-faq-item > div {
+  max-width: var(--home-measure);
+  padding: 0 2.5rem 1.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+/* Eased FAQ opening: the answer fades and settles in when it appears. */
+@keyframes home-faq-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.home-faq-item > div:not([hidden]) {
+  animation: home-faq-in 280ms ease both;
+}
+
+.home-faq-item > div p {
+  margin: 0;
+}
+
+.home-contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(2rem, 6vw, 6rem);
+}
+
+.home-contact-channels,
+.home-form-state > div,
+.home-form-error > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.home-contact-channel {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  border: 1px solid var(--home-rule);
+  padding: 0.65rem 0.8rem;
+  color: var(--foreground);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+
+.home-contact-channel:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.home-contact-booking {
+  margin-top: 1.25rem;
+}
+
+.home-contact-trust {
+  margin-top: 1.25rem;
+  font-weight: 600;
+}
+
+.home-contact-privacy {
+  max-width: 38ch;
+  color: var(--muted-foreground);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.home-contact-form-wrap {
+  min-width: 0;
+  border: 1px solid rgba(20, 24, 31, 0.14);
+  padding: clamp(1rem, 3vw, 2rem);
+  /* Glassy, matching the case cards. Light values here; .dark below
+     carries the dark values. */
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.dark .home-contact-form-wrap {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(26, 30, 38, 0.55);
+}
+
+.home-contact-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.home-form-field {
+  display: grid;
+  gap: 0.4rem;
+  color: var(--foreground);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.home-form-field input,
+.home-form-control {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--input);
+  border-radius: 0;
+  padding: 0.7rem 0.8rem;
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 16px;
+}
+
+.home-form-textarea {
+  min-height: 7rem;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.home-form-field small {
+  color: var(--text-orange);
+  font-size: 0.75rem;
+}
+
+.home-contact-form .home-button {
+  min-height: 48px;
+}
+
+.home-honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.home-form-error {
+  border-left: 2px solid var(--text-orange);
+  padding: 0.75rem 1rem;
+  color: var(--foreground);
+  font-size: 0.82rem;
+}
+
+.home-form-error p {
+  margin: 0.25rem 0 0.75rem;
+}
+
+.home-form-state h3 {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.home-form-selection {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.home-footer {
+  border-top: 1px solid var(--home-rule);
+  padding: 2.5rem 0 5rem;
+}
+
+.home-footer-inner {
+  display: grid;
+  width: min(100% - 2rem, 1200px);
+  grid-template-columns: 1fr auto;
+  gap: 1.5rem;
+  margin-inline: auto;
+}
+
+.home-footer-inner > div p,
+.home-footer-inner > div > a:not(.home-wordmark) {
+  display: block;
+  margin: 0.75rem 0 0;
+  color: var(--muted-foreground);
+  font-size: 0.8rem;
+}
+
+.home-footer-inner > nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem 1rem;
+}
+
+.home-footer-inner > nav a {
+  min-height: 44px;
+  padding-block: 0.6rem;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-decoration: none;
+}
+
+.home-footer-inner > nav a:hover {
+  color: var(--primary);
+}
+
+.home-footer-inner > small {
+  grid-column: 1 / -1;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+}
+
+.home-mobile-action-bar {
+  display: none;
+}
+
+/* Problem tag chips: the tools and inputs behind a problem, taken
+   from the linked case studies. They sit between the examples and
+   the "see related work" link. */
+.home-solution-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.home-solution-tags li {
+  border: 1px solid var(--home-rule);
+  padding: 0.3rem 0.5rem;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+}
+
+/* Contact checklist: what the free audit covers, and the no-pitch
+   line, in the copy column beside the form. */
+.home-contact-cover {
+  margin-bottom: 1.75rem;
+}
+
+.home-contact-cover h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.35rem;
+}
+
+.home-contact-cover ul {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.home-contact-cover li::before {
+  content: "— ";
+  color: var(--primary);
+}
+
+.home-contact-cover p {
+  margin: 1rem 0 0;
+  color: var(--muted-foreground);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+

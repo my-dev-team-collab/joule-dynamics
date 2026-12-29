@@ -1,9 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
-import config from "@/data/config.json";
-import type { RootConfig } from "@/types/data";
-
-const { hero } = config as unknown as RootConfig;
+import { hero } from "virtual:config/hero";
 
 export default function HeroEngine() {
   return (

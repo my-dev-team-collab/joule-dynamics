@@ -12,9 +12,12 @@ interface ROIMetricsRowProps {
 }
 
 export default function ROIMetricsRow({ metrics }: ROIMetricsRowProps) {
+  const visibleMetrics = metrics.filter((metric) => metric.needsConfirmation !== true);
+  if (visibleMetrics.length === 0) return null;
+
   return (
     <div className="flex flex-wrap gap-2 mt-4">
-      {metrics.map((m, i) => (
+      {visibleMetrics.map((m, i) => (
         <div
           key={i}
           className="flex flex-col items-start rounded-lg border p-3 gap-1 min-w-[140px]"

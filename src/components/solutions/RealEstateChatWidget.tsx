@@ -1,31 +1,20 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, Fragment } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Bot, X, AlertCircle, Activity, Loader2, Maximize2, Minimize2, MessageSquarePlus, ArrowUp, Download, Mail, ExternalLink, MessageSquare, FileText, Database, Copy, Check } from 'lucide-react';
+import { Bot, X, AlertCircle, Activity, Loader2, Maximize2, Minimize2, MessageSquarePlus, ArrowUp, Download, Mail, ExternalLink, MessageSquare, FileText, Copy, Check } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import type { Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import html2pdf from 'html2pdf.js';
-
-export const exportMarkdownToPdf = (elementId: string, filename: string = 'Real_Estate_Report.pdf') => {
-  const element = document.getElementById(elementId);
-  if (!element) return;
-  
-  const opt = {
-    margin:       [10, 10, 10, 10] as [number, number, number, number],
-    filename:     filename,
-    image:        { type: 'jpeg' as const, quality: 0.98 },
-    html2canvas:  { scale: 2, useCORS: true },
-    jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' } as const
-  };
-
-  html2pdf().set(opt).from(element).save();
-};
+import { exportMarkdownToPdf } from '@/lib/export-markdown-to-pdf';
 
 interface Message {
   sender: 'assistant' | 'user';
   text: string;
   path?: string;
   suggested_actions?: string[];
+  // FE-11: methodology section titles the backend used for this answer
+  // (RAG-01 / RAG-02 sources from the SSE done event). Empty or missing
+  // means the answer used no sources, so no grounding notice shows.
+  sources?: string[];
   isError?: boolean;
   retryable?: boolean;
   isStreaming?: boolean;
@@ -91,15 +80,25 @@ const MessageBubble = ({
               )}
             </div>
           ) : (
-            <div className="prose dark:prose-invert prose-sm max-w-full break-words overflow-x-hidden prose-p:leading-relaxed prose-pre:bg-muted prose-pre:text-muted-foreground prose-a:text-primary">
-              <ReactMarkdown 
-                remarkPlugins={[remarkGfm]}
-                components={markdownComponents}
-              >
-                {msg.text}
-              </ReactMarkdown>
-              {!isComplete && <span className="inline-block w-1.5 h-4 ml-1 bg-primary animate-pulse align-middle" />}
-            </div>
+            <>
+              <div className="prose dark:prose-invert prose-sm max-w-full break-words overflow-x-hidden prose-p:leading-relaxed prose-pre:bg-muted prose-pre:text-muted-foreground prose-a:text-primary">
+                <ReactMarkdown
+                  remarkPlugins={[remarkGfm]}
+                  components={markdownComponents}
+                >
+                  {msg.text}
+                </ReactMarkdown>
+                {!isComplete && <span className="inline-block w-1.5 h-4 ml-1 bg-primary animate-pulse align-middle" />}
+              </div>
+              {/* FE-11: grounding is per answer, from the backend sources.
+                  An answer with sources names them; an answer with none
+                  shows no grounding notice at all. */}
+              {msg.sources && msg.sources.length > 0 && (
+                <p className="mt-2 pt-2 border-t border-border/40 text-[11px] leading-snug text-muted-foreground">
+                  Grounded in live page data: {msg.sources.join(", ")}
+                </p>
+              )}
+            </>
           )
         ) : (
           <p className="whitespace-pre-wrap break-words">{msg.text}</p>
@@ -143,7 +142,7 @@ const MessageBubble = ({
               key={actionIdx}
               onClick={() => handleSend(action)}
               disabled={loading}
-              className="inline-flex items-center max-w-full px-2.5 py-1 sm:px-3 sm:py-1.5 text-xs font-medium text-primary dark:text-primary bg-primary/10 hover:bg-primary/20 border border-primary/30 hover:border-primary/50 rounded-full shadow-sm transition-all duration-150 active:scale-95 disabled:opacity-50 text-left whitespace-normal break-words"
+              className="inline-flex items-center max-w-full px-2.5 py-1 sm:px-3 sm:py-1.5 text-xs font-medium text-primary dark:text-primary bg-primary/10 hover:bg-primary/20 border border-primary/30 hover:border-primary/50 rounded-none shadow-sm transition-all duration-150 active:scale-95 disabled:opacity-50 text-left whitespace-normal break-words"
             >
               <span className="break-words leading-tight">{action}</span>
             </button>
@@ -195,7 +194,7 @@ const TOOL_LABELS: Record<string, string> = {
   suggest_actions:               "Preparing suggested actions...",
 };
 
-function formatToolLabel(tool: string, args?: Record<string, any>): string {
+function formatToolLabel(tool: string, args?: Record<string, string | number | boolean | null | undefined>): string {
   if (args) {
     const market = args.market || args.p_market;
     const property = args.property_name || args.name || args.p_property_name;
@@ -251,25 +250,193 @@ function repairBrokenMarkdownTable(text: string): string {
   return repaired;
 }
 
-export default function RealEstateChatWidget() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      sender: 'assistant',
-      text: "Hello! I'm Pulse, your Real Estate Intelligence Assistant. Ask me about live rate volatility, property availability, or how our tracking methodology works."
-    }
-  ]);
+const SESSION_STORAGE_KEY = 'pulse_session_id';
+
+// FE-25: asks the server for a fresh signed session id and the one
+// backend greeting. The greeting comes from the backend, so the widget
+// holds no greeting of its own. Returns null when the backend cannot
+// be reached or refuses.
+async function requestSession(baseUrl: string): Promise<{ sessionId: string; greeting: string | null } | null> {
+  try {
+    const res = await fetch(`${baseUrl}/api/v1/real-estate/session`, { method: 'POST' });
+    if (!res.ok) return null;
+    const data = await res.json();
+    if (typeof data.session_id !== 'string') return null;
+    return {
+      sessionId: data.session_id,
+      greeting: typeof data.greeting === 'string' ? data.greeting : null,
+    };
+  } catch {
+    return null;
+  }
+}
+
+// FE-25: the opening assistant message, from the backend greeting. No
+// message when the backend gave none, so nothing invented is shown.
+function greetingMessage(greeting: string | null): Message[] {
+  return greeting ? [{ sender: 'assistant', text: greeting }] : [];
+}
+
+// Stored user turns carry the filters the widget sent with the question,
+// as "User Context Filters: {...}\n<user_query>\n<question>\n</user_query>".
+// Only the question is shown, so the context payload never renders as
+// a user message. The older "User Query: " marker is kept as a fallback
+// for turns stored before this format.
+function stripContextPrefix(text: string): string {
+  const openTag = "<user_query>";
+  const closeTag = "</user_query>";
+  const start = text.indexOf(openTag);
+  const end = text.indexOf(closeTag);
+  if (start >= 0 && end > start) {
+    return text.slice(start + openTag.length, end).trim();
+  }
+  const marker = '\nUser Query: ';
+  const idx = text.indexOf(marker);
+  return idx >= 0 ? text.slice(idx + marker.length) : text;
+}
+
+export default function RealEstateChatWidget({
+  defaultOpen = false,
+  // FE-09: the property the user picked in the chart, lifted to the page
+  // so the widget can send it with the question. Null means no pick.
+  selectedPropertyId = null,
+  selectedPropertyName = null,
+  // FE-09: how many rows the page is showing, sent with the question.
+  rowCount = null,
+}: {
+  defaultOpen?: boolean;
+  selectedPropertyId?: string | null;
+  selectedPropertyName?: string | null;
+  rowCount?: number | null;
+}) {
+  const [isOpen, setIsOpen] = useState(defaultOpen);
+  // FE-25: no hard coded greeting. The opening message is the greeting
+  // the backend returns with the session (loaded on mount or on a new
+  // chat), so the widget and the backend can never say hello
+  // differently. It starts empty until that greeting arrives.
+  const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [loadingStatus, setLoadingStatus] = useState<string | null>(null);
   const [searchParams] = useSearchParams();
 
-  // Browser-scoped persistent session ID
-  const [sessionId, setSessionId] = useState(() => crypto.randomUUID());
+  // Server issued session id (SES-01). The id is issued by POST /session,
+  // stored in localStorage, and sent in every chat request. No id is made
+  // on the client. The stored history for the id is fetched on mount.
+  const [sessionId, setSessionId] = useState<string | null>(null);
   const [isMaximized, setIsMaximized] = useState(false);
   
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  // FE-03: the in-flight turn's abort control. handleCancel aborts it;
+  // the 30 second timer aborts it on a hang. abortReasonRef tells the
+  // error handler which of the two happened.
+  const abortRef = useRef<AbortController | null>(null);
+  const abortReasonRef = useRef<"timeout" | "cancel" | null>(null);
+  const sentTextRef = useRef("");
+  // FE-03 fix: one id per turn. Cancel and the 30 second timeout end
+  // the turn directly instead of waiting for the aborted fetch to
+  // reject, so a cancel can never re-send and a hang always shows its
+  // timeout message. A late rejection from a superseded turn touches
+  // no state. turnSettledRef marks a turn whose outcome is already
+  // shown, so cancel, timeout and the catch can never stack two
+  // error bubbles for one turn.
+  const turnIdRef = useRef(0);
+  const turnSettledRef = useRef(false);
+  // Mirrors `loading` for the send guard: a state update lands after
+  // a re-render, so two sends in one tick would both pass a state
+  // check and start two turns.
+  const loadingRef = useRef(false);
+  // FE-03 fix 2: the 30 second timer lives in a ref so handleCancel
+  // can clear it directly instead of relying on the aborted fetch's
+  // finally, and the token handler can clear it when content starts.
+  const turnTimeoutRef = useRef<number | undefined>(undefined);
+  // FE-03 fix 2: the question a user cancel ended. It sits in the
+  // input for editing, but sending it unchanged must not re-send it:
+  // a request goes out again only once the user has typed a (new)
+  // question. Cleared when a new turn starts.
+  const [cancelledText, setCancelledText] = useState<string | null>(null);
+  // Send is blocked while the input still holds the cancelled
+  // question unchanged, so the button that swaps in where Cancel was
+  // cannot re-send it on a stray second click.
+  const isResendBlocked =
+    cancelledText !== null && input === cancelledText;
+
+  // Ends the turn with an error bubble: replaces an empty streaming
+  // bubble, appends the error to a partial one, or replaces an
+  // existing error instead of stacking duplicates. Runs at most once
+  // per turn, so the first of cancel, timeout or a late rejection
+  // wins and the others do nothing.
+  const failTurn = (turnId: number, errorMessage: string, isRetryable: boolean, restoreInput: boolean) => {
+    if (turnId !== turnIdRef.current || turnSettledRef.current) return;
+    turnSettledRef.current = true;
+    if (restoreInput) setInput(sentTextRef.current);
+    setMessages((prev) => {
+      const newMsgs = [...prev];
+      const lastIdx = newMsgs.length - 1;
+
+      // If the last message is an empty streaming assistant message, replace it entirely
+      if (newMsgs[lastIdx] && newMsgs[lastIdx].sender === 'assistant' && newMsgs[lastIdx].isStreaming && newMsgs[lastIdx].text === "") {
+        newMsgs[lastIdx] = {
+          sender: 'assistant',
+          text: errorMessage,
+          isError: true,
+          retryable: isRetryable,
+          isStreaming: false
+        };
+        return newMsgs;
+      }
+
+      // If it was already streaming text and got interrupted, append the error text
+      if (newMsgs[lastIdx] && newMsgs[lastIdx].sender === 'assistant' && newMsgs[lastIdx].isStreaming) {
+        newMsgs[lastIdx] = {
+          ...newMsgs[lastIdx],
+          text: newMsgs[lastIdx].text + `\n\n**[Error]** ${errorMessage}`,
+          isError: true,
+          retryable: isRetryable,
+          isStreaming: false
+        };
+        return newMsgs;
+      }
+
+      // If the last message is already an error message, replace it instead of stacking duplicates
+      if (newMsgs[lastIdx] && newMsgs[lastIdx].sender === 'assistant' && newMsgs[lastIdx].isError) {
+        newMsgs[lastIdx] = {
+          sender: 'assistant',
+          text: errorMessage,
+          isError: true,
+          retryable: isRetryable,
+          isStreaming: false
+        };
+        return newMsgs;
+      }
+
+      return [
+        ...prev,
+        {
+          sender: 'assistant',
+          text: errorMessage,
+          isError: true,
+          retryable: isRetryable,
+          isStreaming: false
+        }
+      ];
+    });
+    loadingRef.current = false;
+    setLoading(false);
+    setLoadingStatus(null);
+  };
+
+  // Ends a turn that finished normally (stream done). A no-op when
+  // the turn already ended with an error or was superseded.
+  const endTurn = (turnId: number) => {
+    if (turnId !== turnIdRef.current || turnSettledRef.current) return;
+    turnSettledRef.current = true;
+    loadingRef.current = false;
+    setLoading(false);
+    setLoadingStatus(null);
+  };
 
   // Auto-expand textarea height as user types up to max limit (140px)
   useEffect(() => {
@@ -281,17 +448,79 @@ export default function RealEstateChatWidget() {
     }
   }, [input]);
 
-  const handleNewChat = () => {
-    setSessionId(crypto.randomUUID());
-    setMessages([
-      {
-        sender: 'assistant',
-        text: "Hello! I'm Pulse, your Real Estate Intelligence Assistant. Ask me about live rate volatility, property availability, or how our tracking methodology works.",
-        isStreaming: false
-      }
-    ]);
+  const handleNewChat = async () => {
+    // A new chat asks the server for a fresh id, clears the stored id and
+    // clears the shown history. The opening message is the greeting that
+    // comes back with the fresh id (FE-25), never a hard coded copy.
+    // The greeting only lands while the chat is still empty, so a
+    // question sent before the fresh id arrives is never wiped.
+    setMessages([]);
     setInput('');
+    const baseUrl = import.meta.env.VITE_BACKEND_URL;
+    if (!baseUrl) {
+      localStorage.removeItem(SESSION_STORAGE_KEY);
+      setSessionId(null);
+      return;
+    }
+    const session = await requestSession(baseUrl);
+    if (session) {
+      localStorage.setItem(SESSION_STORAGE_KEY, session.sessionId);
+      setSessionId(session.sessionId);
+      setMessages((prev) => (prev.length === 0 ? greetingMessage(session.greeting) : prev));
+    } else {
+      localStorage.removeItem(SESSION_STORAGE_KEY);
+      setSessionId(null);
+    }
   };
+
+  // On mount, reuse the stored server issued id and render its stored
+  // history. A rejected stored id (400 or 404) gets a fresh id instead.
+  useEffect(() => {
+    let cancelled = false;
+    const loadSession = async () => {
+      const baseUrl = import.meta.env.VITE_BACKEND_URL;
+      if (!baseUrl) return;
+      const storedId = localStorage.getItem(SESSION_STORAGE_KEY);
+      if (storedId) {
+        try {
+          const res = await fetch(`${baseUrl}/api/v1/real-estate/session/history?session_id=${encodeURIComponent(storedId)}`);
+          if (res.ok) {
+            const data = await res.json();
+            if (cancelled) return;
+            setSessionId(storedId);
+            const turns = (data.messages || [])
+              .filter((m: { role?: string }) => m.role === 'user' || m.role === 'assistant')
+              .map((m: { role: 'user' | 'assistant'; content: string }) => ({
+                sender: m.role,
+                text: stripContextPrefix(m.content),
+              }));
+            // FE-25: stored turns win. With none yet, the opening
+            // message is the greeting the history endpoint returns.
+            // Either only lands while the chat is still empty, so a
+            // question sent before the history arrives is never wiped
+            // by a stale response.
+            if (turns.length > 0) setMessages((prev) => (prev.length === 0 ? turns : prev));
+            else setMessages((prev) => (prev.length === 0 ? greetingMessage(typeof data.greeting === 'string' ? data.greeting : null) : prev));
+            return;
+          }
+        } catch {
+          // A failed history fetch falls through to a fresh id below.
+        }
+      }
+      const session = await requestSession(baseUrl);
+      if (!cancelled && session) {
+        localStorage.setItem(SESSION_STORAGE_KEY, session.sessionId);
+        setSessionId(session.sessionId);
+        // FE-25: the greeting only lands while the chat is still empty,
+        // so a question sent before the session arrives is never wiped.
+        setMessages((prev) => (prev.length === 0 ? greetingMessage(session.greeting) : prev));
+      }
+    };
+    loadSession();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === 'Enter' && !e.shiftKey) {
@@ -318,8 +547,15 @@ export default function RealEstateChatWidget() {
     let text = queryToSend || input;
     let targetErrorIndex = retryIndex;
 
-    // Detect if this is a retry invocation (no text provided or explicit retryIndex)
+    // FE-03 fix 2: an empty input never resurrects the last question.
+    // Only an explicit "Try again" click (retryIndex set) may re-send
+    // the question an error bubble belongs to. Enter or a form submit
+    // with an empty input does nothing, matching the disabled send
+    // button. Before this, any empty submit re-sent the last user
+    // message on its own.
     if (!text.trim()) {
+      if (retryIndex === undefined) return;
+      // Detect if this is a retry invocation (no text provided or explicit retryIndex)
       if (targetErrorIndex === undefined) {
         // Find the last error message if retryIndex was not explicitly provided
         for (let i = messages.length - 1; i >= 0; i--) {
@@ -344,8 +580,21 @@ export default function RealEstateChatWidget() {
         if (lastUserMsg) text = lastUserMsg.text;
       }
     }
-    
-    if (!text.trim() || loading) return;
+
+    // FE-03 fix 2: after a user cancel, the restored question must be
+    // edited before it can go out again. Sending the unchanged
+    // cancelled text is a no-op, so a stray second click on the send
+    // button that swapped in where Cancel was cannot re-send it.
+    if (
+      !queryToSend &&
+      retryIndex === undefined &&
+      cancelledText !== null &&
+      text === cancelledText
+    ) {
+      return;
+    }
+
+    if (!text.trim() || loadingRef.current) return;
 
     // If retrying an error message, remove that error bubble from history so it disappears immediately on retry
     if (targetErrorIndex !== undefined) {
@@ -362,13 +611,48 @@ export default function RealEstateChatWidget() {
     } else if (!queryToSend && text === input) {
       const userMsg: Message = { sender: 'user', text };
       setMessages((prev) => [...prev, userMsg]);
+      sentTextRef.current = text;
       setInput('');
     } else if (queryToSend) {
       const userMsg: Message = { sender: 'user', text };
       setMessages((prev) => [...prev, userMsg]);
+      sentTextRef.current = text;
     }
-    
+
+    // FE-03 fix 2: the sent text is recorded on every path, including
+    // a retry, so a later cancel restores the question that was
+    // actually sent. A new turn also lifts the cancelled-text guard.
+    sentTextRef.current = text;
+    setCancelledText(null);
+
+    // FE-03 fix: this turn's id. The timeout, the catch and the
+    // finally below all check it, so only this turn can end itself.
+    const turnId = turnIdRef.current + 1;
+    turnIdRef.current = turnId;
+    turnSettledRef.current = false;
+    loadingRef.current = true;
     setLoading(true);
+
+    // DEP-04: timer for the backend waking note, cleared once the
+    // fetch answers or the turn ends.
+    let wakeTimer: number | undefined;
+
+    // FE-03: 30 second timeout on the whole turn. A hang aborts the
+    // fetch and the read loop and shows a timeout message (BE-02 caps
+    // the server turn at 30 seconds too).
+    const abortController = new AbortController();
+    abortRef.current = abortController;
+    abortReasonRef.current = null;
+    // FE-03 fix: the timeout ends the turn itself. Waiting for the
+    // aborted fetch to reject left hangs with no message when the
+    // rejection never arrived, and a late rejection could overwrite
+    // the timeout with a cancel.
+    turnTimeoutRef.current = window.setTimeout(() => {
+      if (turnId !== turnIdRef.current || turnSettledRef.current) return;
+      abortReasonRef.current = "timeout";
+      abortController.abort();
+      failTurn(turnId, "Pulse took too long to respond (30 seconds). Please try again.", true, false);
+    }, 30000);
 
     // Capture URL SearchParam Filters to send to backend
     const activeFilters = {
@@ -380,25 +664,55 @@ export default function RealEstateChatWidget() {
       end_date: searchParams.get('end') || null,
     };
 
+    // FE-14: the picked property ids from the URL filter, sent with the
+    // question as in FE-09.
+    const pickedPropertyIds = searchParams.get('properties')
+      ? searchParams.get('properties')!.split(',').filter(Boolean)
+      : [];
+
     try {
-      const baseUrl = import.meta.env.VITE_BACKEND_URL ?? "https://johnalbarkaibrahim-sentimentscope.hf.space";
+      const baseUrl = import.meta.env.VITE_BACKEND_URL;
+      if (!baseUrl) {
+        throw { message: "Pulse is not configured. Please try again later.", retryable: false };
+      }
       const apiUrl = `${baseUrl}/api/v1/real-estate/chat/stream`;
       
       setLoadingStatus("Connecting...");
-      
+
+      // DEP-04: the free Render instance sleeps when idle, so the
+      // first reply can take about 20 seconds. Say so after 8 seconds
+      // with no response, instead of leaving "Connecting..." on screen.
+      wakeTimer = window.setTimeout(() => {
+        if (turnId === turnIdRef.current && !turnSettledRef.current) {
+          setLoadingStatus("Waking up the backend, this can take about 20 seconds…");
+        }
+      }, 8000);
+
       const response = await fetch(apiUrl, {
         method: 'POST',
         headers: { 
           'Content-Type': 'application/json',
           'Accept': 'text/event-stream'
         },
+        signal: abortController.signal,
         body: JSON.stringify({
           message: text,
           session_id: sessionId,
           context: activeFilters,
-          client_context: activeFilters
+          client_context: activeFilters,
+          // FE-09: the chart pick and the row count, so the backend
+          // answers for the picked property without asking which one.
+          selected_property_id: selectedPropertyId ?? undefined,
+          selected_property_name: selectedPropertyName ?? undefined,
+          row_count: rowCount ?? undefined,
+          // FE-14: the picked property ids from the URL filter.
+          property_ids: pickedPropertyIds.length > 0 ? pickedPropertyIds : undefined,
         })
       });
+
+      // Headers arrived, so the backend is awake: the note must not
+      // fire later and overwrite the live status.
+      window.clearTimeout(wakeTimer);
 
       if (!response.ok) {
         const errBody = await response.json().catch(() => ({}));
@@ -424,6 +738,9 @@ export default function RealEstateChatWidget() {
 
       while (true) {
         const { done, value } = await reader.read();
+        // FE-03 fix: a superseded turn stops here instead of appending
+        // tokens to a message the user already cancelled.
+        if (turnId !== turnIdRef.current) return;
         if (done) break;
 
         buffer += decoder.decode(value, { stream: true });
@@ -432,6 +749,7 @@ export default function RealEstateChatWidget() {
 
         let currentEvent = "";
         for (const line of lines) {
+          if (turnId !== turnIdRef.current) return;
           if (line.startsWith("event: ")) {
             currentEvent = line.slice(7).trim();
           } else if (line.startsWith("data: ")) {
@@ -446,6 +764,15 @@ export default function RealEstateChatWidget() {
                   break;
                 case "token":
                   setLoadingStatus(null);
+                  // FE-03 fix 2: content is streaming, so the turn is
+                  // no longer waiting. Clear the 30 second timer: it
+                  // must only fire while the turn is genuinely waiting
+                  // for a first response, never append an error to an
+                  // answer that already streamed.
+                  if (turnTimeoutRef.current !== undefined) {
+                    window.clearTimeout(turnTimeoutRef.current);
+                    turnTimeoutRef.current = undefined;
+                  }
                   setMessages((prev) => {
                     const newMsgs = [...prev];
                     const lastIdx = newMsgs.length - 1;
@@ -464,6 +791,9 @@ export default function RealEstateChatWidget() {
                         ...newMsgs[lastIdx], 
                         isStreaming: false,
                         path: payload.path_used,
+                        // FE-11: sources the backend used for this
+                        // answer, shown under the message.
+                        sources: Array.isArray(payload.sources) ? payload.sources : [],
                         suggested_actions: Array.isArray(payload.suggested_actions) ? payload.suggested_actions : []
                       };
                     }
@@ -474,7 +804,7 @@ export default function RealEstateChatWidget() {
                 case "error":
                   throw payload;
               }
-            } catch (e: any) {
+            } catch (e: unknown) {
               if (currentEvent === "error") throw e;
             }
             currentEvent = "";
@@ -485,83 +815,90 @@ export default function RealEstateChatWidget() {
       if (!receivedDoneEvent) {
         throw { message: "Connection to Pulse was interrupted mid-stream. Please check your network and try again.", retryable: true };
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
+      // The stream can throw a string, an Error, or a plain object shaped
+      // like { message, retryable }, so narrow from unknown instead of any.
+      const errRecord = (typeof err === "object" && err !== null ? err : {}) as {
+        message?: unknown;
+        error?: unknown;
+        name?: unknown;
+        retryable?: unknown;
+      };
+      const rawMessage = errRecord.message || errRecord.error;
+      const messageText = typeof errRecord.message === "string" ? errRecord.message : "";
       let errorMessage = typeof err === 'string'
         ? err
-        : (err.message || err.error || "An unexpected error occurred. Please try again later.");
-      let isRetryable = typeof err === 'object' && err !== null && err.retryable !== undefined
-        ? Boolean(err.retryable)
+        : (typeof rawMessage === 'string' && rawMessage
+          ? rawMessage
+          : "An unexpected error occurred. Please try again later.");
+      let isRetryable = typeof err === 'object' && err !== null && errRecord.retryable !== undefined
+        ? Boolean(errRecord.retryable)
         : true;
+      // FE-03 fix: only a user cancel restores the sent text. The
+      // restore runs inside failTurn, which is a no-op when the turn
+      // already ended by the cancel or timeout itself.
+      let restoreInput = false;
 
       // Handle native network failures across all browsers (Chrome, Safari, Firefox)
       if (
-        (err.name === 'TypeError' && (err.message?.includes('fetch') || err.message?.includes('Failed to fetch') || err.message?.includes('Load failed'))) ||
-        err.message?.toLowerCase().includes('failed to fetch') ||
-        err.message?.toLowerCase().includes('networkerror') ||
-        err.message?.toLowerCase().includes('load failed')
+        (errRecord.name === 'TypeError' && (messageText.includes('fetch') || messageText.includes('Failed to fetch') || messageText.includes('Load failed'))) ||
+        messageText.toLowerCase().includes('failed to fetch') ||
+        messageText.toLowerCase().includes('networkerror') ||
+        messageText.toLowerCase().includes('load failed')
       ) {
         errorMessage = "Failed to connect to the server. Please check your internet connection.";
         isRetryable = true;
-      } else if (err.name === 'AbortError') {
-        errorMessage = "Request was cancelled.";
-        isRetryable = false;
+      } else if (errRecord.name === 'AbortError') {
+        // FE-03: a timeout abort and a user cancel are different
+        // outcomes. The timeout shows a timeout message; the cancel
+        // restores the sent text so the user can edit and resend it.
+        // Either may already have ended the turn directly; failTurn
+        // below is a no-op then, so the message shown is the first
+        // one, never a second bubble.
+        if (abortReasonRef.current === 'timeout') {
+          errorMessage = "Pulse took too long to respond (30 seconds). Please try again.";
+          isRetryable = true;
+        } else {
+          errorMessage = "Request was cancelled.";
+          isRetryable = false;
+          restoreInput = true;
+        }
       }
 
-      setMessages((prev) => {
-        const newMsgs = [...prev];
-        const lastIdx = newMsgs.length - 1;
-        
-        // If the last message is an empty streaming assistant message, replace it entirely
-        if (newMsgs[lastIdx] && newMsgs[lastIdx].sender === 'assistant' && newMsgs[lastIdx].isStreaming && newMsgs[lastIdx].text === "") {
-           newMsgs[lastIdx] = {
-             sender: 'assistant',
-             text: errorMessage,
-             isError: true,
-             retryable: isRetryable,
-             isStreaming: false
-           };
-           return newMsgs;
-        }
-        
-        // If it was already streaming text and got interrupted, append the error text
-        if (newMsgs[lastIdx] && newMsgs[lastIdx].sender === 'assistant' && newMsgs[lastIdx].isStreaming) {
-           newMsgs[lastIdx] = {
-             ...newMsgs[lastIdx],
-             text: newMsgs[lastIdx].text + `\n\n**[Error]** ${errorMessage}`,
-             isError: true,
-             retryable: isRetryable,
-             isStreaming: false
-           };
-           return newMsgs;
-        }
-
-        // If the last message is already an error message, replace it instead of stacking duplicates
-        if (newMsgs[lastIdx] && newMsgs[lastIdx].sender === 'assistant' && newMsgs[lastIdx].isError) {
-          newMsgs[lastIdx] = {
-            sender: 'assistant',
-            text: errorMessage,
-            isError: true,
-            retryable: isRetryable,
-            isStreaming: false
-          };
-          return newMsgs;
-        }
-        
-        return [
-          ...prev,
-          {
-            sender: 'assistant',
-            text: errorMessage,
-            isError: true,
-            retryable: isRetryable,
-            isStreaming: false
-          }
-        ];
-      });
+      failTurn(turnId, errorMessage, isRetryable, restoreInput);
     } finally {
-      setLoading(false);
-      setLoadingStatus(null);
+      if (wakeTimer !== undefined) window.clearTimeout(wakeTimer);
+      if (turnTimeoutRef.current !== undefined) {
+        window.clearTimeout(turnTimeoutRef.current);
+        turnTimeoutRef.current = undefined;
+      }
+      if (abortRef.current === abortController) abortRef.current = null;
+      // Ends a turn that finished normally. A turn already ended by
+      // cancel, timeout or an error is settled, and a superseded turn
+      // must not clear the new turn's loading state.
+      if (turnId === turnIdRef.current) endTurn(turnId);
     }
+  };
+
+  // FE-03 fix 2: cancel ends the turn directly (error bubble, input
+  // restored, loading cleared) instead of waiting for the aborted
+  // fetch to reject. The late rejection then finds a settled turn
+  // and does nothing, so no re-send can follow a cancel. The turn is
+  // superseded here, the timer is cleared here, and the cancelled
+  // question is remembered so sending it unchanged is a no-op until
+  // the user types a new question.
+  const handleCancel = () => {
+    const turnId = turnIdRef.current;
+    if (!abortRef.current || turnSettledRef.current) return;
+    abortReasonRef.current = "cancel";
+    setCancelledText(sentTextRef.current);
+    abortRef.current.abort();
+    failTurn(turnId, "Request was cancelled.", false, true);
+    if (turnTimeoutRef.current !== undefined) {
+      window.clearTimeout(turnTimeoutRef.current);
+      turnTimeoutRef.current = undefined;
+    }
+    turnIdRef.current = turnId + 1;
   };
 
   return (
@@ -570,7 +907,9 @@ export default function RealEstateChatWidget() {
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 p-3 sm:p-4 bg-primary hover:bg-primary/90 text-primary-foreground font-medium rounded-full shadow-lg flex items-center gap-2 transition-all active:scale-95"
+          // FE-28: the button clears the phone safe area at the bottom,
+          // so it never sits on the home indicator or covers page copy.
+          className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))] sm:right-6 z-40 p-3 sm:p-4 bg-primary hover:bg-primary/90 text-primary-foreground font-medium rounded-none shadow-lg flex items-center gap-2 transition-all active:scale-95"
           aria-label="Toggle Intelligence Assistant"
         >
           <Bot className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -614,12 +953,9 @@ export default function RealEstateChatWidget() {
 
           {/* Centered Content Column */}
           <div className={`flex flex-col flex-1 overflow-hidden ${isMaximized ? 'max-w-4xl mx-auto w-full' : 'w-full'}`}>
-            {/* Intelligence Grounding Notice */}
-            <div className="px-3.5 sm:px-4 py-2 bg-primary/10 border-b border-primary/20 flex items-center gap-2 text-xs text-primary shrink-0">
-              <span className="size-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-              <Database className="w-3.5 h-3.5 shrink-0 text-primary" />
-              <span className="leading-snug text-xs">Answers grounded live from page data and methodology context.</span>
-            </div>
+            {/* FE-11: the static grounding banner is gone. Grounding is
+                shown per answer, under the message, only when the backend
+                returned sources for it. */}
 
             {/* Messages Feed */}
             <div className="flex-1 overflow-y-auto overflow-x-hidden p-3.5 sm:p-4 space-y-4 relative assistant-scrollbar w-full min-w-0">
@@ -632,18 +968,14 @@ export default function RealEstateChatWidget() {
                 // Auto-repair markdown table only if broken patterns exist
                 formattedText = repairBrokenMarkdownTable(formattedText);
 
+                // FE-10: ISO timestamps still render as readable dates,
+                // but only strings that match a full ISO timestamp.
+                // The decimal to dollar rewrite is removed entirely, so
+                // "version 1.234" stays "version 1.234".
                 formattedText = formattedText.replace(/\b\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})?\b/g, (_match) => {
                   try {
                     return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).format(new Date(_match));
                   } catch { return _match; }
-                });
-                
-                formattedText = formattedText.replace(/(\$?)(\d+)\.(\d{3,})(%?)/g, (_match, dollar, whole, frac, percent) => {
-                  const num = parseFloat(`${whole}.${frac}`);
-                  if (!dollar && !percent) {
-                    return `$${num.toFixed(2)}`;
-                  }
-                  return `${dollar}${num.toFixed(2)}${percent}`;
                 });
               }
 
@@ -661,7 +993,7 @@ export default function RealEstateChatWidget() {
                 td: ({ children, ...props }) => (
                   <td className="p-2 border-b border-border/50" {...props}>{children}</td>
                 ),
-                a: ({ children, href, title, ...props }: any) => {
+                a: ({ children, href, ...props }: React.ComponentProps<"a">) => {
                   const isWhatsApp = href?.startsWith('https://wa.me');
                   const isEmail = href?.startsWith('mailto:');
                   
@@ -694,7 +1026,7 @@ export default function RealEstateChatWidget() {
                           <span>MD</span>
                         </a>
                         <button
-                          onClick={() => exportMarkdownToPdf(`msg-${idx}`, `Real_Estate_Report_${sessionId}.pdf`)}
+                          onClick={() => void exportMarkdownToPdf(`msg-${idx}`, `Real_Estate_Report_${sessionId}.pdf`)}
                           className="inline-flex items-center gap-2 px-3.5 py-1.5 font-medium text-primary dark:text-primary bg-primary/10 border border-primary/30 hover:bg-primary/20 rounded-lg transition-colors no-underline"
                         >
                           <FileText className="w-4 h-4" />
@@ -715,21 +1047,44 @@ export default function RealEstateChatWidget() {
               const formattedMsg = { ...msg, text: formattedText };
 
               return (
-                <MessageBubble
-                  key={idx}
-                  id={`msg-${idx}`}
-                  index={idx}
-                  msg={formattedMsg}
-                  isLastMessage={isLastMessage}
-                  handleSend={handleSend}
-                  loading={loading}
-                  markdownComponents={markdownComponents}
-                />
+                <Fragment key={idx}>
+                  <MessageBubble
+                    id={`msg-${idx}`}
+                    index={idx}
+                    msg={formattedMsg}
+                    isLastMessage={isLastMessage}
+                    handleSend={handleSend}
+                    loading={loading}
+                    markdownComponents={markdownComponents}
+                  />
+                  {/* FE-29: the suggested questions sit directly under
+                      the greeting bubble, inside the message list, so
+                      no large empty area sits between them. They show
+                      while the chat is still just the greeting (or the
+                      greeting plus a question waiting for its answer)
+                      and go away once the first answer arrives. */}
+                  {idx === 0 && messages.length <= 2 && (
+                    <div className="pt-1">
+                      <p className="text-[11px] text-muted-foreground mb-2 font-medium">Suggested questions:</p>
+                      <div className="flex flex-col gap-1.5">
+                        {STARTER_QUESTIONS.map((q, i) => (
+                          <button
+                            key={i}
+                            onClick={() => handleSend(q)}
+                            className="text-left text-xs text-primary hover:bg-accent hover:text-accent-foreground p-1.5 rounded transition-colors"
+                          >
+                            → {q}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </Fragment>
               );
             })}
             {loading && loadingStatus && (
               <div className="flex justify-start">
-                <div className="flex items-center gap-2 bg-transparent text-primary py-1.5 px-3 border border-primary/20 bg-primary/5 rounded-full mt-2 animate-in fade-in zoom-in duration-300">
+                <div className="flex items-center gap-2 bg-transparent text-primary py-1.5 px-3 border border-primary/20 bg-primary/5 rounded-none mt-2 animate-in fade-in zoom-in duration-300">
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
                   <span className="text-xs font-medium tracking-wide">{loadingStatus}</span>
                 </div>
@@ -737,24 +1092,6 @@ export default function RealEstateChatWidget() {
             )}
             <div ref={messagesEndRef} />
           </div>
-
-          {/* Starter Quick Questions */}
-          {messages.length <= 2 && (
-            <div className="p-3 border-t border-border bg-card/50">
-              <p className="text-[11px] text-muted-foreground mb-2 font-medium">Suggested questions:</p>
-              <div className="flex flex-col gap-1.5">
-                {STARTER_QUESTIONS.map((q, i) => (
-                  <button
-                    key={i}
-                    onClick={() => handleSend(q)}
-                    className="text-left text-xs text-primary hover:bg-accent hover:text-accent-foreground p-1.5 rounded transition-colors"
-                  >
-                    → {q}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
 
           {/* Input Box */}
           <div className="p-4 pb-8 md:pb-4 border-t border-border bg-card">
@@ -783,9 +1120,8 @@ export default function RealEstateChatWidget() {
               />
               <div className="flex justify-between items-center mt-1">
                 <div className="flex items-center gap-2">
-                  <span className="px-2 py-0.5 bg-muted rounded text-xs font-mono text-muted-foreground">
-                    rate-monitor-v1
-                  </span>
+                  {/* FE-30: the version chip is gone
+                      from the input box. */}
                   {input.length > 0 && (
                     <span 
                       className={`px-1.5 py-0.5 rounded text-xs font-mono transition-all duration-150 ${
@@ -802,18 +1138,34 @@ export default function RealEstateChatWidget() {
                   )}
                 </div>
                 
-                <button
-                  type="submit"
-                  disabled={loading || !input.trim()}
-                  className={`p-1.5 rounded-full flex items-center justify-center w-8 h-8 transition-all shrink-0 ${
-                    loading || !input.trim() 
-                      ? "bg-muted text-muted-foreground cursor-not-allowed" 
-                      : "bg-primary text-primary-foreground hover:bg-primary/90"
-                  }`}
-                  aria-label="Send message"
-                >
-                  <ArrowUp className="w-4 h-4 stroke-[3]" />
-                </button>
+                {/* FE-03: while a turn is running, the send control
+                    becomes a cancel button that aborts the stream and
+                    restores the input. */}
+                {loading ? (
+                  <button
+                    type="button"
+                    onClick={handleCancel}
+                    className="p-1.5 rounded-none flex items-center justify-center w-8 h-8 transition-all shrink-0 bg-muted text-muted-foreground hover:bg-red-500/20 hover:text-red-500"
+                    aria-label="Cancel request"
+                    title="Cancel request"
+                  >
+                    <X className="w-4 h-4 stroke-[3]" />
+                  </button>
+                ) : (
+                  <button
+                    type="submit"
+                    disabled={!input.trim() || isResendBlocked}
+                    title={isResendBlocked ? "Edit the question to send it again" : "Send message"}
+                    className={`p-1.5 rounded-none flex items-center justify-center w-8 h-8 transition-all shrink-0 ${
+                      !input.trim() || isResendBlocked
+                        ? "bg-muted text-muted-foreground cursor-not-allowed"
+                        : "bg-primary text-primary-foreground hover:bg-primary/90"
+                    }`}
+                    aria-label="Send message"
+                  >
+                    <ArrowUp className="w-4 h-4 stroke-[3]" />
+                  </button>
+                )}
               </div>
             </form>
           </div>

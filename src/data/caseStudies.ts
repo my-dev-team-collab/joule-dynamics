@@ -78,7 +78,7 @@ export const caseStudies: Record<string, CaseStudy> = {
   "unified-triage-engine": {
     id: "unified-triage-engine",
     title: "Unified Inquiry Triage Engine",
-    description: "An AI system that reads incoming questions across email, WhatsApp, Instagram, and Facebook, answers the routine ones instantly using real data, and brings in a human the moment something needs real judgment.",
+    description: "Reads questions across email, WhatsApp, Instagram, and Facebook, answers the routine ones instantly, and brings in a human when judgment is needed.",
     status: "In Development",
     challenge: "Every inquiry that goes unanswered outside business hours is a lead that might go to a competitor first. Real estate teams get flooded with the same repetitive questions — availability, pricing, basic details — that eat the same amount of time as the handful of conversations that actually need a real person's judgment.",
     solutionLabel: "HOW THIS WORKS",

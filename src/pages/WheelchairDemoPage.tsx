@@ -75,7 +75,7 @@ export default function WheelchairDemoPage() {
         <div className="space-y-2">
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-muted text-foreground border border-border text-xs font-mono">
-              <span className="size-1.5 rounded-full bg-primary" />
+              <span className="size-1.5 rounded-none bg-primary" />
               <span>EMBEDDED & ROBOTICS</span>
             </span>
             <span className="text-xs font-mono text-muted-foreground">

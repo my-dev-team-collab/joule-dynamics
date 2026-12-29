@@ -11,7 +11,8 @@
  * re-runs when the dataset changes due to a filter change, but respects a
  * manual user selection if that property is still in the filtered dataset.
  */
-import React, { useState, useEffect, useRef, useMemo } from "react";
+import React, { useEffect, useMemo } from "react";
+import { Link } from "react-router-dom";
 
 import { Badge } from "@/components/ui/badge";
 import {
@@ -29,7 +30,7 @@ import { getMarketCountry, getCountryFlag } from "@/lib/marketConfig";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
-interface RateRow {
+export interface RateRow {
   id: string;
   property_id: string;
   property_name: string;
@@ -111,17 +112,34 @@ export interface RealEstateDemoProps {
   loading: boolean;
   startDate?: string | null;
   endDate?: string | null;
+  // FE-09: the chart pick lives on the page, so the chat widget can send
+  // it with the question. The demo notifies the page of every change
+  // (auto-select on data change, or a manual pick). Both are optional:
+  // without them the demo keeps its own pick and reports nothing.
+  selectedPropertyId?: string | null;
+  onSelectProperty?: (id: string | null) => void;
+  // FE-08: the last completed scrape run, for the live cadence line.
+  // Null means no run is known yet, so no cadence claim is shown.
+  lastRunAt?: string | null;
+  // FE-35 fix round 1: the KPI tracked total and the named gone
+  // listings, so the strip states the same total as the KPI card.
+  // Null means the backend has not returned them yet, and the strip
+  // falls back to the counts from the loaded rows.
+  totalTracked?: number | null;
+  goneListings?: { id: string; name: string; market: string }[] | null;
+  // FE-37 fix round 1: the backend last seen average per market, from
+  // the get_market_averages RPC, used when the loaded rows yield none.
+  marketLastSeen?: Record<string, number>;
 }
 
 // ── Component ─────────────────────────────────────────────────────────────────
 
-export default function RealEstateDemo({ data, loading, startDate, endDate }: RealEstateDemoProps) {
-  const [selectedPropertyId, setSelectedPropertyId] = useState<string | null>(null);
-
-  // Tracks whether the user explicitly picked a property via the dropdown.
-  // When true, auto-selection respects the choice as long as the property is
-  // still in the filtered dataset. When the user's pick drops out, this resets.
-  const userHasManuallySelected = useRef(false);
+export default function RealEstateDemo({ data, loading, startDate, endDate, selectedPropertyId = null, onSelectProperty, lastRunAt = null, totalTracked = null, goneListings = null, marketLastSeen = {} }: RealEstateDemoProps) {
+  // FE-09: the pick is owned by the page. selectProperty reports a change
+  // up; the page passes the new value back down as the prop.
+  const selectProperty = (id: string | null) => {
+    onSelectProperty?.(id);
+  };
 
   // Temporal context derived from active date filters
   const temporalContext: TemporalContext = useMemo(
@@ -159,33 +177,34 @@ export default function RealEstateDemo({ data, loading, startDate, endDate }: Re
   // always lock to it — skip scoring and manual-pick logic entirely.
   const isSinglePropertyLocked = uniqueProperties.length === 1;
 
+  // FE-09 fix: the pick is owned by the page, and a pick that is still
+  // in the filtered dataset always sticks. Auto-selection only fills
+  // an empty selection or one that dropped out of the dataset, so a
+  // map, table or dropdown pick can never be overwritten by a
+  // re-score when the rows reload. The old ref-based guard could lose
+  // a manual pick on a data reload; this rule is stated on the
+  // current selection itself, so it holds on every re-run.
   useEffect(() => {
     if (uniqueProperties.length === 0) {
-      setSelectedPropertyId(null);
-      userHasManuallySelected.current = false;
+      selectProperty(null);
       return;
     }
 
     // Single-property lock takes full precedence
     if (isSinglePropertyLocked) {
-      setSelectedPropertyId(uniqueProperties[0].id);
-      userHasManuallySelected.current = false;
+      selectProperty(uniqueProperties[0].id);
       return;
     }
 
     const availableIds = new Set(uniqueProperties.map((p) => p.id));
 
-    // If user manually picked a property that's still in the dataset, keep it
-    if (userHasManuallySelected.current && selectedPropertyId && availableIds.has(selectedPropertyId)) {
+    // A current pick that is still in the dataset stays, whether the
+    // user picked it or auto-selection did.
+    if (selectedPropertyId && availableIds.has(selectedPropertyId)) {
       return;
     }
 
-    // Manual pick dropped out of dataset (filtered away) — reset and re-score
-    if (userHasManuallySelected.current) {
-      userHasManuallySelected.current = false;
-    }
-
-    // Always re-run scoring algorithm when data changes (filter change or mount)
+    // No pick, or the pick dropped out of the dataset: re-score.
     const propStats = new Map<string, { count: number; maxVol: number; isRecent: boolean }>();
     const now = Date.now();
     const twoDaysAgo = now - 48 * 3600 * 1000;
@@ -211,18 +230,18 @@ export default function RealEstateDemo({ data, loading, startDate, endDate }: Re
         if (b[1].maxVol !== a[1].maxVol) return b[1].maxVol - a[1].maxVol;
         return b[1].count - a[1].count;
       });
-      setSelectedPropertyId(pool[0][0]);
+      selectProperty(pool[0][0]);
     } else {
-      setSelectedPropertyId(uniqueProperties[0].id);
+      selectProperty(uniqueProperties[0].id);
     }
-    // data is intentionally the only dep — we want to re-score on every data change
+    // Re-run when the rows change or the pick changes, so a pick that
+    // drops out is replaced and a manual pick is never overwritten.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data]);
+  }, [data, selectedPropertyId]);
 
   // Handle user manually picking a property from the dropdown
   const handleUserSelectProperty = (id: string) => {
-    userHasManuallySelected.current = true;
-    setSelectedPropertyId(id);
+    selectProperty(id);
   };
 
   // ── Volatility alerts ──────────────────────────────────────────────────────
@@ -313,27 +332,46 @@ export default function RealEstateDemo({ data, loading, startDate, endDate }: Re
   }, [data, selectedPropertyId]);
 
   // ── Health indicator — only meaningful in present mode ─────────────────────
-  const totalProperties = uniqueProperties.length;
   const reportingIn24h = useMemo(() => new Set(
     data.filter(r => (Date.now() - new Date(r.recorded_at).getTime()) < 24 * 3600 * 1000)
         .map(r => r.property_id)
   ).size, [data]);
+  // FE-35 fix round 1: the strip total is the KPI tracked total, not the
+  // count of properties in the loaded rows, so it reads the same as the
+  // KPI card. When the backend names the gone listings, the reported
+  // count comes from the same source, so numerator, denominator and
+  // names always agree. Without them, fall back to the row counts.
+  const stripTotal = totalTracked ?? uniqueProperties.length;
+  const stripReported = goneListings !== null && goneListings !== undefined
+    ? stripTotal - goneListings.length
+    : reportingIn24h;
 
   // ── Market averages ────────────────────────────────────────────────────────
   const marketSummary = useMemo(() => {
-    const map: Record<string, { sum: number; count: number; total: number }> = {};
+    const map: Record<string, { sum: number; count: number; total: number; lastSeenSum: number; lastSeenCount: number }> = {};
     latestPerProperty.forEach(r => {
       if (!r.market) return;
-      if (!map[r.market]) map[r.market] = { sum: 0, count: 0, total: 0 };
+      if (!map[r.market]) map[r.market] = { sum: 0, count: 0, total: 0, lastSeenSum: 0, lastSeenCount: 0 };
       map[r.market].total += 1;
+      // FE-37: the last seen rate is the mean over every latest row
+      // with a rate, available or not, so a fully booked market still
+      // shows a rate instead of a bare "Fully Booked".
+      if (r.nightly_rate !== null) {
+        map[r.market].lastSeenSum += r.nightly_rate;
+        map[r.market].lastSeenCount += 1;
+      }
       if (r.nightly_rate !== null && r.is_available) {
         map[r.market].sum += r.nightly_rate;
         map[r.market].count += 1;
       }
     });
-    return Object.entries(map).map(([market, { sum, count, total }]) => ({
+    return Object.entries(map).map(([market, { sum, count, total, lastSeenSum, lastSeenCount }]) => ({
       market,
       avg: count > 0 ? sum / count : null,
+      // FE-37 fix round 1: when the loaded rows yield no rate for a
+      // market, fall back to the backend last seen average, so the card
+      // still shows a rate.
+      lastSeenAvg: lastSeenCount > 0 ? lastSeenSum / lastSeenCount : (marketLastSeen?.[market] ?? null),
       count,
       total,
     })).sort((a, b) => {
@@ -342,7 +380,7 @@ export default function RealEstateDemo({ data, loading, startDate, endDate }: Re
       if (b.avg !== null) return 1;
       return a.market.localeCompare(b.market);
     });
-  }, [latestPerProperty]);
+  }, [latestPerProperty, marketLastSeen]);
 
   // ── Market averages grouped by country for N-market scaling ──────────────────
   const marketsByCountry = useMemo(() => {
@@ -379,9 +417,11 @@ export default function RealEstateDemo({ data, loading, startDate, endDate }: Re
     : temporalContext === "future" ? "Rate Projections"
     : "Nightly Rate History";
 
+  // DAT-05: the label names the window exactly, the average over the prior
+  // 7 calendar days, matching the backend definition.
   const trailingAvgLabel = temporalContext === "future"
     ? "Avg at time of first booking"
-    : "7-day Trailing Avg";
+    : "Trailing average, prior 7 days";
 
   const chartEmptyMessage = temporalContext === "future"
     ? "No pricing data found for this future date range. Data will appear once the scraper captures rates for these dates."
@@ -393,13 +433,13 @@ export default function RealEstateDemo({ data, loading, startDate, endDate }: Re
     ? `Mean nightly rate across priced listings for ${dateRangeLabel}.`
     : temporalContext === "future"
     ? `Mean projected rate across pre-priced listings for ${dateRangeLabel}.`
-    : "Current mean nightly rate aggregated across all priced listings in each respective region.";
+    : "Current mean nightly rate across priced listings in each region. A market with no available listing shows its last seen rate.";
 
   const snapshotDescription = temporalContext === "historical"
     ? `Historical pricing snapshot for stay dates ${dateRangeLabel}. Rates reflect actual prices recorded at the time.`
     : temporalContext === "future"
     ? `Forward pricing snapshot for stay dates ${dateRangeLabel}. Rates reflect prices quoted at the time of scraping.`
-    : "Latest recorded prices and availability compared to a property's 7-day trailing average benchmark. Rates and availability reflect a live 2-night check-in window starting each day and are refreshed 4× daily. This does not represent full-calendar occupancy.";
+    : "Latest recorded prices and availability compared to a property's 7-day trailing average benchmark. Rates and availability reflect a live 2-night check-in window starting each day" + (lastRunAt ? `; last sync ${timeAgo(lastRunAt)}` : "") + ". This does not represent full-calendar occupancy.";
 
   // ── Availability badge labels ──────────────────────────────────────────────
   const availLabel = (isAvailable: boolean, stale: boolean): { text: string; className: string } => {
@@ -469,11 +509,25 @@ export default function RealEstateDemo({ data, loading, startDate, endDate }: Re
       {/* ── Temporal context badge (non-present) OR Health Indicator (present) ── */}
       <div className="flex items-center justify-between">
         {temporalContext === "present" ? (
-          <div className="flex items-center gap-2">
-            <span className={`inline-block w-2 h-2 rounded-full ${reportingIn24h === totalProperties ? "bg-green-500" : "bg-amber-400"}`} />
-            <span className="text-xs text-muted-foreground">
-              {reportingIn24h} / {totalProperties} properties reporting in last 24h
-            </span>
+          <div className="flex flex-col gap-1">
+            <div className="flex items-center gap-2">
+              <span className={`inline-block w-2 h-2 rounded-none ${stripReported === stripTotal ? "bg-green-500" : "bg-amber-400"}`} />
+              <span className="text-xs text-muted-foreground">
+                {/* FE-35 fix round 1: the strip states its basis and
+                    names the listings that did not report as the gone
+                    listings, so the total reads the same as the KPI
+                    card. The names come from the backend gone list. */}
+                {stripReported} of {stripTotal} properties reported in the last 24h
+                {stripTotal > stripReported && (
+                  <> · {stripTotal - stripReported} gone {stripTotal - stripReported === 1 ? "listing has" : "listings have"} not reported</>
+                )}
+              </span>
+            </div>
+            {goneListings !== null && goneListings !== undefined && goneListings.length > 0 && (
+              <span className="text-xs text-muted-foreground">
+                Not reported: {goneListings.map((g) => `${g.name} (${g.market})`).join(", ")}
+              </span>
+            )}
           </div>
         ) : (
           <div className="flex items-center gap-2">
@@ -519,7 +573,9 @@ export default function RealEstateDemo({ data, loading, startDate, endDate }: Re
                 >
                   <div className="flex flex-col gap-0.5 min-w-0 flex-1">
                     <span className="font-medium text-foreground text-sm flex items-center gap-1.5 min-w-0">
-                      <span className="truncate" title={spike.property_name}>{spike.property_name}</span>
+                      {/* FE-23: the name wraps to two lines at word
+                          boundaries instead of cutting mid-word. */}
+                      <span className="line-clamp-2 leading-snug min-w-0" title={spike.property_name}>{spike.property_name}</span>
                       {spike.url && (
                         <a href={spike.url} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-muted-foreground hover:text-primary transition-colors shrink-0" title="View listing">
                           <ExternalLink className="size-3" />
@@ -601,15 +657,14 @@ export default function RealEstateDemo({ data, loading, startDate, endDate }: Re
                     <Tooltip
                       contentStyle={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)", borderRadius: "6px", maxWidth: "260px", padding: "8px 12px" }}
                       itemStyle={{ fontSize: "11px" }}
-                      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                      formatter={((value: unknown, name: unknown, item: any) => {
+                      formatter={(value, name, item) => {
                         if (value == null) return ["N/A", name === "nightly_rate" ? "Nightly Rate" : trailingAvgLabel];
                         const formatted = `$${Number(value).toFixed(0)}/night`;
                         const labelName = name === "nightly_rate"
                           ? (item?.payload?.isAggregated && item?.payload?.samplesCount > 1 ? `Daily Avg (${item.payload.samplesCount} checks)` : "Nightly Rate")
                           : trailingAvgLabel;
                         return [formatted, labelName];
-                      }) as any}
+                      }}
                       labelFormatter={(label, payload) => {
                         if (payload && payload.length && payload[0].payload) {
                           return payload[0].payload.dateShort;
@@ -673,8 +728,17 @@ export default function RealEstateDemo({ data, loading, startDate, endDate }: Re
                     <div key={m.market} className="p-2.5 rounded border border-border/60 bg-card/40 flex flex-col gap-0.5 hover:border-border transition-colors">
                       <span className="text-xs text-muted-foreground truncate capitalize">{m.market}</span>
                       <span className="text-sm font-bold text-foreground">
-                        {m.avg !== null ? `$${m.avg.toFixed(0)}` : <span className="text-xs font-semibold text-muted-foreground">Fully Booked</span>}
-                        {m.avg !== null && <span className="text-[10px] font-normal text-muted-foreground">/nt</span>}
+                        {/* FE-37: every market card shows a rate. A
+                            market with no available listing shows its
+                            last seen rate, never bold "Fully Booked"
+                            with no price. */}
+                        {m.avg !== null ? (
+                          <>${m.avg.toFixed(0)}<span className="text-[10px] font-normal text-muted-foreground">/nt</span></>
+                        ) : m.lastSeenAvg !== null ? (
+                          <>${m.lastSeenAvg.toFixed(0)}<span className="text-[10px] font-normal text-muted-foreground">/nt · last seen</span></>
+                        ) : (
+                          <span className="text-xs font-semibold text-muted-foreground">No rate data</span>
+                        )}
                       </span>
                       <span className="text-[10px] text-muted-foreground/80 font-mono">
                         {m.count > 0 
@@ -721,6 +785,12 @@ export default function RealEstateDemo({ data, loading, startDate, endDate }: Re
                 const isStale = temporalContext === "present" && hoursSince > 24;
                 const isPriced = row.nightly_rate !== null;
                 const { text: availText, className: availClass } = availLabel(row.is_available, isStale);
+                // FE-32: in the present context an unavailable row
+                // already says "Unavailable" where the rate would be,
+                // so the NO pill next to it is dropped. The pill stays
+                // where it adds information: priced rows, and the
+                // historical and future contexts.
+                const showAvailPill = !(temporalContext === "present" && !row.is_available);
 
                 const recentPriced = data
                   .filter(r => r.property_id === row.property_id && r.nightly_rate !== null)
@@ -743,9 +813,21 @@ export default function RealEstateDemo({ data, loading, startDate, endDate }: Re
                     {/* Top Line: Name + Rate + Avail */}
                     <div className="flex items-start justify-between gap-2 mb-1.5">
                       <div className="flex items-center gap-1.5 min-w-0 flex-1">
-                        <span className="font-semibold text-foreground text-sm truncate" title={row.property_name}>
+                        {/* FE-23: the name wraps to two lines at word
+                            boundaries instead of cutting mid-word. */}
+                        <span className="font-semibold text-foreground text-sm line-clamp-2 leading-snug min-w-0" title={row.property_name}>
                           {row.property_name}
                         </span>
+                        {/* FE-12: link to the property detail page. */}
+                        <Link
+                          to={`/real-estate/${row.property_id}`}
+                          onClick={(e) => e.stopPropagation()}
+                          className="text-muted-foreground hover:text-primary transition-colors shrink-0"
+                          title="View property details"
+                          aria-label={`View details for ${row.property_name}`}
+                        >
+                          <ArrowRight className="size-3" />
+                        </Link>
                         {row.url && (
                           <a
                             href={row.url}
@@ -763,9 +845,11 @@ export default function RealEstateDemo({ data, loading, startDate, endDate }: Re
                         <span className="font-bold text-foreground text-sm">
                           {isPriced ? formatRate(row) : <span className="text-xs text-muted-foreground font-normal">Unavailable</span>}
                         </span>
-                        <span className={`font-mono text-[9px] px-1.5 py-0.5 rounded border border-border/50 ${availClass}`}>
-                          {availText}
-                        </span>
+                        {showAvailPill && (
+                          <span className={`font-mono text-[9px] px-1.5 py-0.5 rounded border border-border/50 ${availClass}`}>
+                            {availText}
+                          </span>
+                        )}
                       </div>
                     </div>
 
@@ -856,6 +940,11 @@ export default function RealEstateDemo({ data, loading, startDate, endDate }: Re
                       const isPriced = row.nightly_rate !== null;
 
                       const { text: availText, className: availClass } = availLabel(row.is_available, isStale);
+                      // FE-32: same rule as the mobile card. In the
+                      // present context an unavailable row already says
+                      // "Unavailable" in the Rate column, so the NO pill
+                      // in the Avail. column is dropped.
+                      const showAvailPill = !(temporalContext === "present" && !row.is_available);
 
                       const recentPriced = data
                         .filter(r => r.property_id === row.property_id && r.nightly_rate !== null)
@@ -901,7 +990,20 @@ export default function RealEstateDemo({ data, loading, startDate, endDate }: Re
                         >
                           <td className="px-4 py-3 font-medium text-foreground">
                             <span className="flex items-center gap-1.5">
-                              <span className="max-w-[200px] truncate" title={row.property_name}>{row.property_name}</span>
+                              {/* FE-23: the name wraps to two lines at
+                                  word boundaries instead of cutting
+                                  mid-word. */}
+                              <span className="max-w-[200px] line-clamp-2 whitespace-normal leading-snug" title={row.property_name}>{row.property_name}</span>
+                              {/* FE-12: link to the property detail page. */}
+                              <Link
+                                to={`/real-estate/${row.property_id}`}
+                                onClick={(e) => e.stopPropagation()}
+                                className="text-muted-foreground hover:text-primary transition-colors shrink-0"
+                                title="View property details"
+                                aria-label={`View details for ${row.property_name}`}
+                              >
+                                <ArrowRight className="size-3" />
+                              </Link>
                               {row.url && (
                                 <a href={row.url} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-muted-foreground hover:text-primary transition-colors shrink-0" title="View listing">
                                   <ExternalLink className="size-3" />
@@ -939,7 +1041,11 @@ export default function RealEstateDemo({ data, loading, startDate, endDate }: Re
                             ) : "—"}
                           </td>
                           <td className="px-4 py-3">
-                            <span className={`font-mono text-[10px] ${availClass}`}>{availText}</span>
+                            {showAvailPill ? (
+                              <span className={`font-mono text-[10px] ${availClass}`}>{availText}</span>
+                            ) : (
+                              <span className="text-muted-foreground">—</span>
+                            )}
                           </td>
                           <td className="px-4 py-3 text-muted-foreground" title={new Date(row.recorded_at).toLocaleString()}>
                             {lastCheckedDisplay}

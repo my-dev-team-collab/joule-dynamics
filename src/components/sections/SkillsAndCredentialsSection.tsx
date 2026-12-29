@@ -1,8 +1,6 @@
-import config from "@/data/config.json";
-import type { RootConfig } from "@/types/data";
+import { groupedSkills } from "virtual:config/groupedSkills";
+import { certifications } from "virtual:config/certifications";
 import { Award, Cpu, ShieldCheck } from "lucide-react";
-
-const { groupedSkills, certifications } = config as unknown as RootConfig;
 
 export default function SkillsAndCredentialsSection() {
   return (
@@ -31,7 +29,7 @@ export default function SkillsAndCredentialsSection() {
                 className="p-5 rounded-xl border border-border bg-card/40 space-y-3"
               >
                 <div className="flex items-center gap-2 pb-2 border-b border-border/60">
-                  <span className="size-2 rounded-full bg-primary" />
+                  <span className="size-2 rounded-none bg-primary" />
                   <h3 className="font-mono text-xs font-bold tracking-wider uppercase text-foreground">
                     {group.category}
                   </h3>

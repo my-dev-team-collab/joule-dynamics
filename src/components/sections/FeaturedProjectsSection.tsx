@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
-import config from "@/data/config.json";
+import { projects as configProjects } from "virtual:config/projects";
 import type { PortfolioProject } from "@/types/data";
 import { ProjectDetailModal } from "@/components/portfolio/ProjectDetailModal";
 import { ArrowRight, ExternalLink, Github, CheckCircle2, Sparkles } from "lucide-react";
@@ -10,7 +10,7 @@ export default function FeaturedProjectsSection() {
   const [selectedProject, setSelectedProject] = useState<PortfolioProject | null>(null);
 
   const featuredProjects = useMemo(() => {
-    const all = (config.projects as PortfolioProject[]) || [];
+    const all = (configProjects as PortfolioProject[]) || [];
     return all.filter((p) => p.isFeatured).slice(0, 4);
   }, []);
 
@@ -24,7 +24,7 @@ export default function FeaturedProjectsSection() {
 
     return (
       <span className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground">
-        <span className={`size-1.5 rounded-full ${dotColor} shrink-0`} />
+        <span className={`size-1.5 rounded-none ${dotColor} shrink-0`} />
         <span>{status}</span>
       </span>
     );

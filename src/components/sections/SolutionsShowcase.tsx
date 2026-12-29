@@ -5,10 +5,10 @@
  */
 import SolutionsGrid from "@/components/solutions/SolutionsGrid";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import config from "@/data/config.json";
+import { socialProof } from "virtual:config/socialProof";
 import type { RootConfig } from "@/types/data";
 
-const { socialProof } = config as unknown as RootConfig;
+const proof = socialProof as RootConfig["socialProof"];
 
 export default function SolutionsShowcase() {
   return (
@@ -34,9 +34,9 @@ export default function SolutionsShowcase() {
       </div>
 
       {/* ── Social Proof ── */}
-      {socialProof.testimonials && socialProof.testimonials.length > 0 ? (
+      {proof.testimonials && proof.testimonials.length > 0 ? (
         <div className="mb-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {socialProof.testimonials.slice(0, socialProof.maxTestimonialsToShow).map((t, idx) => (
+          {proof.testimonials.slice(0, proof.maxTestimonialsToShow).map((t, idx) => (
             <div key={idx} className="border border-border bg-muted/20 p-5 rounded-md flex flex-col justify-between">
               <p className="text-muted-foreground italic text-sm leading-relaxed mb-4">"{t.quote}"</p>
               <div>
@@ -49,10 +49,10 @@ export default function SolutionsShowcase() {
       ) : (
         <div className="mb-12 max-w-3xl border-l-2 border-primary/50 pl-4 py-1">
           <p className="text-muted-foreground italic text-sm md:text-base leading-relaxed">
-            "{socialProof.founderNote.quote}"
+            "{proof.founderNote.quote}"
           </p>
           <p className="mt-2 text-xs font-mono font-bold tracking-widest text-foreground uppercase">
-            — {socialProof.founderNote.author}, {socialProof.founderNote.role}
+            — {proof.founderNote.author}, {proof.founderNote.role}
           </p>
         </div>
       )}

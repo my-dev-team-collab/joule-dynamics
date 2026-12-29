@@ -1,7 +1,4 @@
-import config from "@/data/config.json";
-import type { RootConfig } from "@/types/data";
-
-const { sections } = config as unknown as RootConfig;
+import { sections } from "virtual:config/sections";
 
 interface SectionHeaderProps {
   sectionId: string;

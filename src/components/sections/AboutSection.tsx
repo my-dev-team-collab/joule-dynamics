@@ -1,8 +1,5 @@
 import { Badge } from "@/components/ui/badge";
-import config from "@/data/config.json";
-import type { RootConfig } from "@/types/data";
-
-const { about } = config as unknown as RootConfig;
+import { about } from "virtual:config/about";
 
 export default function AboutSection() {
   return (

@@ -1,8 +1,7 @@
-import config from "@/data/config.json";
-import type { RootConfig } from "@/types/data";
+import { experience } from "virtual:config/experience";
+import { education } from "virtual:config/education";
 import { Briefcase, GraduationCap, CheckCircle2 } from "lucide-react";
 
-const { experience, education } = config as unknown as RootConfig;
 
 export default function ExperienceSection() {
   if (!experience || experience.length === 0) return null;
