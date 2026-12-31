@@ -92,6 +92,10 @@
     --jd-amber: #e07a1f;
     --jd-teal: #0e7c6b;
     --jd-blue: #0b84c6;
+    /* Logo blue: the exact fill in public/joule-dynamics.svg.
+       Home secondary accent only, so the blue logo does not read
+       as stranded on the amber Direction A home page. */
+    --jd-logo-blue: #3b82f6;
     --jd-surface: #171e28;
   }
 

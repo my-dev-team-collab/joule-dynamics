@@ -381,6 +381,13 @@
   transform-origin: top;
 }
 
+/* Logo blue secondary accent, home only: the signal rail fill
+   tracks the page in the logo's blue, so the blue mark in the
+   header is echoed once more without competing with amber. */
+.home-page .home-signal-fill {
+  background: var(--jd-logo-blue);
+}
+
 .home-signal ol {
   display: grid;
   gap: 1.05rem;

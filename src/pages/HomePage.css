@@ -735,6 +735,38 @@
   color: var(--jd-amber);
 }
 
+/* Logo blue as a restrained secondary accent, home only. John's
+   choice: keep the blue logo, bring a little blue back so it does
+   not read as stranded. Amber stays primary: buttons, heading bars,
+   proof numbers, trust dashes and the sticky bar stay amber. Blue
+   appears in exactly three places: the live dot on the Completed
+   task card, the footer nav links, and the side signal rail fill
+   (in HomeOverlays.css). */
+.home-page .home-task-card .home-mono-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.home-page .home-task-card .home-mono-label::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--jd-logo-blue);
+}
+
+.home-page .home-footer-inner > nav a {
+  color: var(--jd-logo-blue);
+}
+
+.home-page .home-footer-inner > nav a:hover {
+  color: var(--jd-logo-blue);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 /* Photographs lead each section: taller, rounded, shadowed. The
    figure now sits ahead of the section heading in the markup. */
 .home-page .home-stock-photo img {
