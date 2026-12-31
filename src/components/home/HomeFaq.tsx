@@ -14,12 +14,6 @@ export function HomeFaq({ data, number }: Props) {
 
   return (
     <section id={section.id} className="home-section home-faq">
-      <HomeSectionHeading
-        number={number}
-        label={section.label}
-        heading={section.heading}
-        intro={section.intro}
-      />
       <figure className="home-stock-photo home-reveal">
         <img
           src={data.placeholders?.sections.questions?.src}
@@ -30,6 +24,12 @@ export function HomeFaq({ data, number }: Props) {
         />
         <figcaption>Stock photo, placeholder</figcaption>
       </figure>
+      <HomeSectionHeading
+        number={number}
+        label={section.label}
+        heading={section.heading}
+        intro={section.intro}
+      />
       <div className="home-faq-list">
         {data.faq.map((item, index) => {
           const isOpen = openId === item.id;

@@ -2660,7 +2660,7 @@
         "id": "case-studies",
         "label": "Work orders",
         "heading": "Real systems. Real outcomes.",
-        "intro": "Nineteen systems, built and documented. Open one to see how it works and what it proved."
+        "intro": "Ten systems delivered or in live pilot, plus nine on-request concepts. Open one to see how it works and what it proved."
       },
       "testimonials": {
         "id": "testimonials",
@@ -5403,7 +5403,7 @@
     "about": {
       "headline": "Mechanical engineering discipline, applied to software.",
       "story": [
-        "I am John Albarka Ibrahim, an AI Engineer based in Nigeria. My mechanical engineering background taught me to define constraints, check assumptions and test a system against how it will be used.",
+        "My mechanical engineering background taught me to define constraints, check assumptions and test a system against how it will be used.",
         "At Joule Dynamics I build software that collects data, answers questions from documents, and reduces repeated manual work."
       ],
       "photo": {

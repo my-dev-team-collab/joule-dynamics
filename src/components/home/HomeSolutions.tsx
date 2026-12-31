@@ -38,12 +38,6 @@ export function HomeSolutions({ data, solutions, cases, number, onChoose }: Prop
 
   return (
     <section id={section.id} className="home-section home-solutions">
-      <HomeSectionHeading
-        number={number}
-        label={section.label}
-        heading={section.heading}
-        intro={section.intro}
-      />
       <figure className="home-stock-photo home-reveal">
         <img
           src={data.placeholders?.sections.problems?.src}
@@ -54,6 +48,12 @@ export function HomeSolutions({ data, solutions, cases, number, onChoose }: Prop
         />
         <figcaption>Stock photo, placeholder</figcaption>
       </figure>
+      <HomeSectionHeading
+        number={number}
+        label={section.label}
+        heading={section.heading}
+        intro={section.intro}
+      />
       <div className="home-solution-grid">
         {solutions.map((solution, index) => (
           <article

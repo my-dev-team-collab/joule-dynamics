@@ -25,12 +25,6 @@ export function HomeProcess({ data, number }: Props) {
 
   return (
     <section id={section.id} className="home-section home-process">
-      <HomeSectionHeading
-        number={number}
-        label={section.label}
-        heading={section.heading}
-        intro={section.intro}
-      />
       <figure className="home-stock-photo home-reveal">
         <img
           src={data.placeholders?.sections.workingTogether?.src}
@@ -41,6 +35,12 @@ export function HomeProcess({ data, number }: Props) {
         />
         <figcaption>Stock photo, placeholder</figcaption>
       </figure>
+      <HomeSectionHeading
+        number={number}
+        label={section.label}
+        heading={section.heading}
+        intro={section.intro}
+      />
       <div className="home-stepper home-reveal">
         <ol className="home-stepper-list" aria-label={section.heading}>
           {steps.map((step, index) => (

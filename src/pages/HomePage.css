@@ -636,3 +636,119 @@
   object-fit: cover;
   border: 1px solid var(--home-rule);
 }
+
+/* Direction A, second pass: the whole home page, not just the hero.
+   John's phone check of the first rebuild was right: below the hero
+   each section had only one stock photo added, and the page still read
+   as the old dark, sharp, blue site. So amber becomes the home page's
+   primary colour, scoped to .home-page so /portfolio and /real-estate
+   keep their own blue, and the business sections get rounded warm
+   cards with a soft shadow instead of sharp glass boxes. */
+.home-page {
+  --primary: #b45f12;
+  --primary-foreground: #10151c;
+  --ring: #e07a1f;
+}
+
+.dark .home-page {
+  --primary: #e07a1f;
+  --primary-foreground: #10151c;
+  --ring: #e07a1f;
+}
+
+/* Rounded pills and buttons across home. */
+.home-page .home-button,
+.home-page .home-filter,
+.home-page .home-contact-channel,
+.home-page .home-language-block li,
+.home-page .home-status-chip,
+.home-page .home-basis-chip,
+.home-page .home-source-chip,
+.home-page .home-solution-tags li {
+  border-radius: 999px;
+}
+
+/* Rounded warm cards across home. The base layer sets box-shadow none,
+   so these shadows are written plainly here, outside any layer, which
+   is what lets them apply. */
+.home-page .home-case-card,
+.home-page .home-solution,
+.home-page .home-stepper-detail,
+.home-page .home-contact-form-wrap,
+.home-page .home-testimonial-card,
+.home-page .home-hero-photo img,
+.home-page .home-profile-image {
+  border-radius: 20px;
+}
+
+.home-page .home-case-card,
+.home-page .home-stepper-detail,
+.home-page .home-contact-form-wrap,
+.home-page .home-testimonial-card {
+  box-shadow: 0 18px 40px rgb(16 21 28 / 0.22);
+}
+
+.home-page .home-stock-photo img,
+.home-page .home-case-photo img {
+  border-radius: 20px;
+  box-shadow: 0 18px 40px rgb(16 21 28 / 0.22);
+}
+
+.home-page .home-profile-image {
+  overflow: hidden;
+}
+
+/* Solution cards: separate rounded cards with an amber-tinted border
+   and a warm surface, instead of one shared hairline grid. */
+.home-page .home-solution-grid {
+  gap: 1rem;
+  border-top: 0;
+}
+
+.home-page .home-solution,
+.home-page .home-solution:nth-child(3n + 1) {
+  border: 1px solid color-mix(in srgb, var(--jd-amber) 28%, transparent);
+  background: rgb(255 255 255 / 0.6);
+  box-shadow: 0 14px 32px rgb(16 21 28 / 0.12);
+}
+
+.dark .home-page .home-solution,
+.dark .home-page .home-solution:nth-child(3n + 1) {
+  border-color: color-mix(in srgb, var(--jd-amber) 28%, transparent);
+  background: var(--jd-surface);
+  box-shadow: 0 14px 32px rgb(16 21 28 / 0.35);
+}
+
+/* Every section heading carries a short amber bar, so the warm
+   direction is visible at a glance on every section, not only in
+   the hero buttons. Proof numbers are amber too. */
+.home-page .home-section-heading h2::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin-top: 0.9rem;
+  background: var(--jd-amber);
+}
+
+.home-page .home-proof-item dt {
+  color: var(--jd-amber);
+}
+
+/* Photographs lead each section: taller, rounded, shadowed. The
+   figure now sits ahead of the section heading in the markup. */
+.home-page .home-stock-photo img {
+  aspect-ratio: 16 / 9;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-page .home-solution:hover {
+    border-color: color-mix(in srgb, var(--jd-amber) 60%, transparent);
+    box-shadow: 0 14px 32px rgb(224 122 31 / 0.18);
+  }
+
+  .home-page .home-case-card:hover {
+    border-color: color-mix(in srgb, var(--jd-amber) 60%, transparent);
+    box-shadow: 0 14px 34px rgb(224 122 31 / 0.18);
+  }
+}

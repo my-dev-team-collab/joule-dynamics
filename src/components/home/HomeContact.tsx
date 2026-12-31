@@ -102,12 +102,6 @@ export function HomeContact({ data, solutions, number, prefill, onContactVisible
 
   return (
     <section id={section.id} className="home-section home-contact">
-      <HomeSectionHeading
-        number={number}
-        label={section.label}
-        heading={data.contact.headline}
-        intro={data.contact.sub}
-      />
       <figure className="home-stock-photo home-reveal">
         <img
           src={data.placeholders?.sections.contact?.src}
@@ -118,6 +112,12 @@ export function HomeContact({ data, solutions, number, prefill, onContactVisible
         />
         <figcaption>Stock photo, placeholder</figcaption>
       </figure>
+      <HomeSectionHeading
+        number={number}
+        label={section.label}
+        heading={data.contact.headline}
+        intro={data.contact.sub}
+      />
       <div className="home-contact-grid">
         <div className="home-contact-copy">
           <div className="home-contact-cover home-reveal">

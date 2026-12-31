@@ -504,7 +504,10 @@ describe("homepage components", () => {
 
   it("shows the portrait now that the portrait file exists", () => {
     const { container } = renderWithRouter(<HomeAbout data={data} number={1} />);
-    const image = container.querySelector("img");
+    // The section photograph leads the section now, so the first img in
+    // the section is the stock placeholder; the portrait is the image
+    // inside the profile frame.
+    const image = container.querySelector(".home-profile-image img");
     if (!image) throw new Error("Expected the profile image when the portrait file exists.");
     expect(image.getAttribute("src")).toBe("/images/john.webp");
     expect(image.getAttribute("alt")).toBe(data.about.photo.alt);

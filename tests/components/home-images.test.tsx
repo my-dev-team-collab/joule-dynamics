@@ -61,7 +61,10 @@ const data = homeSchema.parse(homeJson);
 describe("homepage images with files present in the manifest", () => {
   it("renders the portrait and falls back to the monogram on error", () => {
     const { container } = render(<MemoryRouter><HomeAbout data={data} number={1} /></MemoryRouter>);
-    const image = container.querySelector("img");
+    // The section photograph leads the section now, so the first img in
+    // the section is the stock placeholder; the portrait is the image
+    // inside the profile frame.
+    const image = container.querySelector(".home-profile-image img");
     if (!image) throw new Error("Expected the profile image when the manifest lists it.");
     expect(image.getAttribute("src")).toBe("/images/john.webp");
     fireEvent.error(image);
