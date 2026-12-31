@@ -14,6 +14,7 @@ import { HomeProcess } from "../../src/components/home/HomeProcess";
 import { HomeSolutions } from "../../src/components/home/HomeSolutions";
 import { HomeTestimonials } from "../../src/components/home/HomeTestimonials";
 import { HomePage } from "../../src/pages/HomePage";
+import { CaseStudyPage } from "../../src/pages/CaseStudyPage";
 import { createHomeSelectors } from "../../src/data/home-selectors";
 import { homeSchema } from "../../src/data/home.schema";
 import { ThemeProvider } from "../../src/components/theme-provider";
@@ -388,7 +389,7 @@ describe("homepage components", () => {
     for (const item of data.hero.proofStrip) {
       expect(screen.getByText(item.label)).toBeTruthy();
     }
-    expect(screen.getByText("19")).toBeTruthy();
+    expect(screen.getByText("10")).toBeTruthy();
     expect(screen.getByText("1,000")).toBeTruthy();
     expect(screen.getByText("4")).toBeTruthy();
     expect(container.querySelectorAll(".home-stack-track ul")).toHaveLength(2);
@@ -539,139 +540,109 @@ describe("homepage components", () => {
     expect(document.getElementById(`faq-answer-${data.faq[0].id}`)?.hasAttribute("hidden")).toBe(true);
   });
 
-  it("opens a case detail from its deep link and closes it with Escape", async () => {
+  it("opens a case study as a standalone page from its deep link", async () => {
+    vi.spyOn(window, "scrollTo").mockImplementation(() => undefined);
+    const fixture = homeFixture("real-estate-market-intelligence");
+    render(
+      <ThemeProvider defaultTheme="dark">
+        <MemoryRouter initialEntries={["/case-studies/real-estate-market-intelligence"]}>
+          <Routes>
+            <Route path="/" element={<HomePage sourceData={fixture} />} />
+            <Route path="/case-studies/:id" element={<CaseStudyPage sourceData={fixture} />} />
+          </Routes>
+        </MemoryRouter>
+      </ThemeProvider>,
+    );
+    expect(await screen.findByRole("heading", { name: /Ask your market anything/i })).toBeTruthy();
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("redirects a legacy case hash to the standalone case page", async () => {
     vi.spyOn(window, "scrollTo").mockImplementation(() => undefined);
     const fixture = homeFixture("real-estate-market-intelligence");
     render(
       <ThemeProvider defaultTheme="dark">
         <MemoryRouter initialEntries={["/#case-real-estate-market-intelligence"]}>
-          <HomePage sourceData={fixture} />
+          <Routes>
+            <Route path="/" element={<><HomePage sourceData={fixture} /><LocationProbe /></>} />
+            <Route path="/case-studies/:id" element={<><CaseStudyPage sourceData={fixture} /><LocationProbe /></>} />
+          </Routes>
         </MemoryRouter>
       </ThemeProvider>,
     );
-
-    expect(await screen.findByRole("dialog")).toBeTruthy();
-    fireEvent.keyDown(document, { key: "Escape" });
-    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
-  });
-
-  it("filters the grid and scrolls to it without rewriting the section hash", async () => {
-    const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => undefined);
-    const fixture = homeFixture("real-estate-market-intelligence");
-    render(
-      <ThemeProvider defaultTheme="dark">
-        <MemoryRouter initialEntries={["/"]}>
-          <HomePage sourceData={fixture} />
-          <LocationProbe />
-        </MemoryRouter>
-      </ThemeProvider>,
-    );
-
-    // The fixture case is featured and belongs to lead generation and
-    // data collection.
-    expect(document.querySelectorAll(".home-case-card")).toHaveLength(1);
-    const relatedWork = screen.getAllByRole("button", { name: /see related work/i });
-    if (relatedWork.length < 2) throw new Error("Expected several related-work buttons.");
-    scrollTo.mockClear();
-    // Answers from your documents: the fixture case belongs to another
-    // problem, so the grid empties and the filter is visible.
-    fireEvent.click(relatedWork[1]);
-    await waitFor(() => expect(screen.getByTestId("location").textContent).toBe("/#case-studies"));
-    expect(document.querySelectorAll(".home-case-card")).toHaveLength(0);
+    await waitFor(() => expect(screen.getByTestId("location").textContent).toBe("/case-studies/real-estate-market-intelligence"));
     expect(screen.queryByRole("dialog")).toBeNull();
-    expect(document.getElementById("case-studies")).not.toBeNull();
-    // The test environment reports reduced motion, so the section scroll
-    // runs with behavior "auto" there; the smooth path is covered by
-    // the scrollHomeHash unit tests.
-    await waitFor(() => expect(scrollTo).toHaveBeenCalled());
   });
 
-  it("closes a case detail and restores focus when browser history goes back", async () => {
+  it("goes back to the home page from a case page with browser history", async () => {
     vi.spyOn(window, "scrollTo").mockImplementation(() => undefined);
     const fixture = homeFixture("real-estate-market-intelligence");
     const { container } = render(
       <ThemeProvider defaultTheme="dark">
         <MemoryRouter initialEntries={["/"]}>
-          <HomePage sourceData={fixture} />
-          <BrowserBackButton />
+          <Routes>
+            <Route path="/" element={<><HomePage sourceData={fixture} /><LocationProbe /></>} />
+            <Route path="/case-studies/:id" element={<><CaseStudyPage sourceData={fixture} /><LocationProbe /><BrowserBackButton /></>} />
+          </Routes>
         </MemoryRouter>
       </ThemeProvider>,
     );
     const trigger = container.querySelector(".home-case-card a");
     if (!trigger) throw new Error("Expected a case-study trigger.");
-    trigger.focus();
     fireEvent.click(trigger);
-    expect(await screen.findByRole("dialog")).toBeTruthy();
-
+    await waitFor(() => expect(screen.getByTestId("location").textContent).toBe("/case-studies/real-estate-market-intelligence"));
     const backButton = container.querySelector<HTMLButtonElement>('[aria-label="browser-back"]');
     if (!backButton) throw new Error("Expected the browser-back test control.");
     fireEvent.click(backButton);
-    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
-    await waitFor(() => expect(document.activeElement).toBe(trigger));
+    await waitFor(() => expect(screen.getByTestId("location").textContent).toBe("/"));
   });
 
-  it("returns to the exact scroll position after closing a case opened from a scrolled page", async () => {
-    const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => undefined);
+  it("returns to the home grid when browser history goes back from a case page", async () => {
+    vi.spyOn(window, "scrollTo").mockImplementation(() => undefined);
     const fixture = homeFixture("real-estate-market-intelligence");
     const { container } = render(
       <ThemeProvider defaultTheme="dark">
         <MemoryRouter initialEntries={["/"]}>
-          <HomePage sourceData={fixture} />
-          <LocationProbe />
+          <Routes>
+            <Route path="/" element={<><HomePage sourceData={fixture} /><LocationProbe /></>} />
+            <Route path="/case-studies/:id" element={<><CaseStudyPage sourceData={fixture} /><LocationProbe /><BrowserBackButton /></>} />
+          </Routes>
         </MemoryRouter>
       </ThemeProvider>,
     );
-    scrollTo.mockClear();
-    try {
-      Object.defineProperty(window, "scrollY", { value: 1234, configurable: true });
-      const trigger = container.querySelector(".home-case-card a");
-      if (!trigger) throw new Error("Expected a case-study trigger.");
-      trigger.focus();
-      fireEvent.click(trigger);
-      expect(await screen.findByRole("dialog")).toBeTruthy();
-      fireEvent.keyDown(document, { key: "Escape" });
-      await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
-      expect(screen.getByTestId("location").textContent).toBe("/");
-      expect(scrollTo).toHaveBeenCalledWith({ top: 1234, behavior: "auto" });
-    } finally {
-      Reflect.deleteProperty(window, "scrollY");
-    }
+    const trigger = container.querySelector(".home-case-card a");
+    if (!trigger) throw new Error("Expected a case-study trigger.");
+    fireEvent.click(trigger);
+    await waitFor(() => expect(screen.getByTestId("location").textContent).toBe("/case-studies/real-estate-market-intelligence"));
+    const backButton = container.querySelector<HTMLButtonElement>('[aria-label="browser-back"]');
+    if (!backButton) throw new Error("Expected the browser-back test control.");
+    fireEvent.click(backButton);
+    await waitFor(() => expect(screen.getByTestId("location").textContent).toBe("/"));
+    expect(document.querySelectorAll(".home-case-card")).toHaveLength(1);
   });
 
-  it("returns to the deep grid position after closing a case opened from the Work orders grid", async () => {
-    const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => undefined);
+  it("opens the standalone case page from the Work orders grid", async () => {
+    vi.spyOn(window, "scrollTo").mockImplementation(() => undefined);
     const fixture = homeFixture("real-estate-market-intelligence");
     const { container } = render(
       <ThemeProvider defaultTheme="dark">
         <MemoryRouter initialEntries={["/"]}>
-          <HomePage sourceData={fixture} />
-          <LocationProbe />
+          <Routes>
+            <Route path="/" element={<><HomePage sourceData={fixture} /><LocationProbe /></>} />
+            <Route path="/case-studies/:id" element={<><CaseStudyPage sourceData={fixture} /><LocationProbe /></>} />
+          </Routes>
         </MemoryRouter>
       </ThemeProvider>,
     );
-
-    // The fixture case belongs to lead generation, the fourth problem.
     const relatedWork = screen.getAllByRole("button", { name: /see related work/i });
     fireEvent.click(relatedWork[3]);
     await waitFor(() => expect(screen.getByTestId("location").textContent).toBe("/#case-studies"));
     expect(document.querySelectorAll(".home-case-card")).toHaveLength(1);
-    await waitFor(() => expect(scrollTo).toHaveBeenCalled());
-    scrollTo.mockClear();
-    try {
-      Object.defineProperty(window, "scrollY", { value: 2345, configurable: true });
-      const trigger = container.querySelector(".home-case-card a");
-      if (!trigger) throw new Error("Expected a case-study trigger.");
-      trigger.focus();
-      fireEvent.click(trigger);
-      expect(await screen.findByRole("dialog")).toBeTruthy();
-      fireEvent.keyDown(document, { key: "Escape" });
-      await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
-      expect(screen.getByTestId("location").textContent).toBe("/#case-studies");
-      // The close restores the exact spot, not the top of the grid.
-      expect(scrollTo).toHaveBeenCalledWith({ top: 2345, behavior: "auto" });
-    } finally {
-      Reflect.deleteProperty(window, "scrollY");
-    }
+    const trigger = container.querySelector(".home-case-card a");
+    if (!trigger) throw new Error("Expected a case-study trigger.");
+    fireEvent.click(trigger);
+    await waitFor(() => expect(screen.getByTestId("location").textContent).toBe("/case-studies/real-estate-market-intelligence"));
+    expect(screen.queryByRole("dialog")).toBeNull();
   });
 
   it("scrolls to a homepage anchor when navigating from another route", async () => {
@@ -700,26 +671,26 @@ describe("homepage components", () => {
     await waitFor(() => expect(scrollTo).toHaveBeenCalled());
   });
 
-  it("returns focus to the case card after closing with Escape", async () => {
+  it("opens the standalone case page when a case card is clicked", async () => {
     vi.spyOn(window, "scrollTo").mockImplementation(() => undefined);
     const fixture = homeFixture("real-estate-market-intelligence");
     const { container } = render(
       <ThemeProvider defaultTheme="dark">
         <MemoryRouter initialEntries={["/"]}>
-          <HomePage sourceData={fixture} />
+          <Routes>
+            <Route path="/" element={<><HomePage sourceData={fixture} /><LocationProbe /></>} />
+            <Route path="/case-studies/:id" element={<><CaseStudyPage sourceData={fixture} /><LocationProbe /></>} />
+          </Routes>
         </MemoryRouter>
       </ThemeProvider>,
     );
     const trigger = container.querySelector(".home-case-card a");
     if (!trigger) throw new Error("Expected a case-study trigger.");
-    trigger.focus();
     fireEvent.click(trigger);
-    expect(await screen.findByRole("dialog")).toBeTruthy();
-    fireEvent.keyDown(document, { key: "Escape" });
-
-    await waitFor(() => expect(document.activeElement).toBe(trigger));
+    await waitFor(() => expect(screen.getByTestId("location").textContent).toBe("/case-studies/real-estate-market-intelligence"));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.getByRole("heading", { name: /Ask your market anything/i })).toBeTruthy();
   });
-
   it("submits a prefilled case-study enquiry with the homepage payload", async () => {
     vi.mocked(submitEnquiry).mockResolvedValue(undefined);
     const prefill = {

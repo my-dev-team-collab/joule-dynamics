@@ -60,8 +60,21 @@
   }
 
   .home-hero-copy,
+  .home-hero-media,
   .home-problem-picker {
     grid-column: 1;
+  }
+
+  .home-hero-media {
+    animation: none;
+  }
+
+  .home-result-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .home-stock-photo img {
+    aspect-ratio: 16 / 9;
   }
 
   .home-hero h1 {

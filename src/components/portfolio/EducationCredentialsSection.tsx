@@ -26,11 +26,28 @@ function formatDate(date: string) {
   }).format(new Date(`${normalizedDate}T00:00:00Z`));
 }
 
+function formatMonthYear(date: string) {
+  const normalizedDate = /^\d{4}-\d{2}$/.test(date) ? `${date}-01` : date;
+  return new Intl.DateTimeFormat("en-GB", {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(`${normalizedDate}T00:00:00Z`));
+}
+
+function isExpired(certification: ProfessionalCertification) {
+  const date = certification.renewedUntil ?? certification.expires;
+  if (!date) return false;
+  return new Date(`${date}T00:00:00Z`).getTime() < Date.now();
+}
+
 function getExpiryText(certification: ProfessionalCertification) {
   const date = certification.renewedUntil ?? certification.expires;
   if (!date) return certification.renewalNote;
-  const expired = new Date(`${date}T00:00:00Z`).getTime() < Date.now();
-  return `${expired ? "Expired" : "Valid until"} ${formatDate(date)}`;
+  // An expired credential must never read as current: it carries the
+  // month and year it expired, in plain words.
+  if (isExpired(certification)) return `Expired ${formatMonthYear(date)}`;
+  return `Valid until ${formatDate(date)}`;
 }
 
 export function EducationCredentialsSection({
@@ -135,6 +152,7 @@ export function EducationCredentialsSection({
             <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {certifications.map((certification) => {
                 const expiryText = getExpiryText(certification);
+                const expired = isExpired(certification);
                 const content = (
                   <>
                     <span className="text-sm font-semibold leading-snug text-foreground">
@@ -144,7 +162,13 @@ export function EducationCredentialsSection({
                       {certification.issuer} · {certification.issued || certification.year}
                     </span>
                     {expiryText && (
-                      <span className="text-xs font-mono text-muted-foreground">
+                      <span
+                        className={
+                          expired
+                            ? "w-fit rounded-sm border border-border bg-muted px-1.5 py-0.5 text-xs font-mono font-semibold text-foreground"
+                            : "text-xs font-mono text-muted-foreground"
+                        }
+                      >
                         {expiryText}
                       </span>
                     )}

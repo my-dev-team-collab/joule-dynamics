@@ -1,0 +1,118 @@
+/* Standalone case study page, Direction A: warm ground, amber used
+   once, for the single measured result at the top. The detail itself
+   reuses the dialog styles from HomeOverlays.css. */
+
+.case-study-page-wrap {
+  min-height: 100vh;
+}
+
+.case-study-page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+@media (min-width: 640px) {
+  .case-study-page {
+    padding: 2rem 1.5rem 4rem;
+  }
+}
+
+.case-study-breadcrumb {
+  margin: 0 0 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--muted-foreground);
+}
+
+.case-study-breadcrumb a {
+  color: var(--primary);
+}
+
+.case-study-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.case-study-page .home-case-dialog-header {
+  border-bottom: 1px solid var(--border);
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.case-study-page .home-case-dialog-body {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.case-study-page .home-case-dialog-footer {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.case-study-media {
+  margin: 1.5rem 0 0;
+}
+
+.case-study-media .home-artifact {
+  margin: 0;
+}
+
+.case-study-stock {
+  margin: 1.5rem 0 0;
+}
+
+.case-study-stock img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+
+.case-study-stock figcaption {
+  margin-top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.case-study-lead {
+  margin-top: 1.5rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.case-study-lead-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted-foreground);
+}
+
+.case-study-lead-result {
+  margin: 0.5rem 0 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #e07a1f;
+}
+
+.case-study-lead .home-evidence-meta {
+  margin-top: 0.75rem;
+}
+
+.case-study-back {
+  margin: 2.5rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.case-study-back a {
+  color: var(--primary);
+}
+
+.case-study-back a:hover {
+  text-decoration: underline;
+}

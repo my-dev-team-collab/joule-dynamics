@@ -23,8 +23,9 @@ import ServiceTierSection from "@/components/solutions/ServiceTierSection";
 import ScrapeHealthStrip from "@/components/solutions/ScrapeHealthStrip";
 import { ErrorBoundary } from "@/components/ui/ErrorBoundary";
 import { ChevronDown, Search, Check, ArrowLeft, Activity, Bot } from "lucide-react";
-import { getMarketCountry } from "@/lib/marketConfig";
-import HierarchicalMarketSelect from "@/components/solutions/HierarchicalMarketSelect";
+import { getMarketCountry, getCountryFlag } from "@/lib/marketConfig";
+import { latestPerProperty as latestPerPropertyRows, perMarketStats } from "@/lib/rateSnapshot";
+import { summarizePipelineHealth } from "@/lib/pipelineHealth";
 import type { RateRow } from "@/components/solutions/RealEstateDemo";
 
 // ── Heavy sections, split out of the initial /real-estate chunk ───────────────
@@ -41,6 +42,10 @@ type ChatWidgetProps = {
   selectedPropertyId?: string | null;
   selectedPropertyName?: string | null;
   rowCount?: number | null;
+  // WS5: the dashboard basis line, and a suggested question held
+  // until the widget loads.
+  basisLine?: string | null;
+  initialQuestion?: string | null;
 };
 type ChatWidgetComponent = ComponentType<ChatWidgetProps>;
 
@@ -322,22 +327,6 @@ export default function RealEstatePage() {
     });
   }, [setSearchParams]);
 
-  const handleHierarchySelect = useCallback((country: string, market: string) => {
-    setSearchParams(prev => {
-      if (country === "all") {
-        prev.delete("country");
-      } else {
-        prev.set("country", country);
-      }
-      if (market === "all") {
-        prev.delete("market");
-      } else {
-        prev.set("market", market);
-      }
-      return prev;
-    });
-  }, [setSearchParams]);
-
   const setPropertyFilter = useCallback((ids: string[]) => {
     setSearchParams(prev => {
       if (ids.length === 0) {
@@ -431,6 +420,9 @@ export default function RealEstatePage() {
   // button below, or via the "open-pulse" event fired by ServiceTierSection.
   const [ChatWidget, setChatWidget] = useState<ChatWidgetComponent | null>(null);
   const chatWidgetRef = useRef<ChatWidgetComponent | null>(null);
+  // WS5: a suggested question from beside the chart, held until the
+  // widget has loaded, then passed in as its initial question.
+  const [pulseQuestion, setPulseQuestion] = useState<string | null>(null);
   const loadChatWidget = useCallback(() => {
     if (chatWidgetRef.current) return;
     void import("@/components/solutions/RealEstateChatWidget").then((m) => {
@@ -440,7 +432,14 @@ export default function RealEstatePage() {
   }, []);
 
   useEffect(() => {
-    const handleOpenPulse = () => loadChatWidget();
+    // WS5: the event may carry a suggested question (from the chips
+    // beside the chart). It is held for the widget, which sends it
+    // once it has loaded.
+    const handleOpenPulse = (e: Event) => {
+      const q = (e as CustomEvent<{ question?: string }>).detail?.question;
+      if (typeof q === "string" && q.trim()) setPulseQuestion(q);
+      loadChatWidget();
+    };
     window.addEventListener("open-pulse", handleOpenPulse);
     return () => window.removeEventListener("open-pulse", handleOpenPulse);
   }, [loadChatWidget]);
@@ -607,7 +606,7 @@ export default function RealEstatePage() {
         if (runRows) setRecentRuns(runRows);
         healthFailuresRef.current = 0;
         setHealthError(null);
-      } catch (e) {
+      } catch {
         healthFailuresRef.current += 1;
         if (healthFailuresRef.current >= 2) {
           setHealthError("the backend did not answer twice in a row");
@@ -650,6 +649,116 @@ export default function RealEstatePage() {
     const row = data.find(r => r.property_id === selectedPropertyId);
     return row?.property_name ?? null;
   }, [selectedPropertyId, allProperties, data]);
+
+  // WS4: the latest row per property and the per-market totals, from
+  // the same shared helper the table uses, so the market cards, the
+  // occupancy strip and the table always quote the same counts.
+  const snapshotLatest = useMemo(() => latestPerPropertyRows(data), [data]);
+  const marketStats = useMemo(() => perMarketStats(snapshotLatest), [snapshotLatest]);
+
+  // WS4: one pipeline summary for the Pipeline Health card, the
+  // health strip and the Pulse basis line, so all three quote the same
+  // last sync time and the same definition of synced.
+  const pipelineSummary = useMemo(
+    () => summarizePipelineHealth(recentRuns, scrapeHealth),
+    [recentRuns, scrapeHealth],
+  );
+
+  // WS4: the demand headline names the market with the highest taken
+  // share in the loaded rows. No headline is claimed when no rows are
+  // loaded yet.
+  const demandHeadline = useMemo(() => {
+    if (marketStats.length === 0) return null;
+    const best = marketStats[0];
+    if (best.taken === 0) return { market: null as string | null, taken: 0, total: best.total };
+    return { market: best.market, taken: best.taken, total: best.total };
+  }, [marketStats]);
+
+  // WS4: market pills grouped by country, from the backend market list
+  // when it has loaded, otherwise from the loaded properties.
+  const marketPillGroups = useMemo(() => {
+    const groups = new Map<string, string[]>();
+    if (markets && markets.length > 0) {
+      for (const m of markets) {
+        const list = groups.get(m.country) ?? [];
+        if (!list.includes(m.market)) list.push(m.market);
+        groups.set(m.country, list);
+      }
+    } else {
+      for (const p of allProperties) {
+        const country = getMarketCountry(p.market);
+        const list = groups.get(country) ?? [];
+        if (!list.includes(p.market)) list.push(p.market);
+        groups.set(country, list);
+      }
+    }
+    return Array.from(groups.entries()).map(([country, marketNames]) => ({
+      country,
+      markets: marketNames.sort(),
+    }));
+  }, [markets, allProperties]);
+
+  // WS4: the market cards use the backend market list when it has
+  // loaded; without it they fall back to the markets in the loaded
+  // properties, with no backend numbers, instead of staying blank.
+  const cardMarkets = useMemo(() => {
+    if (markets && markets.length > 0) return markets;
+    return marketPillGroups.flatMap((g) =>
+      g.markets.map((market) => ({
+        market,
+        country: g.country,
+        active_properties: null as number | null,
+        last_seen_avg: null as number | null,
+        priced_properties: null as number | null,
+      })),
+    );
+  }, [markets, marketPillGroups]);
+
+  // WS5: the basis line Pulse states under every answer, derived from
+  // the same loaded rows the market cards and the table use, so its
+  // counts always agree with the dashboard.
+  const basisLine = useMemo(() => {
+    if (loading) return null;
+    const priced = snapshotLatest.filter((r) => r.nightly_rate !== null).length;
+    const tracked = kpis?.properties_tracked ?? snapshotLatest.length;
+    const marketLabel = filterMarket !== "all"
+      ? filterMarket
+      : (markets && markets.length > 0 ? `all ${markets.length} markets` : "all markets");
+    const fmt = (d: string) => new Date(d).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+    const dateLabel = filterStartDate && filterEndDate
+      ? `${fmt(filterStartDate)} to ${fmt(filterEndDate)}`
+      : filterStartDate
+        ? `from ${fmt(filterStartDate)}`
+        : filterEndDate
+          ? `through ${fmt(filterEndDate)}`
+          // DAT-11: the route applies a 7 day default window when the
+          // caller picks no dates.
+          : "latest 7 day window";
+    const checked = pipelineSummary.lastSyncAt
+      ? `last checked ${timeAgo(pipelineSummary.lastSyncAt)}`
+      : "last check time not known yet";
+    return `Based on ${priced} priced of ${tracked} tracked listings in ${marketLabel}, stay dates ${dateLabel}, ${checked}.`;
+  }, [loading, snapshotLatest, kpis, filterMarket, markets, filterStartDate, filterEndDate, pipelineSummary]);
+
+  // WS4: when no market is chosen, default the market filter to the
+  // market with the most priced listings, so the default view is a
+  // priced market. Applies once, on the first load of the market list.
+  // A market in the URL, or one the user picks afterwards, is never
+  // overridden, and clearing the filters back to All stays All.
+  const defaultMarketAppliedRef = useRef(false);
+  useEffect(() => {
+    if (defaultMarketAppliedRef.current) return;
+    if (!markets || markets.length === 0) return;
+    if (filterMarket !== "all") return;
+    const pricedCount = (m: { market: string; active_properties: number | null; priced_properties?: number | null }) =>
+      m.priced_properties ?? marketStats.find((s) => s.market === m.market)?.priced ?? m.active_properties ?? 0;
+    const ranked = [...markets].sort((a, b) =>
+      pricedCount(b) - pricedCount(a) || (b.active_properties ?? 0) - (a.active_properties ?? 0));
+    const best = ranked[0];
+    if (!best || pricedCount(best) <= 0) return;
+    defaultMarketAppliedRef.current = true;
+    setFilter("market", best.market);
+  }, [markets, filterMarket, marketStats, setFilter]);
 
   // ── Helpers ────────────────────────────────────────────────────────────────
   // FE-07: fixed map from count to literal class names, so Tailwind sees
@@ -739,6 +848,100 @@ export default function RealEstatePage() {
           </div>
         )}
 
+        {/* WS4: demand leads the page. The headline names the market
+            with the highest taken share in the loaded rows, the strip
+            shows each market in view as X of Y taken, and the cards
+            show one big number per market from the backend market list,
+            so they stay complete whatever market is filtered. */}
+        <section aria-label="Demand" className="flex flex-col gap-4">
+          <div className="max-w-3xl">
+            <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+              {loading
+                ? "Checking demand across the markets you track…"
+                : demandHeadline && demandHeadline.market
+                  ? `Demand is strongest in ${demandHeadline.market}: ${demandHeadline.taken} of ${demandHeadline.total} taken for these dates.`
+                  : demandHeadline
+                    ? "No listings are taken for these dates yet."
+                    : "Demand across the markets you track."}
+            </h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Taken means booked or blocked by the host. The data cannot tell which.
+            </p>
+          </div>
+
+          {/* Market occupancy strip: X of Y taken per market in view,
+              from the same counts the table uses. */}
+          {loading ? (
+            <div className="h-10 w-full rounded-lg bg-muted/40 animate-pulse" />
+          ) : marketStats.length > 0 ? (
+            <div className="flex flex-col gap-3 p-3.5 sm:p-4 border border-border bg-card/50 rounded-lg shadow-sm sm:flex-row sm:flex-wrap sm:gap-6">
+              {marketStats.map((s) => (
+                <div key={s.market} className="flex-1 min-w-[160px]">
+                  <div className="flex items-baseline justify-between gap-2 text-xs">
+                    <span className="font-semibold text-foreground capitalize truncate">{s.market}</span>
+                    <span className="text-muted-foreground shrink-0">{s.taken} of {s.total} taken</span>
+                  </div>
+                  <span className="jd-demand-bar jd-demand-bar-blue mt-1.5">
+                    <span style={{ width: `${Math.round(s.takenShare * 100)}%` }} />
+                  </span>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="text-xs text-muted-foreground">No rate data for the chosen dates yet, so no occupancy to show.</p>
+          )}
+
+          {/* Four market cards: one big number per market, blue demand
+              bar on each. The big number is priced listings, from the
+              backend market list; the bar is the priced share of the
+              market. The taken line underneath comes from the loaded
+              rows, so it only shows for a market in view. */}
+          {loading ? (
+            renderSkeleton(4)
+          ) : cardMarkets.length === 0 ? (
+            <p className="text-xs text-muted-foreground">No markets tracked yet.</p>
+          ) : (
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4">
+              {cardMarkets.map((m) => {
+                const stats = marketStats.find((s) => s.market === m.market);
+                const priced = m.priced_properties ?? stats?.priced ?? null;
+                const active = m.active_properties ?? stats?.total ?? null;
+                const share = priced !== null && active !== null && active > 0
+                  ? Math.round((priced / active) * 100)
+                  : null;
+                const lastSeen = m.last_seen_avg ?? stats?.lastSeenAvg ?? null;
+                return (
+                  <div key={m.market} className="p-3 sm:p-4 border border-border bg-card/50 rounded-lg flex flex-col gap-1 shadow-sm">
+                    <span className="text-[10px] sm:text-xs font-semibold text-muted-foreground uppercase tracking-wider truncate">
+                      {getCountryFlag(m.country)} {m.market}
+                    </span>
+                    <span className="text-lg sm:text-2xl font-bold text-foreground">
+                      {priced !== null ? priced : "No data"}
+                    </span>
+                    <span className="text-[10px] sm:text-[11px] text-muted-foreground -mt-0.5">priced listings</span>
+                    {share !== null ? (
+                      <>
+                        <span className="jd-demand-bar jd-demand-bar-blue mt-1">
+                          <span style={{ width: `${share}%` }} />
+                        </span>
+                        <span className="text-[10px] sm:text-[11px] text-muted-foreground">
+                          {priced} of {active} priced
+                        </span>
+                      </>
+                    ) : (
+                      <span className="text-[10px] sm:text-[11px] text-muted-foreground mt-1">Priced share not known yet</span>
+                    )}
+                    <span className="text-[10px] sm:text-[11px] text-muted-foreground pt-1 border-t border-border/40">
+                      {lastSeen !== null ? `Last seen $${lastSeen.toFixed(0)}/nt` : "No rate seen yet"}
+                      {stats ? ` · ${stats.taken} of ${stats.total} taken` : ""}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </section>
+
         {/* Global Filters */}
         <div className="flex flex-col gap-2.5 p-3.5 sm:p-4 border border-border bg-card/50 rounded-lg shadow-sm">
           <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Global Filters</span>
@@ -758,15 +961,35 @@ export default function RealEstatePage() {
               />
             </div>
 
-            {/* ── Combined Country & Market Hierarchical Matrix Filter (Power BI style) ── */}
-            <div className="w-full sm:w-auto">
-              <HierarchicalMarketSelect
-                allProperties={allProperties}
-                markets={markets}
-                selectedCountry={filterCountry}
-                selectedMarket={filterMarket}
-                onSelect={handleHierarchySelect}
-              />
+            {/* WS4: market as blue pills, grouped by country. */}
+            <div className="flex flex-col gap-1 w-full">
+              <label className="text-[10px] text-muted-foreground">Market</label>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                <button
+                  type="button"
+                  className="jd-pill-filter"
+                  aria-pressed={filterMarket === "all"}
+                  onClick={() => setFilter("market", "all")}
+                >
+                  All markets
+                </button>
+                {marketPillGroups.map(({ country, markets: groupMarkets }) => (
+                  <span key={country} className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-[10px] text-muted-foreground">{getCountryFlag(country)} {country}</span>
+                    {groupMarkets.map((m) => (
+                      <button
+                        key={m}
+                        type="button"
+                        className="jd-pill-filter capitalize"
+                        aria-pressed={filterMarket === m}
+                        onClick={() => setFilter("market", m)}
+                      >
+                        {m}
+                      </button>
+                    ))}
+                  </span>
+                ))}
+              </div>
             </div>
 
             {platforms.length > 1 && (
@@ -799,14 +1022,27 @@ export default function RealEstatePage() {
             {bedroomOptions.length > 1 && (
               <div className="flex flex-col gap-1 w-full sm:w-auto">
                 <label className="text-[10px] text-muted-foreground">Bedrooms</label>
-                <select
-                  className="w-full sm:w-auto rounded-md border border-border bg-background px-2 py-1 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
-                  value={filterBedrooms}
-                  onChange={e => setFilter("bedrooms", e.target.value)}
-                >
-                  <option value="all">All Bedrooms</option>
-                  {bedroomOptions.map(b => <option key={b} value={String(b)}>{b} BR</option>)}
-                </select>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <button
+                    type="button"
+                    className="jd-pill-filter"
+                    aria-pressed={filterBedrooms === "all"}
+                    onClick={() => setFilter("bedrooms", "all")}
+                  >
+                    Any
+                  </button>
+                  {bedroomOptions.map(b => (
+                    <button
+                      key={b}
+                      type="button"
+                      className="jd-pill-filter"
+                      aria-pressed={filterBedrooms === String(b)}
+                      onClick={() => setFilter("bedrooms", String(b))}
+                    >
+                      {b} BR
+                    </button>
+                  ))}
+                </div>
               </div>
             )}
 
@@ -820,7 +1056,7 @@ export default function RealEstatePage() {
                   <label className="text-[10px] text-muted-foreground">Check-in</label>
                   <input
                     type="date"
-                    className="w-full sm:w-auto rounded-md border border-border bg-background px-2 py-1 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary min-w-0"
+                    className="w-full sm:w-auto rounded-full border border-border bg-background px-2 py-1 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary min-w-0"
                     value={filterStartDate || ""}
                     onChange={e => setFilter("start", e.target.value || null)}
                     aria-label="Check-in date"
@@ -831,7 +1067,7 @@ export default function RealEstatePage() {
                   <label className="text-[10px] text-muted-foreground">Check-out</label>
                   <input
                     type="date"
-                    className="w-full sm:w-auto rounded-md border border-border bg-background px-2 py-1 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary min-w-0"
+                    className="w-full sm:w-auto rounded-full border border-border bg-background px-2 py-1 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary min-w-0"
                     value={filterEndDate || ""}
                     onChange={e => setFilter("end", e.target.value || null)}
                     aria-label="Check-out date"
@@ -857,53 +1093,27 @@ export default function RealEstatePage() {
         {/* KPI Cards */}
         <ErrorBoundary fallbackMessage="Failed to load Real Estate KPIs.">
           {loading || !kpis ? renderSkeleton(4) : (() => {
-            // Observability & Ingestion Health Derivation strictly for REAL_ESTATE_MONITOR
-            const reHealthCandidates = scrapeHealth.filter(r => 
-              r.job_type === 'REAL_ESTATE_MONITOR' ||
-              r.job_type?.toUpperCase().includes('REAL_ESTATE')
-            );
-            const reHealth = reHealthCandidates.sort((a, b) => 
-              new Date(b.last_started_at).getTime() - new Date(a.last_started_at).getTime()
-            )[0];
+            // WS4: the card reads the shared pipeline summary, the same
+            // one the health strip below uses, so both quote the same
+            // last sync time and the same definition of synced.
+            const summary = pipelineSummary;
+            const isRunning = summary.status === "syncing";
+            const isFailed = summary.status === "degraded";
 
-            const lastCompletedRun = recentRuns.find(r => 
-              (r.status === 'SUCCESS' || r.finished_at !== null) &&
-              r.job_type?.toUpperCase().includes('REAL_ESTATE')
-            );
-
-            const activeRun = recentRuns.find(r => 
-              r.status === 'RUNNING' &&
-              r.job_type?.toUpperCase().includes('REAL_ESTATE')
-            );
-
-            const isRunning = activeRun !== undefined || reHealth?.last_status?.toUpperCase() === 'RUNNING';
-            const isFailed = (reHealth?.is_failed || reHealth?.high_failure_rate || lastCompletedRun?.status === 'FAILED') ?? false;
-
-            const statusLabel = isRunning ? "Syncing..." : (isFailed ? "Degraded" : "Operational");
+            const statusLabel = summary.statusLabel;
             const statusColorText = isRunning ? "text-blue-400" : (isFailed ? "text-red-400" : "text-emerald-500");
             const pulseColor = isRunning ? "bg-blue-400" : (isFailed ? "bg-red-400" : "bg-emerald-500");
 
-            const lastCheckTime = activeRun?.started_at || lastCompletedRun?.finished_at || lastCompletedRun?.started_at || reHealth?.last_started_at || (data.length > 0 ? data[0].recorded_at : null);
+            const lastCheckTime = summary.lastSyncAt ?? (data.length > 0 ? data[0].recorded_at : null);
             const freshnessText = isRunning
-              ? (activeRun?.started_at ? `Syncing (started ${timeAgo(activeRun.started_at)})` : "Sync in progress")
+              ? (summary.activeRunStartedAt ? `Syncing (started ${timeAgo(summary.activeRunStartedAt)})` : "Sync in progress")
               // FE-08: the last run time from the health route. No
               // hard coded cadence claim remains as a fallback.
-              : (lastCompletedRun?.finished_at ? `Refreshed ${timeAgo(lastCompletedRun.finished_at)}` : (lastCheckTime ? `Refreshed ${timeAgo(lastCheckTime)}` : "Live"));
+              : (summary.lastSyncAt ? `Refreshed ${timeAgo(summary.lastSyncAt)}` : (lastCheckTime ? `Refreshed ${timeAgo(lastCheckTime)}` : "Live"));
 
-            // FE-13: the count comes from the KPI call only. Until it
-            // returns, the skeleton above shows (loading state), never
-            // a run count. The card and the badge agree because both
-            // use this number.
-            const totalTracked = kpis.properties_tracked;
-            const attempted = (reHealth && reHealth.items_attempted > 0)
-              ? reHealth.items_attempted
-              : (lastCompletedRun && lastCompletedRun.items_attempted > 0 ? lastCompletedRun.items_attempted : totalTracked);
-            const succeeded = (reHealth && reHealth.items_attempted > 0)
-              ? reHealth.items_succeeded
-              : (lastCompletedRun && lastCompletedRun.items_attempted > 0 ? lastCompletedRun.items_succeeded : attempted);
-            const failed = (reHealth && reHealth.items_attempted > 0)
-              ? reHealth.items_failed
-              : (lastCompletedRun ? lastCompletedRun.items_failed : 0);
+            const attempted = summary.attempted;
+            const succeeded = summary.succeeded;
+            const failed = summary.failed;
 
             const syncSuccessPct = attempted > 0 ? Math.round((succeeded / attempted) * 100) : 100;
             const syncBadgeText = attempted > 0 ? `${succeeded}/${attempted} synced` : "Synced";
@@ -1005,11 +1215,15 @@ export default function RealEstatePage() {
         </ErrorBoundary>
 
         {/* FE-02: the true total and the count loaded, so a cut off is
-            visible. The sentinel below loads the next page on scroll. */}
+            visible. The sentinel below loads the next page on scroll.
+            WS4: the label counts rate snapshots, and the property count
+            is stated separately from the KPI fields. */}
         {totalRows > 0 && (
           <p className="text-xs text-muted-foreground -mt-4">
-            Showing {data.length} of {totalRows} rows
-            {hasMoreRows ? " — scroll for more" : ""}
+            Showing {data.length} of {totalRows} rate snapshots
+            {hasMoreRows ? " · scroll for more" : ""}
+            <span className="mx-1 opacity-40">·</span>
+            {snapshotLatest.length} {snapshotLatest.length === 1 ? "property" : "properties"} in view
           </p>
         )}
         <div ref={loadMoreRef} aria-hidden="true" />
@@ -1056,8 +1270,17 @@ export default function RealEstatePage() {
           no footer copy sits under it at the bottom of the page. */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
         {/* FE-05: the strip shows the polled runs (real estate only) and
-            the poll error after two failed polls. */}
-        <ScrapeHealthStrip runs={recentRuns} loading={loading} error={healthError} />
+            the poll error after two failed polls. WS4: it also receives
+            the health rows and the named gone listings, so it quotes
+            the same last sync time and synced definition as the
+            Pipeline Health card. */}
+        <ScrapeHealthStrip
+          runs={recentRuns}
+          loading={loading}
+          error={healthError}
+          healthRows={scrapeHealth}
+          goneListings={kpis?.gone_listings ?? null}
+        />
 
         {/* Chat widget — fetched on first open, not with the initial bundle.
             The stand-in button below is identical to the widget's own floating
@@ -1068,13 +1291,17 @@ export default function RealEstatePage() {
             selectedPropertyId={selectedPropertyId}
             selectedPropertyName={selectedPropertyName}
             rowCount={data.length}
+            // WS5: the dashboard basis Pulse states under every answer.
+            basisLine={basisLine}
+            initialQuestion={pulseQuestion}
           />
         ) : (
           <button
             onClick={loadChatWidget}
             // FE-28: the stand-in button clears the phone safe area,
-            // like the widget's own button.
-            className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))] sm:right-6 z-40 p-3 sm:p-4 bg-primary hover:bg-primary/90 text-primary-foreground font-medium rounded-none shadow-lg flex items-center gap-2 transition-all active:scale-95"
+            // like the widget's own button. WS5: Ask Pulse is a blue
+            // pill button.
+            className="jd-pill-blue fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))] sm:right-6 z-40 py-3 sm:py-4 font-medium shadow-lg flex items-center gap-2 transition-all active:scale-95"
             aria-label="Toggle Intelligence Assistant"
           >
             <Bot className="w-5 h-5 sm:w-6 sm:h-6" />

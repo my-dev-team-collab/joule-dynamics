@@ -123,7 +123,24 @@ export const homeSchema = z.object({
     problemChipLabel: z.string(),
     proofStrip: z.array(z.object({ value: z.string(), label: z.string() })),
     stackStrip: z.array(z.string()),
+    proofCards: z.array(z.object({
+      system: z.string(),
+      value: z.string(),
+      label: z.string(),
+      source: z.string(),
+    })).optional(),
+    heroPhoto: z.object({ src: z.string(), alt: z.string() }).optional(),
+    completedTask: z.object({
+      system: z.string(),
+      lines: z.array(z.string()),
+      source: z.string(),
+    }).optional(),
   }),
+  placeholders: z.object({
+    sections: z.record(z.string(), z.object({ src: z.string(), alt: z.string() })),
+    caseCardPool: z.array(z.string()),
+    caseStudies: z.record(z.string(), z.object({ src: z.string(), alt: z.string() })),
+  }).optional(),
   solutions: z.array(z.object({
     id: z.string(),
     order: z.number(),

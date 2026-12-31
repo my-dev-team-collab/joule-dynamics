@@ -9,6 +9,7 @@ export type CaseFilters = {
   status: string;
 };
 
+
 type Props = {
   data: HomeData;
   cases: HomeUseCase[];
@@ -75,6 +76,16 @@ export function HomeCaseStudies({
         heading={section.heading}
         intro={section.intro}
       />
+      <figure className="home-stock-photo home-reveal">
+        <img
+          src={data.placeholders?.sections.workOrders?.src}
+          alt={data.placeholders?.sections.workOrders?.alt ?? "Photograph"}
+          width={1200}
+          height={514}
+          loading="lazy"
+        />
+        <figcaption>Stock photo, placeholder</figcaption>
+      </figure>
       <div className="home-case-filters home-reveal" aria-label={data.ui.caseFiltersLabel}>
         <fieldset>
           <legend>{data.ui.filterBySolution}</legend>

@@ -25,6 +25,7 @@ function tagsForSolution(solutionId: string, cases: HomeUseCase[]): string[] {
   return tags.slice(0, MAX_TAGS);
 }
 
+
 export function HomeSolutions({ data, solutions, cases, number, onChoose }: Props) {
   const section = data.sections.solutions;
   const tagsBySolution = useMemo(() => {
@@ -43,12 +44,22 @@ export function HomeSolutions({ data, solutions, cases, number, onChoose }: Prop
         heading={section.heading}
         intro={section.intro}
       />
+      <figure className="home-stock-photo home-reveal">
+        <img
+          src={data.placeholders?.sections.problems?.src}
+          alt={data.placeholders?.sections.problems?.alt ?? "Photograph"}
+          width={1200}
+          height={514}
+          loading="lazy"
+        />
+        <figcaption>Stock photo, placeholder</figcaption>
+      </figure>
       <div className="home-solution-grid">
         {solutions.map((solution, index) => (
           <article
             key={solution.id}
             id={`solution-${solution.id}`}
-            className={`home-solution home-reveal${index === 0 ? " home-solution-featured" : ""}`}
+            className="home-solution home-reveal"
           >
             <p className="home-mono-label">
               <span className="text-primary">{String(index + 1).padStart(2, "0")}</span>

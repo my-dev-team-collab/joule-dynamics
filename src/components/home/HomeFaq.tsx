@@ -7,6 +7,7 @@ type Props = {
   number: number;
 };
 
+
 export function HomeFaq({ data, number }: Props) {
   const [openId, setOpenId] = useState<string | null>(null);
   const section = data.sections.faq;
@@ -19,6 +20,16 @@ export function HomeFaq({ data, number }: Props) {
         heading={section.heading}
         intro={section.intro}
       />
+      <figure className="home-stock-photo home-reveal">
+        <img
+          src={data.placeholders?.sections.questions?.src}
+          alt={data.placeholders?.sections.questions?.alt ?? "Photograph"}
+          width={1200}
+          height={514}
+          loading="lazy"
+        />
+        <figcaption>Stock photo, placeholder</figcaption>
+      </figure>
       <div className="home-faq-list">
         {data.faq.map((item, index) => {
           const isOpen = openId === item.id;

@@ -432,7 +432,7 @@ In addition to the Real Estate Rate Monitor, the platform includes modular proof
 
 | System | Route | Data Pipeline & Ingestion | Analytical Engine |
 |---|---|---|---|
-| **Customer Support Assistant** | [`/live-systems#assistant`](https://www.jouledynamics.me/live-systems#assistant) | Supabase `pgvector` store | Zero-hallucination RAG agent answering from a 15-document enterprise knowledge base. |
+| **Customer Support Assistant** | [`/real-estate`](https://www.jouledynamics.me/real-estate) | Supabase `pgvector` store | Zero-hallucination RAG agent answering from a 15-document enterprise knowledge base. |
 
 ---
 

@@ -13,6 +13,7 @@ function isCurrent(expires?: string): boolean {
   return !expires || new Date(`${expires}T23:59:59`) >= new Date();
 }
 
+
 export function HomeAbout({ data, number }: Props) {
   const photoPath = data.about.photo.src.replace(/^\/images\//, "");
   const [photoAvailable, setPhotoAvailable] = useState(assetFiles.includes(photoPath));
@@ -81,6 +82,16 @@ export function HomeAbout({ data, number }: Props) {
           </Link>
         </div>
       </div>
+      <figure className="home-stock-photo home-reveal">
+        <img
+          src={data.placeholders?.sections.engineer?.src}
+          alt={data.placeholders?.sections.engineer?.alt ?? "Photograph"}
+          width={1200}
+          height={514}
+          loading="lazy"
+        />
+        <figcaption>Stock photo, placeholder</figcaption>
+      </figure>
     </section>
   );
 }

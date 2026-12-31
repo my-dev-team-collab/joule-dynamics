@@ -153,13 +153,18 @@ type TitleProps = {
   children?: ReactNode;
 };
 
-function CaseDetail({
+// Exported for the standalone case study page, which renders the same
+// detail as a full page instead of inside a dialog. The dialog keeps
+// using it unchanged.
+export function CaseDetail({
   data,
   useCase,
   eligibleTestimonial,
   onDiscuss,
   Title,
   Description,
+  media,
+  lead,
 }: {
   data: HomeData;
   useCase: HomeUseCase;
@@ -167,6 +172,11 @@ function CaseDetail({
   onDiscuss: (useCase: HomeUseCase) => void;
   Title: ComponentType<TitleProps>;
   Description: ComponentType<TitleProps>;
+  // Optional page-only slots: the standalone case page renders its
+  // screenshot or photograph and its measured result here, between the
+  // title and the body sections. The dialog passes neither.
+  media?: ReactNode;
+  lead?: ReactNode;
 }) {
   return (
     <>
@@ -177,6 +187,8 @@ function CaseDetail({
         <Title className="home-case-dialog-title">{useCase.title}</Title>
         <Description className="home-case-dialog-niche">{useCase.niche}</Description>
       </div>
+      {media}
+      {lead}
       <div className="home-case-dialog-body">
         <section className="home-case-dialog-section">
           <h3>{data.ui.challengeHeading}</h3>

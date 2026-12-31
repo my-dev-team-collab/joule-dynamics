@@ -334,7 +334,7 @@ describe("Pulse greeting from the backend (FE-25, FE-29, FE-30)", () => {
     const greeting = screen.getByText(GREETING_1);
     // The button text carries a "→ " prefix, so match by role and name.
     const firstQuestion = screen.getByRole("button", {
-      name: /What is the average rate in Miami\?/,
+      name: /Which market is filling fastest\?/,
     });
     // The greeting bubble comes before the first suggested question
     // in the document, so the questions sit directly under it.

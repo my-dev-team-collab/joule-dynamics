@@ -5,6 +5,7 @@ import { links, profile, seo, site } from "virtual:config/seo";
 import { home } from "virtual:config/home";
 import { buildHead } from "@/lib/build-head";
 import HomePage from "@/pages/HomePage";
+import CaseStudyPage from "@/pages/CaseStudyPage";
 import PortfolioPage from "@/pages/PortfolioPage";
 import RealEstatePage from "@/pages/RealEstatePage";
 
@@ -17,7 +18,7 @@ export function render(route: string): string {
           <Route path="/portfolio" element={<PortfolioPage />} />
           <Route path="/real-estate" element={<RealEstatePage />} />
           <Route path="/wheelchair-demo" element={<Navigate to="/" replace />} />
-          <Route path="/case-studies/:id" element={<HomePage />} />
+          <Route path="/case-studies/:id" element={<CaseStudyPage />} />
         </Routes>
       </MemoryRouter>
     </ThemeProvider>,

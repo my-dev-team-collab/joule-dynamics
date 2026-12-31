@@ -95,6 +95,8 @@ export interface PortfolioProject extends EligibleItem {
   scale?: string;
   scaleEvidence?: MetricEvidence;
   businessUseCase?: string;
+  image?: string;
+  imageLabel?: string;
   architectureDiagram?: string;
   isFeatured?: boolean;
   workshopMotif?: string;

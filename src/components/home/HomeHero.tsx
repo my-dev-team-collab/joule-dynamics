@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { HomeCountUp } from "@/components/home/HomeCountUp";
+import { ProofCard } from "@/components/ui/JdStatus";
 import type { HomeData, HomeSolution } from "@/data/home.schema";
 
 type Props = {
@@ -10,6 +11,9 @@ type Props = {
 function isCredentialCurrent(expires?: string): boolean {
   return !expires || new Date(`${expires}T23:59:59`) >= new Date();
 }
+
+// Hero photograph and named results come from config, so no figure
+// is hardcoded here. The proof strip above stays driven by config.
 
 export function HomeHero({ data, solutions }: Props) {
   const trustItems = data.hero.trustItems.filter((item) => isCredentialCurrent(item.expires));
@@ -32,17 +36,16 @@ export function HomeHero({ data, solutions }: Props) {
 
   return (
     <section id="top" className="home-hero home-section">
-      <div className="home-grid">
+      <div className="home-grid home-hero-grid">
         <div className="home-hero-copy">
           <p className="home-eyebrow">{data.hero.eyebrow}</p>
           <h1>{data.hero.headline}</h1>
           <p className="home-plain-gloss">{data.hero.plainGloss}</p>
-          <p className="home-lede">{data.hero.subheadline}</p>
           <div className="home-hero-actions">
-            <a className="home-button home-button-primary" href={data.hero.primaryCta.target}>
+            <a className="home-button home-button-primary jd-pill" href={data.hero.primaryCta.target}>
               {data.hero.primaryCta.label}
             </a>
-            <a className="home-button home-button-quiet" href={data.hero.secondaryCta.target}>
+            <a className="home-button home-button-quiet jd-pill jd-pill-quiet" href={data.hero.secondaryCta.target}>
               {data.hero.secondaryCta.label}
             </a>
           </div>
@@ -59,26 +62,61 @@ export function HomeHero({ data, solutions }: Props) {
               </div>
             ))}
           </dl>
+          <div className="home-result-cards" aria-label="Results from named systems">
+            {(data.hero.proofCards ?? []).map((card) => (
+              <ProofCard
+                key={card.system}
+                system={card.system}
+                value={card.value}
+                label={card.label}
+                source={card.source}
+              />
+            ))}
+          </div>
+          <p className="home-hero-bio">{data.hero.subheadline}</p>
         </div>
 
-        <aside className="home-problem-picker" aria-label={data.hero.problemChipLabel}>
-          <p className="home-mono-label">{data.hero.problemChipLabel}</p>
-          <ul>
-            {solutions.map((solution, index) => (
-              <li key={solution.id}>
-                <a
-                  href={`#solution-${solution.id}`}
-                  className="home-problem-chip"
-                >
-                  <span className="font-mono text-xs text-primary">{String(index + 1).padStart(2, "0")}</span>
-                  <span>{solution.visitorSays}</span>
-                  <span aria-hidden="true" className="home-chip-arrow">↘</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </aside>
+        <div className="home-hero-media">
+          <figure className="home-hero-photo">
+            <img
+              src={data.hero.heroPhoto?.src}
+              alt={data.hero.heroPhoto?.alt ?? "Photograph"}
+              width={1200}
+              height={800}
+              loading="eager"
+            />
+            <figcaption>Stock photo, placeholder for the real photograph</figcaption>
+          </figure>
+          {data.hero.completedTask ? (
+            <aside className="jd-warm-card home-task-card" aria-label="Completed task">
+              <p className="home-mono-label">Completed task</p>
+              <h2>{data.hero.completedTask.system}</h2>
+              {data.hero.completedTask.lines.map((line) => <p key={line}>{line}</p>)}
+              <p className="home-task-source">
+                Source: {data.hero.completedTask.source}
+              </p>
+            </aside>
+          ) : null}
+        </div>
       </div>
+
+      <aside className="home-problem-picker" aria-label={data.hero.problemChipLabel}>
+        <p className="home-mono-label">{data.hero.problemChipLabel}</p>
+        <ul>
+          {solutions.map((solution, index) => (
+            <li key={solution.id}>
+              <a
+                href={`#solution-${solution.id}`}
+                className="home-problem-chip"
+              >
+                <span className="font-mono text-xs text-primary">{String(index + 1).padStart(2, "0")}</span>
+                <span>{solution.visitorSays}</span>
+                <span aria-hidden="true" className="home-chip-arrow">↘</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </aside>
 
       {stack.length > 0 && (
         <div
