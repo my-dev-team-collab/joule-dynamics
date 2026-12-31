@@ -5,6 +5,12 @@
 @import "@fontsource/ibm-plex-sans/600.css";
 @import "@fontsource/ibm-plex-mono/400.css";
 @import "@fontsource/ibm-plex-mono/500.css";
+
+/* Layer order: jd-cards comes first, then Tailwind's own layers in
+   their usual order. It must precede base because, for !important
+   declarations, earlier layers win: the cool card shadow in jd-cards
+   has to beat the base layer's box-shadow none !important. */
+@layer jd-cards, theme, base, components, utilities;
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -92,10 +98,6 @@
     --jd-amber: #e07a1f;
     --jd-teal: #0e7c6b;
     --jd-blue: #0b84c6;
-    /* Logo blue: the exact fill in public/joule-dynamics.svg.
-       Home secondary accent only, so the blue logo does not read
-       as stranded on the amber Direction A home page. */
-    --jd-logo-blue: #3b82f6;
     --jd-surface: #171e28;
   }
 
@@ -208,6 +210,28 @@
   border-radius: 20px;
   box-shadow: 0 18px 40px rgb(16 21 28 / 0.28) !important;
   color: #f4f1ea;
+}
+
+/* Joule Dynamics Direction C (Product First) cool card, for the
+   /real-estate panels. Same 20px radius and soft shadow as the warm
+   card, but the surface and border come from the theme tokens, so it
+   reads as a panel on the dark C ground without an amber tint.
+   The theme zeroes every radius utility and the base layer sets
+   box-shadow none !important on every element, so neither the
+   rounded-lg utility nor shadow-sm can deliver this. The radius
+   lives here unlayered, where it beats the layered utilities, and
+   the shadow lives in the jd-cards layer, declared before base at
+   the top of this file, where its !important beats the base layer.
+   Loading stand-ins use rounded-[20px] instead: same shape, no
+   shadow under a pulsing skeleton. */
+.jd-cool-card {
+  border-radius: 20px;
+}
+
+@layer jd-cards {
+  .jd-cool-card {
+    box-shadow: 0 18px 40px rgb(16 21 28 / 0.28) !important;
+  }
 }
 
 a.jd-pill,

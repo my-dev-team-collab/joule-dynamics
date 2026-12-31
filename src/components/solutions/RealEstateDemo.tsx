@@ -510,9 +510,9 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
             <div className="h-5 w-36 rounded bg-muted/60" />
             <div className="h-6 w-24 rounded bg-muted/60" />
           </div>
-          <div className="h-52 w-full rounded-md bg-muted/40" />
+          <div className="h-52 w-full rounded-[20px] bg-muted/40" />
         </div>
-        <div className="h-32 w-full rounded-md bg-muted/40" />
+        <div className="h-32 w-full rounded-[20px] bg-muted/40" />
       </div>
     );
   }
@@ -607,7 +607,7 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
                 <div
                   key={spike.property_id}
                   onClick={() => handleUserSelectProperty(spike.property_id)}
-                  className={`flex items-start justify-between gap-3 rounded-md border ${borderColor} ${bgColor} p-3 border-l-2 ${leftBorderColor} cursor-pointer hover:bg-muted/20 transition-colors`}
+                  className={`flex items-start justify-between gap-3 jd-cool-card border ${borderColor} ${bgColor} p-3 border-l-2 ${leftBorderColor} cursor-pointer hover:bg-muted/20 transition-colors`}
                 >
                   <div className="flex flex-col gap-0.5 min-w-0 flex-1">
                     <span className="font-medium text-foreground text-sm flex items-center gap-1.5 min-w-0">
@@ -657,7 +657,7 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
               </span>
             ) : (
               <select
-                className="w-full sm:w-auto rounded-md border border-border bg-background px-2.5 py-1 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary max-w-full sm:max-w-[260px] truncate"
+                className="w-full sm:w-auto rounded-full border border-border bg-background px-2.5 py-1 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary max-w-full sm:max-w-[260px] truncate"
                 value={selectedPropertyId ?? ""}
                 onChange={(e) => handleUserSelectProperty(e.target.value)}
               >
@@ -686,7 +686,7 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
         </div>
 
         {chartData.length > 0 ? (
-          <div className="relative w-full border border-border/50 rounded-lg bg-card/50 overflow-hidden">
+          <div className="relative w-full border border-border/50 jd-cool-card bg-card/50 overflow-hidden">
             <div className="w-full overflow-x-auto assistant-scrollbar">
               <div className="h-48 min-w-[480px] sm:min-w-[540px] w-full p-4 pr-6">
                 <ResponsiveContainer width="100%" height="100%">
@@ -777,7 +777,7 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
             </div>
           </div>
         ) : (
-          <div className="h-48 w-full border border-border/50 rounded-lg bg-card/50 p-4 flex items-center justify-center">
+          <div className="h-48 w-full border border-border/50 jd-cool-card bg-card/50 p-4 flex items-center justify-center">
             <p className="text-xs text-muted-foreground text-center max-w-xs">{chartEmptyMessage}</p>
           </div>
         )}
@@ -802,7 +802,7 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
                   {markets.map((m) => (
-                    <div key={m.market} className="p-2.5 rounded border border-border/60 bg-card/40 flex flex-col gap-0.5 hover:border-border transition-colors">
+                    <div key={m.market} className="p-2.5 jd-cool-card border border-border/60 bg-card/40 flex flex-col gap-0.5 hover:border-border transition-colors">
                       <span className="text-xs text-muted-foreground truncate capitalize">{m.market}</span>
                       <span className="text-sm font-bold text-foreground">
                         {/* FE-37: every market card shows a rate. A
@@ -883,7 +883,7 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
                   <div
                     key={row.property_id}
                     onClick={() => handleUserSelectProperty(row.property_id)}
-                    className={`p-3 rounded-lg border transition-all cursor-pointer ${
+                    className={`p-3 jd-cool-card border transition-all cursor-pointer ${
                       isSelected
                         ? "border-primary/80 bg-primary/5 shadow-sm"
                         : "border-border bg-card/60 hover:bg-card"
@@ -987,7 +987,7 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
             </div>
 
             {/* Desktop Table View (hidden md:block) */}
-            <div className="hidden md:block relative w-full rounded-md border border-border shadow-sm overflow-hidden">
+            <div className="hidden md:block relative w-full jd-cool-card border border-border overflow-hidden">
               <div className="w-full overflow-x-auto assistant-scrollbar">
                 <table className="w-full text-left text-xs whitespace-nowrap">
                   <thead className="border-b border-border bg-muted/30 text-muted-foreground">
@@ -1126,7 +1126,7 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
             </div>
           </>
         ) : (
-          <div className="flex h-32 w-full flex-col items-center justify-center rounded-md border border-border bg-card/50">
+          <div className="flex h-32 w-full flex-col items-center justify-center jd-cool-card border border-border bg-card/50">
             <span className="text-xl opacity-40 mb-2">🏠</span>
             <p className="text-sm font-medium text-foreground">
               {latestPerProperty.length === 0

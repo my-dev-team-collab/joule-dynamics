@@ -477,7 +477,7 @@ export default function PropertyMap({ data, loading, totalProperties, activeMark
         </span>
       </div>
 
-      <div className="relative w-full rounded-lg border border-border overflow-hidden">
+      <div className="relative w-full jd-cool-card border border-border overflow-hidden">
         {/* Loading skeleton */}
         {loading && (
           <div className="absolute inset-0 bg-muted/20 animate-pulse flex items-center justify-center z-10">
@@ -502,7 +502,7 @@ export default function PropertyMap({ data, loading, totalProperties, activeMark
             <button
               type="button"
               onClick={retryMap}
-              className="text-xs font-medium px-3 py-1.5 rounded-md border border-border text-foreground hover:bg-muted/60 transition-colors"
+              className="text-xs font-medium px-3 py-1.5 rounded-full border border-border text-foreground hover:bg-muted/60 transition-colors"
             >
               Retry map
             </button>

@@ -51,7 +51,7 @@ export default function ServiceTierSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Pulse Card */}
-          <div className="rounded-lg border border-primary/50 bg-primary/5 p-5 flex flex-col gap-4 ring-1 ring-primary/20">
+          <div className="jd-cool-card border border-primary/50 bg-primary/5 p-5 flex flex-col gap-4 ring-1 ring-primary/20">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <span className="inline-block w-2 h-2 rounded-none bg-green-500 animate-pulse" />
@@ -90,7 +90,7 @@ export default function ServiceTierSection() {
           </div>
 
           {/* Competitor Rate Watch Card */}
-          <div className="rounded-lg border border-primary/30 bg-card p-5 flex flex-col gap-4">
+          <div className="jd-cool-card border border-primary/30 bg-card p-5 flex flex-col gap-4">
             <div className="flex items-center gap-2">
               <span className="inline-block w-2 h-2 rounded-none bg-green-500 animate-pulse" />
               <span className="text-[10px] font-mono uppercase tracking-widest text-primary font-semibold">
@@ -129,7 +129,7 @@ export default function ServiceTierSection() {
           {customBuilds.map((build) => (
             <div 
               key={build.id} 
-              className="rounded-lg border border-border bg-card/40 hover:bg-card/80 p-5 flex flex-col gap-4 transition-colors group cursor-pointer"
+              className="jd-cool-card border border-border bg-card/40 hover:bg-card/80 p-5 flex flex-col gap-4 transition-colors group cursor-pointer"
               onClick={() => setSelectedCaseStudy(build)}
             >
               <div className="flex items-center gap-2">

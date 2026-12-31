@@ -165,7 +165,7 @@ function PropertyMultiSelect({ allProperties, selectedIds, onChange }: PropertyM
           id="property-multiselect-trigger"
           type="button"
           onClick={() => setOpen(v => !v)}
-          className={`flex items-center gap-1.5 rounded-md border px-2 py-1 text-xs focus:outline-none focus:ring-1 focus:ring-primary transition-colors min-w-[130px] max-w-[200px] ${
+          className={`flex items-center gap-1.5 rounded-full border px-2 py-1 text-xs focus:outline-none focus:ring-1 focus:ring-primary transition-colors min-w-[130px] max-w-[200px] ${
             selectedIds.length > 0
               ? "border-primary/60 bg-primary/5 text-foreground"
               : "border-border bg-background text-foreground"
@@ -280,9 +280,9 @@ function DemoSkeleton() {
           <div className="h-5 w-36 rounded bg-muted/60" />
           <div className="h-6 w-24 rounded bg-muted/60" />
         </div>
-        <div className="h-52 w-full rounded-md bg-muted/40" />
+        <div className="h-52 w-full rounded-[20px] bg-muted/40" />
       </div>
-      <div className="h-32 w-full rounded-md bg-muted/40" />
+      <div className="h-32 w-full rounded-[20px] bg-muted/40" />
     </div>
   );
 }
@@ -293,7 +293,7 @@ function MapSkeleton() {
       <div className="flex items-center gap-2">
         <div className="h-5 w-40 rounded bg-muted/60 animate-pulse" />
       </div>
-      <div className="h-[380px] w-full rounded-lg border border-border bg-muted/20 animate-pulse" />
+      <div className="h-[380px] w-full rounded-[20px] border border-border bg-muted/20 animate-pulse" />
     </div>
   );
 }
@@ -772,7 +772,7 @@ export default function RealEstatePage() {
   const renderSkeleton = (count = 4) => (
     <div className={SKELETON_GRID_CLASS[count] ?? SKELETON_GRID_CLASS[4]}>
       {Array.from({ length: count }).map((_, i) => (
-        <div key={i} className="p-4 border border-border bg-card/50 rounded-lg animate-pulse">
+        <div key={i} className="p-4 border border-border bg-card/50 rounded-[20px] animate-pulse">
           <div className="h-4 w-20 bg-muted/60 mb-2 rounded" />
           <div className="h-6 w-12 bg-muted/40 rounded" />
         </div>
@@ -836,12 +836,12 @@ export default function RealEstatePage() {
             that re-runs the fetch. Shown when the once-only fetch or the
             main fetch fails. */}
         {dashboardError && (
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3 p-4 border border-red-500/40 bg-red-500/10 rounded-lg" role="alert">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 p-4 border border-red-500/40 bg-red-500/10 jd-cool-card" role="alert">
             <p className="flex-1 text-sm text-red-500">{dashboardError}</p>
             <button
               type="button"
               onClick={retryFetch}
-              className="shrink-0 text-xs font-medium px-3 py-1.5 rounded-md border border-red-500/50 text-red-500 hover:bg-red-500/10 transition-colors"
+              className="shrink-0 text-xs font-medium px-3 py-1.5 rounded-full border border-red-500/50 text-red-500 hover:bg-red-500/10 transition-colors"
             >
               Retry
             </button>
@@ -872,9 +872,9 @@ export default function RealEstatePage() {
           {/* Market occupancy strip: X of Y taken per market in view,
               from the same counts the table uses. */}
           {loading ? (
-            <div className="h-10 w-full rounded-lg bg-muted/40 animate-pulse" />
+            <div className="h-10 w-full rounded-[20px] bg-muted/40 animate-pulse" />
           ) : marketStats.length > 0 ? (
-            <div className="flex flex-col gap-3 p-3.5 sm:p-4 border border-border bg-card/50 rounded-lg shadow-sm sm:flex-row sm:flex-wrap sm:gap-6">
+            <div className="flex flex-col gap-3 p-3.5 sm:p-4 border border-border bg-card/50 jd-cool-card sm:flex-row sm:flex-wrap sm:gap-6">
               {marketStats.map((s) => (
                 <div key={s.market} className="flex-1 min-w-[160px]">
                   <div className="flex items-baseline justify-between gap-2 text-xs">
@@ -911,7 +911,7 @@ export default function RealEstatePage() {
                   : null;
                 const lastSeen = m.last_seen_avg ?? stats?.lastSeenAvg ?? null;
                 return (
-                  <div key={m.market} className="p-3 sm:p-4 border border-border bg-card/50 rounded-lg flex flex-col gap-1 shadow-sm">
+                  <div key={m.market} className="p-3 sm:p-4 border border-border bg-card/50 jd-cool-card flex flex-col gap-1">
                     <span className="text-[10px] sm:text-xs font-semibold text-muted-foreground uppercase tracking-wider truncate">
                       {getCountryFlag(m.country)} {m.market}
                     </span>
@@ -943,7 +943,7 @@ export default function RealEstatePage() {
         </section>
 
         {/* Global Filters */}
-        <div className="flex flex-col gap-2.5 p-3.5 sm:p-4 border border-border bg-card/50 rounded-lg shadow-sm">
+        <div className="flex flex-col gap-2.5 p-3.5 sm:p-4 border border-border bg-card/50 jd-cool-card">
           <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Global Filters</span>
           {/* FE-01: the controls stay enabled with no data, and an empty
               state message says so, instead of hiding them. */}
@@ -996,7 +996,7 @@ export default function RealEstatePage() {
               <div className="flex flex-col gap-1 w-full sm:w-auto">
                 <label className="text-[10px] text-muted-foreground">Platform</label>
                 <select
-                  className="w-full sm:w-auto rounded-md border border-border bg-background px-2 py-1 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                  className="w-full sm:w-auto rounded-full border border-border bg-background px-2 py-1 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                   value={filterPlatform}
                   onChange={e => setFilter("platform", e.target.value)}
                 >
@@ -1009,7 +1009,7 @@ export default function RealEstatePage() {
             <div className="flex flex-col gap-1 w-full sm:w-auto">
               <label className="text-[10px] text-muted-foreground">Status</label>
               <select
-                className="w-full sm:w-auto rounded-md border border-border bg-background px-2 py-1 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                className="w-full sm:w-auto rounded-full border border-border bg-background px-2 py-1 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                 value={filterTracked}
                 onChange={e => setFilter("tracked", e.target.value)}
               >
@@ -1080,7 +1080,7 @@ export default function RealEstatePage() {
             {hasActiveFilters && (
               <div className="flex flex-col gap-1 justify-end w-full sm:w-auto">
                 <button
-                  className="w-full sm:w-auto text-[10px] text-muted-foreground hover:text-foreground transition-colors border border-border rounded-md px-2.5 py-1 h-[28px] font-medium"
+                  className="w-full sm:w-auto text-[10px] text-muted-foreground hover:text-foreground transition-colors border border-border rounded-full px-2.5 py-1 h-[28px] font-medium"
                   onClick={clearAllFilters}
                 >
                   Clear filters
@@ -1147,7 +1147,7 @@ export default function RealEstatePage() {
                 />
 
                 {/* Enterprise Pipeline Observability & Data Freshness Card */}
-                <div className="p-3 sm:p-4 border border-border bg-card/50 rounded-lg flex flex-col justify-between shadow-sm">
+                <div className="p-3 sm:p-4 border border-border bg-card/50 jd-cool-card flex flex-col justify-between">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] sm:text-xs font-semibold text-muted-foreground uppercase tracking-wider">
                       Pipeline Health
@@ -1187,7 +1187,7 @@ export default function RealEstatePage() {
 
         {/* Main Dashboard Widget — recharts loads with this section */}
         <ErrorBoundary fallbackMessage="Failed to load Rate Monitor dashboard.">
-          <div className="border border-border rounded-lg overflow-hidden bg-card/30">
+          <div className="border border-border jd-cool-card overflow-hidden bg-card/30">
             <LazyMount fallback={<DemoSkeleton />}>
               <Suspense fallback={<DemoSkeleton />}>
                 <RealEstateDemo
@@ -1231,7 +1231,7 @@ export default function RealEstatePage() {
           <button
             type="button"
             onClick={() => void loadRowsPage(rowsPageRef.current + 1, true)}
-            className="text-xs font-medium px-3 py-1.5 rounded-md border border-border text-foreground hover:bg-muted/60 transition-colors"
+            className="text-xs font-medium px-3 py-1.5 rounded-full border border-border text-foreground hover:bg-muted/60 transition-colors"
           >
             Load more rows
           </button>
@@ -1318,7 +1318,7 @@ export default function RealEstatePage() {
 
 function KPICard({ label, value, valueClass = "", subtext, wrapSubtext = false }: { label: string; value: string | number; valueClass?: string; subtext?: string; wrapSubtext?: boolean }) {
   return (
-    <div className="p-3 sm:p-4 border border-border bg-card/50 rounded-lg flex flex-col justify-between shadow-sm">
+    <div className="p-3 sm:p-4 border border-border bg-card/50 jd-cool-card flex flex-col justify-between">
       <span className="text-[10px] sm:text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1">{label}</span>
       <span className={`text-lg sm:text-2xl font-bold text-foreground capitalize my-0.5 ${valueClass}`}>{value}</span>
       {subtext && (

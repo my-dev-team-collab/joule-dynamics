@@ -32,7 +32,7 @@ function timeAgo(dateStr: string): string {
 export default function ScrapeHealthStrip({ runs, loading, error, healthRows = [], goneListings = null }: ScrapeHealthStripProps) {
   if (loading) {
     return (
-      <div className="w-full flex items-center justify-center py-4 px-4 bg-card/60 border border-border rounded-lg mb-6 animate-pulse">
+      <div className="w-full flex items-center justify-center py-4 px-4 bg-card/60 border border-border jd-cool-card mb-6 animate-pulse">
         <div className="h-4 w-64 bg-muted/60 rounded"></div>
       </div>
     );
@@ -41,7 +41,7 @@ export default function ScrapeHealthStrip({ runs, loading, error, healthRows = [
   // FE-05: the strip shows an error state when the poll fails twice.
   if (error) {
     return (
-      <div className="w-full flex items-center gap-2 py-3 px-5 bg-red-500/10 border border-red-500/30 rounded-lg mb-6 text-xs text-red-500">
+      <div className="w-full flex items-center gap-2 py-3 px-5 bg-red-500/10 border border-red-500/30 jd-cool-card mb-6 text-xs text-red-500">
         <AlertCircle className="size-4 shrink-0" />
         <span>Scraper health is unavailable: {error}</span>
       </div>
@@ -67,7 +67,7 @@ export default function ScrapeHealthStrip({ runs, loading, error, healthRows = [
     : 0;
 
   return (
-    <div className="w-full flex flex-col py-3 px-5 bg-card/60 backdrop-blur-sm border border-border rounded-lg shadow-sm mb-6 gap-2 transition-all">
+    <div className="w-full flex flex-col py-3 px-5 bg-card/60 backdrop-blur-sm border border-border jd-cool-card mb-6 gap-2 transition-all">
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-0">
         <div className="flex items-center gap-2 text-sm font-semibold text-foreground/80 shrink-0">
           <Activity className="size-4 text-primary" />
