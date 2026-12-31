@@ -3,12 +3,17 @@
  * Small helper for calling the Joule Dynamics backend from the browser.
  * Added in Stage 2 Phase 1 (SEC-01): the dashboard no longer reads Supabase
  * direct, so every dashboard read goes through the backend routes below.
- * The base URL comes from VITE_BACKEND_URL, which Vercel sets to the Render
- * host for production. The fallback is the same Render host, so preview
- * builds work before the preview env var is set (Phase 3 sets it).
+ *
+ * The app calls its own origin for every backend route. Vercel proxies
+ * /api/v1/* to the Render host (vercel.json), and the Vite dev server
+ * does the same (vite.config.ts), so no cross-origin call ever leaves
+ * the browser. That matters because the backend allowlist holds only
+ * the production domains, and a Vercel preview origin is not in it:
+ * calling the Render host direct from a preview fails on CORS, and
+ * the whole dashboard fails to load. VITE_BACKEND_URL is no longer
+ * read anywhere; the proxy is the one path for every environment.
  */
-const BACKEND_URL =
-  import.meta.env.VITE_BACKEND_URL || "https://joule-dynamics-server.onrender.com";
+export const BACKEND_URL = "";
 
 export async function backendGet<T>(
   path: string,

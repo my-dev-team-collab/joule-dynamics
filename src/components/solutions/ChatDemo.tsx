@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, type ChangeEvent, type KeyboardEvent } from "react";
+import { BACKEND_URL } from "@/lib/backendClient";
 
 interface ChatMessage {
   role: "assistant" | "user";
@@ -14,7 +15,7 @@ interface RagResponse {
 const initialMessages: ChatMessage[] = [
   {
     role: "assistant",
-    text: "Hi! Ask me anything about Amara Home & Kitchen — shipping, returns, warranty, you name it.",
+    text: "Hi! Ask me anything about Amara Home & Kitchen, shipping, returns, warranty, you name it.",
   },
 ];
 
@@ -55,15 +56,8 @@ export default function ChatDemo() {
     setLoading(true);
 
     try {
-      const baseUrl = import.meta.env.VITE_BACKEND_URL;
-      if (!baseUrl) {
-        appendMessage({
-          role: "assistant",
-          text: "Chat is not configured. Please try again later.",
-        });
-        return;
-      }
-      const apiUrl = `${baseUrl}/api/rag/chat`;
+      // Same-origin backend (backendClient): no env var to be missing.
+      const apiUrl = `${BACKEND_URL}/api/rag/chat`;
       const response = await fetch(
         apiUrl,
         {

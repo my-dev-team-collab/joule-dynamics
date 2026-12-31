@@ -131,4 +131,15 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  // Dev only: proxy /api/v1 to the Render host, the same route Vercel
+  // serves in vercel.json, so local dev calls the backend same-origin
+  // too and never hits the backend allowlist from localhost.
+  server: {
+    proxy: {
+      "/api/v1": {
+        target: "https://joule-dynamics-server.onrender.com",
+        changeOrigin: true,
+      },
+    },
+  },
 })

@@ -5,6 +5,7 @@ import ReactMarkdown from 'react-markdown';
 import type { Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { exportMarkdownToPdf } from '@/lib/export-markdown-to-pdf';
+import { BACKEND_URL } from '@/lib/backendClient';
 
 interface Message {
   sender: 'assistant' | 'user';
@@ -487,13 +488,8 @@ export default function RealEstateChatWidget({
     // question sent before the fresh id arrives is never wiped.
     setMessages([]);
     setInput('');
-    const baseUrl = import.meta.env.VITE_BACKEND_URL;
-    if (!baseUrl) {
-      localStorage.removeItem(SESSION_STORAGE_KEY);
-      setSessionId(null);
-      return;
-    }
-    const session = await requestSession(baseUrl);
+    // Same-origin backend (backendClient): no env var to be missing.
+    const session = await requestSession(BACKEND_URL);
     if (session) {
       localStorage.setItem(SESSION_STORAGE_KEY, session.sessionId);
       setSessionId(session.sessionId);
@@ -509,12 +505,10 @@ export default function RealEstateChatWidget({
   useEffect(() => {
     let cancelled = false;
     const loadSession = async () => {
-      const baseUrl = import.meta.env.VITE_BACKEND_URL;
-      if (!baseUrl) return;
       const storedId = localStorage.getItem(SESSION_STORAGE_KEY);
       if (storedId) {
         try {
-          const res = await fetch(`${baseUrl}/api/v1/real-estate/session/history?session_id=${encodeURIComponent(storedId)}`);
+          const res = await fetch(`${BACKEND_URL}/api/v1/real-estate/session/history?session_id=${encodeURIComponent(storedId)}`);
           if (res.ok) {
             const data = await res.json();
             if (cancelled) return;
@@ -538,7 +532,7 @@ export default function RealEstateChatWidget({
           // A failed history fetch falls through to a fresh id below.
         }
       }
-      const session = await requestSession(baseUrl);
+      const session = await requestSession(BACKEND_URL);
       if (!cancelled && session) {
         localStorage.setItem(SESSION_STORAGE_KEY, session.sessionId);
         setSessionId(session.sessionId);
@@ -696,11 +690,8 @@ export default function RealEstateChatWidget({
       : [];
 
     try {
-      const baseUrl = import.meta.env.VITE_BACKEND_URL;
-      if (!baseUrl) {
-        throw { message: "Pulse is not configured. Please try again later.", retryable: false };
-      }
-      const apiUrl = `${baseUrl}/api/v1/real-estate/chat/stream`;
+      // Same-origin backend (backendClient): no env var to be missing.
+      const apiUrl = `${BACKEND_URL}/api/v1/real-estate/chat/stream`;
       
       setLoadingStatus("Connecting...");
 
