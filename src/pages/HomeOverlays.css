@@ -385,7 +385,7 @@
    tracks the page in the logo's blue, so the blue mark in the
    header is echoed once more without competing with amber. */
 .home-page .home-signal-fill {
-  background: var(--jd-logo-blue);
+  background: var(--jd-logo-blue, #3b82f6);
 }
 
 .home-signal ol {

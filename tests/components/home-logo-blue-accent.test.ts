@@ -17,16 +17,16 @@ describe("home logo blue secondary accent", () => {
 
   it("uses the logo blue only for the live dot and the footer nav links on home", () => {
     expect(homeCss).toContain(".home-page .home-task-card .home-mono-label::before");
-    expect(homeCss).toContain("background: var(--jd-logo-blue)");
+    expect(homeCss).toContain("background: var(--jd-logo-blue, #3b82f6)");
     expect(homeCss).toContain(".home-page .home-footer-inner > nav a");
-    expect(homeCss).toContain("color: var(--jd-logo-blue)");
-    const logoBlueUses = homeCss.match(/var\(--jd-logo-blue\)/g) ?? [];
+    expect(homeCss).toContain("color: var(--jd-logo-blue, #3b82f6)");
+    const logoBlueUses = homeCss.match(/var\(--jd-logo-blue, #3b82f6\)/g) ?? [];
     expect(logoBlueUses.length).toBe(3);
   });
 
   it("uses the logo blue for the side signal rail fill on home", () => {
     expect(overlaysCss).toContain(".home-page .home-signal-fill");
-    expect(overlaysCss).toContain("background: var(--jd-logo-blue)");
+    expect(overlaysCss).toContain("background: var(--jd-logo-blue, #3b82f6)");
   });
 
   it("keeps the sticky mobile bar and primary buttons amber, not blue", () => {

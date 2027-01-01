@@ -754,15 +754,15 @@
   height: 0.55rem;
   flex-shrink: 0;
   border-radius: 999px;
-  background: var(--jd-logo-blue);
+  background: var(--jd-logo-blue, #3b82f6);
 }
 
 .home-page .home-footer-inner > nav a {
-  color: var(--jd-logo-blue);
+  color: var(--jd-logo-blue, #3b82f6);
 }
 
 .home-page .home-footer-inner > nav a:hover {
-  color: var(--jd-logo-blue);
+  color: var(--jd-logo-blue, #3b82f6);
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
