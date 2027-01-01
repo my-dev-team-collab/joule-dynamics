@@ -9,6 +9,7 @@ export type CaseFilters = {
   status: string;
 };
 
+
 type Props = {
   data: HomeData;
   cases: HomeUseCase[];
@@ -69,6 +70,16 @@ export function HomeCaseStudies({
   return (
     <section id={section.id} className="home-section home-case-studies">
       <span id="proof" className="home-proof-anchor" aria-hidden="true" />
+      <figure className="home-stock-photo home-reveal">
+        <img
+          src={data.placeholders?.sections.workOrders?.src}
+          alt={data.placeholders?.sections.workOrders?.alt ?? "Photograph"}
+          width={1200}
+          height={514}
+          loading="lazy"
+        />
+        <figcaption>Stock photo, placeholder</figcaption>
+      </figure>
       <HomeSectionHeading
         number={number}
         label={section.label}
@@ -147,7 +158,11 @@ export function HomeCaseStudies({
             onClick={() => setShowAll(true)}
             aria-expanded={showAll}
           >
-            {`${data.ui.showAllCases} (${cases.length})`}
+            {/* No total count here: the hero already says 10 systems
+                delivered or in live pilot, and the grid holds 19 cases
+                including on-request concepts, so "(19)" read as a
+                contradiction. The section intro states both numbers. */}
+            {data.ui.showAllCases}
           </button>
         </div>
       )}

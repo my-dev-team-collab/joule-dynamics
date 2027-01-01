@@ -1132,7 +1132,9 @@
       "visibility": {
         "portfolio": true,
         "home": true
-      }
+      },
+      "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80&auto=format&fit=crop",
+      "imageLabel": "Stock photo, placeholder screenshot"
     },
     {
       "id": "joule-dynamics",
@@ -1206,7 +1208,9 @@
       "visibility": {
         "portfolio": true,
         "home": true
-      }
+      },
+      "image": "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1200&q=80&auto=format&fit=crop",
+      "imageLabel": "Stock photo, placeholder screenshot"
     },
     {
       "id": "homa-afrique-gemma",
@@ -1303,7 +1307,9 @@
       "visibility": {
         "portfolio": true,
         "home": true
-      }
+      },
+      "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80&auto=format&fit=crop",
+      "imageLabel": "Stock photo, placeholder screenshot"
     },
     {
       "id": "afroxlmr-mini",
@@ -1388,7 +1394,9 @@
       "visibility": {
         "portfolio": true,
         "home": true
-      }
+      },
+      "image": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1200&q=80&auto=format&fit=crop",
+      "imageLabel": "Stock photo, placeholder screenshot"
     },
     {
       "id": "gemini-rag",
@@ -1471,7 +1479,9 @@
       "visibility": {
         "portfolio": true,
         "home": true
-      }
+      },
+      "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80&auto=format&fit=crop",
+      "imageLabel": "Stock photo, placeholder screenshot"
     },
     {
       "id": "nexus-audit-crawler",
@@ -1573,7 +1583,9 @@
       "visibility": {
         "portfolio": true,
         "home": true
-      }
+      },
+      "image": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&q=80&auto=format&fit=crop",
+      "imageLabel": "Stock photo, placeholder screenshot"
     },
     {
       "id": "price-monitor-lead-gen",
@@ -1656,7 +1668,9 @@
       "visibility": {
         "portfolio": true,
         "home": true
-      }
+      },
+      "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&q=80&auto=format&fit=crop",
+      "imageLabel": "Stock photo, placeholder screenshot"
     },
     {
       "id": "smart-image-gallery",
@@ -1750,7 +1764,9 @@
       "visibility": {
         "portfolio": true,
         "home": true
-      }
+      },
+      "image": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&q=80&auto=format&fit=crop",
+      "imageLabel": "Stock photo, placeholder screenshot"
     },
     {
       "id": "nigeria-humanitarian-platform",
@@ -1850,7 +1866,9 @@
       "visibility": {
         "portfolio": true,
         "home": true
-      }
+      },
+      "image": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&q=80&auto=format&fit=crop",
+      "imageLabel": "Stock photo, placeholder screenshot"
     },
     {
       "id": "assistive-wheelchair",
@@ -1945,7 +1963,9 @@
       "visibility": {
         "portfolio": true,
         "home": false
-      }
+      },
+      "image": "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1200&q=80&auto=format&fit=crop",
+      "imageLabel": "Stock photo, placeholder screenshot"
     },
     {
       "id": "rfp-intelligence-bluesheet",
@@ -2031,7 +2051,9 @@
       "visibility": {
         "portfolio": true,
         "home": true
-      }
+      },
+      "image": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1200&q=80&auto=format&fit=crop",
+      "imageLabel": "Stock photo, placeholder screenshot"
     },
     {
       "id": "zibeh-website-assistant",
@@ -2136,7 +2158,9 @@
         "portfolio": true,
         "home": true
       },
-      "liveUrl": "https://zit-website-assistant.vercel.app"
+      "liveUrl": "https://zit-website-assistant.vercel.app",
+      "image": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80&auto=format&fit=crop",
+      "imageLabel": "Stock photo, placeholder screenshot"
     },
     {
       "id": "azure-iot-soil-monitoring",
@@ -2215,7 +2239,9 @@
       "visibility": {
         "portfolio": true,
         "home": true
-      }
+      },
+      "image": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1200&q=80&auto=format&fit=crop",
+      "imageLabel": "Stock photo, placeholder screenshot"
     },
     {
       "id": "freelance-data-pipelines",
@@ -2282,7 +2308,9 @@
       "visibility": {
         "portfolio": true,
         "home": true
-      }
+      },
+      "image": "https://images.unsplash.com/photo-1497032628192-86f99bcd76bc?w=1200&q=80&auto=format&fit=crop",
+      "imageLabel": "Stock photo, placeholder screenshot"
     }
   ],
   "awards": [
@@ -2632,7 +2660,7 @@
         "id": "case-studies",
         "label": "Work orders",
         "heading": "Real systems. Real outcomes.",
-        "intro": "Nineteen systems, built and documented. Open one to see how it works and what it proved."
+        "intro": "Ten systems delivered or in live pilot, plus nine on-request concepts. Open one to see how it works and what it proved."
       },
       "testimonials": {
         "id": "testimonials",
@@ -2729,8 +2757,8 @@
       "problemChipLabel": "Find your problem",
       "proofStrip": [
         {
-          "value": "19",
-          "label": "systems documented"
+          "value": "10",
+          "label": "systems delivered or in live pilot"
         },
         {
           "value": "6",
@@ -2762,7 +2790,40 @@
         "GCP",
         "RAG",
         "Embeddings"
-      ]
+      ],
+      "proofCards": [
+        {
+          "system": "RFP Intelligence",
+          "value": "98.2%",
+          "label": "job completion in acceptance testing",
+          "source": "Project README"
+        },
+        {
+          "system": "Zibeh Website Assistant",
+          "value": "1.35s",
+          "label": "median time to a full answer",
+          "source": "ZIT website assistant documentation, live latency run, 20 Dec 2026"
+        },
+        {
+          "system": "Joule Dynamics Real Estate Intelligence",
+          "value": "65",
+          "label": "active properties across 4 markets",
+          "source": "README snapshot; confirmed by owner"
+        }
+      ],
+      "heroPhoto": {
+        "src": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80&auto=format&fit=crop",
+        "alt": "A bright shared office with desks, chairs and large windows"
+      },
+      "completedTask": {
+        "system": "Zibeh Website Assistant",
+        "lines": [
+          "A full answer in 1.35 seconds at the median and 2.72 seconds at p95, over 9 live turns against the production backend.",
+          "25 out of 25 real questions passed the final live evaluation.",
+          "Live on zibeh.ng since 20 December 2026."
+        ],
+        "source": "ZIT website assistant documentation, live latency run, 20 Dec 2026"
+      }
     },
     "solutions": [
       {
@@ -5342,7 +5403,7 @@
     "about": {
       "headline": "Mechanical engineering discipline, applied to software.",
       "story": [
-        "I am John Albarka Ibrahim, an AI Engineer based in Nigeria. My mechanical engineering background taught me to define constraints, check assumptions and test a system against how it will be used.",
+        "My mechanical engineering background taught me to define constraints, check assumptions and test a system against how it will be used.",
         "At Joule Dynamics I build software that collects data, answers questions from documents, and reduces repeated manual work."
       ],
       "photo": {
@@ -5511,6 +5572,74 @@
       ],
       "email": "john.albarka.ibrahim@gmail.com",
       "copyright": "© 2026 Joule Dynamics"
+    },
+    "placeholders": {
+      "sections": {
+        "problems": {
+          "src": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&q=80&auto=format&fit=crop",
+          "alt": "Planning notes on a desk"
+        },
+        "workOrders": {
+          "src": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80&auto=format&fit=crop",
+          "alt": "A laptop showing charts"
+        },
+        "workingTogether": {
+          "src": "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1200&q=80&auto=format&fit=crop",
+          "alt": "A team working around a whiteboard"
+        },
+        "engineer": {
+          "src": "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1200&q=80&auto=format&fit=crop",
+          "alt": "Two people shaking hands in an office"
+        },
+        "questions": {
+          "src": "https://images.unsplash.com/photo-1497032628192-86f99bcd76bc?w=1200&q=80&auto=format&fit=crop",
+          "alt": "A laptop and notebook on a desk"
+        },
+        "contact": {
+          "src": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1200&q=80&auto=format&fit=crop",
+          "alt": "A person working at a computer"
+        }
+      },
+      "caseCardPool": [
+        "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1200&q=80&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&q=80&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1200&q=80&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1200&q=80&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1497032628192-86f99bcd76bc?w=1200&q=80&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1200&q=80&auto=format&fit=crop"
+      ],
+      "caseStudies": {
+        "rfp-bid-intelligence": {
+          "src": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1280&q=80&auto=format&fit=crop",
+          "alt": "Stock photograph of tender documents and a laptop on a desk"
+        },
+        "website-answer-assistant": {
+          "src": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1280&q=80&auto=format&fit=crop",
+          "alt": "Stock photograph of an analytics dashboard on a screen"
+        },
+        "chat-sentiment-analytics": {
+          "src": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1280&q=80&auto=format&fit=crop",
+          "alt": "Stock photograph of a laptop showing charts"
+        },
+        "recurring-data-extraction": {
+          "src": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1280&q=80&auto=format&fit=crop",
+          "alt": "Stock photograph of finance paperwork and a calculator"
+        },
+        "sensor-data-backend": {
+          "src": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1280&q=80&auto=format&fit=crop",
+          "alt": "Stock photograph of a person working at a computer"
+        },
+        "nigerian-language-sentiment": {
+          "src": "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=1280&q=80&auto=format&fit=crop",
+          "alt": "Stock photograph of a professional working on a laptop"
+        },
+        "offline-farming-assistant": {
+          "src": "https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1280&q=80&auto=format&fit=crop",
+          "alt": "Stock photograph of two people shaking hands"
+        }
+      }
     }
   },
   "seo": {

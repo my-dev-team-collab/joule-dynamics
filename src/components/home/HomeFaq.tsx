@@ -7,12 +7,23 @@ type Props = {
   number: number;
 };
 
+
 export function HomeFaq({ data, number }: Props) {
   const [openId, setOpenId] = useState<string | null>(null);
   const section = data.sections.faq;
 
   return (
     <section id={section.id} className="home-section home-faq">
+      <figure className="home-stock-photo home-reveal">
+        <img
+          src={data.placeholders?.sections.questions?.src}
+          alt={data.placeholders?.sections.questions?.alt ?? "Photograph"}
+          width={1200}
+          height={514}
+          loading="lazy"
+        />
+        <figcaption>Stock photo, placeholder</figcaption>
+      </figure>
       <HomeSectionHeading
         number={number}
         label={section.label}

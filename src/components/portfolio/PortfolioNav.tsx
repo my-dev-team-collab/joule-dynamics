@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { LogoIcon } from "@/components/ui/Logo";
 import { Download, Menu, X, FileText } from "lucide-react";
 import { scrollToHash } from "@/lib/portfolio-scroll";
 import { portfolioSelectors } from "@/data/selectors";
@@ -53,17 +54,15 @@ export function PortfolioNav() {
         <button
           type="button"
           onClick={scrollToTop}
-          className="flex items-center gap-2.5 text-foreground hover:opacity-80 transition-opacity min-h-[44px] cursor-pointer"
+          className="flex min-w-0 items-center gap-2.5 text-foreground hover:opacity-80 transition-opacity min-h-[44px] cursor-pointer"
           aria-label="Scroll to top of portfolio"
         >
-          <div className="size-8 rounded-sm bg-primary flex items-center justify-center text-primary-foreground font-mono font-bold text-sm">
-            JI
-          </div>
-          <div className="flex flex-col text-left">
-            <span className="font-bold text-sm tracking-tight text-foreground leading-none">
+          <LogoIcon className="size-8 shrink-0" />
+          <div className="flex min-w-0 flex-col text-left">
+            <span className="font-bold text-sm tracking-tight text-foreground leading-none whitespace-nowrap">
               {profile?.name || "John Albarka Ibrahim"}
             </span>
-            <span className="text-[11px] font-mono text-muted-foreground mt-0.5">
+            <span className="text-[11px] font-mono text-muted-foreground mt-0.5 whitespace-nowrap">
               {profile?.title || "Applied AI Engineer"}
             </span>
           </div>

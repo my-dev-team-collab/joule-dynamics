@@ -10,6 +10,7 @@ type Props = {
 // The working process as an interactive stepper: the step list on one
 // side, the selected step's detail on the other. Step buttons only
 // change the card, they never navigate, so the page never jumps.
+
 export function HomeProcess({ data, number }: Props) {
   const section = data.sections.howItWorks;
   const steps = data.howItWorks.steps;
@@ -24,6 +25,16 @@ export function HomeProcess({ data, number }: Props) {
 
   return (
     <section id={section.id} className="home-section home-process">
+      <figure className="home-stock-photo home-reveal">
+        <img
+          src={data.placeholders?.sections.workingTogether?.src}
+          alt={data.placeholders?.sections.workingTogether?.alt ?? "Photograph"}
+          width={1200}
+          height={514}
+          loading="lazy"
+        />
+        <figcaption>Stock photo, placeholder</figcaption>
+      </figure>
       <HomeSectionHeading
         number={number}
         label={section.label}

@@ -5,6 +5,7 @@ import ReactMarkdown from 'react-markdown';
 import type { Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { exportMarkdownToPdf } from '@/lib/export-markdown-to-pdf';
+import { BACKEND_URL } from '@/lib/backendClient';
 
 interface Message {
   sender: 'assistant' | 'user';
@@ -15,6 +16,9 @@ interface Message {
   // (RAG-01 / RAG-02 sources from the SSE done event). Empty or missing
   // means the answer used no sources, so no grounding notice shows.
   sources?: string[];
+  // WS5: the dashboard basis line attached when the answer arrived,
+  // from the same loaded rows the market cards and the table use.
+  basis?: string;
   isError?: boolean;
   retryable?: boolean;
   isStreaming?: boolean;
@@ -90,6 +94,15 @@ const MessageBubble = ({
                 </ReactMarkdown>
                 {!isComplete && <span className="inline-block w-1.5 h-4 ml-1 bg-primary animate-pulse align-middle" />}
               </div>
+              {/* WS5: every answer states its basis, from the dashboard
+                  data the page already has. The backend does not return
+                  basis or counts yet (see the done handler), so the
+                  frontend line is attached there instead. */}
+              {msg.basis && (
+                <p className="mt-2 pt-2 border-t border-border/40 text-[11px] leading-snug text-muted-foreground">
+                  Basis: {msg.basis}
+                </p>
+              )}
               {/* FE-11: grounding is per answer, from the backend sources.
                   An answer with sources names them; an answer with none
                   shows no grounding notice at all. */}
@@ -154,9 +167,9 @@ const MessageBubble = ({
 };
 
 const STARTER_QUESTIONS = [
-  "What is the average rate in Miami?",
+  "Which market is filling fastest?",
+  "Where should I raise a rate?",
   "Are there any rate spikes above 25% today?",
-  "Explain how the 7-day trailing average works."
 ];
 
 const STATUS_LABELS: Record<string, string> = {
@@ -303,11 +316,19 @@ export default function RealEstateChatWidget({
   selectedPropertyName = null,
   // FE-09: how many rows the page is showing, sent with the question.
   rowCount = null,
+  // WS5: the dashboard basis line, from the same loaded rows the market
+  // cards and the table use. Stated under every answer.
+  basisLine = null,
+  // WS5: a suggested question the page holds when the widget had not
+  // loaded yet, sent once on mount.
+  initialQuestion = null,
 }: {
   defaultOpen?: boolean;
   selectedPropertyId?: string | null;
   selectedPropertyName?: string | null;
   rowCount?: number | null;
+  basisLine?: string | null;
+  initialQuestion?: string | null;
 }) {
   const [isOpen, setIsOpen] = useState(defaultOpen);
   // FE-25: no hard coded greeting. The opening message is the greeting
@@ -335,6 +356,17 @@ export default function RealEstateChatWidget({
   const abortRef = useRef<AbortController | null>(null);
   const abortReasonRef = useRef<"timeout" | "cancel" | null>(null);
   const sentTextRef = useRef("");
+  // WS5: the latest dashboard basis line, read when an answer finishes
+  // so the basis stated is the one current at answer time.
+  const basisRef = useRef(basisLine);
+  basisRef.current = basisLine;
+  // WS5: a suggested question from beside the chart, waiting to be
+  // sent once the panel opens.
+  const pendingQuestionRef = useRef<string | null>(null);
+  // WS5: mirror of isOpen, so the open-pulse listener can tell whether
+  // the panel is already open when a suggested question arrives.
+  const isOpenRef = useRef(isOpen);
+  isOpenRef.current = isOpen;
   // FE-03 fix: one id per turn. Cancel and the 30 second timeout end
   // the turn directly instead of waiting for the aborted fetch to
   // reject, so a cancel can never re-send and a hang always shows its
@@ -456,13 +488,8 @@ export default function RealEstateChatWidget({
     // question sent before the fresh id arrives is never wiped.
     setMessages([]);
     setInput('');
-    const baseUrl = import.meta.env.VITE_BACKEND_URL;
-    if (!baseUrl) {
-      localStorage.removeItem(SESSION_STORAGE_KEY);
-      setSessionId(null);
-      return;
-    }
-    const session = await requestSession(baseUrl);
+    // Same-origin backend (backendClient): no env var to be missing.
+    const session = await requestSession(BACKEND_URL);
     if (session) {
       localStorage.setItem(SESSION_STORAGE_KEY, session.sessionId);
       setSessionId(session.sessionId);
@@ -478,12 +505,10 @@ export default function RealEstateChatWidget({
   useEffect(() => {
     let cancelled = false;
     const loadSession = async () => {
-      const baseUrl = import.meta.env.VITE_BACKEND_URL;
-      if (!baseUrl) return;
       const storedId = localStorage.getItem(SESSION_STORAGE_KEY);
       if (storedId) {
         try {
-          const res = await fetch(`${baseUrl}/api/v1/real-estate/session/history?session_id=${encodeURIComponent(storedId)}`);
+          const res = await fetch(`${BACKEND_URL}/api/v1/real-estate/session/history?session_id=${encodeURIComponent(storedId)}`);
           if (res.ok) {
             const data = await res.json();
             if (cancelled) return;
@@ -507,7 +532,7 @@ export default function RealEstateChatWidget({
           // A failed history fetch falls through to a fresh id below.
         }
       }
-      const session = await requestSession(baseUrl);
+      const session = await requestSession(BACKEND_URL);
       if (!cancelled && session) {
         localStorage.setItem(SESSION_STORAGE_KEY, session.sessionId);
         setSessionId(session.sessionId);
@@ -536,12 +561,6 @@ export default function RealEstateChatWidget({
       messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
     }
   }, [messages, loading, isOpen]);
-
-  useEffect(() => {
-    const handleOpenPulse = () => setIsOpen(true);
-    window.addEventListener('open-pulse', handleOpenPulse);
-    return () => window.removeEventListener('open-pulse', handleOpenPulse);
-  }, []);
 
   const handleSend = async (queryToSend?: string, retryIndex?: number) => {
     let text = queryToSend || input;
@@ -671,11 +690,8 @@ export default function RealEstateChatWidget({
       : [];
 
     try {
-      const baseUrl = import.meta.env.VITE_BACKEND_URL;
-      if (!baseUrl) {
-        throw { message: "Pulse is not configured. Please try again later.", retryable: false };
-      }
-      const apiUrl = `${baseUrl}/api/v1/real-estate/chat/stream`;
+      // Same-origin backend (backendClient): no env var to be missing.
+      const apiUrl = `${BACKEND_URL}/api/v1/real-estate/chat/stream`;
       
       setLoadingStatus("Connecting...");
 
@@ -787,10 +803,18 @@ export default function RealEstateChatWidget({
                     const newMsgs = [...prev];
                     const lastIdx = newMsgs.length - 1;
                     if (newMsgs[lastIdx] && newMsgs[lastIdx].sender === 'assistant') {
-                      newMsgs[lastIdx] = { 
-                        ...newMsgs[lastIdx], 
+                      newMsgs[lastIdx] = {
+                        ...newMsgs[lastIdx],
                         isStreaming: false,
                         path: payload.path_used,
+                        // WS5: the backend done event carries no basis
+                        // or counts (only path_used, sources and
+                        // suggested_actions), so no basis is invented
+                        // here. The frontend basis line from the
+                        // dashboard data is attached instead. A backend
+                        // change is still needed for per-answer counts;
+                        // see the report.
+                        basis: basisRef.current ?? undefined,
                         // FE-11: sources the backend used for this
                         // answer, shown under the message.
                         sources: Array.isArray(payload.sources) ? payload.sources : [],
@@ -880,6 +904,58 @@ export default function RealEstateChatWidget({
     }
   };
 
+  // WS5: handleSend is read through a ref by the open-pulse listener
+  // and the mount effect below, so neither closes over a stale send.
+  const handleSendRef = useRef(handleSend);
+  handleSendRef.current = handleSend;
+
+  // WS5: send a pending suggested question once the panel opens.
+  useEffect(() => {
+    if (isOpen && pendingQuestionRef.current) {
+      const q = pendingQuestionRef.current;
+      pendingQuestionRef.current = null;
+      handleSendRef.current(q);
+    }
+    // Only the panel opening triggers a send; handleSend is read
+    // through its ref.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen]);
+
+  // WS5: the open-pulse listener lives here, after handleSend, so it
+  // can send a suggested question at once when the panel is already
+  // open, or hold it until the panel opens. The event may also come
+  // from ServiceTierSection with no question attached.
+  useEffect(() => {
+    const handleOpenPulse = (e: Event) => {
+      const q = (e as CustomEvent<{ question?: string }>).detail?.question;
+      if (typeof q === "string" && q.trim()) {
+        if (isOpenRef.current) {
+          handleSendRef.current(q);
+        } else {
+          pendingQuestionRef.current = q;
+          setIsOpen(true);
+        }
+      } else {
+        setIsOpen(true);
+      }
+    };
+    window.addEventListener('open-pulse', handleOpenPulse);
+    return () => window.removeEventListener('open-pulse', handleOpenPulse);
+  }, []);
+
+  // WS5: a question passed in as a prop (the page holds it when the
+  // widget had not loaded yet) is sent once on mount.
+  const initialQuestionRef = useRef(initialQuestion);
+  useEffect(() => {
+    if (initialQuestionRef.current) {
+      const q = initialQuestionRef.current;
+      initialQuestionRef.current = null;
+      handleSendRef.current(q);
+    }
+    // One shot on mount; handleSend is read through its ref.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // FE-03 fix 2: cancel ends the turn directly (error bubble, input
   // restored, loading cleared) instead of waiting for the aborted
   // fetch to reject. The late rejection then finds a settled turn
@@ -903,13 +979,13 @@ export default function RealEstateChatWidget({
 
   return (
     <>
-      {/* Floating Action Button */}
+      {/* Floating Action Button: WS5, Ask Pulse is a blue pill button. */}
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
           // FE-28: the button clears the phone safe area at the bottom,
           // so it never sits on the home indicator or covers page copy.
-          className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))] sm:right-6 z-40 p-3 sm:p-4 bg-primary hover:bg-primary/90 text-primary-foreground font-medium rounded-none shadow-lg flex items-center gap-2 transition-all active:scale-95"
+          className="jd-pill-blue fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))] sm:right-6 z-40 py-3 sm:py-4 font-medium shadow-lg flex items-center gap-2 transition-all active:scale-95"
           aria-label="Toggle Intelligence Assistant"
         >
           <Bot className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -938,12 +1014,18 @@ export default function RealEstateChatWidget({
               <button onClick={handleNewChat} className="text-muted-foreground hover:text-foreground p-1.5 rounded-md transition-colors" title="New Chat">
                 <MessageSquarePlus className="w-4 h-4" />
               </button>
-              <button 
-                onClick={() => setIsMaximized(!isMaximized)} 
+              <button
+                onClick={() => setIsMaximized(!isMaximized)}
                 className="hidden md:flex text-muted-foreground hover:text-foreground p-1.5 rounded-md transition-colors"
-                title={isMaximized ? "Minimize" : "Maximize"}
+                title={isMaximized ? "Restore" : "Maximise"}
               >
                 {isMaximized ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+              </button>
+              {/* WS5: minimise collapses the panel back to the Ask Pulse
+                  pill, so the KPI and Pipeline Health cards are never
+                  stuck behind it. Shown on phones too. */}
+              <button onClick={() => setIsOpen(false)} className="text-muted-foreground hover:text-foreground p-1.5 rounded-md transition-colors" title="Minimise">
+                <Minimize2 className="w-4 h-4" />
               </button>
               <button onClick={() => setIsOpen(false)} className="text-muted-foreground hover:text-foreground p-1.5 rounded-md transition-colors" title="Close">
                 <X className="w-5 h-5" />

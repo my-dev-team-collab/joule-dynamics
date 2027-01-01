@@ -13,6 +13,7 @@ function isCurrent(expires?: string): boolean {
   return !expires || new Date(`${expires}T23:59:59`) >= new Date();
 }
 
+
 export function HomeAbout({ data, number }: Props) {
   const photoPath = data.about.photo.src.replace(/^\/images\//, "");
   const [photoAvailable, setPhotoAvailable] = useState(assetFiles.includes(photoPath));
@@ -21,6 +22,22 @@ export function HomeAbout({ data, number }: Props) {
 
   return (
     <section id={section.id} className="home-section home-about">
+      {/* The photograph leads the section, ahead of the heading, so the
+          Engineer section opens with a person and a place, not type.
+          The duplicate headline below was removed: the section heading
+          already says "Mechanical engineering discipline, applied to
+          software.", and the story opened with the same sentence as
+          the section intro, so the page read the same words twice. */}
+      <figure className="home-stock-photo home-reveal">
+        <img
+          src={data.placeholders?.sections.engineer?.src}
+          alt={data.placeholders?.sections.engineer?.alt ?? "Photograph"}
+          width={1200}
+          height={514}
+          loading="lazy"
+        />
+        <figcaption>Stock photo, placeholder</figcaption>
+      </figure>
       <HomeSectionHeading
         number={number}
         label={section.label}
@@ -50,7 +67,6 @@ export function HomeAbout({ data, number }: Props) {
           )}
         </div>
         <div className="home-about-copy home-reveal">
-          <h3>{data.about.headline}</h3>
           {data.about.story.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           <div className="home-credential-block">
             <p className="home-mono-label">{data.ui.credentialHeading}</p>

@@ -16,7 +16,8 @@ import { Link } from "react-router-dom";
 
 import { Badge } from "@/components/ui/badge";
 import {
-  LineChart,
+  ComposedChart,
+  Area,
   Line,
   XAxis,
   YAxis,
@@ -24,9 +25,13 @@ import {
   Tooltip,
   Legend,
   ResponsiveContainer,
+  ReferenceDot,
+  LabelList,
+  type LabelProps,
 } from "recharts";
-import { TrendingUp, ArrowRight, ExternalLink, Star, Bed, Info, Clock, Calendar } from "lucide-react";
+import { TrendingUp, ArrowRight, ExternalLink, Star, Bed, Clock, Calendar } from "lucide-react";
 import { getMarketCountry, getCountryFlag } from "@/lib/marketConfig";
+import { latestPerProperty as latestPerPropertyRows, perMarketStats, sortSnapshotRows } from "@/lib/rateSnapshot";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -160,16 +165,43 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
     }])).values()
   ), [data]);
 
-  const latestPerProperty = useMemo(() => {
-    const propMap = new Map<string, RateRow>();
-    for (const r of data) {
-      const existing = propMap.get(r.property_id);
-      if (!existing || new Date(r.recorded_at).getTime() > new Date(existing.recorded_at).getTime()) {
-        propMap.set(r.property_id, r);
+  // WS4: the latest row per property, the per-market totals and the
+  // default table order all come from the shared rateSnapshot helper,
+  // so the table, the market cards and the occupancy strip on the page
+  // always quote the same counts. latestPerProperty also carries each
+  // property's last seen priced rate, used for taken rows.
+  const latestPerProperty = useMemo(() => latestPerPropertyRows(data), [data]);
+
+  // WS4: open listings first, then taken listings by last seen rate,
+  // highest first. The default view is a priced market, not a table
+  // full of taken rows.
+  const sortedLatest = useMemo(() => sortSnapshotRows(latestPerProperty), [latestPerProperty]);
+
+  // WS4: table rows grouped by market, in the order markets first
+  // appear in the sorted snapshot.
+  const groupedLatest = useMemo(() => {
+    const groups: [string, typeof sortedLatest][] = [];
+    const byMarket = new Map<string, typeof sortedLatest>();
+    for (const r of sortedLatest) {
+      const list = byMarket.get(r.market);
+      if (list) {
+        list.push(r);
+      } else {
+        const next = [r];
+        byMarket.set(r.market, next);
+        groups.push([r.market, next]);
       }
     }
-    return Array.from(propMap.values());
-  }, [data]);
+    return groups;
+  }, [sortedLatest]);
+
+  // WS4: the repeated source and stay date columns live in the table
+  // header instead of on every row.
+  const tableSources = useMemo(
+    () => [...new Set(latestPerProperty.map((r) => r.platform).filter(Boolean))].sort(),
+    [latestPerProperty],
+  );
+  const tableStayLabel = dateRangeLabel || "latest 2-night window";
 
   // ── Chart property selection ───────────────────────────────────────────────
 
@@ -331,6 +363,31 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
     });
   }, [data, selectedPropertyId]);
 
+  // WS4: the single annotation on the chart marks the biggest move in
+  // the plotted series, the largest absolute deviation from the 7 day
+  // trailing average. No point is annotated when no row carries a
+  // deviation.
+  const biggestMove = useMemo(() => {
+    let best: (typeof chartData)[number] | null = null;
+    for (const p of chartData) {
+      const v = p.pct_above_trailing_avg;
+      if (v === null || v === undefined) continue;
+      if (!best || Math.abs(v) > Math.abs(best.pct_above_trailing_avg ?? 0)) best = p;
+    }
+    return best;
+  }, [chartData]);
+
+  // WS4: an end label renders only on the last plotted point, so the
+  // chart ends with its latest value instead of a trailing legend.
+  const endLabel = (color: string) => (props: LabelProps) => {
+    if (props.index !== chartData.length - 1 || props.x === undefined || props.y === undefined || props.value === undefined) return null;
+    return (
+      <text x={Number(props.x) + 6} y={Number(props.y) + 3} fontSize={10} fontWeight={600} style={{ fill: color }}>
+        ${Number(props.value).toFixed(0)}
+      </text>
+    );
+  };
+
   // ── Health indicator — only meaningful in present mode ─────────────────────
   const reportingIn24h = useMemo(() => new Set(
     data.filter(r => (Date.now() - new Date(r.recorded_at).getTime()) < 24 * 3600 * 1000)
@@ -346,34 +403,17 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
     ? stripTotal - goneListings.length
     : reportingIn24h;
 
-  // ── Market averages ────────────────────────────────────────────────────────
+  // WS4: per-market totals from the same latest rows the table uses,
+  // through the shared helper. A market with no priced latest row
+  // still shows a rate from the backend last seen average, never a
+  // bare "Fully Booked" with no price.
   const marketSummary = useMemo(() => {
-    const map: Record<string, { sum: number; count: number; total: number; lastSeenSum: number; lastSeenCount: number }> = {};
-    latestPerProperty.forEach(r => {
-      if (!r.market) return;
-      if (!map[r.market]) map[r.market] = { sum: 0, count: 0, total: 0, lastSeenSum: 0, lastSeenCount: 0 };
-      map[r.market].total += 1;
-      // FE-37: the last seen rate is the mean over every latest row
-      // with a rate, available or not, so a fully booked market still
-      // shows a rate instead of a bare "Fully Booked".
-      if (r.nightly_rate !== null) {
-        map[r.market].lastSeenSum += r.nightly_rate;
-        map[r.market].lastSeenCount += 1;
-      }
-      if (r.nightly_rate !== null && r.is_available) {
-        map[r.market].sum += r.nightly_rate;
-        map[r.market].count += 1;
-      }
-    });
-    return Object.entries(map).map(([market, { sum, count, total, lastSeenSum, lastSeenCount }]) => ({
-      market,
-      avg: count > 0 ? sum / count : null,
-      // FE-37 fix round 1: when the loaded rows yield no rate for a
-      // market, fall back to the backend last seen average, so the card
-      // still shows a rate.
-      lastSeenAvg: lastSeenCount > 0 ? lastSeenSum / lastSeenCount : (marketLastSeen?.[market] ?? null),
-      count,
-      total,
+    return perMarketStats(latestPerProperty).map((m) => ({
+      market: m.market,
+      avg: m.avgRate,
+      lastSeenAvg: m.lastSeenAvg ?? (marketLastSeen?.[m.market] ?? null),
+      count: m.open,
+      total: m.total,
     })).sort((a, b) => {
       if (a.avg !== null && b.avg !== null) return b.avg - a.avg;
       if (a.avg !== null) return -1;
@@ -441,26 +481,24 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
     ? `Forward pricing snapshot for stay dates ${dateRangeLabel}. Rates reflect prices quoted at the time of scraping.`
     : "Latest recorded prices and availability compared to a property's 7-day trailing average benchmark. Rates and availability reflect a live 2-night check-in window starting each day" + (lastRunAt ? `; last sync ${timeAgo(lastRunAt)}` : "") + ". This does not represent full-calendar occupancy.";
 
-  // ── Availability badge labels ──────────────────────────────────────────────
-  const availLabel = (isAvailable: boolean, stale: boolean): { text: string; className: string } => {
-    if (temporalContext === "historical") {
-      return isAvailable
-        ? { text: "Was Available", className: "text-teal-500/70" }
-        : { text: "Was Booked",   className: "text-red-400/70" };
-    }
-    if (temporalContext === "future") {
-      return isAvailable
-        ? { text: stale ? "Pre-open" : "Pre-open", className: "text-blue-400" }
-        : { text: "Pre-booked",  className: "text-red-400/70" };
-    }
-    // Present
-    if (isAvailable) {
-      return stale
-        ? { text: "YES (STALE)", className: "text-green-500/50" }
-        : { text: "YES",        className: "text-green-500" };
-    }
-    return { text: "NO", className: "text-muted-foreground" };
-  };
+  // ── Taken treatment (WS4) ───────────────────────────────────────────────
+  // A listing whose latest row is unavailable for the chosen dates is
+  // "Taken for these dates", never "Booked": the data cannot tell a
+  // booking apart from a host block. The amber pill carries the status
+  // and the last seen price sits underneath it, in the table, the
+  // mobile cards, the map tooltip and the detail page alike.
+  const takenPill = (
+    <span className="jd-status-taken">Taken for these dates</span>
+  );
+  const lastSeenLine = (row: { lastSeenRate: number | null; lastSeenAt: string | null; currency: string }) =>
+    row.lastSeenRate !== null ? (
+      <span className="text-muted-foreground/80 text-[10px]">
+        Last seen {row.currency === "USD" ? "$" : row.currency}{row.lastSeenRate.toFixed(0)}/night
+        {row.lastSeenAt ? ` · ${new Date(row.lastSeenAt).toLocaleDateString(undefined, { month: "short", day: "numeric" })}` : ""}
+      </span>
+    ) : (
+      <span className="text-muted-foreground/80 text-[10px]">No priced rate seen yet</span>
+    );
 
   // ── Loading / empty states ─────────────────────────────────────────────────
 
@@ -472,9 +510,9 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
             <div className="h-5 w-36 rounded bg-muted/60" />
             <div className="h-6 w-24 rounded bg-muted/60" />
           </div>
-          <div className="h-52 w-full rounded-md bg-muted/40" />
+          <div className="h-52 w-full rounded-[20px] bg-muted/40" />
         </div>
-        <div className="h-32 w-full rounded-md bg-muted/40" />
+        <div className="h-32 w-full rounded-[20px] bg-muted/40" />
       </div>
     );
   }
@@ -569,7 +607,7 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
                 <div
                   key={spike.property_id}
                   onClick={() => handleUserSelectProperty(spike.property_id)}
-                  className={`flex items-start justify-between gap-3 rounded-md border ${borderColor} ${bgColor} p-3 border-l-2 ${leftBorderColor} cursor-pointer hover:bg-muted/20 transition-colors`}
+                  className={`flex items-start justify-between gap-3 jd-cool-card border ${borderColor} ${bgColor} p-3 border-l-2 ${leftBorderColor} cursor-pointer hover:bg-muted/20 transition-colors`}
                 >
                   <div className="flex flex-col gap-0.5 min-w-0 flex-1">
                     <span className="font-medium text-foreground text-sm flex items-center gap-1.5 min-w-0">
@@ -619,7 +657,7 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
               </span>
             ) : (
               <select
-                className="w-full sm:w-auto rounded-md border border-border bg-background px-2.5 py-1 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary max-w-full sm:max-w-[260px] truncate"
+                className="w-full sm:w-auto rounded-full border border-border bg-background px-2.5 py-1 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary max-w-full sm:max-w-[260px] truncate"
                 value={selectedPropertyId ?? ""}
                 onChange={(e) => handleUserSelectProperty(e.target.value)}
               >
@@ -631,12 +669,28 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
           )}
         </div>
 
+        {/* WS4: suggested Pulse questions beside the chart. A tap opens
+            Pulse with the question already asked. */}
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="text-[11px] text-muted-foreground font-medium">Ask Pulse:</span>
+          {["Which market is filling fastest?", "Where should I raise a rate?"].map((q) => (
+            <button
+              key={q}
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent("open-pulse", { detail: { question: q } }))}
+              className="jd-pill-filter"
+            >
+              {q}
+            </button>
+          ))}
+        </div>
+
         {chartData.length > 0 ? (
-          <div className="relative w-full border border-border/50 rounded-lg bg-card/50 overflow-hidden">
+          <div className="relative w-full border border-border/50 jd-cool-card bg-card/50 overflow-hidden">
             <div className="w-full overflow-x-auto assistant-scrollbar">
-              <div className="h-64 min-w-[480px] sm:min-w-[540px] w-full p-4 pr-6">
+              <div className="h-48 min-w-[480px] sm:min-w-[540px] w-full p-4 pr-6">
                 <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={chartData} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
+                  <ComposedChart data={chartData} margin={{ top: 8, right: 36, left: 0, bottom: 0 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" vertical={false} opacity={0.5} />
                     <XAxis
                       dataKey="dateOnly"
@@ -678,14 +732,18 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
                       wrapperStyle={{ fontSize: "10px", color: "var(--color-muted-foreground)" }}
                       formatter={(value) => value === "nightly_rate" ? "Nightly Rate" : trailingAvgLabel}
                     />
-                    <Line
+                    <Area
                       type="monotone"
                       dataKey="nightly_rate"
-                      stroke="var(--color-primary)"
+                      stroke="#0b84c6"
                       strokeWidth={2}
-                      dot={chartData.length <= 8 ? { r: 3, fill: "var(--color-card)", strokeWidth: 2, stroke: "var(--color-primary)" } : false}
-                      activeDot={{ r: 5, fill: "var(--color-primary)" }}
-                    />
+                      fill="#0b84c6"
+                      fillOpacity={0.18}
+                      dot={chartData.length <= 8 ? { r: 3, fill: "var(--color-card)", strokeWidth: 2, stroke: "#0b84c6" } : false}
+                      activeDot={{ r: 5, fill: "#0b84c6" }}
+                    >
+                      <LabelList dataKey="nightly_rate" content={endLabel("#0b84c6")} />
+                    </Area>
                     <Line
                       type="monotone"
                       dataKey="trailing_avg_rate"
@@ -693,14 +751,33 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
                       strokeWidth={1.5}
                       strokeDasharray="4 4"
                       dot={false}
-                    />
-                  </LineChart>
+                    >
+                      <LabelList dataKey="trailing_avg_rate" content={endLabel("var(--color-muted-foreground)")} />
+                    </Line>
+                    {biggestMove && biggestMove.nightly_rate !== null && biggestMove.pct_above_trailing_avg !== null && (
+                      <ReferenceDot
+                        x={biggestMove.dateOnly}
+                        y={biggestMove.nightly_rate}
+                        r={5}
+                        fill="#0b84c6"
+                        stroke="#ffffff"
+                        strokeWidth={1.5}
+                        label={{
+                          value: `Biggest move ${biggestMove.pct_above_trailing_avg > 0 ? "+" : ""}${biggestMove.pct_above_trailing_avg.toFixed(1)}% vs 7d avg`,
+                          position: "top",
+                          fontSize: 10,
+                          fill: "#0b84c6",
+                          fontWeight: 600,
+                        }}
+                      />
+                    )}
+                  </ComposedChart>
                 </ResponsiveContainer>
               </div>
             </div>
           </div>
         ) : (
-          <div className="h-64 w-full border border-border/50 rounded-lg bg-card/50 p-4 flex items-center justify-center">
+          <div className="h-48 w-full border border-border/50 jd-cool-card bg-card/50 p-4 flex items-center justify-center">
             <p className="text-xs text-muted-foreground text-center max-w-xs">{chartEmptyMessage}</p>
           </div>
         )}
@@ -725,7 +802,7 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
                   {markets.map((m) => (
-                    <div key={m.market} className="p-2.5 rounded border border-border/60 bg-card/40 flex flex-col gap-0.5 hover:border-border transition-colors">
+                    <div key={m.market} className="p-2.5 jd-cool-card border border-border/60 bg-card/40 flex flex-col gap-0.5 hover:border-border transition-colors">
                       <span className="text-xs text-muted-foreground truncate capitalize">{m.market}</span>
                       <span className="text-sm font-bold text-foreground">
                         {/* FE-37: every market card shows a rate. A
@@ -764,13 +841,22 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
             </span>
           </div>
           <p className="text-[10px] text-muted-foreground">{snapshotDescription}</p>
+          {/* WS4: the taken footnote sits once above the table, and the
+              source and stay date that used to repeat on every row sit
+              here in the header instead. */}
+          <p className="text-[10px] text-muted-foreground">Taken means booked or blocked by the host. The data cannot tell which.</p>
+          <p className="text-[10px] text-muted-foreground">
+            {tableSources.length > 0 ? `Sources: ${tableSources.join(", ")}` : "Sources: not known yet"}
+            <span className="mx-1 opacity-40">·</span>
+            Stay dates: {tableStayLabel}
+          </p>
         </div>
 
         {latestPerProperty.length > 0 ? (
           <>
             {/* Mobile Card List (block md:hidden) */}
             <div className="block md:hidden space-y-2.5">
-              {latestPerProperty.map((row) => {
+              {sortedLatest.map((row) => {
                 const pct = row.pct_above_trailing_avg;
                 const isSurge = pct !== null && pct >= 25;
                 const isDrop = pct !== null && pct <= -25;
@@ -784,13 +870,6 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
                 const hoursSince = (Date.now() - new Date(row.recorded_at).getTime()) / (1000 * 60 * 60);
                 const isStale = temporalContext === "present" && hoursSince > 24;
                 const isPriced = row.nightly_rate !== null;
-                const { text: availText, className: availClass } = availLabel(row.is_available, isStale);
-                // FE-32: in the present context an unavailable row
-                // already says "Unavailable" where the rate would be,
-                // so the NO pill next to it is dropped. The pill stays
-                // where it adds information: priced rows, and the
-                // historical and future contexts.
-                const showAvailPill = !(temporalContext === "present" && !row.is_available);
 
                 const recentPriced = data
                   .filter(r => r.property_id === row.property_id && r.nightly_rate !== null)
@@ -804,7 +883,7 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
                   <div
                     key={row.property_id}
                     onClick={() => handleUserSelectProperty(row.property_id)}
-                    className={`p-3 rounded-lg border transition-all cursor-pointer ${
+                    className={`p-3 jd-cool-card border transition-all cursor-pointer ${
                       isSelected
                         ? "border-primary/80 bg-primary/5 shadow-sm"
                         : "border-border bg-card/60 hover:bg-card"
@@ -841,14 +920,17 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
                           </a>
                         )}
                       </div>
-                      <div className="flex items-center gap-1.5 shrink-0">
-                        <span className="font-bold text-foreground text-sm">
-                          {isPriced ? formatRate(row) : <span className="text-xs text-muted-foreground font-normal">Unavailable</span>}
-                        </span>
-                        {showAvailPill && (
-                          <span className={`font-mono text-[9px] px-1.5 py-0.5 rounded border border-border/50 ${availClass}`}>
-                            {availText}
-                          </span>
+                      {/* WS4: a taken listing shows the amber pill with
+                          its last seen price underneath, never a bare
+                          "Unavailable" and never a NO pill. */}
+                      <div className="flex flex-col items-end gap-1 shrink-0">
+                        {isPriced ? (
+                          <span className="font-bold text-foreground text-sm">{formatRate(row)}</span>
+                        ) : (
+                          <>
+                            {takenPill}
+                            {lastSeenLine(row)}
+                          </>
                         )}
                       </div>
                     </div>
@@ -905,26 +987,33 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
             </div>
 
             {/* Desktop Table View (hidden md:block) */}
-            <div className="hidden md:block relative w-full rounded-md border border-border shadow-sm overflow-hidden">
+            <div className="hidden md:block relative w-full jd-cool-card border border-border overflow-hidden">
               <div className="w-full overflow-x-auto assistant-scrollbar">
                 <table className="w-full text-left text-xs whitespace-nowrap">
                   <thead className="border-b border-border bg-muted/30 text-muted-foreground">
                     <tr>
                       <th className="px-4 py-2.5 font-medium">Property</th>
-                      <th className="px-4 py-2.5 font-medium">Market</th>
-                      <th className="px-4 py-2.5 font-medium">Platform</th>
                       <th className="px-4 py-2.5 font-medium">Beds / Rating</th>
-                      <th className="px-4 py-2.5 font-medium">Stay Date</th>
                       <th className="px-4 py-2.5 font-medium">Rate</th>
                       <th className="px-4 py-2.5 font-medium">vs 7d Avg</th>
-                      <th className="px-4 py-2.5 font-medium">Avail.</th>
                       <th className="px-4 py-2.5 font-medium">
                         {temporalContext === "present" ? "Last Checked" : "Recorded"}
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/60">
-                    {latestPerProperty.map((row) => {
+                    {/* WS4: rows grouped by market. Market, platform and
+                        stay date no longer repeat on every row; the
+                        market heads each group, and platform and stay
+                        dates sit in the section header above. */}
+                    {groupedLatest.map(([market, rows]) => (
+                      <React.Fragment key={market}>
+                        <tr className="bg-muted/20">
+                          <td colSpan={5} className="px-4 py-2 text-[11px] font-semibold text-foreground/80 whitespace-normal">
+                            {market} · {rows.length} {rows.length === 1 ? "property" : "properties"} · {rows.filter((r) => !r.is_available).length} taken
+                          </td>
+                        </tr>
+                        {rows.map((row) => {
                       const pct = row.pct_above_trailing_avg;
                       const isSurge = pct !== null && pct >= 25;
                       const isDrop = pct !== null && pct <= -25;
@@ -939,41 +1028,29 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
                       const isStale = temporalContext === "present" && hoursSince > 24;
                       const isPriced = row.nightly_rate !== null;
 
-                      const { text: availText, className: availClass } = availLabel(row.is_available, isStale);
-                      // FE-32: same rule as the mobile card. In the
-                      // present context an unavailable row already says
-                      // "Unavailable" in the Rate column, so the NO pill
-                      // in the Avail. column is dropped.
-                      const showAvailPill = !(temporalContext === "present" && !row.is_available);
-
                       const recentPriced = data
                         .filter(r => r.property_id === row.property_id && r.nightly_rate !== null)
                         .sort((a, b) => new Date(b.recorded_at).getTime() - new Date(a.recorded_at).getTime())
                         .slice(0, 5)
                         .reverse();
 
+                      // WS4: a taken listing shows the amber pill with
+                      // its last seen price underneath, in the Rate
+                      // cell itself. There is no Avail. column any
+                      // more, so no NO pill can duplicate the rate.
                       let rateDisplay: React.ReactNode;
                       if (isPriced) {
                         rateDisplay = formatRate(row);
                       } else {
-                        const sparkPrices = recentPriced.map(r => r.nightly_rate!);
-                        const lastKnown   = recentPriced[recentPriced.length - 1];
                         rateDisplay = (
-                          <span className="flex flex-col gap-0.5">
-                            <span className="font-medium flex items-center gap-1 text-muted-foreground">
-                              Unavailable
-                              <span title="Reflects a 2-night stay starting today rather than the property's full calendar. Other dates may still be bookable.">
-                                <Info className="size-3 opacity-60 cursor-help" />
-                              </span>
+                          <span className="flex flex-col gap-1 items-start">
+                            {takenPill}
+                            <span className="flex items-center gap-1.5">
+                              {lastSeenLine(row)}
+                              {recentPriced.length > 1 && (
+                                <Sparkline prices={recentPriced.map(r => r.nightly_rate!)} />
+                              )}
                             </span>
-                            {lastKnown && (
-                              <span className="flex items-center gap-1.5">
-                                <Sparkline prices={sparkPrices} />
-                                <span className="text-muted-foreground/70 text-[10px]">
-                                  last ${lastKnown.nightly_rate?.toFixed(0)} · {new Date(lastKnown.recorded_at).toLocaleDateString(undefined, { month: "short", day: "numeric" })}
-                                </span>
-                              </span>
-                            )}
                           </span>
                         );
                       }
@@ -1011,8 +1088,6 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
                               )}
                             </span>
                           </td>
-                          <td className="px-4 py-3 text-muted-foreground">{row.market || "—"}</td>
-                          <td className="px-4 py-3 text-muted-foreground">{row.platform || "—"}</td>
                           <td className="px-4 py-3 text-muted-foreground">
                             <span className="flex flex-col gap-0.5">
                               {row.bedrooms != null && (
@@ -1027,9 +1102,6 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
                               {row.bedrooms == null && row.avg_rating == null && "—"}
                             </span>
                           </td>
-                          <td className="px-4 py-3 text-muted-foreground">
-                            {new Date(row.stay_date).toLocaleDateString(undefined, { month: "short", day: "numeric" })}
-                          </td>
                           <td className="px-4 py-3 font-medium text-foreground">{rateDisplay}</td>
                           <td className="px-4 py-3">
                             {pct !== null ? (
@@ -1040,26 +1112,21 @@ export default function RealEstateDemo({ data, loading, startDate, endDate, sele
                               </span>
                             ) : "—"}
                           </td>
-                          <td className="px-4 py-3">
-                            {showAvailPill ? (
-                              <span className={`font-mono text-[10px] ${availClass}`}>{availText}</span>
-                            ) : (
-                              <span className="text-muted-foreground">—</span>
-                            )}
-                          </td>
                           <td className="px-4 py-3 text-muted-foreground" title={new Date(row.recorded_at).toLocaleString()}>
                             {lastCheckedDisplay}
                           </td>
                         </tr>
                       );
-                    })}
+                        })}
+                      </React.Fragment>
+                    ))}
                   </tbody>
                 </table>
               </div>
             </div>
           </>
         ) : (
-          <div className="flex h-32 w-full flex-col items-center justify-center rounded-md border border-border bg-card/50">
+          <div className="flex h-32 w-full flex-col items-center justify-center jd-cool-card border border-border bg-card/50">
             <span className="text-xl opacity-40 mb-2">🏠</span>
             <p className="text-sm font-medium text-foreground">
               {latestPerProperty.length === 0

@@ -1,9 +1,7 @@
-import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { home as homeJson } from "virtual:config/home";
 import { projectDates } from "virtual:config/project-dates";
-import { links, profile, seo, site } from "virtual:config/seo";
-import { applyHead, buildHead } from "@/lib/build-head";
 import type { HomeData, HomeUseCase } from "@/data/home.schema";
 import { createHomeSelectors } from "@/data/home-selectors";
 import { HomeAbout } from "@/components/home/HomeAbout";
@@ -30,9 +28,6 @@ type Props = {
 };
 
 const realHomeData = homeJson as HomeData;
-const HomeCaseDialog = lazy(() => import("@/components/home/HomeCaseDialog").then(
-  (module) => ({ default: module.HomeCaseDialog }),
-));
 const HomeTestimonials = lazy(() => import("@/components/home/HomeTestimonials").then(
   (module) => ({ default: module.HomeTestimonials }),
 ));
@@ -59,24 +54,8 @@ export function HomePage({ sourceData = realHomeData }: Props) {
   const content = useEligibleHomeData(sourceData);
   const [activeSection, setActiveSection] = useState("");
   const [filters, setFilters] = useState<CaseFilters>({ solutionId: "", status: "" });
-  const [contactPrefill, setContactPrefill] = useState<ContactPrefill | undefined>();
+  const [contactPrefill] = useState<ContactPrefill | undefined>();
   const [contactVisible, setContactVisible] = useState(false);
-  const previousPathname = useRef(location.pathname);
-  const modalOpenedHere = useRef(false);
-  const focusReturnTarget = useRef<HTMLElement | null>(null);
-  const wasCaseOpen = useRef(false);
-  const suppressModalRestore = useRef(false);
-  const focusContactAfterNavigation = useRef(false);
-  // The exact scroll position the page was at when the current case
-  // opened, so closing returns to that spot instead of the top of the
-  // section the hash points at.
-  const caseOpenScrollY = useRef<number | null>(null);
-
-  const pathCaseId = location.pathname.startsWith("/case-studies/")
-    ? (location.pathname.split("/")[2] ?? "")
-    : "";
-  const caseId = pathCaseId || getCaseId(location.hash);
-  const activeCase = content.cases.find((item) => item.id === caseId);
   const sectionIds = useMemo(
     () => content.nav.map((item) => item.target.slice(1)),
     [content.nav],
@@ -95,32 +74,10 @@ export function HomePage({ sourceData = realHomeData }: Props) {
     }
   }, [location.hash, navigate, content.cases]);
 
-  useEffect(() => {
-    if (!activeCase) return;
-    applyHead(buildHead(`/case-studies/${activeCase.id}`, {
-      profile, site, links, seo, useCase: activeCase,
-    }), seo?.siteName, `${profile.name} | ${seo?.siteName ?? "Joule Dynamics"}`);
-  }, [activeCase]);
-
   useLayoutEffect(() => {
-    const cameFromCase = previousPathname.current.startsWith("/case-studies/");
-    previousPathname.current = location.pathname;
     if (isCaseHash(location.hash)) return;
-    if (cameFromCase && caseOpenScrollY.current !== null && !suppressModalRestore.current) {
-      // Closing a case returns to the exact spot it was opened from,
-      // instead of the top of the section the hash points at. A case
-      // opened from the top of the grid still lands at the grid top,
-      // because that is where the open position was. The discuss flow
-      // is exempt: it suppresses the restore so the contact scroll runs.
-      const restoreY = caseOpenScrollY.current;
-      caseOpenScrollY.current = null;
-      window.scrollTo({ top: restoreY, behavior: "auto" });
-      return;
-    }
     if (!location.hash) {
-      // Returning from a case overlay must not move the page: the
-      // background never moved while the case was open.
-      if (location.pathname === "/" && !cameFromCase) window.scrollTo({ top: 0, behavior: "auto" });
+      if (location.pathname === "/") window.scrollTo({ top: 0, behavior: "auto" });
       return;
     }
 
@@ -129,35 +86,6 @@ export function HomePage({ sourceData = realHomeData }: Props) {
     });
     return () => window.cancelAnimationFrame(frame);
   }, [location.hash, location.pathname]);
-
-  useEffect(() => {
-    if (activeCase && !wasCaseOpen.current) {
-      // Record where the page was when the case opened, including a
-      // deep link opened on a fresh load.
-      caseOpenScrollY.current = window.scrollY;
-    }
-    if (!activeCase && wasCaseOpen.current) {
-      // The page behind the case never moved while it was open, so
-      // closing returns to the exact same spot: no scroll restore, only
-      // focus back on the card that opened it (without scrolling).
-      const focusTarget = focusReturnTarget.current;
-      if (!suppressModalRestore.current) {
-        window.requestAnimationFrame(() => {
-          focusTarget?.focus({ preventScroll: true });
-        });
-      }
-      suppressModalRestore.current = false;
-      modalOpenedHere.current = false;
-      focusReturnTarget.current = null;
-    }
-    wasCaseOpen.current = Boolean(activeCase);
-  }, [activeCase]);
-
-  useEffect(() => {
-    if (location.hash !== "#contact" || !focusContactAfterNavigation.current) return;
-    focusContactAfterNavigation.current = false;
-    window.requestAnimationFrame(() => document.getElementById("contact-name")?.focus({ preventScroll: true }));
-  }, [location.hash]);
 
   useEffect(() => {
     const page = document.querySelector<HTMLElement>(".home-page");
@@ -229,24 +157,10 @@ export function HomePage({ sourceData = realHomeData }: Props) {
     };
   }, [sourceData]);
 
-  function rememberTrigger() {
-    focusReturnTarget.current = document.activeElement instanceof HTMLElement
-      ? document.activeElement
-      : null;
-  }
-
+  // The home grid opens a case by navigating to its standalone page.
+  // There is one URL per case, /case-studies/:id, and no modal.
   function openCase(useCase: HomeUseCase) {
-    rememberTrigger();
-    modalOpenedHere.current = true;
     navigate(`/case-studies/${useCase.id}`);
-  }
-
-  function closeCase() {
-    if (modalOpenedHere.current) {
-      navigate(-1);
-      return;
-    }
-    navigate("/", { replace: true });
   }
 
   function showCasesForSolution(solutionId: string) {
@@ -267,28 +181,11 @@ export function HomePage({ sourceData = realHomeData }: Props) {
     // Filter the grid and scroll to it through the single smooth-scroll
     // helper. When the hash is already #case-studies the hash effect
     // would not re-run, so scroll directly instead.
-    // The contact form is not prefilled here: prefill happens only from
-    // the case detail's discuss button.
     if (location.hash === "#case-studies") {
       window.requestAnimationFrame(() => scrollHomeHash("#case-studies"));
     } else {
       navigate({ pathname: location.pathname, search: location.search, hash: "#case-studies" });
     }
-  }
-
-  function discussCase(useCase: HomeUseCase) {
-    const solutionId = useCase.solutionIds[0] ?? "something-else";
-    setContactPrefill({
-      problem: solutionId,
-      useCaseId: useCase.id,
-      caseTitle: useCase.title,
-      message: useCase.title,
-    });
-    modalOpenedHere.current = false;
-    suppressModalRestore.current = true;
-    focusReturnTarget.current = null;
-    focusContactAfterNavigation.current = true;
-    navigate({ pathname: "/", search: location.search, hash: "#contact" }, { replace: true });
   }
 
   function sectionNumber(id: string): number {
@@ -314,11 +211,6 @@ export function HomePage({ sourceData = realHomeData }: Props) {
       navigate({ pathname: location.pathname, search: location.search, hash: href });
     }
   }
-
-  const testimonialsById = useCallback(
-    (id: string) => content.selectors.getTestimonial(id),
-    [content.selectors],
-  );
 
   return (
     <div className="home-page" onClickCapture={handleAnchorClick}>
@@ -389,19 +281,6 @@ export function HomePage({ sourceData = realHomeData }: Props) {
       </main>
       <HomeFooter data={sourceData} />
       <HomeMobileActionBar data={sourceData} contactVisible={contactVisible} />
-      {activeCase && (
-        <Suspense fallback={null}>
-          <HomeCaseDialog
-            data={sourceData}
-            useCase={activeCase}
-            testimonial={testimonialsById}
-            onOpenChange={(open) => {
-              if (!open) closeCase();
-            }}
-            onDiscuss={discussCase}
-          />
-        </Suspense>
-      )}
     </div>
   );
 }

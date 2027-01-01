@@ -115,6 +115,17 @@ export default function RealEstateDetailPage() {
     void fetchDetail();
   }, [id, fetchNonce, loadPage]);
 
+  // WS4: the last seen priced rate for a taken listing, from the
+  // loaded rows, so the header can show it under the taken pill.
+  const lastSeenRate = (() => {
+    let best: RateRow | null = null;
+    for (const r of data) {
+      if (r.nightly_rate === null) continue;
+      if (!best || new Date(r.recorded_at).getTime() > new Date(best.recorded_at).getTime()) best = r;
+    }
+    return best;
+  })();
+
   return (
     <>
       <SystemStatusBar />
@@ -180,19 +191,39 @@ export default function RealEstateDetailPage() {
               )}
               {property.latest_rate && (
                 <p className="mt-3 text-sm text-foreground">
-                  Latest rate:{" "}
-                  <span className="font-bold">
-                    {property.latest_rate.currency === "USD" ? "$" : property.latest_rate.currency}
-                    {property.latest_rate.nightly_rate?.toFixed(0) ?? "—"}/night
-                  </span>
-                  {property.latest_rate.pct_above_trailing_avg != null && (
-                    <span className="text-muted-foreground">
-                      {" "}({property.latest_rate.pct_above_trailing_avg > 0 ? "+" : ""}
-                      {property.latest_rate.pct_above_trailing_avg.toFixed(1)}% vs 7d avg)
+                  {property.latest_rate.is_available ? (
+                    <>
+                      Latest rate:{" "}
+                      {property.latest_rate.nightly_rate != null ? (
+                        <span className="font-bold">
+                          {property.latest_rate.currency === "USD" ? "$" : property.latest_rate.currency}
+                          {property.latest_rate.nightly_rate.toFixed(0)}/night
+                        </span>
+                      ) : (
+                        <span className="font-bold">No current rate</span>
+                      )}
+                      {property.latest_rate.pct_above_trailing_avg != null && (
+                        <span className="text-muted-foreground">
+                          {" "}({property.latest_rate.pct_above_trailing_avg > 0 ? "+" : ""}
+                          {property.latest_rate.pct_above_trailing_avg.toFixed(1)}% vs 7d avg)
+                        </span>
+                      )}
+                      {" · "}
+                      <span className="jd-status-open">Open</span>
+                    </>
+                  ) : (
+                    <span className="inline-flex flex-col items-start gap-1">
+                      <span className="jd-status-taken">Taken for these dates</span>
+                      {lastSeenRate ? (
+                        <span className="text-xs text-muted-foreground">
+                          Last seen {lastSeenRate.currency === "USD" ? "$" : lastSeenRate.currency}
+                          {lastSeenRate.nightly_rate?.toFixed(0)}/night · {new Date(lastSeenRate.recorded_at).toLocaleDateString(undefined, { month: "short", day: "numeric" })}
+                        </span>
+                      ) : (
+                        <span className="text-xs text-muted-foreground">No priced rate seen yet</span>
+                      )}
                     </span>
                   )}
-                  {" · "}
-                  {property.latest_rate.is_available ? "Available" : "Unavailable"}
                 </p>
               )}
             </div>
@@ -211,7 +242,9 @@ export default function RealEstateDetailPage() {
 
             {totalRows > 0 && (
               <p className="text-xs text-muted-foreground">
-                Showing {data.length} of {totalRows} rows
+                Showing {data.length} of {totalRows} rate snapshots
+                <span className="mx-1 opacity-40">·</span>
+                1 property in view
               </p>
             )}
             {hasMore && !loadingMore && (

@@ -1,4 +1,5 @@
 import { Download, FileText, Github, Linkedin, Mail } from "lucide-react";
+import { LogoIcon } from "@/components/ui/Logo";
 import { scrollToHash } from "@/lib/portfolio-scroll";
 import { portfolioSelectors } from "@/data/selectors";
 
@@ -25,13 +26,16 @@ export function PortfolioFooter() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-border/60">
           {/* Brand block */}
           <div className="space-y-1">
-            <button
-              type="button"
-              onClick={scrollToTop}
-              className="text-left font-bold text-base text-foreground tracking-tight hover:opacity-80 transition-opacity cursor-pointer"
-            >
-              {profile?.name || "John Albarka Ibrahim"}
-            </button>
+            <div className="flex items-center gap-2.5">
+              <LogoIcon className="size-6 shrink-0" />
+              <button
+                type="button"
+                onClick={scrollToTop}
+                className="text-left font-bold text-base text-foreground tracking-tight hover:opacity-80 transition-opacity cursor-pointer"
+              >
+                {profile?.name || "John Albarka Ibrahim"}
+              </button>
+            </div>
             <p className="text-xs font-mono text-muted-foreground">
               {profile?.title || "Applied AI Engineer"} · Production Systems & Agentic Architectures
             </p>

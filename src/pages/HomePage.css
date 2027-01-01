@@ -119,7 +119,8 @@
 }
 
 .home-hero h1 {
-  max-width: 13ch;
+  /* Direction A: the headline wraps to two lines at desktop width. */
+  max-width: 27ch;
   margin: 0;
   font-size: clamp(2.8rem, 6.1vw, 5.3rem);
   font-weight: 700;
@@ -290,6 +291,9 @@
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 0;
+  /* Two rows of three at equal height: every card spans four columns
+     and grid rows stretch, so no sixth card is left alone on a row. */
+  align-items: stretch;
   border-top: 1px solid rgba(20, 24, 31, 0.14);
 }
 
@@ -513,5 +517,270 @@
 
   .home-stack-track ul:last-child {
     display: none;
+  }
+}
+
+/* Direction A (Warm Operator) home hero: two columns, photograph and
+   completed-task card on the right, proof strip and named result cards
+   under the copy, biography moved below the proof. */
+.home-hero-grid {
+  align-items: start;
+}
+
+.home-hero-media {
+  grid-column: 8 / -1;
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  animation: home-hero-rise 600ms ease 120ms both;
+}
+
+.home-hero-photo {
+  margin: 0;
+}
+
+.home-hero-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border: 1px solid var(--home-rule);
+}
+
+.home-hero-photo figcaption,
+.home-stock-photo figcaption {
+  padding: 0.5rem 0.1rem 0;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+}
+
+.home-task-card {
+  padding: 1.25rem 1.35rem;
+}
+
+.home-task-card .home-mono-label {
+  color: var(--jd-amber);
+}
+
+.home-task-card h2 {
+  margin: 0.6rem 0 0;
+  color: #ffffff;
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+
+.home-task-card > p {
+  margin: 0.6rem 0 0;
+  color: #d6dae2;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.home-task-card .home-task-source {
+  color: #9aa3b2;
+  font-size: 0.72rem;
+}
+
+.home-result-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.home-hero-bio {
+  max-width: var(--home-measure);
+  margin: 2rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--home-rule);
+  color: var(--muted-foreground);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+/* The problem picker sits below the two-column hero as a full-width
+   band of chips, instead of a narrow side column. */
+.home-hero .home-problem-picker {
+  grid-column: auto;
+  align-self: auto;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--home-rule);
+  animation: none;
+}
+
+.home-hero .home-problem-picker ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.home-hero .home-problem-picker li {
+  border: 1px solid var(--home-rule);
+}
+
+.home-hero .home-problem-picker .home-problem-chip {
+  padding: 0.5rem 0.75rem;
+}
+
+/* Labelled stock photographs used across the home sections. */
+.home-stock-photo {
+  margin: 0 0 2rem;
+}
+
+.home-stock-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  object-fit: cover;
+  border: 1px solid var(--home-rule);
+}
+
+/* Direction A, second pass: the whole home page, not just the hero.
+   John's phone check of the first rebuild was right: below the hero
+   each section had only one stock photo added, and the page still read
+   as the old dark, sharp, blue site. So amber becomes the home page's
+   primary colour, scoped to .home-page so /portfolio and /real-estate
+   keep their own blue, and the business sections get rounded warm
+   cards with a soft shadow instead of sharp glass boxes. */
+.home-page {
+  --primary: #b45f12;
+  --primary-foreground: #10151c;
+  --ring: #e07a1f;
+}
+
+.dark .home-page {
+  --primary: #e07a1f;
+  --primary-foreground: #10151c;
+  --ring: #e07a1f;
+}
+
+/* Rounded pills and buttons across home. */
+.home-page .home-button,
+.home-page .home-filter,
+.home-page .home-contact-channel,
+.home-page .home-language-block li,
+.home-page .home-status-chip,
+.home-page .home-basis-chip,
+.home-page .home-source-chip,
+.home-page .home-solution-tags li {
+  border-radius: 999px;
+}
+
+/* Rounded warm cards across home. The base layer sets box-shadow none,
+   so these shadows are written plainly here, outside any layer, which
+   is what lets them apply. */
+.home-page .home-case-card,
+.home-page .home-solution,
+.home-page .home-stepper-detail,
+.home-page .home-contact-form-wrap,
+.home-page .home-testimonial-card,
+.home-page .home-hero-photo img,
+.home-page .home-profile-image {
+  border-radius: 20px;
+}
+
+.home-page .home-case-card,
+.home-page .home-stepper-detail,
+.home-page .home-contact-form-wrap,
+.home-page .home-testimonial-card {
+  box-shadow: 0 18px 40px rgb(16 21 28 / 0.22);
+}
+
+.home-page .home-stock-photo img,
+.home-page .home-case-photo img {
+  border-radius: 20px;
+  box-shadow: 0 18px 40px rgb(16 21 28 / 0.22);
+}
+
+.home-page .home-profile-image {
+  overflow: hidden;
+}
+
+/* Solution cards: separate rounded cards with an amber-tinted border
+   and a warm surface, instead of one shared hairline grid. */
+.home-page .home-solution-grid {
+  gap: 1rem;
+  border-top: 0;
+}
+
+.home-page .home-solution,
+.home-page .home-solution:nth-child(3n + 1) {
+  border: 1px solid color-mix(in srgb, var(--jd-amber) 28%, transparent);
+  background: rgb(255 255 255 / 0.6);
+  box-shadow: 0 14px 32px rgb(16 21 28 / 0.12);
+}
+
+.dark .home-page .home-solution,
+.dark .home-page .home-solution:nth-child(3n + 1) {
+  border-color: color-mix(in srgb, var(--jd-amber) 28%, transparent);
+  background: var(--jd-surface);
+  box-shadow: 0 14px 32px rgb(16 21 28 / 0.35);
+}
+
+/* Every section heading carries a short amber bar, so the warm
+   direction is visible at a glance on every section, not only in
+   the hero buttons. Proof numbers are amber too. */
+.home-page .home-section-heading h2::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin-top: 0.9rem;
+  background: var(--jd-amber);
+}
+
+.home-page .home-proof-item dt {
+  color: var(--jd-amber);
+}
+
+/* Logo blue as a restrained secondary accent, home only. John's
+   choice: keep the blue logo, bring a little blue back so it does
+   not read as stranded. Amber stays primary: buttons, heading bars,
+   proof numbers, trust dashes and the sticky bar stay amber. Blue
+   appears in exactly three places: the live dot on the Completed
+   task card, the footer nav links, and the side signal rail fill
+   (in HomeOverlays.css). */
+.home-page .home-task-card .home-mono-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.home-page .home-task-card .home-mono-label::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--jd-logo-blue, #3b82f6);
+}
+
+.home-page .home-footer-inner > nav a {
+  color: var(--jd-logo-blue, #3b82f6);
+}
+
+.home-page .home-footer-inner > nav a:hover {
+  color: var(--jd-logo-blue, #3b82f6);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Photographs lead each section: taller, rounded, shadowed. The
+   figure now sits ahead of the section heading in the markup. */
+.home-page .home-stock-photo img {
+  aspect-ratio: 16 / 9;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-page .home-solution:hover {
+    border-color: color-mix(in srgb, var(--jd-amber) 60%, transparent);
+    box-shadow: 0 14px 32px rgb(224 122 31 / 0.18);
+  }
+
+  .home-page .home-case-card:hover {
+    border-color: color-mix(in srgb, var(--jd-amber) 60%, transparent);
+    box-shadow: 0 14px 34px rgb(224 122 31 / 0.18);
   }
 }

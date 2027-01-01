@@ -5,6 +5,7 @@ import SeoManager from "@/components/seo/SeoManager";
 import { ScrollToHash } from "@/components/portfolio/ScrollToHash";
 
 const HomePage = lazy(() => import("@/pages/HomePage"));
+const CaseStudyPage = lazy(() => import("@/pages/CaseStudyPage"));
 const RealEstatePage = lazy(() => import("@/pages/RealEstatePage"));
 const RealEstateDetailPage = lazy(() => import("@/pages/RealEstateDetailPage"));
 const PortfolioPage = lazy(() => import("@/pages/PortfolioPage"));
@@ -18,10 +19,6 @@ function RouteLoading() {
 function RouteFocus() {
   const location = useLocation();
   useEffect(() => {
-    // A case study opens as an overlay on the home page, not a new page:
-    // focusing the first heading would scroll the page behind it to the
-    // top, so case routes are left alone entirely.
-    if (location.pathname.startsWith("/case-studies/")) return;
     const heading = document.querySelector<HTMLElement>("h1");
     if (!heading) return;
     heading.tabIndex = -1;
@@ -41,7 +38,7 @@ export default function App() {
           <Suspense fallback={<RouteLoading />}>
             <Routes>
               <Route path="/" element={<HomePage />} />
-              <Route path="/case-studies/:id" element={<HomePage />} />
+              <Route path="/case-studies/:id" element={<CaseStudyPage />} />
               <Route path="/real-estate" element={<RealEstatePage />} />
               <Route path="/real-estate/:id" element={<RealEstateDetailPage />} />
               <Route path="/portfolio" element={<PortfolioPage />} />

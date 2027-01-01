@@ -112,10 +112,6 @@
     "reason": "Route or external-link literal retained for framework or legacy navigation compatibility."
   },
   {
-    "text": "Live Systems",
-    "reason": "Legacy generic UI, route, or framework label exempted by the addendum hardcoding allowlist."
-  },
-  {
     "text": "/#about",
     "reason": "Route or external-link literal retained for framework or legacy navigation compatibility."
   },

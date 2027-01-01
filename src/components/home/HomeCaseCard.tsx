@@ -9,12 +9,30 @@ type Props = {
   onOpen: (useCase: HomeUseCase) => void;
 };
 
+
+function stockPhotoFor(id: string, pool: string[]): string {
+  if (pool.length === 0) return "";
+  let hash = 0;
+  for (const char of id) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
+  return pool[hash % pool.length];
+}
+
 export function HomeCaseCard({ data, useCase, year, onOpen }: Props) {
   const evidence = useCase.status === "on-request" ? [] : useCase.evidence ?? [];
   const ui = data.ui;
 
   return (
     <article className={`home-case-card home-reveal${useCase.featured ? " home-case-featured" : ""}`}>
+      <figure className="home-case-photo">
+        <img
+          src={stockPhotoFor(useCase.id, data.placeholders?.caseCardPool ?? [])}
+          alt={`Stock photo for ${useCase.title}`}
+          width={1200}
+          height={675}
+          loading="lazy"
+        />
+        <figcaption>Stock photo, placeholder</figcaption>
+      </figure>
       <div className="home-case-card-main">
         <div className="home-case-card-copy">
           <div className="home-case-card-kicker">

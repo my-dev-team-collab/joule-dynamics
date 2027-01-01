@@ -39,7 +39,7 @@ describe("home case-study filters", () => {
     // stayed at opacity 0, so the grid looked empty.
     // First load with no filter shows only the 6 featured cards.
     expect(visibleCardTitles()).toHaveLength(6);
-    expect(screen.getByRole("button", { name: "Show all work (19)" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Show all work" })).toBeTruthy();
 
     fireEvent.click(screen.getByRole("button", { name: "Market intelligence from live data" }));
     // Newly mounted cards are revealed by a MutationObserver, which
@@ -65,7 +65,7 @@ describe("home case-study filters", () => {
     fireEvent.click(screen.getAllByRole("button", { name: "All" })[0]);
     await waitFor(() => expect(visibleCardTitles()).toHaveLength(6));
 
-    fireEvent.click(screen.getByRole("button", { name: "Show all work (19)" }));
+    fireEvent.click(screen.getByRole("button", { name: "Show all work" }));
     await waitFor(() => expect(visibleCardTitles()).toHaveLength(19));
 
     fireEvent.click(screen.getByRole("button", { name: "Show featured work" }));
@@ -93,7 +93,7 @@ describe("home case-study filters", () => {
     );
     expect(visibleCardTitles()).toHaveLength(6);
 
-    fireEvent.click(screen.getByRole("button", { name: "Show all work (19)" }));
+    fireEvent.click(screen.getByRole("button", { name: "Show all work" }));
     await waitFor(() => expect(visibleCardTitles()).toHaveLength(19));
     // Expanding only grows the page downward, so nothing scrolls.
     expect(scrollMock).not.toHaveBeenCalled();

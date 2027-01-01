@@ -23,6 +23,7 @@ type Props = {
   onContactVisible: (visible: boolean) => void;
 };
 
+
 export function HomeContact({ data, solutions, number, prefill, onContactVisible }: Props) {
   const [submitted, setSubmitted] = useState(false);
   const [requestError, setRequestError] = useState("");
@@ -101,6 +102,16 @@ export function HomeContact({ data, solutions, number, prefill, onContactVisible
 
   return (
     <section id={section.id} className="home-section home-contact">
+      <figure className="home-stock-photo home-reveal">
+        <img
+          src={data.placeholders?.sections.contact?.src}
+          alt={data.placeholders?.sections.contact?.alt ?? "Photograph"}
+          width={1200}
+          height={514}
+          loading="lazy"
+        />
+        <figcaption>Stock photo, placeholder</figcaption>
+      </figure>
       <HomeSectionHeading
         number={number}
         label={section.label}

@@ -37,6 +37,28 @@ export function ProjectCard({
       } hover:border-primary`}
     >
       <div className="space-y-4">
+        {project.image ? (
+          <img
+            src={project.image}
+            alt={`${project.displayTitle || project.title} screenshot`}
+            loading="lazy"
+            className="aspect-video w-full border border-border object-cover"
+          />
+        ) : (
+          <div
+            role="img"
+            aria-label={`Placeholder screenshot for ${project.displayTitle || project.title}`}
+            className="flex aspect-video w-full flex-col items-start justify-center gap-1 border border-border bg-muted px-4"
+          >
+            <span className="font-mono text-xs uppercase tracking-wide text-muted-foreground">
+              Placeholder screenshot
+            </span>
+            <span className="text-sm font-semibold text-foreground">
+              {project.displayTitle || project.title}
+            </span>
+          </div>
+        )}
+
         <div className="flex items-center justify-between gap-3">
           <span className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground">
             <span className={`size-1.5 shrink-0 rounded-none ${projectStatusColor}`} />
@@ -60,7 +82,7 @@ export function ProjectCard({
           <div className="grid grid-cols-1 gap-2 border-y border-border/70 py-3 text-sm">
             <div>
               <span className="font-mono uppercase tracking-wide text-muted-foreground">Result</span>
-              <p className="mt-1 font-semibold text-foreground">{highlightMetric.text}</p>
+              <p className="mt-1 text-lg font-bold leading-snug text-[#e07a1f]">{highlightMetric.text}</p>
               <MetricBasisChip basis={highlightMetric.basis} />
             </div>
           </div>

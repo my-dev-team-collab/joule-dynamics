@@ -657,3 +657,24 @@
   font-size: 0.85rem;
 }
 
+
+/* Stock photograph panel at the top of every work card, labelled as a
+   placeholder instead of repeating the headline. */
+.home-case-photo {
+  margin: 0;
+  border-bottom: 1px solid var(--home-rule);
+}
+
+.home-case-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.home-case-photo figcaption {
+  padding: 0.55rem 0.7rem;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+}
